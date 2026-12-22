@@ -67,7 +67,6 @@ Java_com_duckduckgo_app_browser_localai_LocalAiNative_loadModel(
     llama_backend_init();
 
     llama_model_params mparams = llama_model_default_params();
-    mparams.use_mmap = true;
     g_model = llama_model_load_from_file(path.c_str(), mparams);
     if (!g_model) return JNI_FALSE;
 
