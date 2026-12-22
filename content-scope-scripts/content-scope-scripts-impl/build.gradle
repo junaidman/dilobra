@@ -74,6 +74,7 @@ android {
             java {
                 resources {
                     srcDirs += files("$projectDir/../../node_modules/@duckduckgo/content-scope-scripts/build/android/".toString())
+                    exclude 'pages/duckplayer/**'
                 }
             }
         }

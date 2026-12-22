@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Lösenord</string>
     <string name="browserMenuDownloads">Nerladdningar</string>
     <string name="browserMenuSettings">Inställningar</string>
-    <string name="browserMenuOpenInDDG">Öppna i DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">Körs i DuckDuckGo</string>
+    <string name="browserMenuOpenInDDG">Öppna i Dilobra</string>
+    <string name="browserMenuRunningInDDG">Körs i Dilobra</string>
     <string name="browserMenuSetAsDefaultBrowser">Ställ in som standardwebbläsare</string>
     <string name="browserMenuNewChat">Ny chatt</string>
     <string name="browserMenuNewAIChat">Ny AI-chatt</string>

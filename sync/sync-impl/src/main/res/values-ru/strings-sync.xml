@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Код восстановления позволяет синхронизировать пароли, данные автозаполнения и чаты Duck.ai на нескольких устройствах, а также восстановить синхронизированные данные в случае потери доступа к устройству.</string>
     <string name="sync_code_box_title">Надежная защита для ваших данных</string>
     <string name="sync_instructions_title">Как работает этот код?</string>
-    <string name="sync_instructions_step1">Откройте DuckDuckGo на устройстве, которое хотите синхронизировать, и перейдите в раздел «Sync &amp; Backup» в настройках.</string>
+    <string name="sync_instructions_step1">Откройте dilobra на устройстве, которое хотите синхронизировать, и перейдите в раздел «Sync &amp; Backup» в настройках.</string>
     <string name="sync_instructions_step2">Нажмите «Синхронизировать с другим устройством» и отсканируйте QR-код или введите текстовый код.</string>
     <string name="sync_instructions_step3">Синхронизация будет активирована, и ты снова получишь доступ ко всем своим данным.</string>
-    <string name="sync_pdf_retention_notice">Если вы не будете использовать браузер DuckDuckGo с включенной функцией Sync &amp; Backup более 18 месяцев, ваши данные будут удалены с сервера без возможности восстановления.</string>
+    <string name="sync_pdf_retention_notice">Если вы не будете использовать браузер dilobra с включенной функцией Sync &amp; Backup более 18 месяцев, ваши данные будут удалены с сервера без возможности восстановления.</string>
     <string name="edit_device_dialog_hint">Имя устройства</string>
     <string name="sync_code_copied_message">Код восстановления скопирован</string>
     <string name="sync_general_error">Что-то пошло не так</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Синхронизация и резервное копирование заблокированы</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Загрузить DuckDuckGo на другие устройства</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Для настройки синхронизации скачайте DuckDuckGo на другие устройства</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Скачать DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Чтобы скачать DuckDuckGo на компьютер или другое мобильное устройство, посетите:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Загрузить dilobra на другие устройства</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Для настройки синхронизации скачайте dilobra на другие устройства</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Скачать dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Чтобы скачать dilobra на компьютер или другое мобильное устройство, посетите:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Поделиться ссылкой для загрузки</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Ссылка скопирована</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Скачать настольный браузер</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo для Mac и Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra для Mac и Windows</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Получите доступ к своим чатам на всех устройствах благодаря опции Sync &amp; Backup.</string>
     <string name="sync_chat_promo_banner_cta_title">Синхронизировать с другим устройством</string>
     <string name="sync_chat_bottom_sheet_title">Давайте синхронизируем ваши чаты на всех ваших устройствах!</string>
-    <string name="sync_chat_bottom_sheet_description">Найдите QR-код в приложении DuckDuckGo на другом устройстве: для этого перейдите в «Настройки» → «Sync &amp; Backup» → «Синхронизация с другим устройством».</string>
+    <string name="sync_chat_bottom_sheet_description">Найдите QR-код в приложении dilobra на другом устройстве: для этого перейдите в «Настройки» → «Sync &amp; Backup» → «Синхронизация с другим устройством».</string>
     <string name="sync_chat_bottom_sheet_positive">Сканировать QR-код</string>
     <string name="sync_chat_bottom_sheet_negative">Не сейчас</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">«%1$s» сможет получить доступ к синхронизированным паролям DuckDuckGo, данным автозаполнения и чатам Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">«%1$s» сможет получить доступ к синхронизированным паролям dilobra, данным автозаполнения и чатам Duck.ai.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">«%1$s» сможет получить доступ к вашим синхронизированным чатам Duck.ai.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Другое устройство сможет получить доступ к вашим синхронизированным паролям DuckDuckGo, данным автозаполнения и чатам Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Другое устройство сможет получить доступ к вашим синхронизированным паролям dilobra, данным автозаполнения и чатам Duck.ai.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Другое устройство сможет получить доступ к вашим синхронизированным чатам Duck.ai.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Ошибка синхронизации.</string>
     <string name="sync_v2_error_pairing_rejected">Синхронизация отменена с другого устройства.</string>
     <string name="sync_v2_error_pairing_canceled">Синхронизация отменена.</string>
-    <string name="sync_v2_error_upgrade_required">Обновите браузер DuckDuckGo и повторите попытку.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Синхронизируйте это устройство с уже подключённым браузером DuckDuckGo на другом устройстве</string>
+    <string name="sync_v2_error_upgrade_required">Обновите браузер dilobra и повторите попытку.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Синхронизируйте это устройство с уже подключённым браузером dilobra на другом устройстве</string>
     <string name="sync_v2_error_try_again">Повторите попытку.</string>
     <string name="sync_v2_error_got_it">Понятно</string>
     <string name="sync_v2_already_paired_title">Уже синхронизировано.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Синхронизируйте данные DuckDuckGo!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo синхронизирован.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Синхронизируйте и создавайте резервные копии данных автозаполнения и закладок между приложениями DuckDuckGo с использованием сквозного шифрования.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Синхронизируйте и создавайте резервные копии данных автозаполнения, закладок и чатов Duck.ai между приложениями DuckDuckGo с использованием сквозного шифрования.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Синхронизируйте данные dilobra!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra синхронизирован.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Синхронизируйте и создавайте резервные копии данных автозаполнения и закладок между приложениями dilobra с использованием сквозного шифрования.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Синхронизируйте и создавайте резервные копии данных автозаполнения, закладок и чатов Duck.ai между приложениями dilobra с использованием сквозного шифрования.</string>
     <string name="sync_simplified_settings_header_body_enabled">Ваши закладки и данные автозаполнения синхронизируются и сохраняются в резервной копии со сквозным шифрованием.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Ваши закладки, данные автозаполнения и чаты Duck.ai синхронизируются и сохраняются в резервной копии со сквозным шифрованием.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Закладки</string>
     <string name="sync_simplified_settings_recovery_section_header">Восстановление данных</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Восстановить при переустановке приложения</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">В случае переустановки приложение DuckDuckGo предложит вам восстановить свои данные на этом устройстве.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">В случае переустановки приложение dilobra предложит вам восстановить свои данные на этом устройстве.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Скопируй свой код восстановления</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Скачать код восстановления</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Этот код позволит восстановить данные, если вы утратите доступ к устройству.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Уведомления отключены</string>
     <string name="sync_simplified_settings_notify_me_body">Получайте уведомления при возникновении ошибок в Sync &amp; Backup.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Загрузить DuckDuckGo на другие устройства</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Загрузить dilobra на другие устройства</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Скачать настольный браузер</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Отсканируйте QR-код для синхронизации</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Сканировать QR-код</string>
-    <string name="sync_simplified_scanner_camera_header_body">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo for Desktop</annotation></b>\n<annotation type="gap">\n</annotation>и перейдите в раздел <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Синхронизировать с другим устройством</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Открой <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo for Desktop</annotation></b>\n<annotation type="gap">\n</annotation>перейди по адресу <b><annotation type="url">%1$s</annotation></b>, чтобы получить QR код.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение DuckDuckGo на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейдите по адресу <b><annotation type="url">%1$s</annotation></b>, чтобы получить QR-код.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra for Desktop</annotation></b>\n<annotation type="gap">\n</annotation>и перейдите в раздел <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Синхронизировать с другим устройством</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Открой <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra for Desktop</annotation></b>\n<annotation type="gap">\n</annotation>перейди по адресу <b><annotation type="url">%1$s</annotation></b>, чтобы получить QR код.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение dilobra на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейдите по адресу <b><annotation type="url">%1$s</annotation></b>, чтобы получить QR-код.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Понятно</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo требуется доступ к твоей камере.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra требуется доступ к твоей камере.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">Для сканирования QR-кода требуется разрешение на доступ к камере.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Изменить разрешения</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Камера недоступна</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Введите код синхронизации</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Откройте другое <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>Перейдите в раздел <annotation type="highlight">«Sync &amp; Backup»</annotation> › <annotation type="highlight">«Синхронизировать с другим устройством»</annotation> › <annotation type="highlight">«Скопировать текстовый код»</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение DuckDuckGo на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейдите по адресу <b><annotation type="url">%1$s</annotation></b> и скопируйте текстовый код.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Открой <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение DuckDuckGo на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейди по адресу <b><annotation type="url">%1$s</annotation></b>, скопируй текстовый код и вставь его ниже.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Откройте другое <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение dilobra</annotation></b>\n<annotation type="gap">\n</annotation>Перейдите в раздел <annotation type="highlight">«Sync &amp; Backup»</annotation> › <annotation type="highlight">«Синхронизировать с другим устройством»</annotation> › <annotation type="highlight">«Скопировать текстовый код»</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение dilobra на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейдите по адресу <b><annotation type="url">%1$s</annotation></b> и скопируйте текстовый код.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Открой <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение dilobra на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейди по адресу <b><annotation type="url">%1$s</annotation></b>, скопируй текстовый код и вставь его ниже.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Пример кода:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Вставить код синхронизации</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">К сожалению, вставленный код недействителен.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">QR-код</string>
     <string name="sync_simplified_qr_code_header_headline">Отсканируйте с другого устройства</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Отсканируй QR-код с другого устройства</string>
-    <string name="sync_simplified_qr_code_header_body">На другом устройстве откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>и перейдите в раздел <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Синхронизировать с другим устройством</annotation>, затем отсканируйте этот код:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейдите по адресу <b><annotation type="url">%1$s</annotation></b> и отсканируйте этот код:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение DuckDuckGo на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейдите по адресу <b><annotation type="url">%1$s</annotation></b> и отсканируйте этот код.</string>
+    <string name="sync_simplified_qr_code_header_body">На другом устройстве откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>и перейдите в раздел <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Синхронизировать с другим устройством</annotation>, затем отсканируйте этот код:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейдите по адресу <b><annotation type="url">%1$s</annotation></b> и отсканируйте этот код:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Откройте <annotation type="icon">￼</annotation> <b><annotation type="highlight">приложение dilobra на другом устройстве</annotation></b>\n<annotation type="gap">\n</annotation>перейдите по адресу <b><annotation type="url">%1$s</annotation></b> и отсканируйте этот код.</string>
     <string name="sync_simplified_qr_code_copy_button">Копировать текстовый код</string>
     <string name="sync_simplified_qr_code_share_button">Поделиться</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Код восстановления</string>
     <string name="sync_simplified_recovery_code_download_button">Скачать код восстановления</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Восстановить при переустановке приложения</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">В случае переустановки приложение DuckDuckGo предложит вам восстановить свои данные на этом устройстве.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">В случае переустановки приложение dilobra предложит вам восстановить свои данные на этом устройстве.</string>
     <string name="sync_simplified_recovery_code_primary_button">Готово</string>
     <string name="sync_simplified_recovery_code_copied_message">Код восстановления скопирован</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Чтобы сохранить PDF для восстановления, требуется разрешение на хранение данных</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Синхронизировать новое устройство?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">«%1$s» получит доступ к вашим синхронизированным данным из DuckDuckGo.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">«%1$s» получит доступ к вашим синхронизированным данным из dilobra.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Синхронизировать</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Отменить</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Настройка Sync &amp; Backup</string>
@@ -418,7 +418,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Уведомлять о новых подключениях</string>
     <string name="syncNewLoginNotificationsDescription">Получайте уведомления при добавлении нового устройства в Sync &amp; Backup.</string>
     <string name="syncNewLoginNotificationsEnable">Включить уведомления</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Требуется разрешение на отправку уведомлений для DuckDuckGo</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Включи уведомления для DuckDuckGo в системных настройках, чтобы включить уведомления о новых устройствах.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Требуется разрешение на отправку уведомлений для dilobra</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Включи уведомления для dilobra в системных настройках, чтобы включить уведомления о новых устройствах.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Откройте «Настройки»…</string>
 </resources>

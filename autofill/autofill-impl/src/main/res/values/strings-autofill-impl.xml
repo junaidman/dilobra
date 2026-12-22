@@ -38,7 +38,7 @@
     <string name="updateLoginDialogButtonUpdateUsername">Update Username</string>
 
     <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user's username for this site">Update password for \n%1$s?</string>
-    <string name="updateLoginUpdatePasswordExplanation" >DuckDuckGo will update this stored password on your device.</string>
+    <string name="updateLoginUpdatePasswordExplanation" >dilobra will update this stored password on your device.</string>
 
     <string name="autofillDialogCloseButtonContentDescription">Close Autofill Dialog</string>
 
@@ -72,7 +72,7 @@
     <string name="autofillManagementUsernameCopied">Username copied</string>
     <string name="autofillManagementPasswordCopied">Password copied</string>
 
-    <string name="autofill_password_generation_offer_title">Use a strong password from DuckDuckGo?</string>
+    <string name="autofill_password_generation_offer_title">Use a strong password from dilobra?</string>
     <string name="autofill_password_generation_offer_accept">Use Strong Password</string>
     <string name="autofill_password_generation_offer_decline">Create My Own</string>
 
@@ -84,10 +84,10 @@
 
     <string name="credentialManagementDuckAddressLabel" translatable="false">Duck Address</string>
 
-    <string name="credentialManagementDeactivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to deactivate their private 'Duck Address'">Deactivate Private Duck Address?</string>
+    <string name="credentialManagementDeactivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to deactivate their private 'Duck Address'">Deactivate Private Email?</string>
     <string name="credentialManagementDeactivateDuckAddressDialogMessage" instruction="Placeholder is an email address">Emails sent to %1$s will no longer be forwarded to your inbox.</string>
     <string name="credentialManagementDeactivateDuckAddressPositiveButton" instruction="This is the text shown on a button. When pressed, it will deactivate their email address, meaning emails sent there will no longer be forwarded to their inbox">Deactivate</string>
-    <string name="credentialManagementActivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to reactivate their private 'Duck Address'">Reactivate Private Duck Address?</string>
+    <string name="credentialManagementActivateDuckAddressDialogTitle" instruction="'Duck Address' is the feature name, and should not be translated. We are confirming with the user that they are about to reactivate their private 'Duck Address'">Reactivate Private Email?</string>
     <string name="credentialManagementActivateDuckAddressDialogMessage" instruction="Placeholder is an email address">Emails sent to %1$s will again be forwarded to your inbox.</string>
     <string name="credentialManagementActivateDuckAddressPositiveButton" instruction="This is the text shown on a button. When pressed, it will reactivate their email address, meaning emails sent there will again be forwarded to their inbox">Reactivate</string>
 
@@ -99,11 +99,11 @@
 
     <string name="credentialManagementDuckAddressManagementTemporarilyUnavailable" instruction="Error message shown when unable to manage this 'Duck Address' right now">Management of this address is temporarily unavailable.</string>
 
-    <string name="credentialManagementEnableEmailProtectionPrompt" instruction="'Duck Addresses' is the feature name, and should not be translated."><annotation type="enable_duck_address">Enable Email Protection</annotation> to manage Duck Addresses on this device.</string>
+    <string name="credentialManagementEnableEmailProtectionPrompt" instruction="'Duck Addresses' is the feature name, and should not be translated."><annotation type="enable_duck_address">Enable Email Protection</annotation> to manage Private Emails on this device.</string>
 
     <string name="autofill_email_protection_choose_email_dialog_title">Select email address</string>
     <string name="autofillTooltipUseYourAliasDescription">Block email trackers</string>
-    <string name="autofillTooltipGenerateAddress" instruction="'Duck Address' is the feature name, and should not be translated.">Generate Private Duck Address</string>
+    <string name="autofillTooltipGenerateAddress" instruction="'Duck Address' is the feature name, and should not be translated.">Generate Private Email</string>
     <string name="autofillTooltipGenerateAddressDescription" instruction="'hide address' refers to using an alias so your real email address is not used">Block email trackers &amp; hide address</string>
 
     <string name="autofillDisableAutofillPromptMessage">You can disable this at any time in Settings.</string>
@@ -115,7 +115,7 @@
     <string name="autofillEmailProtectionInContextSignUpDialogExplanation">Create a unique, random address that also removes hidden trackers and forwards email to your inbox.</string>
     <string name="autofillEmailProtectionInContextSignUpDialogProtectEmailButtonText">Protect My Email</string>
     <string name="autofillEmailProtectionInContextSignUpDialogDoNotShowAgainButtonText">Don\'t Show Again</string>
-    <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogTitle">If you exit now, your Duck Address will not be saved</string>
+    <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogTitle">If you exit now, your Private Email will not be saved</string>
     <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogPositiveButton">Continue Setup</string>
     <string name="autofillEmailProtectionInContextSignUpConfirmExitDialogNegativeButton">Exit Setup</string>
 
@@ -125,7 +125,7 @@
     <string name="credentialManagementAutofillToggleLabel">Save and Autofill Passwords</string>
     <string name="credentialManagementAutofillSubtitle">Passwords are encrypted. Nobody but you can see them, not even us. <annotation type="learn_more_link">Learn More</annotation></string>
     <string name="credentialManagementAutofillHelpPageTitle">Password Manager Security</string>
-    <string name="saveLoginDialogSubtitle">Securely store your password on device with DuckDuckGo Passwords &amp; Autofill.</string>
+    <string name="saveLoginDialogSubtitle">Securely store your password on device with dilobra Passwords &amp; Autofill.</string>
     <string name="autofillManagementAddLogin">Add Password</string>
     <string name="credentialManagementEditLoginTitleHint">Title</string>
     <string name="autofillManagementDeletedConfirmation">Password deleted</string>
@@ -190,34 +190,34 @@
         <item quantity="other">Make sure you still have a way to access your accounts.</item>
     </plurals>
 
-    <string name="credentialManagementNoLoginsSavedSubtitle">You can import saved passwords from another browser into DuckDuckGo.</string>
+    <string name="credentialManagementNoLoginsSavedSubtitle">You can import saved passwords from another browser into dilobra.</string>
 
     <string name="autofillManagementImportPasswords">Import Passwords</string>
     <string name="autofillManagementHowToSyncDesktopPasswords">Sync Desktop Passwords</string>
     <string name="autofillManagementImportPasswordsHowToTitle">How To Import Passwords</string>
     <string name="autofillManagementHowToSyncDesktopPasswordsTitle">How to Sync Desktop Passwords</string>
-    <string name="autofillManagementImportPasswordsHowToInstruction">Import passwords in the desktop version of the DuckDuckGo browser, then sync across devices.</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">Import passwords in the desktop version of the dilobra browser, then sync across devices.</string>
     <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">Get Desktop Browser</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Get DuckDuckGo Browser for Mac or Windows</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Search privately and block trackers with the DuckDuckGo desktop browser. Visit this link on your computer to download today.\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Get dilobra Browser for Mac or Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Search privately and block trackers with the dilobra desktop browser. Visit this link on your computer to download today.\n\n%1$s</string>
     <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">Sync With Desktop</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopTitle">Import from the desktop browser:</string>
-    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Open DuckDuckGo on Mac or Windows</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Open dilobra on Mac or Windows</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[Go to <b>Settings</b> > <b>Passwords</b>]]>"</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree">Select <![CDATA[<b>Import Passwords</b>]]>… and follow the steps to import</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">Once imported on your computer you can set up sync on this device</string>
 
     <string name="autofillManagementImportPasswordsGetDesktopAppTitle">Get Desktop App</string>
-    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Get DuckDuckGo for Mac or Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Get dilobra for Mac or Windows</string>
     <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">On your computer, go to:</string>
 
     <string name="autofillManagementReportBreakagePromptTitle">Report a problem with autofill</string>
     <string name="autofillManagementReportBreakagePromptSubtitle">Anonymously report autofill not working on this site. Passwords are never shared.</string>
     <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">Report autofill not working on %1$s?</string>
-    <string name="autofillManagementReportBreakageDialogMessage">Reports sent to DuckDuckGo are anonymous and do not include your username, password, or any other personally identifiable information.\n\nThe report only includes the website url and the status of some autofill settings.</string>
+    <string name="autofillManagementReportBreakageDialogMessage">Reports sent to dilobra are anonymous and do not include your username, password, or any other personally identifiable information.\n\nThe report only includes the website url and the status of some autofill settings.</string>
     <string name="autofillManagementReportBreakageDialogPositiveButton">Send Report</string>
     <string name="autofillManagementReportBreakageDialogNegativeButton">Cancel</string>
-    <string name="autofillManagementReportBreakageSuccessMessage">Thank you! Your report will help us make DuckDuckGo better for everyone.</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">Thank you! Your report will help us make dilobra better for everyone.</string>
 
     <!-- Save Dialog -->
     <string name="onboardingSaveDialogKeyFeatureTitle">Key Features</string>
@@ -250,7 +250,7 @@
     <string name="importPasswordsChooseMethodDialogCsvButton">Choose a CSV file</string>
     <string name="importPasswordsChooseMethodDialogDesktopSyncButton">Import from Desktop Browser</string>
 
-    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Import to DuckDuckGo</string>
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Import to dilobra</string>
     <string name="importPasswordsProcessingResultDialogDoneButtonText">Got It</string>
     <string name="importPasswordsProcessingResultDialogResultImportFailed">Password import failed</string>
     <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped">Skipped (duplicate or invalid): <![CDATA[<b>%d</b>]]></string>
@@ -274,12 +274,12 @@
     <string name="autofillSettingsImportFromDesktopSync">Sync Desktop Passwords</string>
     <string name="autofillSettingsResetExcludedSitesTitle">Reset Excluded Sites</string>
 
-    <string name="passwords_import_promo_title" instruction="The 'br' is a forced line break for English. It does not need to be included in translations.">Bring your passwords from&lt;br /&gt;Google to DuckDuckGo</string>
-    <string name="passwords_import_promo_subtitle">Quickly and securely import your passwords to DuckDuckGo. Google may ask you to enter your password.</string>
-    <string name="passwords_import_promo_subtitle_device_auth">Quickly and securely import your passwords to DuckDuckGo. Your device may ask you to enter your PIN, password, or pattern to confirm.</string>
+    <string name="passwords_import_promo_title" instruction="The 'br' is a forced line break for English. It does not need to be included in translations.">Bring your passwords from&lt;br /&gt;Google to dilobra</string>
+    <string name="passwords_import_promo_subtitle">Quickly and securely import your passwords to dilobra. Google may ask you to enter your password.</string>
+    <string name="passwords_import_promo_subtitle_device_auth">Quickly and securely import your passwords to dilobra. Your device may ask you to enter your PIN, password, or pattern to confirm.</string>
     <string name="passwords_import_promo_action">Import From Google</string>
-    <string name="passwords_import_promo_in_browser_title">Bring your passwords from Google to DuckDuckGo</string>
-    <string name="passwords_import_promo_in_browser_title_device_auth">Import your passwords from Google to DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_title">Bring your passwords from Google to dilobra</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">Import your passwords from Google to dilobra</string>
     <string name="passwords_import_promo_in_browser_secondary_action_button">Don\'t Ask Again</string>
     <string name="passwords_import_promo_in_settings_title">Import Passwords from Google</string>
     <string name="passwords_import_promo_in_settings_dismiss_text">Hide</string>
@@ -312,11 +312,11 @@
     <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported">Bookmarks imported: <![CDATA[<b>%1$d</b>]]></string>
 
     <!-- Passwords import promo on the bookmarks import result screen -->
-    <string name="passwords_import_promo_in_bookmarks_import_title">Bring your passwords from Google to&#160;DuckDuckGo.</string>
+    <string name="passwords_import_promo_in_bookmarks_import_title">Bring your passwords from Google to&#160;dilobra.</string>
     <string name="passwords_import_promo_in_bookmarks_import_button">Import Passwords from Google</string>
 
     <!-- Bookmarks import promo on the passwords import result screen -->
-    <string name="bookmarks_import_promo_in_passwords_import_title">Bring your bookmarks from Google to&#160;DuckDuckGo.</string>
+    <string name="bookmarks_import_promo_in_passwords_import_title">Bring your bookmarks from Google to&#160;dilobra.</string>
     <string name="bookmarks_import_promo_in_passwords_import_button">Import Bookmarks from Google</string>
 
 </resources>

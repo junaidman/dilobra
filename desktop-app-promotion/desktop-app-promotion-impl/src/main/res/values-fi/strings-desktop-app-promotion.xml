@@ -19,7 +19,7 @@
 <resources>
     <string name="desktopAppPromotionToolbarTitle" instruction="Toolbar title of the screen promoting the DuckDuckGo desktop browser">Hanki pöytäkoneselain</string>
     <string name="desktopAppPromotionTitle">Suojaa henkilökohtaiset tietosi myös Mac- ja Windows-laitteessa!</string>
-    <string name="desktopAppPromotionBody">Lataa DuckDuckGo Mac- ja Windows-laitteeseen osoitteesta:</string>
+    <string name="desktopAppPromotionBody">Lataa dilobra Mac- ja Windows-laitteeseen osoitteesta:</string>
     <string name="desktopAppPromotionUrl" instruction="The download URL shown on screen; not a full link">duckduckgo.com/browser</string>
     <string name="desktopAppPromotionShareDownloadLink">Jaa latauslinkki</string>
     <string name="desktopAppPromotionNoThanks">Ei kiitos</string>

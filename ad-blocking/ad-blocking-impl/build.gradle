@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+import javax.inject.Inject
+
 plugins {
     id 'com.android.library'
     id 'dev.zacsweers.metro'
@@ -23,12 +25,88 @@ plugins {
 
 apply from: "$rootProject.projectDir/gradle/android-library.gradle"
 
+abstract class BuildAdblockNativeTask extends DefaultTask {
+    @Inject
+    abstract ExecOperations getExecOperations()
+
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getSourceInputs()
+
+    @Input
+    abstract Property<String> getNdkPath()
+
+    @Input
+    abstract Property<Boolean> getOfflineMode()
+
+    @Internal
+    abstract DirectoryProperty getNativeProjectDir()
+
+    @Internal
+    abstract DirectoryProperty getRustTargetDir()
+
+    @OutputDirectory
+    abstract DirectoryProperty getAssetsOutputDir()
+
+    @OutputDirectory
+    abstract DirectoryProperty getJniLibsOutputDir()
+
+    @TaskAction
+    void buildNative() {
+        execOperations.exec { spec ->
+            spec.workingDir = nativeProjectDir.get().asFile
+            spec.commandLine("sh", "build.sh")
+            spec.environment("ANDROID_NDK_HOME", ndkPath.get())
+            spec.environment("CARGO_TARGET_DIR", rustTargetDir.get().asFile.absolutePath)
+            spec.environment("DILOBRA_ADBLOCK_ASSETS_OUT", assetsOutputDir.get().asFile.absolutePath)
+            spec.environment("DILOBRA_ADBLOCK_JNILIBS_OUT", jniLibsOutputDir.get().asFile.absolutePath)
+            if (offlineMode.get()) {
+                spec.environment("DILOBRA_CARGO_OFFLINE", "1")
+            }
+        }
+    }
+}
+
 android {
+    ndkVersion '30.0.16248370'
     namespace 'com.duckduckgo.adblocking.impl'
     testOptions {
         unitTests {
             includeAndroidResources = true
         }
+    }
+}
+
+def buildAdblockNative = tasks.register("buildAdblockNative", BuildAdblockNativeTask) {
+    description = "Compiles the Rust adblock library and EasyList rules from source."
+    nativeProjectDir.set(layout.projectDirectory.dir("native"))
+    rustTargetDir.set(layout.buildDirectory.dir("rust-target"))
+    assetsOutputDir.set(layout.buildDirectory.dir("generated/adblock/assets"))
+    jniLibsOutputDir.set(layout.buildDirectory.dir("generated/adblock/jniLibs"))
+    offlineMode.set(gradle.startParameter.offline)
+    ndkPath.set(
+        providers.environmentVariable("ANDROID_NDK_HOME")
+            .orElse(androidComponents.sdkComponents.ndkDirectory.map { it.asFile.absolutePath }),
+    )
+    sourceInputs.from(
+        file("native/Cargo.toml"),
+        file("native/Cargo.lock"),
+        file("native/build.rs"),
+        file("native/build.sh"),
+        file("native/notices.py"),
+        file("native/easylist.txt"),
+        file("src/main/assets/dilobra-lists.json"),
+        fileTree("native/src"),
+        fileTree("native/examples"),
+        fileTree("native/scriptlets"),
+        fileTree("native/filters"),
+    )
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(buildAdblockNative) { it.assetsOutputDir }
+        variant.sources.jniLibs?.addGeneratedSourceDirectory(buildAdblockNative) { it.jniLibsOutputDir }
     }
 }
 

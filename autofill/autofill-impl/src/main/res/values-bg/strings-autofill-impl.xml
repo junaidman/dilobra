@@ -38,7 +38,7 @@
     <string name="updateLoginDialogButtonUpdateUsername">Актуализиране на потребителското име</string>
 
     <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user&apos;s username for this site">Актуализиране на паролата за \n%1$s?</string>
-    <string name="updateLoginUpdatePasswordExplanation">DuckDuckGo ще актуализира запазената парола във Вашето устройство.</string>
+    <string name="updateLoginUpdatePasswordExplanation">dilobra ще актуализира запазената парола във Вашето устройство.</string>
 
     <string name="autofillDialogCloseButtonContentDescription">Затваряне на диалоговия прозорец за автоматично попълване</string>
 
@@ -72,7 +72,7 @@
     <string name="autofillManagementUsernameCopied">Потребителското име е копирано</string>
     <string name="autofillManagementPasswordCopied">Паролата е копирана</string>
 
-    <string name="autofill_password_generation_offer_title">Използване на силна парола от DuckDuckGo?</string>
+    <string name="autofill_password_generation_offer_title">Използване на силна парола от dilobra?</string>
     <string name="autofill_password_generation_offer_accept">Използване на силна парола</string>
     <string name="autofill_password_generation_offer_decline">Създаване на собствена</string>
 
@@ -125,7 +125,7 @@
     <string name="credentialManagementAutofillToggleLabel">Запазване и автоматично попълване на паролите</string>
     <string name="credentialManagementAutofillSubtitle">Паролите са криптирани. Никой освен Вас не може да ги види, дори ние. <annotation type="learn_more_link">Научете повече</annotation></string>
     <string name="credentialManagementAutofillHelpPageTitle">Сигурност на инструмента за управление на пароли</string>
-    <string name="saveLoginDialogSubtitle">С DuckDuckGo Passwords &amp; Autofill можете да съхранявате паролата по сигурен начин на устройството.</string>
+    <string name="saveLoginDialogSubtitle">С dilobra Passwords &amp; Autofill можете да съхранявате паролата по сигурен начин на устройството.</string>
     <string name="autofillManagementAddLogin">Добавяне на парола</string>
     <string name="credentialManagementEditLoginTitleHint">Заглавие</string>
     <string name="autofillManagementDeletedConfirmation">Паролата е изтрита</string>
@@ -194,34 +194,34 @@
         <item quantity="other">Уверете се, че все още имате друг начин за достъп до Вашите акаунти.</item>
     </plurals>
 
-    <string name="credentialManagementNoLoginsSavedSubtitle">Можете да импортирате запазени пароли от друг браузър в DuckDuckGo.</string>
+    <string name="credentialManagementNoLoginsSavedSubtitle">Можете да импортирате запазени пароли от друг браузър в dilobra.</string>
 
     <string name="autofillManagementImportPasswords">Импортиране на пароли</string>
     <string name="autofillManagementHowToSyncDesktopPasswords">Синхронизиране на паролите от работния плот</string>
     <string name="autofillManagementImportPasswordsHowToTitle">Как се импортират пароли</string>
     <string name="autofillManagementHowToSyncDesktopPasswordsTitle">Как да синхронизирате паролите от работния плот</string>
-    <string name="autofillManagementImportPasswordsHowToInstruction">Импортирайте пароли в десктоп версията на браузъра DuckDuckGo, след което ги синхронизирайте с различни устройства.</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">Импортирайте пароли в десктоп версията на браузъра dilobra, след което ги синхронизирайте с различни устройства.</string>
     <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">Вземете браузъра за работен плот</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Вземете браузъра DuckDuckGo за Mac или Windows</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Търсете поверително и блокирайте тракерите с браузъра за настолен компютър DuckDuckGo. Посетете тази връзка на своя компютър, за да го изтеглите още днес.\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Вземете браузъра dilobra за Mac или Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Търсете поверително и блокирайте тракерите с браузъра за настолен компютър dilobra. Посетете тази връзка на своя компютър, за да го изтеглите още днес.\n\n%1$s</string>
     <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">Синхронизиране с браузъра на работния плот</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopTitle">Импортиране от браузъра на работния плот:</string>
-    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Отворете DuckDuckGo на Mac или Windows</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Отворете dilobra на Mac или Windows</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[Отворете <b>Настройки</b> > <b>Пароли</b>]]>"</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree"><![CDATA[Изберете <b>Импортиране на пароли</b>… и следвайте стъпките за импортиране]]></string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">След като бъдат импортирани на вашия компютър, можете да настроите синхронизирането на това устройство</string>
 
     <string name="autofillManagementImportPasswordsGetDesktopAppTitle">Изтеглете приложението за настолен компютър</string>
-    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Вземете DuckDuckGo за Mac или Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Вземете dilobra за Mac или Windows</string>
     <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">На компютъра си отидете на:</string>
 
     <string name="autofillManagementReportBreakagePromptTitle">Докладване на проблем с автоматичното попълване</string>
     <string name="autofillManagementReportBreakagePromptSubtitle">Анонимно докладвайте, че автоматичното попълване не работи на този сайт. Паролите никога няма да бъдат споделяни.</string>
     <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">Искате ли да докладвате, че автоматичното попълване не работи на %1$s?</string>
-    <string name="autofillManagementReportBreakageDialogMessage">Докладите, изпратени до DuckDuckGo, са анонимни и не включват вашите потребителско име, парола или друга лична информация.\n\nДокладът съдържа само URL адреса на уебсайта и статуса на някои настройки за автоматично попълване.</string>
+    <string name="autofillManagementReportBreakageDialogMessage">Докладите, изпратени до dilobra, са анонимни и не включват вашите потребителско име, парола или друга лична информация.\n\nДокладът съдържа само URL адреса на уебсайта и статуса на някои настройки за автоматично попълване.</string>
     <string name="autofillManagementReportBreakageDialogPositiveButton">Изпращане на доклад</string>
     <string name="autofillManagementReportBreakageDialogNegativeButton">Отмени</string>
-    <string name="autofillManagementReportBreakageSuccessMessage">Благодарим ви! Вашето докладване ще ни помогне да направим DuckDuckGo по-добър за всички.</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">Благодарим ви! Вашето докладване ще ни помогне да направим dilobra по-добър за всички.</string>
 
     <!-- Save Dialog -->
     <string name="onboardingSaveDialogKeyFeatureTitle">Основни характеристики</string>
@@ -254,7 +254,7 @@
     <string name="importPasswordsChooseMethodDialogCsvButton">Избор на CSV файл</string>
     <string name="importPasswordsChooseMethodDialogDesktopSyncButton">Импортиране от браузър на работния плот</string>
 
-    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Импортиране в DuckDuckGo</string>
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Импортиране в dilobra</string>
     <string name="importPasswordsProcessingResultDialogDoneButtonText">Разбрах</string>
     <string name="importPasswordsProcessingResultDialogResultImportFailed">Импортирането на паролата е неуспешно</string>
     <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped"><![CDATA[Пропуснати (дублирани или невалидни): <b>%1$d</b>]]></string>
@@ -278,12 +278,12 @@
     <string name="autofillSettingsImportFromDesktopSync">Синхронизиране на паролите от работния плот</string>
     <string name="autofillSettingsResetExcludedSitesTitle">Нулиране на изключените сайтове</string>
 
-    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Пренесете паролите си от&lt;br /&gt;Google в DuckDuckGo</string>
-    <string name="passwords_import_promo_subtitle">Можете бързо и сигурно да импортирате паролите си в DuckDuckGo. Google може да поиска да въведете парола.</string>
-    <string name="passwords_import_promo_subtitle_device_auth">Можеш бързо и сигурно да импортираш паролите си в DuckDuckGo. Устройството ти може да поиска да въведеш ПИН кода, паролата или модела си за заключване, за да потвърдиш.</string>
+    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Пренесете паролите си от&lt;br /&gt;Google в dilobra</string>
+    <string name="passwords_import_promo_subtitle">Можете бързо и сигурно да импортирате паролите си в dilobra. Google може да поиска да въведете парола.</string>
+    <string name="passwords_import_promo_subtitle_device_auth">Можеш бързо и сигурно да импортираш паролите си в dilobra. Устройството ти може да поиска да въведеш ПИН кода, паролата или модела си за заключване, за да потвърдиш.</string>
     <string name="passwords_import_promo_action">Импортиране от Google</string>
-    <string name="passwords_import_promo_in_browser_title">Прехвърли паролите си от Google в DuckDuckGo</string>
-    <string name="passwords_import_promo_in_browser_title_device_auth">Импортирай паролите си от Google в DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_title">Прехвърли паролите си от Google в dilobra</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">Импортирай паролите си от Google в dilobra</string>
     <string name="passwords_import_promo_in_browser_secondary_action_button">Не ме питай повече</string>
     <string name="passwords_import_promo_in_settings_title">Импортиране на пароли от Google</string>
     <string name="passwords_import_promo_in_settings_dismiss_text">Скрий</string>
@@ -316,11 +316,11 @@
     <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported"><![CDATA[Импортирани отметки: <b>%1$d</b>]]></string>
 
     <!-- Passwords import promo on the bookmarks import result screen -->
-    <string name="passwords_import_promo_in_bookmarks_import_title">Прехвърлете паролите си от Google в DuckDuckGo.</string>
+    <string name="passwords_import_promo_in_bookmarks_import_title">Прехвърлете паролите си от Google в dilobra.</string>
     <string name="passwords_import_promo_in_bookmarks_import_button">Импортиране на пароли от Google</string>
 
     <!-- Bookmarks import promo on the passwords import result screen -->
-    <string name="bookmarks_import_promo_in_passwords_import_title">Прехвърлете отметките си от Google в DuckDuckGo.</string>
+    <string name="bookmarks_import_promo_in_passwords_import_title">Прехвърлете отметките си от Google в dilobra.</string>
     <string name="bookmarks_import_promo_in_passwords_import_button">Импортиране на отметки от Google</string>
 
 </resources>

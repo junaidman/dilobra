@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Ο κωδικός ανάκτησης σας επιτρέπει να συγχρονίζετε τους κωδικούς πρόσβασής σας, τα δεδομένα αυτόματης συμπλήρωσης και τις συνομιλίες του Duck.ai σε πολλές συσκευές και να ανακτάτε τα συγχρονισμένα δεδομένα σας εάν χάσετε την πρόσβαση σε μια συσκευή.</string>
     <string name="sync_code_box_title">Διατηρήστε αυτές τις πληροφορίες ασφαλείς.</string>
     <string name="sync_instructions_title">Πώς λειτουργεί αυτός ο κώδικας;</string>
-    <string name="sync_instructions_step1">Ανοίξτε το DuckDuckGo στη συσκευή που θέλετε να συγχρονίσετε και μεταβείτε στο Sync &amp; Backup στις Ρυθμίσεις.</string>
+    <string name="sync_instructions_step1">Ανοίξτε το dilobra στη συσκευή που θέλετε να συγχρονίσετε και μεταβείτε στο Sync &amp; Backup στις Ρυθμίσεις.</string>
     <string name="sync_instructions_step2">Επιλέξτε «Συγχρονισμός με άλλη συσκευή» και σαρώστε τον κωδικό QR ή εισαγάγετε τον κωδικό κειμένου.</string>
     <string name="sync_instructions_step3">Ο Συγχρονισμός θα ενεργοποιηθεί και θα έχετε και πάλι πρόσβαση σε όλα τα δεδομένα σας.</string>
-    <string name="sync_pdf_retention_notice">Εάν περάσουν περισσότεροι από 18 μήνες χωρίς να χρησιμοποιήσετε ένα πρόγραμμα περιήγησης DuckDuckGo με ενεργοποιημένο το Sync &amp; Backup, τα δεδομένα σας θα διαγραφούν από τον διακομιστή και δεν θα μπορούν να ανακτηθούν.</string>
+    <string name="sync_pdf_retention_notice">Εάν περάσουν περισσότεροι από 18 μήνες χωρίς να χρησιμοποιήσετε ένα πρόγραμμα περιήγησης dilobra με ενεργοποιημένο το Sync &amp; Backup, τα δεδομένα σας θα διαγραφούν από τον διακομιστή και δεν θα μπορούν να ανακτηθούν.</string>
     <string name="edit_device_dialog_hint">Όνομα συσκευής</string>
     <string name="sync_code_copied_message">Αντιγραφή κωδικού ανάκτησης</string>
     <string name="sync_general_error">Κάτι πήγε λάθος</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Η λειτουργία Sync &amp; Backup κλειδώθηκε</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Αποκτήστε το DuckDuckGo σε άλλες συσκευές</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Αποκτήστε το DuckDuckGo σε άλλες συσκευές για συγχρονισμό μεταξύ τους</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Αποκτήστε το DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Για λήψη του DuckDuckGo σε υπολογιστή ή άλλη φορητή συσκευή, επισκεφθείτε τη διεύθυνση:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Αποκτήστε το dilobra σε άλλες συσκευές</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Αποκτήστε το dilobra σε άλλες συσκευές για συγχρονισμό μεταξύ τους</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Αποκτήστε το dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Για λήψη του dilobra σε υπολογιστή ή άλλη φορητή συσκευή, επισκεφθείτε τη διεύθυνση:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Κοινή χρήση συνδέσμου λήψης</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Ο σύνδεσμος αντιγράφηκε</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Αποκτήστε το πρόγραμμα περιήγησης για υπολογιστές</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo για Mac και Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra για Mac και Windows</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Απόκτησε πρόσβαση στις συνομιλίες σου σε όλες τις συσκευές σου χρησιμοποιώντας το Sync &amp; Backup.</string>
     <string name="sync_chat_promo_banner_cta_title">Συγχρονισμός με άλλη συσκευή</string>
     <string name="sync_chat_bottom_sheet_title">Ας συγχρονίσουμε τις συνομιλίες σου σε όλες\nτις συσκευές σου!</string>
-    <string name="sync_chat_bottom_sheet_description">Βρες τον κωδικό QR στην εφαρμογή DuckDuckGo στην άλλη συσκευή σου μεταβαίνοντας στις Ρυθμίσεις › Sync &amp; Backup › Συγχρονισμός με άλλη συσκευή.</string>
+    <string name="sync_chat_bottom_sheet_description">Βρες τον κωδικό QR στην εφαρμογή dilobra στην άλλη συσκευή σου μεταβαίνοντας στις Ρυθμίσεις › Sync &amp; Backup › Συγχρονισμός με άλλη συσκευή.</string>
     <string name="sync_chat_bottom_sheet_positive">Σάρωση κωδικού QR</string>
     <string name="sync_chat_bottom_sheet_negative">Όχι τώρα</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">Το «%1$s» θα έχει πρόσβαση στους συγχρονισμένους κωδικούς πρόσβασης DuckDuckGo, στα δεδομένα αυτόματης συμπλήρωσης και στις συνομιλίες Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">Το «%1$s» θα έχει πρόσβαση στους συγχρονισμένους κωδικούς πρόσβασης dilobra, στα δεδομένα αυτόματης συμπλήρωσης και στις συνομιλίες Duck.ai.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">Το «%1$s» θα έχει πρόσβαση στις συγχρονισμένες συνομιλίες Duck.ai.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Η άλλη συσκευή θα έχει πρόσβαση στους συγχρονισμένους κωδικούς πρόσβασης DuckDuckGo, στα δεδομένα αυτόματης συμπλήρωσης και στις συνομιλίες Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Η άλλη συσκευή θα έχει πρόσβαση στους συγχρονισμένους κωδικούς πρόσβασης dilobra, στα δεδομένα αυτόματης συμπλήρωσης και στις συνομιλίες Duck.ai.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Η άλλη συσκευή θα έχει πρόσβαση στις συγχρονισμένες συνομιλίες Duck.ai.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Ο συγχρονισμός απέτυχε.</string>
     <string name="sync_v2_error_pairing_rejected">Ο συγχρονισμός ακυρώθηκε από την άλλη συσκευή σου.</string>
     <string name="sync_v2_error_pairing_canceled">Ο συγχρονισμός ακυρώθηκε.</string>
-    <string name="sync_v2_error_upgrade_required">Ενημέρωσε το πρόγραμμα περιήγησης DuckDuckGo και δοκίμασε ξανά.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Συγχρόνισε αυτήν τη συσκευή από ένα ήδη συνδεδεμένο πρόγραμμα περιήγησης DuckDuckGo σε άλλη συσκευή</string>
+    <string name="sync_v2_error_upgrade_required">Ενημέρωσε το πρόγραμμα περιήγησης dilobra και δοκίμασε ξανά.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Συγχρόνισε αυτήν τη συσκευή από ένα ήδη συνδεδεμένο πρόγραμμα περιήγησης dilobra σε άλλη συσκευή</string>
     <string name="sync_v2_error_try_again">Δοκίμασε ξανά.</string>
     <string name="sync_v2_error_got_it">Κατάλαβα</string>
     <string name="sync_v2_already_paired_title">Έχει γίνει ήδη συγχρονισμός.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Διατηρήστε το DuckDuckGo συγχρονισμένο!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">Το DuckDuckGo είναι συγχρονισμένο.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Συγχρονίστε και δημιουργήστε αντίγραφα ασφαλείας για τα δεδομένα αυτόματης συμπλήρωσης και τους σελιδοδείκτες σας, με κρυπτογράφηση από άκρο σε άκρο σε όλες τις εφαρμογές DuckDuckGo που διαθέτετε.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Συγχρονίστε και δημιουργήστε αντίγραφα ασφαλείας για τα δεδομένα αυτόματης συμπλήρωσης, τους σελιδοδείκτες και τις συνομιλίες σας στο Duck.ai , με κρυπτογράφηση από άκρο σε άκρο σε όλες τις εφαρμογές DuckDuckGo που διαθέτετε.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Διατηρήστε το dilobra συγχρονισμένο!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">Το dilobra είναι συγχρονισμένο.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Συγχρονίστε και δημιουργήστε αντίγραφα ασφαλείας για τα δεδομένα αυτόματης συμπλήρωσης και τους σελιδοδείκτες σας, με κρυπτογράφηση από άκρο σε άκρο σε όλες τις εφαρμογές dilobra που διαθέτετε.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Συγχρονίστε και δημιουργήστε αντίγραφα ασφαλείας για τα δεδομένα αυτόματης συμπλήρωσης, τους σελιδοδείκτες και τις συνομιλίες σας στο Duck.ai , με κρυπτογράφηση από άκρο σε άκρο σε όλες τις εφαρμογές dilobra που διαθέτετε.</string>
     <string name="sync_simplified_settings_header_body_enabled">Οι σελιδοδείκτες και τα δεδομένα αυτόματης συμπλήρωσής σας συγχρονίζονται και δημιουργούνται σχετικά αντίγραφα ασφάλειας με κρυπτογράφηση από άκρο σε άκρο.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Οι σελιδοδείκτες, τα δεδομένα αυτόματης συμπλήρωσης και οι συνομιλίες σας στο Duck.ai συγχρονίζονται και αποθηκεύονται με κρυπτογράφηση από άκρο σε άκρο.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Σελιδοδείκτες</string>
     <string name="sync_simplified_settings_recovery_section_header">Ανάκτηση</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Επαναφορά στην Εκ νέου εγκατάσταση εφαρμογής</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Εάν εγκαταστήσετε ξανά την εφαρμογή DuckDuckGo, θα σας ρωτήσουμε εάν θέλετε να επαναφέρετε τα δεδομένα σας σε αυτήν τη συσκευή.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Εάν εγκαταστήσετε ξανά την εφαρμογή dilobra, θα σας ρωτήσουμε εάν θέλετε να επαναφέρετε τα δεδομένα σας σε αυτήν τη συσκευή.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Αντιγραφή του κωδικού ανάκτησής σας</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Λήψη του κωδικού ανάκτησής σας</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Χρησιμοποιήστε αυτόν τον κωδικό για να ανακτήσετε τα δεδομένα σας σε περίπτωση που χάσετε την πρόσβαση σε αυτήν τη συσκευή — κρατήστε τον ασφαλή.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Οι ειδοποιήσεις είναι απενεργοποιημένες</string>
     <string name="sync_simplified_settings_notify_me_body">Ειδοποιηθείτε σε περίπτωση που η λειτουργία Sync &amp; Backup αντιμετωπίσει κάποιο σφάλμα.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Αποκτήστε το DuckDuckGo σε άλλες συσκευές</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Αποκτήστε το dilobra σε άλλες συσκευές</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Αποκτήστε το πρόγραμμα περιήγησης για υπολογιστές</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Σάρωση κωδικού QR για συγχρονισμό</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Σάρωση κωδικού QR</string>
-    <string name="sync_simplified_scanner_camera_header_body">Ανοίξτε το <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo για υπολογιστή</annotation></b>\n<annotation type="gap">\n</annotation>και μεταβείτε στο <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Συγχρονισμός με άλλη συσκευή</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Άνοιξε το <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo για υπολογιστή</annotation></b>\n<annotation type="gap">\n</annotation>πήγαινε στο <b><annotation type="url">%1$s</annotation></b> για να λάβεις τον κωδικό QR.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε μια άλλη <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> για να λάβετε τον κωδικό QR.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Ανοίξτε το <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra για υπολογιστή</annotation></b>\n<annotation type="gap">\n</annotation>και μεταβείτε στο <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Συγχρονισμός με άλλη συσκευή</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Άνοιξε το <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra για υπολογιστή</annotation></b>\n<annotation type="gap">\n</annotation>πήγαινε στο <b><annotation type="url">%1$s</annotation></b> για να λάβεις τον κωδικό QR.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε μια άλλη <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή dilobra</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> για να λάβετε τον κωδικό QR.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Το κατάλαβα</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">Το DuckDuckGo χρειάζεται πρόσβαση στην κάμερά σου.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">Το dilobra χρειάζεται πρόσβαση στην κάμερά σου.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">Απαιτούνται άδειες πρόσβασης στην κάμερα για τη σάρωση του κωδικού QR.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Αλλαγή δικαιωμάτων</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Μη διαθέσιμη κάμερα</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Εισαγάγετε τον κωδικό συγχρονισμού</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Ανοίξτε την άλλη σας <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>Μεταβείτε στο <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Συγχρονισμός με άλλη συσκευή</annotation> › <annotation type="highlight">Αντιγραφή κωδικού κειμένου</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε μια άλλη <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> και αντιγράψτε τον κωδικό κειμένου.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε μια άλλη <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> για να αντιγράψετε τον κωδικό κειμένου και να επικολλήσετε τον κωδικό παρακάτω.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Ανοίξτε την άλλη σας <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή dilobra</annotation></b>\n<annotation type="gap">\n</annotation>Μεταβείτε στο <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Συγχρονισμός με άλλη συσκευή</annotation> › <annotation type="highlight">Αντιγραφή κωδικού κειμένου</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε μια άλλη <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή dilobra</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> και αντιγράψτε τον κωδικό κειμένου.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε μια άλλη <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή dilobra</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> για να αντιγράψετε τον κωδικό κειμένου και να επικολλήσετε τον κωδικό παρακάτω.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Υπόδειγμα κωδικού:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Επικόλληση κωδικού συγχρονισμού</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Δυστυχώς, ο κωδικός που επικολλήθηκε δεν είναι έγκυρος.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">Κωδικός QR</string>
     <string name="sync_simplified_qr_code_header_headline">Σάρωση από άλλη συσκευή</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Σάρωση QR με άλλη συσκευή</string>
-    <string name="sync_simplified_qr_code_header_body">Σε μια άλλη συσκευή, ανοίξτε το <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>και μεταβείτε στο <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Συγχρονισμός με άλλη συσκευή</annotation> και σαρώστε αυτόν τον κωδικό:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε ένα άλλο <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> και σαρώστε αυτόν τον κωδικό:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε μια άλλη <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> και σαρώστε αυτόν τον κωδικό.</string>
+    <string name="sync_simplified_qr_code_header_body">Σε μια άλλη συσκευή, ανοίξτε το <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>και μεταβείτε στο <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Συγχρονισμός με άλλη συσκευή</annotation> και σαρώστε αυτόν τον κωδικό:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε ένα άλλο <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> και σαρώστε αυτόν τον κωδικό:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Ανοίξτε μια άλλη <annotation type="icon">￼</annotation> <b><annotation type="highlight">εφαρμογή dilobra</annotation></b>\n<annotation type="gap">\n</annotation>μεταβείτε στο <b><annotation type="url">%1$s</annotation></b> και σαρώστε αυτόν τον κωδικό.</string>
     <string name="sync_simplified_qr_code_copy_button">Αντιγραφή κωδικού κειμένου</string>
     <string name="sync_simplified_qr_code_share_button">Κοινή χρήση</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Κωδικός ανάκτησης</string>
     <string name="sync_simplified_recovery_code_download_button">Λήψη του κωδικού ανάκτησής σας</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Επαναφορά στην Εκ νέου εγκατάσταση εφαρμογής</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Εάν εγκαταστήσετε ξανά την εφαρμογή DuckDuckGo, θα σας ρωτήσουμε εάν θέλετε να επαναφέρετε τα δεδομένα σας σε αυτήν τη συσκευή.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Εάν εγκαταστήσετε ξανά την εφαρμογή dilobra, θα σας ρωτήσουμε εάν θέλετε να επαναφέρετε τα δεδομένα σας σε αυτήν τη συσκευή.</string>
     <string name="sync_simplified_recovery_code_primary_button">Ολοκληρώθηκε</string>
     <string name="sync_simplified_recovery_code_copied_message">Αντιγραφή κωδικού ανάκτησης</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Η αποθήκευση του PDF ανάκτησης απαιτεί άδεια αποθήκευσης</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Συγχρονισμός νέας συσκευής;</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">Το «%1$s» θα μπορεί να έχει πρόσβαση στα συγχρονισμένα δεδομένα σας στο DuckDuckGo.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">Το «%1$s» θα μπορεί να έχει πρόσβαση στα συγχρονισμένα δεδομένα σας στο dilobra.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Συγχρονισμός τώρα</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Ακύρωση</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Ρύθμιση του Sync &amp; Backup</string>
@@ -404,7 +404,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Ειδοποιήσεις για Νέες συνδέσεις</string>
     <string name="syncNewLoginNotificationsDescription">Λάβετε ειδοποίηση κάθε φορά που προστίθεται νέα συσκευή στο Sync &amp; Backup.</string>
     <string name="syncNewLoginNotificationsEnable">Ενεργοποίηση ειδοποιήσεων</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Απαιτείται άδεια ειδοποιήσεων για το DuckDuckGo</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Ενεργοποιήστε τις ειδοποιήσεις για το DuckDuckGo στις Ρυθμίσεις συστήματος για να ενεργοποιήσετε τις Ειδοποιήσεις νέας συσκευής.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Απαιτείται άδεια ειδοποιήσεων για το dilobra</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Ενεργοποιήστε τις ειδοποιήσεις για το dilobra στις Ρυθμίσεις συστήματος για να ενεργοποιήσετε τις Ειδοποιήσεις νέας συσκευής.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Μεταβείτε στις Ρυθμίσεις…</string>
 </resources>

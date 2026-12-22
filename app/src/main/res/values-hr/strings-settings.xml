@@ -22,7 +22,7 @@
     <!-- Inactivity timeout -->
     <string name="afterInactivityOptionTitle">Nakon neaktivnosti</string>
     <string name="afterInactivityTimeoutTitle">Mjerač vremena neaktivnosti</string>
-    <string name="afterInactivityScreenDescription">Odaberi što ćeš vidjeti kada se vratiš na DuckDuckGo nakon neaktivnosti</string>
+    <string name="afterInactivityScreenDescription">Odaberi što ćeš vidjeti kada se vratiš na dilobra nakon neaktivnosti</string>
     <string name="afterInactivityOptionMessage" instruction="&apos;%1$s&apos; is a placeholder and will be replaced with the number of minutes, e.g. &apos;after 5 minutes of inactivity&apos;">Odaberi što ćeš vidjeti kada se vratiš nakon %1$s minuta neaktivnosti.</string>
     <string name="afterInactivityTimeoutAlways">Uvijek</string>
     <string name="afterInactivityTimeout1Minute">1 minutu</string>

@@ -22,7 +22,7 @@
     <!-- Inactivity timeout -->
     <string name="afterInactivityOptionTitle">Toimettomuuden jälkeen</string>
     <string name="afterInactivityTimeoutTitle">Passiivisuusajastin</string>
-    <string name="afterInactivityScreenDescription">Valitse, mitä näet, kun palaat DuckDuckGoon passiivisuuden jälkeen</string>
+    <string name="afterInactivityScreenDescription">Valitse, mitä näet, kun palaat dilobraon passiivisuuden jälkeen</string>
     <string name="afterInactivityOptionMessage" instruction="&apos;%1$s&apos; is a placeholder and will be replaced with the number of minutes, e.g. &apos;after 5 minutes of inactivity&apos;">Valitse, mitä näet, kun palaat palveluun %1$s minuutin jälkeen.</string>
     <string name="afterInactivityTimeoutAlways">Aina</string>
     <string name="afterInactivityTimeout1Minute">1 minuutti</string>

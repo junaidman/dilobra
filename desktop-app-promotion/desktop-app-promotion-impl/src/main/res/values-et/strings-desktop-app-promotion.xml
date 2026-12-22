@@ -19,7 +19,7 @@
 <resources>
     <string name="desktopAppPromotionToolbarTitle" instruction="Toolbar title of the screen promoting the DuckDuckGo desktop browser">Hangi töölaua brauser</string>
     <string name="desktopAppPromotionTitle">Kaitse oma isikuandmeid nii Macis kui ka Windowsis!</string>
-    <string name="desktopAppPromotionBody">DuckDuckGo allalaadimiseks Macile või Windowsile külasta:</string>
+    <string name="desktopAppPromotionBody">dilobra allalaadimiseks Macile või Windowsile külasta:</string>
     <string name="desktopAppPromotionUrl" instruction="The download URL shown on screen; not a full link">duckduckgo.com/browser</string>
     <string name="desktopAppPromotionShareDownloadLink">Jaga allalaadimise linki</string>
     <string name="desktopAppPromotionNoThanks">Ei, aitäh</string>

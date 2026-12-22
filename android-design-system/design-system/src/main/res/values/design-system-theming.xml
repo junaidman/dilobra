@@ -33,6 +33,8 @@
     <!--  Our base theme, Base.Theme.DuckDuckGo,
     is where we override or define default styles for views and text appearance attributes. -->
     <style name="Base.Theme.DuckDuckGo" parent="Platform.Theme.DuckDuckGo">
+        <item name="android:fontFamily">@font/comfortaa</item>
+        <item name="fontFamily">@font/comfortaa</item>
 
         <item name="textAppearanceTitle">@style/Typography.DuckDuckGo.Title</item>
         <item name="textAppearanceH1">@style/Typography.DuckDuckGo.H1</item>

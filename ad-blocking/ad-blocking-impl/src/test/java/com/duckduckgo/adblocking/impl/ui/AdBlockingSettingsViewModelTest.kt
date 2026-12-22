@@ -19,25 +19,16 @@ package com.duckduckgo.adblocking.impl.ui
 
 import android.annotation.SuppressLint
 import app.cash.turbine.test
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.UserPreferences
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.AlwaysAsk
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.Disabled
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.Enabled
 import com.duckduckgo.adblocking.impl.AdBlockingPixelNames
 import com.duckduckgo.adblocking.impl.AdBlockingSettingsRepository
 import com.duckduckgo.adblocking.impl.domain.AdBlockingState
 import com.duckduckgo.adblocking.impl.domain.AdBlockingStatusChecker
-import com.duckduckgo.adblocking.impl.duckplayer.DuckPlayerSettingsPlacement
-import com.duckduckgo.adblocking.impl.duckplayer.DuckPlayerSettingsPlacementProvider
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkip
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkipConfig
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkipFeature
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkipMode
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkipSegment
 import com.duckduckgo.adblocking.impl.store.RealAdBlockingSessionStore
-import com.duckduckgo.adblocking.impl.ui.AdBlockingSettingsViewModel.DuckPlayerSection
 import com.duckduckgo.app.statistics.pixels.Pixel
 import com.duckduckgo.common.test.CoroutineTestRule
 import com.duckduckgo.feature.toggles.api.FakeToggleStore
@@ -69,8 +60,6 @@ class AdBlockingSettingsViewModelTest {
     private val repository: AdBlockingSettingsRepository = mock()
     private val sessionStore = RealAdBlockingSessionStore()
     private val pixel: Pixel = mock()
-    private val duckPlayer: DuckPlayer = mock()
-    private val duckPlayerSettingsPlacementProvider: DuckPlayerSettingsPlacementProvider = mock()
     private val segmentSkipFeature = FeatureToggles.Builder()
         .store(FakeToggleStore())
         .appVersionProvider { Int.MAX_VALUE }
@@ -80,19 +69,12 @@ class AdBlockingSettingsViewModelTest {
         .create(SegmentSkipFeature::class.java)
     private val segmentSkip = FakeSegmentSkip()
 
-    private fun createViewModel(
-        duckPlayerMode: PrivatePlayerMode = AlwaysAsk,
-        duckPlayerSettingsPlacement: DuckPlayerSettingsPlacement = DuckPlayerSettingsPlacement.InAdBlocking,
-    ): AdBlockingSettingsViewModel {
-        whenever(duckPlayer.observeUserPreferences()).thenReturn(flowOf(userPreferences(duckPlayerMode)))
-        whenever(duckPlayerSettingsPlacementProvider.placementFlow()).thenReturn(flowOf(duckPlayerSettingsPlacement))
+    private fun createViewModel(): AdBlockingSettingsViewModel {
         return AdBlockingSettingsViewModel(
             statusChecker,
             repository,
             sessionStore,
             pixel,
-            duckPlayer,
-            duckPlayerSettingsPlacementProvider,
             segmentSkipFeature,
             segmentSkip,
         )
@@ -102,9 +84,6 @@ class AdBlockingSettingsViewModelTest {
         segmentSkipFeature.self().setRawStoredState(Toggle.State(remoteEnableState = true))
         segmentSkipFeature.mvpEnabled().setRawStoredState(Toggle.State(remoteEnableState = enabled))
     }
-
-    private fun userPreferences(privatePlayerMode: PrivatePlayerMode) =
-        UserPreferences(overlayInteracted = false, privatePlayerMode = privatePlayerMode)
 
     @Test
     fun whenDisabledUntilRelaunchThenNotEnabledAndFlagSet() = runTest {
@@ -127,51 +106,6 @@ class AdBlockingSettingsViewModelTest {
     }
 
     @Test
-    fun whenDuckPlayerModeIsEnabledThenViewStateReflectsIt() = runTest {
-        whenever(statusChecker.observeState()).thenReturn(flowOf(AdBlockingState.Enabled.Default))
-
-        createViewModel(duckPlayerMode = Enabled).viewState.test {
-            assertEquals(Enabled, expectMostRecentItem().duckPlayerMode)
-        }
-    }
-
-    @Test
-    fun whenDuckPlayerModeIsDisabledThenViewStateReflectsIt() = runTest {
-        whenever(statusChecker.observeState()).thenReturn(flowOf(AdBlockingState.Enabled.Default))
-
-        createViewModel(duckPlayerMode = Disabled).viewState.test {
-            assertEquals(Disabled, expectMostRecentItem().duckPlayerMode)
-        }
-    }
-
-    @Test
-    fun whenDuckPlayerSettingsInAdBlockingThenShowsEntry() = runTest {
-        whenever(statusChecker.observeState()).thenReturn(flowOf(AdBlockingState.Enabled.Default))
-
-        createViewModel(duckPlayerSettingsPlacement = DuckPlayerSettingsPlacement.InAdBlocking).viewState.test {
-            assertEquals(DuckPlayerSection.Entry, expectMostRecentItem().duckPlayerSection)
-        }
-    }
-
-    @Test
-    fun whenDuckPlayerSettingsStandaloneThenShowsLink() = runTest {
-        whenever(statusChecker.observeState()).thenReturn(flowOf(AdBlockingState.Enabled.Default))
-
-        createViewModel(duckPlayerSettingsPlacement = DuckPlayerSettingsPlacement.Standalone).viewState.test {
-            assertEquals(DuckPlayerSection.Link, expectMostRecentItem().duckPlayerSection)
-        }
-    }
-
-    @Test
-    fun whenDuckPlayerSettingsHiddenThenShowsNoDuckPlayerSection() = runTest {
-        whenever(statusChecker.observeState()).thenReturn(flowOf(AdBlockingState.Enabled.Default))
-
-        createViewModel(duckPlayerSettingsPlacement = DuckPlayerSettingsPlacement.Hidden).viewState.test {
-            assertEquals(DuckPlayerSection.None, expectMostRecentItem().duckPlayerSection)
-        }
-    }
-
-    @Test
     fun whenSegmentSkipLearnMoreClickedThenOpensSponsoredContentSection() = runTest {
         whenever(statusChecker.observeState()).thenReturn(flowOf(AdBlockingState.Enabled.Default))
         val viewModel = createViewModel()
@@ -184,17 +118,6 @@ class AdBlockingSettingsViewModelTest {
                 ),
                 awaitItem(),
             )
-        }
-    }
-
-    @Test
-    fun whenDuckPlayerClickedThenOpensDuckPlayerSettings() = runTest {
-        whenever(statusChecker.observeState()).thenReturn(flowOf(AdBlockingState.Enabled.Default))
-        val viewModel = createViewModel(duckPlayerSettingsPlacement = DuckPlayerSettingsPlacement.Standalone)
-
-        viewModel.commands.test {
-            viewModel.onDuckPlayerClicked()
-            assertEquals(AdBlockingSettingsViewModel.Command.OpenDuckPlayerSettings, awaitItem())
         }
     }
 

@@ -30,7 +30,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
-import android.view.animation.OvershootInterpolator
+import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.ProgressBar
@@ -286,6 +286,10 @@ class OmnibarLayout @JvmOverloads constructor(
         resources.getDimension(CommonR.dimen.largeShapeCornerRadius)
     }
 
+    private var lastAddressBarRebrandEnabled: Boolean? = null
+    private var isShowingDefaultBrandLogo = false
+    private var lastEasterEggLogoUrl: String? = null
+
     init {
         inflate(context, R.layout.view_omnibar, this)
 
@@ -293,8 +297,10 @@ class OmnibarLayout @JvmOverloads constructor(
 
         renderPosition()
 
+        val rebrandEnabled = appBrandDesignUpdateToggles.addressBar().isEnabled()
+        lastAddressBarRebrandEnabled = rebrandEnabled
         applyAddressBarRebrandRadius(
-            appBrandDesignUpdateToggles.addressBar().isEnabled(),
+            rebrandEnabled,
             rebrandAddressBarRadius,
             legacyAddressBarRadius,
             omnibarCardShadow,
@@ -309,7 +315,6 @@ class OmnibarLayout @JvmOverloads constructor(
     }
     override val omnibarTextInput: KeyboardAwareEditText by lazy { findViewById(R.id.omnibarTextInput) }
     internal val tabsMenu: TabSwitcherButton by lazy { findViewById(R.id.tabsMenu) }
-    internal val dilobraAiIconMenu: FrameLayout by lazy { findViewById(R.id.dilobraAiIconMenu) }
     internal val fireIconMenu: FrameLayout by lazy { findViewById(R.id.fireIconMenu) }
     internal val plusIconMenu: FrameLayout by lazy { findViewById(R.id.plusIconMenu) }
     internal val aiChatMenu: View? by lazy { findViewById(R.id.aiChatIconMenu) }
@@ -347,19 +352,28 @@ class OmnibarLayout @JvmOverloads constructor(
     internal val voiceSearchButton: ImageView by lazy { findViewById(R.id.voiceSearchButton) }
     internal val duckPlayerIcon: ImageView by lazy { findViewById(R.id.duckPlayerIcon) }
     internal val omniBarButtonTransitionSet: TransitionSet by lazy {
+        val changeBoundsDuration = if (omnibarAnimationManager.isFeatureEnabled()) {
+            omnibarAnimationManager.getChangeBoundsDuration()
+        } else {
+            DEFAULT_OMNIBAR_BUTTON_TRANSITION_MS
+        }
+        val fadeDuration = if (omnibarAnimationManager.isFeatureEnabled()) {
+            omnibarAnimationManager.getFadeDuration()
+        } else {
+            DEFAULT_OMNIBAR_FADE_TRANSITION_MS
+        }
         TransitionSet().apply {
             ordering = TransitionSet.ORDERING_TOGETHER
             addTransition(
                 ChangeBounds().apply {
-                    duration = omnibarAnimationManager.getChangeBoundsDuration()
-                    interpolator = OvershootInterpolator(omnibarAnimationManager.getTension())
+                    duration = changeBoundsDuration
+                    interpolator = PathInterpolator(0.2f, 0f, 0f, 1f)
                 },
             )
             addTransition(
                 Fade().apply {
-                    duration = omnibarAnimationManager.getFadeDuration()
+                    duration = fadeDuration
                     addTarget(voiceSearchButton)
-                    addTarget(dilobraAiIconMenu)
                     addTarget(fireIconMenu)
                     addTarget(plusIconMenu)
                     addTarget(tabsMenu)
@@ -369,6 +383,10 @@ class OmnibarLayout @JvmOverloads constructor(
                     addTarget(duckAiBack)
                 },
             )
+            // Attach once here rather than inside render() so repeated renders never accumulate duplicate listeners.
+            doOnEnd {
+                omnibarTextInput.requestLayout()
+            }
         }
     }
     private val omnibarTextInputClickCatcher: View by lazy { findViewById(R.id.omnibarTextInputClickCatcher) }
@@ -512,9 +530,6 @@ class OmnibarLayout @JvmOverloads constructor(
             val longPressHandled = omnibarItemPressedListener?.onTabsButtonLongPressed() ?: false
             return@setOnLongClickListener longPressHandled
         }
-        dilobraAiIconMenu.setOnClickListener {
-            omnibarItemPressedListener?.onDilobraAiPressed()
-        }
         fireIconMenu.setOnClickListener {
             if (isAttachedToWindow) {
                 viewModel.onFireIconPressed(isPulseAnimationPlaying())
@@ -559,13 +574,16 @@ class OmnibarLayout @JvmOverloads constructor(
     }
 
     fun render(viewState: ViewState) {
-        applyAddressBarRebrandRadius(
-            viewState.isAddressBarRebrandEnabled,
-            rebrandAddressBarRadius,
-            legacyAddressBarRadius,
-            omnibarCardShadow,
-            omnibarCardView,
-        )
+        if (lastAddressBarRebrandEnabled != viewState.isAddressBarRebrandEnabled) {
+            lastAddressBarRebrandEnabled = viewState.isAddressBarRebrandEnabled
+            applyAddressBarRebrandRadius(
+                viewState.isAddressBarRebrandEnabled,
+                rebrandAddressBarRadius,
+                legacyAddressBarRadius,
+                omnibarCardShadow,
+                omnibarCardView,
+            )
+        }
 
         when (viewState.viewMode) {
             is ViewMode.CustomTab -> {
@@ -599,10 +617,6 @@ class OmnibarLayout @JvmOverloads constructor(
         omnibarCardShadow.isGone = viewState.viewMode is ViewMode.CustomTab && !isFindInPageVisible
 
         renderButtons(viewState)
-
-        omniBarButtonTransitionSet.doOnEnd {
-            omnibarTextInput.requestLayout()
-        }
     }
 
     private fun renderPosition() {
@@ -700,6 +714,8 @@ class OmnibarLayout @JvmOverloads constructor(
     private fun renderLeadingIconState(viewState: ViewState) {
         when (val leadingIconState = viewState.leadingIconState) {
             OmnibarLayoutViewModel.LeadingIconState.Search -> {
+                isShowingDefaultBrandLogo = false
+                lastEasterEggLogoUrl = null
                 searchIcon.show()
                 shieldIcon.gone()
                 daxIcon.gone()
@@ -708,6 +724,8 @@ class OmnibarLayout @JvmOverloads constructor(
             }
 
             PrivacyShield -> {
+                isShowingDefaultBrandLogo = false
+                lastEasterEggLogoUrl = null
                 shieldIcon.show()
                 searchIcon.gone()
                 daxIcon.gone()
@@ -719,13 +737,14 @@ class OmnibarLayout @JvmOverloads constructor(
                 with(daxIcon) {
                     setOnClickListener(null)
                     show()
-                    Glide
-                        .with(this)
-                        .load(CommonR.drawable.ic_ddg_logo)
-                        .transition(withCrossFade())
-                        .placeholder(daxIcon.drawable)
-                        .listener(null) // Clear any previous listener from EasterEggLogo
-                        .into(this)
+                    if (!isShowingDefaultBrandLogo) {
+                        if (lastEasterEggLogoUrl != null) {
+                            Glide.with(this).clear(this)
+                            lastEasterEggLogoUrl = null
+                        }
+                        setImageResource(CommonR.drawable.ic_ddg_logo)
+                        isShowingDefaultBrandLogo = true
+                    }
                 }
                 shieldIcon.gone()
                 searchIcon.gone()
@@ -734,6 +753,8 @@ class OmnibarLayout @JvmOverloads constructor(
             }
 
             OmnibarLayoutViewModel.LeadingIconState.Globe -> {
+                isShowingDefaultBrandLogo = false
+                lastEasterEggLogoUrl = null
                 globeIcon.show()
                 daxIcon.gone()
                 shieldIcon.gone()
@@ -742,6 +763,8 @@ class OmnibarLayout @JvmOverloads constructor(
             }
 
             OmnibarLayoutViewModel.LeadingIconState.DuckPlayer -> {
+                isShowingDefaultBrandLogo = false
+                lastEasterEggLogoUrl = null
                 globeIcon.gone()
                 daxIcon.gone()
                 shieldIcon.gone()
@@ -751,15 +774,19 @@ class OmnibarLayout @JvmOverloads constructor(
             }
 
             is EasterEggLogo -> {
+                isShowingDefaultBrandLogo = false
                 daxIcon.show()
                 val logoUrl = leadingIconState.logoUrl
-                Glide
-                    .with(daxIcon)
-                    .load(logoUrl)
-                    .placeholder(daxIcon.drawable)
-                    .transition(withCrossFade())
-                    .listener(EasterEggLogoListener(leadingIconState, logoUrl))
-                    .into(daxIcon)
+                if (lastEasterEggLogoUrl != logoUrl) {
+                    lastEasterEggLogoUrl = logoUrl
+                    Glide
+                        .with(daxIcon)
+                        .load(logoUrl)
+                        .placeholder(daxIcon.drawable)
+                        .transition(withCrossFade())
+                        .listener(EasterEggLogoListener(leadingIconState, logoUrl))
+                        .into(daxIcon)
+                }
                 daxIcon.setOnClickListener {
                     viewModel.onLogoClicked()
                 }
@@ -779,7 +806,8 @@ class OmnibarLayout @JvmOverloads constructor(
                 showFireIcon = viewState.showFireIcon && !viewState.showFindInPage,
                 showBrowserMenu = viewState.showBrowserMenu && !viewState.showFindInPage,
                 showBrowserMenuHighlight = viewState.showBrowserMenuHighlight,
-                showChatMenu = viewState.showChatMenu,
+                // Dilobra provides Duck.ai on Home instead of the address bar.
+                showChatMenu = false,
                 showSpacer = viewState.showVoiceSearch,
                 showDuckSidebar = viewState.showDuckAISidebar,
                 showDuckAiBack = viewState.showDuckAiBack,
@@ -787,7 +815,7 @@ class OmnibarLayout @JvmOverloads constructor(
                 isNativeChatInputEnabled = viewState.isNativeChatInputEnabled,
             )
 
-        if (omnibarAnimationManager.isFeatureEnabled() && previousTransitionState != null &&
+        val hasTransitionChanged = previousTransitionState != null &&
             (
                 newTransitionState.showFireIcon != previousTransitionState?.showFireIcon ||
                     newTransitionState.isDuckAiMode != previousTransitionState?.isDuckAiMode ||
@@ -797,12 +825,12 @@ class OmnibarLayout @JvmOverloads constructor(
                     newTransitionState.showDuckSidebar != previousTransitionState?.showDuckSidebar ||
                     newTransitionState.showDuckAiBack != previousTransitionState?.showDuckAiBack
                 )
-        ) {
+
+        if (hasTransitionChanged && toolbarContainer.isLaidOut) {
             TransitionManager.beginDelayedTransition(toolbarContainer, omniBarButtonTransitionSet)
         }
 
         voiceSearchButton.isVisible = viewState.showVoiceSearch
-        dilobraAiIconMenu.isVisible = viewState.viewMode is ViewMode.Browser && !viewState.showFindInPage
         tabsMenu.isVisible = newTransitionState.showTabsMenu
         // The fire/+ slot is shared: in a Duck.ai chat the + icon takes over from fire as the
         // leading action, but only when the native chat input is enabled. Users with the
@@ -823,12 +851,12 @@ class OmnibarLayout @JvmOverloads constructor(
         browserMenuImageView.showBrowserMenuIcon(newTransitionState.showBrowserMenuHighlight)
         aiChatMenu?.isVisible = newTransitionState.showChatMenu
         applyAiChatMenuStyling(viewState.showContextualSheetIcon)
-        aiChatDivider.isVisible = viewState.showVoiceSearch && viewState.showChatMenu
+        aiChatDivider.isVisible = viewState.showVoiceSearch && newTransitionState.showChatMenu
         duckAISidebar.isVisible = newTransitionState.showDuckSidebar
         duckAiBack.isVisible = newTransitionState.showDuckAiBack
         homeButton.isVisible = viewState.viewMode !is ViewMode.CustomTab && !viewState.showFindInPage
 
-        if (omnibarAnimationManager.isFeatureEnabled()) {
+        if (hasTransitionChanged && toolbarContainer.isLaidOut) {
             toolbarContainer.requestLayout()
         }
 
@@ -1611,6 +1639,8 @@ class OmnibarLayout @JvmOverloads constructor(
     companion object {
         private const val EASTER_EGG_ANIMATION_DELAY_MS = 1000L
         private const val LOCKED_INPUT_ALPHA = 0.4f
+        private const val DEFAULT_OMNIBAR_BUTTON_TRANSITION_MS = 180L
+        private const val DEFAULT_OMNIBAR_FADE_TRANSITION_MS = 140L
     }
 }
 

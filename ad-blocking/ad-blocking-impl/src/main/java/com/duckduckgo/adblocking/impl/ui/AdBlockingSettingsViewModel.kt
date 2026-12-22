@@ -19,9 +19,6 @@ package com.duckduckgo.adblocking.impl.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.AlwaysAsk
 import com.duckduckgo.adblocking.impl.AdBlockingPixelNames.SEGMENT_SKIP_SETTINGS_CLICKED_COUNT
 import com.duckduckgo.adblocking.impl.AdBlockingPixelNames.SEGMENT_SKIP_SETTINGS_CLICKED_DAILY
 import com.duckduckgo.adblocking.impl.AdBlockingPixelNames.SEGMENT_SKIP_SETTINGS_UPDATED_COUNT
@@ -29,13 +26,10 @@ import com.duckduckgo.adblocking.impl.AdBlockingPixelNames.SEGMENT_SKIP_SETTINGS
 import com.duckduckgo.adblocking.impl.AdBlockingSettingsRepository
 import com.duckduckgo.adblocking.impl.domain.AdBlockingState
 import com.duckduckgo.adblocking.impl.domain.AdBlockingStatusChecker
-import com.duckduckgo.adblocking.impl.duckplayer.DuckPlayerSettingsPlacement
-import com.duckduckgo.adblocking.impl.duckplayer.DuckPlayerSettingsPlacementProvider
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkip
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkipFeature
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkipMode
 import com.duckduckgo.adblocking.impl.store.AdBlockingSessionStore
-import com.duckduckgo.adblocking.impl.ui.AdBlockingSettingsViewModel.Command.OpenDuckPlayerSettings
 import com.duckduckgo.adblocking.impl.ui.AdBlockingSettingsViewModel.Command.OpenLearnMore
 import com.duckduckgo.adblocking.impl.ui.AdBlockingSettingsViewModel.Command.ShowSegmentSkipModeDialog
 import com.duckduckgo.app.statistics.pixels.Pixel
@@ -60,8 +54,6 @@ class AdBlockingSettingsViewModel @Inject constructor(
     private val repository: AdBlockingSettingsRepository,
     private val sessionStore: AdBlockingSessionStore,
     private val pixel: Pixel,
-    duckPlayer: DuckPlayer,
-    duckPlayerSettingsPlacementProvider: DuckPlayerSettingsPlacementProvider,
     segmentSkipFeature: SegmentSkipFeature,
     private val segmentSkip: SegmentSkip,
 ) : ViewModel() {
@@ -69,21 +61,12 @@ class AdBlockingSettingsViewModel @Inject constructor(
     data class ViewState(
         val isEnabled: Boolean = false,
         val disabledUntilRelaunch: Boolean = false,
-        val duckPlayerMode: PrivatePlayerMode = AlwaysAsk,
-        val duckPlayerSection: DuckPlayerSection = DuckPlayerSection.None,
         val segmentSkipMode: SegmentSkipMode? = null,
         val showSegmentSkipConsent: Boolean = false,
     )
 
-    sealed interface DuckPlayerSection {
-        data object Entry : DuckPlayerSection
-        data object Link : DuckPlayerSection
-        data object None : DuckPlayerSection
-    }
-
     sealed class Command {
         data class OpenLearnMore(val url: String) : Command()
-        data object OpenDuckPlayerSettings : Command()
         data class ShowSegmentSkipModeDialog(val mode: SegmentSkipMode) : Command()
     }
 
@@ -99,19 +82,11 @@ class AdBlockingSettingsViewModel @Inject constructor(
 
     val viewState: StateFlow<ViewState> = combine(
         statusChecker.observeState(),
-        duckPlayer.observeUserPreferences(),
-        duckPlayerSettingsPlacementProvider.placementFlow(),
         segmentSkipModeFlow,
-    ) { state, duckPlayerPreferences, duckPlayerSettingsPlacement, segmentSkipMode ->
+    ) { state, segmentSkipMode ->
         ViewState(
             isEnabled = state is AdBlockingState.Enabled,
             disabledUntilRelaunch = state is AdBlockingState.Disabled.UntilRelaunch,
-            duckPlayerMode = duckPlayerPreferences.privatePlayerMode,
-            duckPlayerSection = when (duckPlayerSettingsPlacement) {
-                DuckPlayerSettingsPlacement.InAdBlocking -> DuckPlayerSection.Entry
-                DuckPlayerSettingsPlacement.Standalone -> DuckPlayerSection.Link
-                DuckPlayerSettingsPlacement.Hidden -> DuckPlayerSection.None
-            },
             segmentSkipMode = segmentSkipMode.first,
             showSegmentSkipConsent = segmentSkipMode.second,
         )
@@ -146,12 +121,6 @@ class AdBlockingSettingsViewModel @Inject constructor(
     fun onSegmentSkipLearnMoreClicked() {
         viewModelScope.launch {
             commandChannel.send(OpenLearnMore(SEGMENT_SKIP_LEARN_MORE_URL))
-        }
-    }
-
-    fun onDuckPlayerClicked() {
-        viewModelScope.launch {
-            commandChannel.send(OpenDuckPlayerSettings)
         }
     }
 

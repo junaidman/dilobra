@@ -16,11 +16,6 @@ on:
         options:
           - playDebug
           - fdroidRelease
-      build_llama:
-        description: 'Build libdilobra_llama.so (arm64-v8a) for offline AI'
-        required: true
-        default: true
-        type: boolean
 
 concurrency:
   group: dilobra-apk-${{ github.ref }}
@@ -47,6 +42,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Set up Rust toolchain for Android ABIs
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
+
       - name: Install Android SDK, CMake, and NDK r30
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
@@ -55,28 +55,7 @@ jobs:
           fi
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" "ndk;30.0.16248370"
-
-      - name: Install Ninja
-        run: sudo apt-get update && sudo apt-get install -y ninja-build
-
-      - name: Cache local AI native library
-        id: cache-llama
-        if: ${{ github.event_name == 'push' || inputs.build_llama }}
-        uses: actions/cache@v4
-        with:
-          path: app/src/main/jniLibs/arm64-v8a/libdilobra_llama.so
-          key: llama-arm64-${{ hashFiles('app/src/main/cpp/llama_jni.cpp', 'app/src/main/cpp/CMakeLists.txt', 'app/src/main/cpp/build-llama.sh') }}
-
-      - name: Build local AI engine (libdilobra_llama.so arm64-v8a)
-        if: ${{ (github.event_name == 'push' || inputs.build_llama) && steps.cache-llama.outputs.cache-hit != 'true' }}
-        env:
-          ABIS: arm64-v8a
-        run: |
-          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          export ANDROID_NDK_HOME="$SDK_DIR/ndk/30.0.16248370"
-          echo "Using ANDROID_NDK_HOME=$ANDROID_NDK_HOME"
-          chmod +x app/src/main/cpp/build-llama.sh
-          sh app/src/main/cpp/build-llama.sh
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -112,7 +91,7 @@ jobs:
           EOF
           for attempt in 1 2 3; do
             echo "Gradle build attempt $attempt ($TASK)..."
-            if ./gradlew "$TASK" -PuseProprietaryFont=false -I /tmp/dilobra-mirror.init.gradle --max-workers=2 --no-daemon --stacktrace; then
+            if ./gradlew "$TASK" -I /tmp/dilobra-mirror.init.gradle --max-workers=2 --no-daemon --stacktrace; then
               exit 0
             fi
             sleep $((attempt * 15))

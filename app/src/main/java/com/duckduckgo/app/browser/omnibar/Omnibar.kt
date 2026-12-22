@@ -71,8 +71,6 @@ class Omnibar(
 
         fun onFireButtonPressed()
 
-        fun onDilobraAiPressed() {}
-
         fun onPlusButtonPressed(anchor: View)
 
         fun onBrowserMenuPressed()

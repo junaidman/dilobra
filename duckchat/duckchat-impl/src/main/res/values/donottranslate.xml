@@ -122,4 +122,5 @@
     <string name="duckAiOnDeviceAiStatusDownloading">Downloading…</string>
     <string name="duckAiOnDeviceAiStatusFailed">Download failed, we\'ll try again</string>
     <string name="duckAiOnDeviceAiStatusDiskFull">Not enough storage. Free up space, then turn this off and on.</string>
+    <string name="dilobraEnableAi" translatable="false">Enable AI</string>
 </resources>

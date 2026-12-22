@@ -38,7 +38,7 @@
     <string name="updateLoginDialogButtonUpdateUsername">Uppdatera användarnamn</string>
 
     <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user&apos;s username for this site">Uppdatera lösenordet för \n%1$s?</string>
-    <string name="updateLoginUpdatePasswordExplanation">DuckDuckGo kommer att uppdatera det lagrade lösenordet på din enhet.</string>
+    <string name="updateLoginUpdatePasswordExplanation">dilobra kommer att uppdatera det lagrade lösenordet på din enhet.</string>
 
     <string name="autofillDialogCloseButtonContentDescription">Stäng dialogrutan för automatisk ifyllning</string>
 
@@ -72,7 +72,7 @@
     <string name="autofillManagementUsernameCopied">Användarnamn kopierat</string>
     <string name="autofillManagementPasswordCopied">Lösenord kopierat</string>
 
-    <string name="autofill_password_generation_offer_title">Använd ett starkt lösenord från DuckDuckGo?</string>
+    <string name="autofill_password_generation_offer_title">Använd ett starkt lösenord från dilobra?</string>
     <string name="autofill_password_generation_offer_accept">Använd starkt lösenord</string>
     <string name="autofill_password_generation_offer_decline">Skapa mitt eget</string>
 
@@ -125,7 +125,7 @@
     <string name="credentialManagementAutofillToggleLabel">Spara och fyll i lösenord automatiskt</string>
     <string name="credentialManagementAutofillSubtitle">Lösenorden är krypterade. Ingen annan än du kan se dem, inte ens vi. <annotation type="learn_more_link">Läs mer</annotation></string>
     <string name="credentialManagementAutofillHelpPageTitle">Säkerhet för lösenordshanteraren</string>
-    <string name="saveLoginDialogSubtitle">Förvara ditt lösenord säkert på enheten med DuckDuckGo Lösenord och autofyll.</string>
+    <string name="saveLoginDialogSubtitle">Förvara ditt lösenord säkert på enheten med dilobra Lösenord och autofyll.</string>
     <string name="autofillManagementAddLogin">Lägg till lösenord</string>
     <string name="credentialManagementEditLoginTitleHint">Rubrik</string>
     <string name="autofillManagementDeletedConfirmation">Lösenordet har raderats</string>
@@ -194,34 +194,34 @@
         <item quantity="other">Se till att du har kvar ett sätt att komma åt dina konton.</item>
     </plurals>
 
-    <string name="credentialManagementNoLoginsSavedSubtitle">Du kan importera sparade lösenord från andra webbläsare till DuckDuckGo.</string>
+    <string name="credentialManagementNoLoginsSavedSubtitle">Du kan importera sparade lösenord från andra webbläsare till dilobra.</string>
 
     <string name="autofillManagementImportPasswords">Importera lösenord</string>
     <string name="autofillManagementHowToSyncDesktopPasswords">Synkronisera lösenord för dator</string>
     <string name="autofillManagementImportPasswordsHowToTitle">Så här importerar du lösenord</string>
     <string name="autofillManagementHowToSyncDesktopPasswordsTitle">Så här synkroniserar du lösenord för dator</string>
-    <string name="autofillManagementImportPasswordsHowToInstruction">Importera lösenord i versionen av DuckDuckGo-webbläsaren för dator och synkronisera sedan mellan enheter.</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">Importera lösenord i versionen av dilobra-webbläsaren för dator och synkronisera sedan mellan enheter.</string>
     <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">Hämta webbläsare för dator</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Hämta DuckDuckGo-webbläsaren för Mac eller Windows</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Sök privat och blockera spårare med DuckDuckGo-webbläsaren för datorn. Gå till denna länk på din dator för att ladda ner den idag.\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Hämta dilobra-webbläsaren för Mac eller Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Sök privat och blockera spårare med dilobra-webbläsaren för datorn. Gå till denna länk på din dator för att ladda ner den idag.\n\n%1$s</string>
     <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">Synkronisera med dator</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopTitle">Importera från webbläsare för dator:</string>
-    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Öppna DuckDuckGo på Mac eller Windows</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Öppna dilobra på Mac eller Windows</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[Gå till <b>Inställningar</b> > <b>Lösenord</b>]]>"</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree"><![CDATA[Välj <b>Importera lösenord</b>... och följ anvisningarna för att importera]]></string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">När du har importerat till din dator kan du ställa in synkronisering på denna enhet</string>
 
     <string name="autofillManagementImportPasswordsGetDesktopAppTitle">Hämta app för dator</string>
-    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Hämta DuckDuckGo för Mac eller Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Hämta dilobra för Mac eller Windows</string>
     <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">På din dator går du till:</string>
 
     <string name="autofillManagementReportBreakagePromptTitle">Rapportera ett problem med automatisk ifyllning</string>
     <string name="autofillManagementReportBreakagePromptSubtitle">Rapportera anonymt att automatisk ifyllning inte fungerar på den här webbplatsen. Lösenord delas aldrig.</string>
     <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">Rapportera att automatisk ifyllning inte fungerar på %1$s?</string>
-    <string name="autofillManagementReportBreakageDialogMessage">Rapporter som skickas till DuckDuckGo är anonyma och innehåller inte ditt användarnamn, lösenord eller någon annan personligt identifierbar information.\n\nRapporten innehåller endast webbplatsens webbadress och status för vissa inställningar för automatisk ifyllning.</string>
+    <string name="autofillManagementReportBreakageDialogMessage">Rapporter som skickas till dilobra är anonyma och innehåller inte ditt användarnamn, lösenord eller någon annan personligt identifierbar information.\n\nRapporten innehåller endast webbplatsens webbadress och status för vissa inställningar för automatisk ifyllning.</string>
     <string name="autofillManagementReportBreakageDialogPositiveButton">Skicka anmälan</string>
     <string name="autofillManagementReportBreakageDialogNegativeButton">Avbryt</string>
-    <string name="autofillManagementReportBreakageSuccessMessage">Tack! Din rapport hjälper oss att göra DuckDuckGo bättre för alla.</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">Tack! Din rapport hjälper oss att göra dilobra bättre för alla.</string>
 
     <!-- Save Dialog -->
     <string name="onboardingSaveDialogKeyFeatureTitle">Viktiga funktioner</string>
@@ -254,7 +254,7 @@
     <string name="importPasswordsChooseMethodDialogCsvButton">Välj en CSV-fil</string>
     <string name="importPasswordsChooseMethodDialogDesktopSyncButton">Importera från webbläsare för dator</string>
 
-    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Importera till DuckDuckGo</string>
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Importera till dilobra</string>
     <string name="importPasswordsProcessingResultDialogDoneButtonText">Jag fattar</string>
     <string name="importPasswordsProcessingResultDialogResultImportFailed">Lösenordsimporten misslyckades</string>
     <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped"><![CDATA[Hoppade över (dubblett eller ogiltig): <b>%1$d</b>]]></string>
@@ -278,12 +278,12 @@
     <string name="autofillSettingsImportFromDesktopSync">Synkronisera lösenord för dator</string>
     <string name="autofillSettingsResetExcludedSitesTitle">Återställ exkluderade webbplatser</string>
 
-    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Ta med dina lösenord från&lt;br /&gt;Google till DuckDuckGo</string>
-    <string name="passwords_import_promo_subtitle">Importera snabbt och säkert dina lösenord till DuckDuckGo. Google kan be dig att ange ditt lösenord.</string>
-    <string name="passwords_import_promo_subtitle_device_auth">Importera snabbt och säkert dina lösenord till DuckDuckGo. Din enhet kan be dig att ange din PIN-kod, ditt lösenord eller ditt mönster för att bekräfta.</string>
+    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Ta med dina lösenord från&lt;br /&gt;Google till dilobra</string>
+    <string name="passwords_import_promo_subtitle">Importera snabbt och säkert dina lösenord till dilobra. Google kan be dig att ange ditt lösenord.</string>
+    <string name="passwords_import_promo_subtitle_device_auth">Importera snabbt och säkert dina lösenord till dilobra. Din enhet kan be dig att ange din PIN-kod, ditt lösenord eller ditt mönster för att bekräfta.</string>
     <string name="passwords_import_promo_action">Importera från Google</string>
-    <string name="passwords_import_promo_in_browser_title">Ta med dina lösenord från Google till DuckDuckGo</string>
-    <string name="passwords_import_promo_in_browser_title_device_auth">Importera dina lösenord från Google till DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_title">Ta med dina lösenord från Google till dilobra</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">Importera dina lösenord från Google till dilobra</string>
     <string name="passwords_import_promo_in_browser_secondary_action_button">Fråga inte igen</string>
     <string name="passwords_import_promo_in_settings_title">Importera lösenord från Google</string>
     <string name="passwords_import_promo_in_settings_dismiss_text">Dölj</string>
@@ -316,11 +316,11 @@
     <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported"><![CDATA[Importerade bokmärken: <b>%1$d</b>]]></string>
 
     <!-- Passwords import promo on the bookmarks import result screen -->
-    <string name="passwords_import_promo_in_bookmarks_import_title">Ta med dina lösenord från Google till DuckDuckGo.</string>
+    <string name="passwords_import_promo_in_bookmarks_import_title">Ta med dina lösenord från Google till dilobra.</string>
     <string name="passwords_import_promo_in_bookmarks_import_button">Importera lösenord från Google</string>
 
     <!-- Bookmarks import promo on the passwords import result screen -->
-    <string name="bookmarks_import_promo_in_passwords_import_title">Ta med dina bokmärken från Google till DuckDuckGo.</string>
+    <string name="bookmarks_import_promo_in_passwords_import_title">Ta med dina bokmärken från Google till dilobra.</string>
     <string name="bookmarks_import_promo_in_passwords_import_button">Importera bokmärken från Google</string>
 
 </resources>

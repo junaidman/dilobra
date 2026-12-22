@@ -20,7 +20,7 @@
     <string name="cancel">Zrušit</string>
     <string name="ok">Dobře</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">Předplatné DuckDuckGo</string>
+    <string name="ddg_subscription">Předplatné dilobra</string>
     <string name="manageEmail">Spravovat e-mail</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Přidej své předplatné do jiného zařízení</string>
     <string name="addToDevicePrimaryText">Přidat do zařízení</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Přidej své předplatné do svých dalších zařízení přes Google Play nebo propojením e-mailové adresy.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Pomocí uvedeného e-mailu si v aplikaci DuckDuckGo přidej předplatné do ostatních zařízení. Přejdi do Nastavení &gt; Nastavení předplatného &gt; Mám předplatné.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Pomocí uvedeného e-mailu si v aplikaci dilobra přidej předplatné do ostatních zařízení. Přejdi do Nastavení &gt; Nastavení předplatného &gt; Mám předplatné.</string>
     <string name="editEmailPrimaryText">Upravit e-mail</string>
     <string name="learnMore">Více informací</string>
     <string name="privacyProFaq">Potřebuješ pomoc s předplatným?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Předplatitelé získají naši VPN a služby Personal Information Removal a Identity Theft Restoration.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Předplatitelé získají naši VPN a službu Identity Theft Restoration.</string>
 
-    <string name="subscriptionSettingGet">Předplatit si DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Předplatit si dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Vyzkoušet zdarma</string>
     <string name="subscriptionSettingRestore">Mám předplatné</string>
-    <string name="subscriptionSettingExpired">Tvoje předplatné DuckDuckGo vypršelo</string>
+    <string name="subscriptionSettingExpired">Tvoje předplatné dilobra vypršelo</string>
     <string name="subscriptionSettingExpiredViewPlans">Zobrazit tarify</string>
     <string name="subscriptionSettingSectionSubscription">Předplatné</string>
     <string name="subscriptionSettingRemoveFromDevice">Odebrat z tohohle zařízení</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Víš o problému, který není popsaný v našem <annotation type="faqs_link">centru nápovědy</annotation>? Chceme o tom vědět!</string>
     <string name="feedbackSubmitVpnDescriptionHint">Řekni nám, o co jde...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Kromě výše zadaných údajů posíláme spolu s tvojí zpětnou vazbou i některé anonymizované informace:\n\n• Jestli jsou některé funkce prohlížeče aktivní\n• Souhrnné diagnostické údaje aplikace (např. chybové kódy)\n\nKliknutím na Odeslat souhlasíš s tím, aby služba DuckDuckGo použila poskytnuté informace k vylepšování aplikace."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Kromě výše zadaných údajů posíláme spolu s tvojí zpětnou vazbou i některé anonymizované informace:\n\n• Jestli jsou některé funkce prohlížeče aktivní\n• Souhrnné diagnostické údaje aplikace (např. chybové kódy)\n\nKliknutím na Odeslat souhlasíš s tím, aby služba dilobra použila poskytnuté informace k vylepšování aplikace."</string>
     <string name="feedbackSubmitVpnSubmit">Odeslat</string>
     <string name="feedbackSubmitCompletedMessage">Děkujeme! Zpětná vazba odeslána.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Nemám se svým předplatným přístup k Duck.ai v jiných prohlížečích</string>
     <string name="feedbackSubCategoryDuckAiOther">Další zpětná vazba k Duck.ai</string>
 
-    <string name="subscriptionSettingSectionTitle">Předplatné DuckDuckGo</string>
+    <string name="subscriptionSettingSectionTitle">Předplatné dilobra</string>
     <string name="subscriptionSettingSubscribeSecure">Zabezpeč si Wi-Fi a chatuj soukromě s pokročilými modely AI</string>
 
     <string name="feedbackGeneralSubscription">Předplatné</string>

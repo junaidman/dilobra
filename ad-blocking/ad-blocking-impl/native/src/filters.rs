@@ -26,6 +26,21 @@ fn active_lines(text: &str, mut visit: impl FnMut(&str)) {
     }
 }
 
+// Keep supplemental DNS rules third-party only. Ignore anything except plain host rules.
+fn domain_rule(line: &str) -> Option<&str> {
+    let host = line.strip_prefix("||")?.strip_suffix('^')?;
+    (host.contains('.')
+        && host.len() <= 253
+        && host.split('.').all(|label| {
+            !label.is_empty()
+                && label.len() <= 63
+                && label
+                    .bytes()
+                    .all(|c| c.is_ascii_alphanumeric() || c == b'-')
+        }))
+    .then_some(host)
+}
+
 pub fn compile(texts: &[&str], bundled: bool) -> Option<Engine> {
     let specs: Vec<serde_json::Value> = serde_json::from_str(MANIFEST).ok()?;
     if texts.len() != specs.len() {
@@ -44,8 +59,14 @@ pub fn compile(texts: &[&str], bundled: bool) -> Option<Engine> {
             return None;
         }
         let mut rules = String::with_capacity(text.len());
+        let domains_only = spec["thirdPartyDomains"].as_bool().unwrap_or(false);
         active_lines(text, |line| {
-            if line.len() <= 65536 && (bundled || !line.contains("+js(")) {
+            if domains_only {
+                if domain_rule(line).is_some() {
+                    rules.push_str(line);
+                    rules.push_str("$third-party\n");
+                }
+            } else if line.len() <= 65536 && (bundled || !line.contains("+js(")) {
                 rules.push_str(line);
                 rules.push('\n');
             }
@@ -77,18 +98,36 @@ pub fn scriptlet_rules(texts: &[&str]) -> String {
 
 pub fn fallback_hosts(texts: &[&str]) -> String {
     let mut hosts = BTreeSet::new();
-    for text in texts {
+    // The fallback cannot resolve site boundaries for third-party-only rules.
+    let sources: Vec<serde_json::Value> = serde_json::from_str(MANIFEST).expect("bundled manifest");
+    for (text, spec) in texts.iter().zip(sources) {
+        if spec["thirdPartyDomains"] == true {
+            continue;
+        }
         active_lines(text, |line| {
-            if let Some(host) = line.strip_prefix("||").and_then(|s| s.strip_suffix('^')) {
-                if host.contains('.')
-                    && host
-                        .bytes()
-                        .all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'.')
-                {
-                    hosts.insert(host.to_ascii_lowercase());
-                }
+            if let Some(host) = domain_rule(line) {
+                hosts.insert(host.to_ascii_lowercase());
             }
         });
     }
     hosts.into_iter().collect::<Vec<_>>().join("\n")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn supplemental_rules_only_accept_plain_domains() {
+        assert_eq!(domain_rule("||ads.example.org^"), Some("ads.example.org"));
+        for line in [
+            "||com^",
+            "||.org^",
+            "||ads.*^",
+            "||example.org^$important",
+            "example.org##+js(foo)",
+        ] {
+            assert_eq!(domain_rule(line), None);
+        }
+    }
 }

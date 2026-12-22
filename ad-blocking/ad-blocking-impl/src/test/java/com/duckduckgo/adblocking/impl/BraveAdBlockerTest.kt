@@ -93,4 +93,17 @@ class BraveAdBlockerTest {
         assertEquals("script", resourceType(emptyMap(), "index.mjs"))
         assertEquals("other", resourceType(emptyMap(), "resource"))
     }
+
+    @Test
+    fun youtubeFiltersOnlyApplyOnProtectedYoutubePages() = runTest {
+        val youtube = Uri.parse("https://m.youtube.com/watch?v=123")
+        whenever(status.currentState()).thenReturn(AdBlockingState.Enabled.Default)
+        whenever(engine.pageScript(youtube.toString(), "[]")).thenReturn("brave();")
+        val script = blocker.pageScript(youtube, "[]").orEmpty()
+        assertTrue(script.contains("brave();"))
+        assertTrue(script.contains("ytm-ad-slot-renderer"))
+        assertTrue(blocker.pageScript(Uri.parse("https://youtube.com.example/"), "[]") == null)
+        whenever(allowList.isUriInUserAllowList(youtube)).thenReturn(true)
+        assertTrue(blocker.pageScript(youtube, "[]") == null)
+    }
 }

@@ -47,7 +47,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/keyline_2"
         android:alpha="0"
-        android:fontFamily="@font/ducksansproduct_regular"
+        android:fontFamily="@font/comfortaa_regular"
         android:gravity="center"
         android:paddingHorizontal="@dimen/keyline_3"
         app:textType="secondary"

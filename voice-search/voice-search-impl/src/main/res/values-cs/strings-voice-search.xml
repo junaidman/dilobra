@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Něco se pokazilo. Zkus to znovu později.</string>
     <string name="voiceSearchIconContentDescription">Hlasové vyhledávání</string>
     <string name="voiceSearchListening">Řekni něco</string>
-    <string name="voiceSearchListeningFooter">Zvuk se zpracovává na zařízení. Nikde ho neukládáme a s nikým ho nesdílíme. Ani DuckDuckGo se k němu nedostane.</string>
+    <string name="voiceSearchListeningFooter">Zvuk se zpracovává na zařízení. Nikde ho neukládáme a s nikým ho nesdílíme. Ani dilobra se k němu nedostane.</string>
     <string name="voiceSearchNegativeAction">Zrušit</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">DuckDuckGo potřebuje přístup k mikrofonu</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">dilobra potřebuje přístup k mikrofonu</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Pokud chceš používat naše soukromé hlasové vyhledávání, je potřeba povolit přístup k mikrofonu.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Pokud chceš používat naše soukromé hlasové funkce, je potřeba povolit přístup k mikrofonu.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Změnit oprávnění</string>

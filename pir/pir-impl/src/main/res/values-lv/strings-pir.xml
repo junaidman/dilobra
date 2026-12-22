@@ -17,6 +17,6 @@
 <!-- smartling.entity_escaping = false -->
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
-    <string name="pirTitle">Aktivizē DuckDuckGo abonementu datorā, lai iestatītu Personal Information Removal</string>
-    <string name="pirDescription">DuckDuckGo pārlūkprogrammā datora versijā atver <b>Iestatījumi &gt; Abonēt DuckDuckGo</b> un noklikšķini uz <b>Man ir abonements</b>, lai sāktu.</string>
+    <string name="pirTitle">Aktivizē dilobra abonementu datorā, lai iestatītu Personal Information Removal</string>
+    <string name="pirDescription">dilobra pārlūkprogrammā datora versijā atver <b>Iestatījumi &gt; Abonēt dilobra</b> un noklikšķini uz <b>Man ir abonements</b>, lai sāktu.</string>
 </resources>

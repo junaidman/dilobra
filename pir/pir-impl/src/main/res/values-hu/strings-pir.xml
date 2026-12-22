@@ -17,6 +17,6 @@
 <!-- smartling.entity_escaping = false -->
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
-    <string name="pirTitle">A DuckDuckGo-előfizetés aktiválása asztali számítógépen a Personal Information Removal beállításához</string>
-    <string name="pirDescription">A DuckDuckGo asztali böngészőjében lépj a <b>Beállítások &gt; Előfizetés a DuckDuckGóra</b> lehetőségre, majd a kezdéshez kattints erre: <b>Van előfizetésem</b>.</string>
+    <string name="pirTitle">A dilobra-előfizetés aktiválása asztali számítógépen a Personal Information Removal beállításához</string>
+    <string name="pirDescription">A dilobra asztali böngészőjében lépj a <b>Beállítások &gt; Előfizetés a DuckDuckGóra</b> lehetőségre, majd a kezdéshez kattints erre: <b>Van előfizetésem</b>.</string>
 </resources>

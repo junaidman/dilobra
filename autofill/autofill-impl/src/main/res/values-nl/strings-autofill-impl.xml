@@ -38,7 +38,7 @@
     <string name="updateLoginDialogButtonUpdateUsername">Gebruikersnaam bijwerken</string>
 
     <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user&apos;s username for this site">Wachtwoord bijwerken voor \n%1$s?</string>
-    <string name="updateLoginUpdatePasswordExplanation">DuckDuckGo werkt dit opgeslagen wachtwoord op je apparaat bij.</string>
+    <string name="updateLoginUpdatePasswordExplanation">dilobra werkt dit opgeslagen wachtwoord op je apparaat bij.</string>
 
     <string name="autofillDialogCloseButtonContentDescription">Dialoogvenster Automatisch invullen sluiten</string>
 
@@ -72,7 +72,7 @@
     <string name="autofillManagementUsernameCopied">Gebruikersnaam gekopieerd</string>
     <string name="autofillManagementPasswordCopied">Wachtwoord gekopieerd</string>
 
-    <string name="autofill_password_generation_offer_title">Een sterk wachtwoord van DuckDuckGo gebruiken?</string>
+    <string name="autofill_password_generation_offer_title">Een sterk wachtwoord van dilobra gebruiken?</string>
     <string name="autofill_password_generation_offer_accept">Sterk wachtwoord gebruiken</string>
     <string name="autofill_password_generation_offer_decline">Zelf wachtwoord aanmaken</string>
 
@@ -125,7 +125,7 @@
     <string name="credentialManagementAutofillToggleLabel">Wachtwoorden opslaan en automatisch invullen</string>
     <string name="credentialManagementAutofillSubtitle">Wachtwoorden worden versleuteld. Niemand anders dan jij kunt ze zien, zelfs wij niet. <annotation type="learn_more_link">Meer informatie</annotation></string>
     <string name="credentialManagementAutofillHelpPageTitle">Beveiliging met wachtwoordbeheerder</string>
-    <string name="saveLoginDialogSubtitle">Sla je wachtwoord veilig op je apparaat op met DuckDuckGo wachtwoorden en automatisch invullen.</string>
+    <string name="saveLoginDialogSubtitle">Sla je wachtwoord veilig op je apparaat op met dilobra wachtwoorden en automatisch invullen.</string>
     <string name="autofillManagementAddLogin">Wachtwoord toevoegen</string>
     <string name="credentialManagementEditLoginTitleHint">Titel</string>
     <string name="autofillManagementDeletedConfirmation">Wachtwoord verwijderd</string>
@@ -194,34 +194,34 @@
         <item quantity="other">Zorg ervoor dat je nog steeds toegang hebt tot je accounts.</item>
     </plurals>
 
-    <string name="credentialManagementNoLoginsSavedSubtitle">Je kunt opgeslagen wachtwoorden uit een andere browser importeren in DuckDuckGo.</string>
+    <string name="credentialManagementNoLoginsSavedSubtitle">Je kunt opgeslagen wachtwoorden uit een andere browser importeren in dilobra.</string>
 
     <string name="autofillManagementImportPasswords">Wachtwoorden importeren</string>
     <string name="autofillManagementHowToSyncDesktopPasswords">Wachtwoorden bureaublad synchroniseren</string>
     <string name="autofillManagementImportPasswordsHowToTitle">Wachtwoorden importeren</string>
     <string name="autofillManagementHowToSyncDesktopPasswordsTitle">Synchroniseren van desktopwachtwoorden</string>
-    <string name="autofillManagementImportPasswordsHowToInstruction">Importeer wachtwoorden in de desktopversie van de DuckDuckGo-browser en synchroniseer ze vervolgens tussen apparaten.</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">Importeer wachtwoorden in de desktopversie van de dilobra-browser en synchroniseer ze vervolgens tussen apparaten.</string>
     <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">Download de desktopbrowser</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">DuckDuckGo-browser downloaden voor Mac of Windows</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Zoek privé en blokkeer trackers met de DuckDuckGo-desktopbrowser. Bezoek deze link op je computer en download de browser vandaag nog.\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">dilobra-browser downloaden voor Mac of Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Zoek privé en blokkeer trackers met de dilobra-desktopbrowser. Bezoek deze link op je computer en download de browser vandaag nog.\n\n%1$s</string>
     <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">Synchroniseren met de desktop</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopTitle">Importeren vanuit de desktopbrowser:</string>
-    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Open DuckDuckGo op Mac of Windows</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Open dilobra op Mac of Windows</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[Ga naar <b>Instellingen</b> > <b>wachtwoorden</b>]]>"</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree"><![CDATA[Selecteer <b>Wachtwoorden importeren</b>... en volg de stappen om te importeren]]></string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">Na het importeren op uw computer, kunt u synchronisatie instellen op dit apparaat</string>
 
     <string name="autofillManagementImportPasswordsGetDesktopAppTitle">Desktop-app downloaden</string>
-    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">DuckDuckGo downloaden voor Mac of Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">dilobra downloaden voor Mac of Windows</string>
     <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">Ga op je computer naar:</string>
 
     <string name="autofillManagementReportBreakagePromptTitle">Meld een probleem met automatisch invullen</string>
     <string name="autofillManagementReportBreakagePromptSubtitle">Anoniem melden dat automatisch invullen niet werkt op deze site. Wachtwoorden worden nooit gedeeld.</string>
     <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">Rapporteren dat automatisch invullen niet werkt op %1$s?</string>
-    <string name="autofillManagementReportBreakageDialogMessage">Rapporten die worden verzonden naar DuckDuckGo zijn anoniem en bevatten geen gebruikersnaam, wachtwoord of andere persoonlijk identificeerbare informatie.\n\nHet rapport bevat alleen de URL van de website en de status van sommige instellingen voor automatisch invullen.</string>
+    <string name="autofillManagementReportBreakageDialogMessage">Rapporten die worden verzonden naar dilobra zijn anoniem en bevatten geen gebruikersnaam, wachtwoord of andere persoonlijk identificeerbare informatie.\n\nHet rapport bevat alleen de URL van de website en de status van sommige instellingen voor automatisch invullen.</string>
     <string name="autofillManagementReportBreakageDialogPositiveButton">Verzend Rapport</string>
     <string name="autofillManagementReportBreakageDialogNegativeButton">Annuleren</string>
-    <string name="autofillManagementReportBreakageSuccessMessage">Bedankt! Jouw rapport helpt ons DuckDuckGo beter te maken voor iedereen.</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">Bedankt! Jouw rapport helpt ons dilobra beter te maken voor iedereen.</string>
 
     <!-- Save Dialog -->
     <string name="onboardingSaveDialogKeyFeatureTitle">Belangrijkste kenmerken</string>
@@ -254,7 +254,7 @@
     <string name="importPasswordsChooseMethodDialogCsvButton">Kies een CSV-bestand</string>
     <string name="importPasswordsChooseMethodDialogDesktopSyncButton">Importeren vanuit de desktopbrowser</string>
 
-    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Importeren naar DuckDuckGo</string>
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Importeren naar dilobra</string>
     <string name="importPasswordsProcessingResultDialogDoneButtonText">Ik snap het</string>
     <string name="importPasswordsProcessingResultDialogResultImportFailed">Wachtwoord importeren mislukt</string>
     <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped"><![CDATA[Overgeslagen (duplicaat of ongeldig): <b>%1$d</b>]]></string>
@@ -278,12 +278,12 @@
     <string name="autofillSettingsImportFromDesktopSync">Wachtwoorden bureaublad synchroniseren</string>
     <string name="autofillSettingsResetExcludedSitesTitle">Uitgesloten sites opnieuw instellen</string>
 
-    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Breng je wachtwoorden van&lt;br /&gt;Google over naar DuckDuckGo</string>
-    <string name="passwords_import_promo_subtitle">Importeer snel en veilig je wachtwoorden naar DuckDuckGo. Google kan je vragen om je wachtwoord in te voeren.</string>
-    <string name="passwords_import_promo_subtitle_device_auth">Importeer snel en veilig je wachtwoorden naar DuckDuckGo. Je apparaat kan je vragen om je pincode, wachtwoord of patroon in te voeren ter bevestiging.</string>
+    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Breng je wachtwoorden van&lt;br /&gt;Google over naar dilobra</string>
+    <string name="passwords_import_promo_subtitle">Importeer snel en veilig je wachtwoorden naar dilobra. Google kan je vragen om je wachtwoord in te voeren.</string>
+    <string name="passwords_import_promo_subtitle_device_auth">Importeer snel en veilig je wachtwoorden naar dilobra. Je apparaat kan je vragen om je pincode, wachtwoord of patroon in te voeren ter bevestiging.</string>
     <string name="passwords_import_promo_action">Importeren van Google</string>
-    <string name="passwords_import_promo_in_browser_title">Breng je wachtwoorden van Google naar DuckDuckGo</string>
-    <string name="passwords_import_promo_in_browser_title_device_auth">Importeer je wachtwoorden van Google naar DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_title">Breng je wachtwoorden van Google naar dilobra</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">Importeer je wachtwoorden van Google naar dilobra</string>
     <string name="passwords_import_promo_in_browser_secondary_action_button">Niet opnieuw vragen</string>
     <string name="passwords_import_promo_in_settings_title">Wachtwoorden importeren van Google</string>
     <string name="passwords_import_promo_in_settings_dismiss_text">Verbergen</string>
@@ -316,11 +316,11 @@
     <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported"><![CDATA[Bladwijzers geïmporteerd: <b>%1$d</b>]]></string>
 
     <!-- Passwords import promo on the bookmarks import result screen -->
-    <string name="passwords_import_promo_in_bookmarks_import_title">Breng je wachtwoorden van Google naar DuckDuckGo.</string>
+    <string name="passwords_import_promo_in_bookmarks_import_title">Breng je wachtwoorden van Google naar dilobra.</string>
     <string name="passwords_import_promo_in_bookmarks_import_button">Wachtwoorden importeren van Google</string>
 
     <!-- Bookmarks import promo on the passwords import result screen -->
-    <string name="bookmarks_import_promo_in_passwords_import_title">Breng je bladwijzers van Google naar DuckDuckGo.</string>
+    <string name="bookmarks_import_promo_in_passwords_import_title">Breng je bladwijzers van Google naar dilobra.</string>
     <string name="bookmarks_import_promo_in_passwords_import_button">Bladwijzers importeren uit Google</string>
 
 </resources>

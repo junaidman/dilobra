@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Zezwól</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Anuluj</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Do obsługi funkcji głosowych wymagane jest uprawnienie do korzystania z mikrofonu</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo potrzebuje dostępu do Twojego mikrofonu</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra potrzebuje dostępu do Twojego mikrofonu</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Uprawnienia do mikrofonu są potrzebne, jeśli chcesz korzystać z czatu głosowego w Duck.ai</string>
 
     <string name="sitePermissionsSettingsLocation">Lokalizacja</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Zmień uprawnienia</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo potrzebuje dostępu do Twojej lokalizacji</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra potrzebuje dostępu do Twojej lokalizacji</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Uprawnienia do lokalizacji są potrzebne, jeśli chcesz korzystać z funkcji lokalizacji na tej stronie.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo potrzebuje dostępu do Twojej kamery</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra potrzebuje dostępu do Twojej kamery</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Uprawnienia do aparatu są potrzebne, jeśli chcesz korzystać z funkcji aparatu na tej stronie.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo potrzebuje dostępu do Twojego mikrofonu</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra potrzebuje dostępu do Twojego mikrofonu</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Uprawnienia do mikrofonu są potrzebne, jeśli chcesz korzystać z funkcji mikrofonu na tej stronie.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo potrzebuje dostępu do Twojej kamery i mikrofonu</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra potrzebuje dostępu do Twojej kamery i mikrofonu</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Uprawnienia do kamery i mikrofonu są potrzebne, jeśli chcesz korzystać z funkcji kamery i mikrofonu na tej stronie.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo nie mogło udostępnić lokalizacji tej witrynie</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo nie może przyznać tej witrynie dostępu do kamery</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo nie mogło przyznać tej witrynie dostępu do mikrofonu</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo nie mogło przyznać tej witrynie dostępu do kamery i mikrofonu</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra nie mogło udostępnić lokalizacji tej witrynie</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra nie może przyznać tej witrynie dostępu do kamery</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra nie mogło przyznać tej witrynie dostępu do mikrofonu</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra nie mogło przyznać tej witrynie dostępu do kamery i mikrofonu</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Zawsze zezwalaj</string>

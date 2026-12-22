@@ -22,7 +22,7 @@
     <!-- Inactivity timeout -->
     <string name="afterInactivityOptionTitle">Po neaktyvumo</string>
     <string name="afterInactivityTimeoutTitle">Neaktyvumo laikmatis</string>
-    <string name="afterInactivityScreenDescription">Pasirinkite, ką matysite, kai grįšite į „DuckDuckGo“ po neaktyvumo</string>
+    <string name="afterInactivityScreenDescription">Pasirinkite, ką matysite, kai grįšite į „dilobra“ po neaktyvumo</string>
     <string name="afterInactivityOptionMessage" instruction="&apos;%1$s&apos; is a placeholder and will be replaced with the number of minutes, e.g. &apos;after 5 minutes of inactivity&apos;">Pasirink, ką matysi, kai grįši po %1$s min. neaktyvumo</string>
     <string name="afterInactivityTimeoutAlways">Visada</string>
     <string name="afterInactivityTimeout1Minute">1 min.</string>

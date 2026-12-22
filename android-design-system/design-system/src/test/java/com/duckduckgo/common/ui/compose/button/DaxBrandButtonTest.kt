@@ -23,9 +23,8 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.sp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.duckduckgo.common.ui.compose.theme.DuckDuckGoTheme
-import com.duckduckgo.common.ui.compose.theme.DuckSansProduct
+import com.duckduckgo.common.ui.compose.theme.Comfortaa
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,19 +39,19 @@ class DaxBrandButtonTest {
     val compose = createComposeRule()
 
     @Test
-    fun theDuckSansTypographyRendersTheLabelInDuckSans() {
+    fun onboardingTypographyUsesComfortaa() {
         show(text = "Continue", typography = DaxBrandButtonTypography.DuckSans)
 
         val style = labelLayout("Continue").layoutInput.style
-        assertEquals(DuckSansProduct, style.fontFamily)
+        assertEquals(Comfortaa, style.fontFamily)
         assertEquals(18.sp, style.fontSize)
     }
 
     @Test
-    fun theStandardTypographyDoesNotRenderInDuckSans() {
+    fun standardTypographyUsesComfortaa() {
         show(text = "Continue")
 
-        assertTrue(labelLayout("Continue").layoutInput.style.fontFamily != DuckSansProduct)
+        assertEquals(Comfortaa, labelLayout("Continue").layoutInput.style.fontFamily)
     }
 
     private fun show(

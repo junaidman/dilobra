@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Met de herstelcode kun je je wachtwoorden, automatisch ingevulde gegevens en Duck.ai-chats op meerdere apparaten synchroniseren en je gesynchroniseerde gegevens herstellen als je de toegang tot een apparaat kwijtraakt.</string>
     <string name="sync_code_box_title">Bewaar deze informatie veilig.</string>
     <string name="sync_instructions_title">Hoe werkt deze code?</string>
-    <string name="sync_instructions_step1">Open DuckDuckGo op het apparaat dat je wilt synchroniseren en ga naar Synchronisatie en Backup in Instellingen.</string>
+    <string name="sync_instructions_step1">Open dilobra op het apparaat dat je wilt synchroniseren en ga naar Synchronisatie en Backup in Instellingen.</string>
     <string name="sync_instructions_step2">Selecteer \'Synchroniseren met een ander apparaat\' en scan de QR-code of voer de tekstcode in.</string>
     <string name="sync_instructions_step3">Synchronisatie wordt geactiveerd en je hebt weer toegang tot al je gegevens.</string>
-    <string name="sync_pdf_retention_notice">Als je langer dan 18 maanden geen DuckDuckGo-browser gebruikt met Sync &amp; Backup ingeschakeld, worden je gegevens van de server verwijderd en kunnen ze niet worden hersteld.</string>
+    <string name="sync_pdf_retention_notice">Als je langer dan 18 maanden geen dilobra-browser gebruikt met Sync &amp; Backup ingeschakeld, worden je gegevens van de server verwijderd en kunnen ze niet worden hersteld.</string>
     <string name="edit_device_dialog_hint">Naam apparaat</string>
     <string name="sync_code_copied_message">Herstelcode gekopieerd</string>
     <string name="sync_general_error">Er is iets misgegaan</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">\'Synchronisatie en back-up\' vergrendeld</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">DuckDuckGo downloaden op andere apparaten</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Download DuckDuckGo op andere apparaten om met dit apparaat te synchroniseren</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Download DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Om DuckDuckGo te downloaden op een desktop of een ander mobiel apparaat, ga naar:</string>
+    <string name="syncGetAppsOnOtherPlatforms">dilobra downloaden op andere apparaten</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Download dilobra op andere apparaten om met dit apparaat te synchroniseren</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Download dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Om dilobra te downloaden op een desktop of een ander mobiel apparaat, ga naar:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Downloadlink delen</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Link gekopieerd</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Download de desktopbrowser</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo voor Mac en Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra voor Mac en Windows</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Krijg toegang tot je chats op al je apparaten met Sync &amp; Backup.</string>
     <string name="sync_chat_promo_banner_cta_title">Synchroniseren met een ander apparaat</string>
     <string name="sync_chat_bottom_sheet_title">Laten we je chats synchroniseren op al je apparaten!</string>
-    <string name="sync_chat_bottom_sheet_description">Zoek de QR-code in de DuckDuckGo-app op je andere apparaat door op dat apparaat naar \'Instellingen\' › \'Sync &amp; Backup\' › \'Synchroniseren\' te gaan.</string>
+    <string name="sync_chat_bottom_sheet_description">Zoek de QR-code in de dilobra-app op je andere apparaat door op dat apparaat naar \'Instellingen\' › \'Sync &amp; Backup\' › \'Synchroniseren\' te gaan.</string>
     <string name="sync_chat_bottom_sheet_positive">QR-code scannen</string>
     <string name="sync_chat_bottom_sheet_negative">Niet nu</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">“%1$s” kan je gesynchroniseerde DuckDuckGo-wachtwoorden, autofill-gegevens en Duck.ai-chats openen.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">“%1$s” kan je gesynchroniseerde dilobra-wachtwoorden, autofill-gegevens en Duck.ai-chats openen.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\" heeft toegang tot je gesynchroniseerde Duck.ai-chats.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Het andere apparaat krijgt toegang tot je gesynchroniseerde DuckDuckGo-wachtwoorden, autofill-gegevens en Duck.ai-chats.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Het andere apparaat krijgt toegang tot je gesynchroniseerde dilobra-wachtwoorden, autofill-gegevens en Duck.ai-chats.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Het andere apparaat krijgt toegang tot je gesynchroniseerde Duck.ai-chats.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Synchronisatie is mislukt.</string>
     <string name="sync_v2_error_pairing_rejected">Synchronisatie geannuleerd vanaf je andere apparaat.</string>
     <string name="sync_v2_error_pairing_canceled">Synchronisatie geannuleerd.</string>
-    <string name="sync_v2_error_upgrade_required">Werk de DuckDuckGo-browser bij en probeer het opnieuw.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Synchroniseer dit apparaat via een DuckDuckGo-browser die al op een ander apparaat is verbonden</string>
+    <string name="sync_v2_error_upgrade_required">Werk de dilobra-browser bij en probeer het opnieuw.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Synchroniseer dit apparaat via een dilobra-browser die al op een ander apparaat is verbonden</string>
     <string name="sync_v2_error_try_again">Probeer het opnieuw.</string>
     <string name="sync_v2_error_got_it">Ik snap het</string>
     <string name="sync_v2_already_paired_title">Al gesynchroniseerd.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Zorg dat DuckDuckGo gesynchroniseerd blijft!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo is gesynchroniseerd.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Synchroniseer je automatisch ingevulde gegevens en bladwijzers en maak er een back-up van – end-to-end-versleuteld in al je DuckDuckGo-apps.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Synchroniseer je automatisch ingevulde gegevens, bladwijzers en Duck.ai-chatsen maak er een back-up van – end-to-end-versleuteld in al je DuckDuckGo-apps.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Zorg dat dilobra gesynchroniseerd blijft!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra is gesynchroniseerd.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Synchroniseer je automatisch ingevulde gegevens en bladwijzers en maak er een back-up van – end-to-end-versleuteld in al je dilobra-apps.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Synchroniseer je automatisch ingevulde gegevens, bladwijzers en Duck.ai-chatsen maak er een back-up van – end-to-end-versleuteld in al je dilobra-apps.</string>
     <string name="sync_simplified_settings_header_body_enabled">Je bladwijzers en automatisch ingevulde gegevens worden gesynchroniseerd en veilig opgeslagen met end-to-end-versleuteling.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Je bladwijzers, automatisch ingevulde gegevens en Duck.ai-chats worden gesynchroniseerd en veilig opgeslagen met end-to-end-versleuteling.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Bladwijzers</string>
     <string name="sync_simplified_settings_recovery_section_header">Herstellen</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Herstellen bij app-herinstallatie</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Als je de DuckDuckGo-app opnieuw installeert, vragen we of je je gegevens op dit apparaat wilt herstellen.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Als je de dilobra-app opnieuw installeert, vragen we of je je gegevens op dit apparaat wilt herstellen.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Je herstelcode kopiëren</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Je herstelcode downloaden</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Gebruik deze code om je gegevens te herstellen als je de toegang tot dit apparaat verliest — bewaar hem veilig.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Meldingen zijn uitgeschakeld</string>
     <string name="sync_simplified_settings_notify_me_body">Ontvang een melding als Sync &amp; Backup op een fout stuit.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">DuckDuckGo downloaden op andere apparaten</string>
+    <string name="sync_simplified_settings_get_other_devices_item">dilobra downloaden op andere apparaten</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Download de desktopbrowser</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Scan de QR code om te synchroniseren</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">QR-code scannen</string>
-    <string name="sync_simplified_scanner_camera_header_body">Open <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo voor desktop</annotation></b>\n<annotation type="gap">\n</annotation>en ga naar <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchroniseren met een ander apparaat</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo voor desktop</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> om de QR-code te krijgen.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> om de QR-code te krijgen.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Open <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra voor desktop</annotation></b>\n<annotation type="gap">\n</annotation>en ga naar <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchroniseren met een ander apparaat</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra voor desktop</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> om de QR-code te krijgen.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> om de QR-code te krijgen.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Ik snap het</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo heeft toegang tot je camera nodig.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra heeft toegang tot je camera nodig.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">Cameratoestemming is vereist om de QR-code te scannen.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Toestemmingen wijzigen</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Camera niet beschikbaar</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Voer de synchronisatiecode in</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Open je andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>Ga naar <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchroniseren met een ander apparaat</annotation> › <annotation type="highlight">Tekstcode kopiëren</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> en kopieer de tekstcode.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> om de tekstcode te kopiëren en de code hieronder te plakken.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Open je andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>Ga naar <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchroniseren met een ander apparaat</annotation> › <annotation type="highlight">Tekstcode kopiëren</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> en kopieer de tekstcode.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> om de tekstcode te kopiëren en de code hieronder te plakken.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Voorbeeldcode:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Synchronisatiecode plakken</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Sorry, de geplakte code is ongeldig.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">QR-code</string>
     <string name="sync_simplified_qr_code_header_headline">Scan vanaf een ander apparaat</string>
     <string name="sync_simplified_qr_code_header_headline_v2">QR-code scannen met een ander apparaat</string>
-    <string name="sync_simplified_qr_code_header_body">Open <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b> op een ander apparaat\n<annotation type="gap">\n</annotation>en ga naar <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchroniseren met een ander apparaat</annotation> en scan deze code:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> en scan deze code:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> en scan deze code.</string>
+    <string name="sync_simplified_qr_code_header_body">Open <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b> op een ander apparaat\n<annotation type="gap">\n</annotation>en ga naar <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synchroniseren met een ander apparaat</annotation> en scan deze code:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> en scan deze code:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open een andere <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>ga naar <b><annotation type="url">%1$s</annotation></b> en scan deze code.</string>
     <string name="sync_simplified_qr_code_copy_button">Tekstcode kopiëren</string>
     <string name="sync_simplified_qr_code_share_button">Delen</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Herstelcode</string>
     <string name="sync_simplified_recovery_code_download_button">Je herstelcode downloaden</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Herstellen bij app-herinstallatie</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Als je de DuckDuckGo-app opnieuw installeert, vragen we of je je gegevens op dit apparaat wilt herstellen.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Als je de dilobra-app opnieuw installeert, vragen we of je je gegevens op dit apparaat wilt herstellen.</string>
     <string name="sync_simplified_recovery_code_primary_button">Klaar</string>
     <string name="sync_simplified_recovery_code_copied_message">Herstelcode gekopieerd</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">We hebben toegang tot je opslag nodig om het PDF-bestand met herstelgegevens op te slaan</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Nieuw apparaat synchroniseren?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">\'%1$s\' heeft toegang tot je gesynchroniseerde DuckDuckGo-gegevens.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">\'%1$s\' heeft toegang tot je gesynchroniseerde dilobra-gegevens.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Nu synchroniseren</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Annuleren</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Sync &amp; Backup instellen</string>
@@ -404,7 +404,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Melding bij nieuwe verbindingen</string>
     <string name="syncNewLoginNotificationsDescription">Ontvang een melding telkens wanneer een nieuw apparaat wordt toegevoegd aan Sync &amp; Backup.</string>
     <string name="syncNewLoginNotificationsEnable">Meldingen inschakelen</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Toestemmingen voor meldingen voor DuckDuckGo vereist</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Schakel meldingen voor DuckDuckGo in via Systeeminstellingen om Meldingen voor nieuwe apparaten in te schakelen.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Toestemmingen voor meldingen voor dilobra vereist</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Schakel meldingen voor dilobra in via Systeeminstellingen om Meldingen voor nieuwe apparaten in te schakelen.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Ga naar Instellingen…</string>
 </resources>

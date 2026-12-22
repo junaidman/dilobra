@@ -17,6 +17,6 @@
 <!-- smartling.entity_escaping = false -->
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
-    <string name="pirTitle">Aktivoi DuckDuckGo-tilaus tietokoneella Personal Information Removalin asettamiseksi.</string>
-    <string name="pirDescription">Avaa tietokoneen DuckDuckGo-selaimessa <b>Asetukset &gt; DuckDuckGo-tilaus</b> ja aloita napsauttamalla <b>Minulla on tilaus</b>.</string>
+    <string name="pirTitle">Aktivoi dilobra-tilaus tietokoneella Personal Information Removalin asettamiseksi.</string>
+    <string name="pirDescription">Avaa tietokoneen dilobra-selaimessa <b>Asetukset &gt; dilobra-tilaus</b> ja aloita napsauttamalla <b>Minulla on tilaus</b>.</string>
 </resources>

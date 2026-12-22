@@ -41,7 +41,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:alpha="0"
-        android:fontFamily="@font/ducksansproduct_regular"
+        android:fontFamily="@font/comfortaa_regular"
         android:gravity="start"
         android:text="@string/preOnboardingInputScreenDescription"
         app:textType="secondary"

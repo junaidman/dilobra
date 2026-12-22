@@ -20,7 +20,7 @@
     <string name="cancel">Отмени</string>
     <string name="ok">ОК</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">Абонамент за DuckDuckGo</string>
+    <string name="ddg_subscription">Абонамент за dilobra</string>
     <string name="manageEmail">Управление на имейл</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Добавяне на абонамента Ви към други устройства</string>
     <string name="addToDevicePrimaryText">Добавяне към устройството</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Добавете абонамента си към други устройства чрез Google Play или чрез свързване с имейл адрес.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Използвайте имейла по-горе, за да добавите абонамента си на други устройства в приложението DuckDuckGo. Отидете в Настройки &gt; Настройки на абонамента &gt; Имам абонамент.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Използвайте имейла по-горе, за да добавите абонамента си на други устройства в приложението dilobra. Отидете в Настройки &gt; Настройки на абонамента &gt; Имам абонамент.</string>
     <string name="editEmailPrimaryText">Редактиране на имейл</string>
     <string name="learnMore">Научете повече</string>
     <string name="privacyProFaq">Имате нужда от помощ за абонамента?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Абонатите получават нашите услуги за VPN, Personal Information Removal и Identity Theft Restoration.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Абонатите получават нашите услуги за VPN и Identity Theft Restoration.</string>
 
-    <string name="subscriptionSettingGet">Абонирайте се за DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Абонирайте се за dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Пробвайте безплатно</string>
     <string name="subscriptionSettingRestore">Имам абонамент</string>
-    <string name="subscriptionSettingExpired">Вашият абонамент за DuckDuckGo е изтекъл</string>
+    <string name="subscriptionSettingExpired">Вашият абонамент за dilobra е изтекъл</string>
     <string name="subscriptionSettingExpiredViewPlans">Преглед на плановете</string>
     <string name="subscriptionSettingSectionSubscription">Абонамент</string>
     <string name="subscriptionSettingRemoveFromDevice">Премахване от това устройство</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Попаднахте на проблем, който не е разгледан в нашия <annotation type="faqs_link">помощен център</annotation>? Определено искаме да научим за него.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Кажете ни какъв е проблемът...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Освен въведените по-горе данни заедно с Вашия отзив изпращаме някои анонимизирани данни:\n\n• Дали някои функции на браузъра са активни\n• Обобщена диагностика на приложението (напр. кодове за грешки)\n\nС натискането на бутона Подаване приемате, че DuckDuckGo може да използва подадената информация за подобряване на приложението."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Освен въведените по-горе данни заедно с Вашия отзив изпращаме някои анонимизирани данни:\n\n• Дали някои функции на браузъра са активни\n• Обобщена диагностика на приложението (напр. кодове за грешки)\n\nС натискането на бутона Подаване приемате, че dilobra може да използва подадената информация за подобряване на приложението."</string>
     <string name="feedbackSubmitVpnSubmit">Изпрати</string>
     <string name="feedbackSubmitCompletedMessage">Благодарим ви! Отзивът ви е изпратен.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Не мога да вляза в Duck.ai с абонамента си в други браузъри.</string>
     <string name="feedbackSubCategoryDuckAiOther">Други отзиви за Duck.ai</string>
 
-    <string name="subscriptionSettingSectionTitle">Абонамент за DuckDuckGo</string>
+    <string name="subscriptionSettingSectionTitle">Абонамент за dilobra</string>
     <string name="subscriptionSettingSubscribeSecure">Сигурна Wi-Fi мрежа и поверителен чат с усъвършенствани AI модели</string>
 
     <string name="feedbackGeneralSubscription">Абонамент</string>

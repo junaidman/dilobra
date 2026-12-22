@@ -22,7 +22,6 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.cash.turbine.test
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayerSettingsNoParams
 import com.duckduckgo.app.browser.DuckDuckGoUrlDetector
 import com.duckduckgo.app.browser.customtabs.CustomTabLaunchMode
 import com.duckduckgo.app.browser.customtabs.CustomTabsFeature
@@ -30,8 +29,6 @@ import com.duckduckgo.app.browser.pdf.InlinePdfHandler
 import com.duckduckgo.app.browser.pdf.LocalPdfResult
 import com.duckduckgo.app.browser.pdf.PdfErrorType
 import com.duckduckgo.app.global.intentText
-import com.duckduckgo.appbuildconfig.api.AppBuildConfig
-import com.duckduckgo.appbuildconfig.api.BuildFlavor
 import com.duckduckgo.autofill.api.emailprotection.EmailProtectionLinkVerifier
 import com.duckduckgo.browser.feature.toggles.AndroidBrowserConfigFeature
 import com.duckduckgo.common.test.CoroutineTestRule
@@ -71,7 +68,6 @@ class IntentDispatcherViewModelTest {
     private val duckDuckGoUrlDetector: DuckDuckGoUrlDetector = mock()
     private val syncUrlIdentifier: SyncUrlIdentifier = mock()
     private val duckChat: DuckChat = mock()
-    private val mockAppBuildConfig: AppBuildConfig = mock()
     private val inlinePdfHandler: InlinePdfHandler = mock()
     private val pdfViewer: PdfViewer = mock()
     private val androidBrowserConfigFeature: AndroidBrowserConfigFeature = mock()
@@ -88,7 +84,6 @@ class IntentDispatcherViewModelTest {
             duckDuckGoUrlDetector = duckDuckGoUrlDetector,
             syncUrlIdentifier = syncUrlIdentifier,
             duckChat = duckChat,
-            appBuildConfig = mockAppBuildConfig,
             inlinePdfHandler = inlinePdfHandler,
             pdfViewer = pdfViewer,
             androidBrowserConfigFeature = androidBrowserConfigFeature,
@@ -303,24 +298,9 @@ class IntentDispatcherViewModelTest {
     }
 
     @Test
-    fun whenIntentReceivedWithDuckPlayerDataAndInternalBuildThenActivityParamsAreSet() = runTest {
+    fun whenLegacyPlayerSettingsLinkReceivedThenNoSettingsAreLaunched() = runTest {
         val uri = Uri.parse("duck://settings.player")
         whenever(mockIntent.data).thenReturn(uri)
-        whenever(mockAppBuildConfig.flavor).thenReturn(BuildFlavor.INTERNAL)
-
-        testee.onIntentReceived(mockIntent, isExternal = false)
-
-        testee.viewState.test {
-            val state = awaitItem()
-            assertEquals(DuckPlayerSettingsNoParams, state.activityParams)
-        }
-    }
-
-    @Test
-    fun whenIntentReceivedWithDuckPlayerDataAndNotInternalBuildThenActivityParamsAreNotSet() = runTest {
-        val uri = Uri.parse("duck://settings.player")
-        whenever(mockIntent.data).thenReturn(uri)
-        whenever(mockAppBuildConfig.flavor).thenReturn(BuildFlavor.PLAY)
 
         testee.onIntentReceived(mockIntent, isExternal = false)
 

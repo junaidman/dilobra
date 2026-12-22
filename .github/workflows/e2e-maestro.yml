@@ -5,7 +5,7 @@ name: 'End to End Tests - Generic'
 #   binaryUpload, customTabsTest, privacyTestInternal, onboardingTest,
 #   navigationTest, adClickTest, privacyTest, securityTest, securityTestInternal,
 #   releaseTest, permissionsTest, androidDesignSystemTest, omnibarTest,
-#   duckplayer, syncCriticalPathTest, autofillNoAuthTests,
+#   syncCriticalPathTest, autofillNoAuthTests,
 #   autofillBackfillingUsername, autofillPasswordGeneration
 
 on:
@@ -89,8 +89,6 @@ jobs:
           release_properties: ${{ secrets.FAKE_RELEASE_PROPERTIES }}
           release_key: ${{ secrets.FAKE_RELEASE_KEY }}
           gradle_encryption_key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-          ducksans_package_auth_user: ${{ secrets.DAXMOBILE_GITHUB_PACKAGES_AUTOMATION_USER }}
-          ducksans_package_auth_token: ${{ secrets.DAXMOBILE_GITHUB_PACKAGES_AUTOMATION }}
 
       - name: Run Maestro Tests
         id: maestro-run

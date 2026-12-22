@@ -56,6 +56,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2
 import androidx.webkit.ServiceWorkerClientCompat
+import androidx.core.view.doOnPreDraw
 import androidx.webkit.ServiceWorkerControllerCompat
 import androidx.webkit.WebViewFeature
 import com.duckduckgo.app.browser.BrowserViewModel.Command
@@ -367,6 +368,8 @@ open class BrowserActivity : DuckDuckGoActivity() {
     private lateinit var omnibarToolbarMockupBottomBinding: IncludeOmnibarToolbarMockupBottomBinding
 
     private var openMessageInNewTabJob: Job? = null
+    private var serviceWorkerInitialized = false
+    private var hideMockupRunnable: Runnable? = null
 
     private val onTabPageChangeListener =
         object : ViewPager2.OnPageChangeCallback() {
@@ -512,7 +515,11 @@ open class BrowserActivity : DuckDuckGoActivity() {
         if (savedInstanceState == null && !intent.launchedFromRecents && dataClearer.dataClearerState.value != ApplicationClearDataState.FINISHED) {
             dataClearer.deferredQuery = restartQuery(intent)
         }
-        initializeServiceWorker()
+        if (intent?.opensTab() == true) {
+            initializeServiceWorker()
+        } else {
+            scheduleDeferredServiceWorkerInit()
+        }
 
         intent?.getStringExtra(LAUNCH_FROM_NOTIFICATION_PIXEL_NAME)?.let {
             viewModel.onLaunchedFromNotification(it)
@@ -865,7 +872,19 @@ open class BrowserActivity : DuckDuckGoActivity() {
         }
     }
 
+    private fun scheduleDeferredServiceWorkerInit() {
+        window.decorView.doOnPreDraw {
+            window.decorView.post {
+                if (!isDestroyed) {
+                    initializeServiceWorker()
+                }
+            }
+        }
+    }
+
     private fun initializeServiceWorker() {
+        if (serviceWorkerInitialized) return
+        serviceWorkerInitialized = true
         if (WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE)) {
             try {
                 ServiceWorkerControllerCompat.getInstance().setServiceWorkerClient(serviceWorkerClientCompat)
@@ -1046,6 +1065,10 @@ open class BrowserActivity : DuckDuckGoActivity() {
 
         if (intent == null) {
             return
+        }
+
+        if (intent.opensTab()) {
+            initializeServiceWorker()
         }
 
         // Intents stamped with LAUNCH_REQUIRES_REGULAR_MODE must reach BrowserActivity in REGULAR
@@ -1705,19 +1728,20 @@ open class BrowserActivity : DuckDuckGoActivity() {
     }
 
     private fun hideMockupOmnibar() {
-        // Delaying this code to avoid race condition when fragment and activity recreated
-        Handler(Looper.getMainLooper()).postDelayed(
-            {
-                if (this::omnibarToolbarMockupBinding.isInitialized) {
-                    omnibarToolbarMockupBinding.appBarLayoutMockup.visibility = View.GONE
-                }
-                if (this::omnibarToolbarMockupBottomBinding.isInitialized) {
-                    omnibarToolbarMockupBottomBinding.appBarLayoutMockup.visibility = View.GONE
-                }
-                binding.navigationBarMockup.root.gone()
-            },
-            300,
-        )
+        hideMockupRunnable?.let { binding.root.removeCallbacks(it) }
+        val runnable = Runnable {
+            hideMockupRunnable = null
+            if (this::omnibarToolbarMockupBinding.isInitialized) {
+                omnibarToolbarMockupBinding.appBarLayoutMockup.visibility = View.GONE
+            }
+            if (this::omnibarToolbarMockupBottomBinding.isInitialized) {
+                omnibarToolbarMockupBottomBinding.appBarLayoutMockup.visibility = View.GONE
+            }
+            binding.navigationBarMockup.root.gone()
+        }
+        hideMockupRunnable = runnable
+        // Short frame-aligned delay lets fragment attach/view inflation complete without blocking interactivity.
+        binding.root.postDelayed(runnable, MOCKUP_HIDE_DELAY_MS)
     }
 
     override fun toggleFullScreen() {
@@ -1839,7 +1863,8 @@ open class BrowserActivity : DuckDuckGoActivity() {
          */
         const val LAUNCH_SOURCE_PIXEL_VALUE = "LAUNCH_SOURCE_PIXEL_VALUE"
 
-        private const val IDLE_RETURN_FIRST_FRAME_TIMEOUT_MS = 500L
+        private const val IDLE_RETURN_FIRST_FRAME_TIMEOUT_MS = 150L
+        private const val MOCKUP_HIDE_DELAY_MS = 48L
         private const val OPEN_DUCK_CHAT = "OPEN_DUCK_CHAT_EXTRA"
         const val OPEN_DUCK_CHAT_HISTORY = "OPEN_DUCK_CHAT_HISTORY_EXTRA"
         private const val DUCK_CHAT_CONTEXTUAL = "DUCK_CHAT_CONTEXTUAL_EXTRA"

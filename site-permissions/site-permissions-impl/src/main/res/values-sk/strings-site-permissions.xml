@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Povoliť</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Zrušiť</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Na používanie hlasových funkcií potrebuješ povolenie pre mikrofón</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo potrebuje prístup k tvojmu mikrofónu</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra potrebuje prístup k tvojmu mikrofónu</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Ak chceš v Duck.ai používať hlasový čet, je potrebné povolenie pre mikrofón.</string>
 
     <string name="sitePermissionsSettingsLocation">Poloha</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Zmeniť oprávnenia</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo potrebuje prístup k tvojej polohe</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra potrebuje prístup k tvojej polohe</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Ak chceš na tejto stránke používať funkcie polohy, sú potrebné povolenia pre polohu.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo potrebuje prístup k tvojmu fotoaparátu</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra potrebuje prístup k tvojmu fotoaparátu</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Ak chceš na tejto stránke používať funkcie fotoaparátu, sú potrebné povolenia pre fotoaparát.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo potrebuje prístup k tvojmu mikrofónu</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra potrebuje prístup k tvojmu mikrofónu</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Ak chceš na tejto stránke používať funkcie mikrofónu, je potrebné povolenie pre mikrofón.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo potrebuje prístup k tvojmu fotoaparátu a mikrofónu</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra potrebuje prístup k tvojmu fotoaparátu a mikrofónu</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Ak chceš na tejto stránke používať funkcie fotoaparátu a mikrofónu, sú potrebné povolenia pre fotoaparát a mikrofón.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo nemohol zdieľať polohu s touto lokalitou</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo nemohol tejto lokalite udeliť prístup k fotoaparátu</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo nemohol udeliť prístup k mikrofónu tejto lokalite</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo nemohol udeliť prístup k fotoaparátu a mikrofónu tejto stránke</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra nemohol zdieľať polohu s touto lokalitou</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra nemohol tejto lokalite udeliť prístup k fotoaparátu</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra nemohol udeliť prístup k mikrofónu tejto lokalite</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra nemohol udeliť prístup k fotoaparátu a mikrofónu tejto stránke</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Vždy povoliť</string>

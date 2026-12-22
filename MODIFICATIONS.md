@@ -1,10 +1,24 @@
 # Dilobra modifications
 
-This source snapshot, published on 22 December 2026 by junaidman, includes changes to [DuckDuckGo for Android](https://github.com/duckduckgo/Android). The comparison below uses [upstream commit 52544a4](https://github.com/duckduckgo/Android/tree/52544a4c45a8b3988358439ea2b114a7180fea9f) as a reference.
+This source snapshot, prepared on 22 December 2026 by junaidman, includes changes to [DuckDuckGo for Android](https://github.com/duckduckgo/Android). The comparison below uses [upstream commit 52544a4](https://github.com/duckduckgo/Android/tree/52544a4c45a8b3988358439ea2b114a7180fea9f) as a reference.
 
 Dilobra changes the application ID, branding, setup and home screens, search providers, ad blocking, history, private tab handling and launcher widget. The offline page includes Dilobra Roll. The [illustration notes](DILOBRA_ART.md) and [native build instructions](ad-blocking/ad-blocking-impl/native/README.md) describe the artwork and filter engine.
 
 The upstream Apache license is preserved in [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt). The root README, LICENSE and NOTICE reflect this distribution. The checkout includes source copies of the privacy-grade and bloom_cpp dependencies.
+
+## Browser and store update
+
+Dilobra now opens Duck.ai from Home. The retired model download and temporary file are removed on launch. No chat history is transferred. The previous player settings, page scripts and overlays were removed. Saved player links open on YouTube. Website ad filtering respects exceptions.
+
+This version replaces the upstream font package and downloadable font provider with bundled Comfortaa and Playfair Display plus Android monospace for fixed-width text. It also updates the custom tab menu, browser and store artwork, and store descriptions. The previous store screenshots were removed. The bundled privacy dashboard uses Dilobra logo artwork and system font fallbacks. The vendored Android content scripts no longer include the standalone player page.
+
+## Media and filtering fixes
+
+WebView owns audio focus during playback. The media notification sends explicit transport controls and pauses on headphone disconnect. The ad blocker uses HaGeZi Multi LIGHT for supplemental third-party domains and cancels blocked fetch requests before WebView delivers headers. The native source, rebuilt libraries, packaged filter snapshot and license notices are included.
+
+## Responsiveness, F-Droid build, and branding updates
+
+Cold app launch caps Play install-referrer blocking, caches terminal referrer check failures so unavailable Play Store states do not stall future startups, defers Service Worker controller initialization until after the first frame on Home launches, trims mockup toolbar and idle-return delays, and reuses inflated New Tab Page views instead of recreating them on every Home return. Top search bar morphs run on GPU scale/translation transforms with hardware layers rather than per-frame `LayoutParams` mutations, and `OmnibarLayout` eliminates duplicate transition listener registration, repeated logo reloads, and redundant `requestLayout()` passes. Browser menu and tab-switcher clicks open immediately when the keyboard is hidden, enable smooth tab transitions by default, and replace remaining DuckDuckGo/Duck user-facing strings while keeping Duck.ai optional from Home. Prebuilt native `.so` binaries and `dilobra-easylist.dat` were removed from `ad-blocking-impl/src/main` and wired to compile from Rust source via `:ad-blocking-impl:buildAdblockNative`, `app/build.gradle` disables `dependenciesInfo`, CI installs the Rust Android targets, and `FDROID_SUBMISSION.md` documents the `fdroiddata` recipe and remaining store steps.
 
 ## Modified resources
 

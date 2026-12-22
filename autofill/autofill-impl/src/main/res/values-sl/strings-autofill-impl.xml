@@ -38,7 +38,7 @@
     <string name="updateLoginDialogButtonUpdateUsername">Posodobi uporabniško ime</string>
 
     <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user&apos;s username for this site">Želite posodobiti geslo za \n%1$s?</string>
-    <string name="updateLoginUpdatePasswordExplanation">DuckDuckGo bo posodobil to shranjeno geslo v vaši napravi.</string>
+    <string name="updateLoginUpdatePasswordExplanation">dilobra bo posodobil to shranjeno geslo v vaši napravi.</string>
 
     <string name="autofillDialogCloseButtonContentDescription">Zapri pogovorno okno za samodejno izpolnjevanje</string>
 
@@ -72,7 +72,7 @@
     <string name="autofillManagementUsernameCopied">Uporabniško ime je bilo kopirano</string>
     <string name="autofillManagementPasswordCopied">Geslo je bilo kopirano</string>
 
-    <string name="autofill_password_generation_offer_title">Želite uporabiti močno geslo od DuckDuckGo?</string>
+    <string name="autofill_password_generation_offer_title">Želite uporabiti močno geslo od dilobra?</string>
     <string name="autofill_password_generation_offer_accept">Uporabi močno geslo</string>
     <string name="autofill_password_generation_offer_decline">Ustvari svoje</string>
 
@@ -125,7 +125,7 @@
     <string name="credentialManagementAutofillToggleLabel">Shranite in samodejno izpolnite gesla</string>
     <string name="credentialManagementAutofillSubtitle">Gesla so šifrirana. Nihče razen vas jih ne more videti, niti mi. <annotation type="learn_more_link">Več o tem</annotation></string>
     <string name="credentialManagementAutofillHelpPageTitle">Varnost upravitelja gesel</string>
-    <string name="saveLoginDialogSubtitle">S funkcijo DuckDuckGo Passwords &amp; Autofill varno shranite geslo v napravo.</string>
+    <string name="saveLoginDialogSubtitle">S funkcijo dilobra Passwords &amp; Autofill varno shranite geslo v napravo.</string>
     <string name="autofillManagementAddLogin">Dodajte geslo</string>
     <string name="credentialManagementEditLoginTitleHint">Naslov</string>
     <string name="autofillManagementDeletedConfirmation">Geslo je izbrisano</string>
@@ -206,34 +206,34 @@
         <item quantity="other">Prepričajte se, da imate še vedno možnost dostopa do svojih računov.</item>
     </plurals>
 
-    <string name="credentialManagementNoLoginsSavedSubtitle">Shranjena gesla lahko uvozite iz drugega brskalnika v DuckDuckGo.</string>
+    <string name="credentialManagementNoLoginsSavedSubtitle">Shranjena gesla lahko uvozite iz drugega brskalnika v dilobra.</string>
 
     <string name="autofillManagementImportPasswords">Uvozi gesla</string>
     <string name="autofillManagementHowToSyncDesktopPasswords">Sinhroniziraj gesla za namizje</string>
     <string name="autofillManagementImportPasswordsHowToTitle">Kako uvoziti gesla</string>
     <string name="autofillManagementHowToSyncDesktopPasswordsTitle">Kako sinhronizirati gesla za namizje</string>
-    <string name="autofillManagementImportPasswordsHowToInstruction">V namizni različici brskalnika DuckDuckGo uvozite gesla in jih nato sinhronizirajte med napravami.</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">V namizni različici brskalnika dilobra uvozite gesla in jih nato sinhronizirajte med napravami.</string>
     <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">Namesti namizni brskalnik</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Prenesite brskalnik DuckDuckGo za računalnike Mac ali Windows</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Brskajte zasebno in blokirajte sledilnike z namiznim brskalnikom DuckDuckGo. Za prenos obiščite to povezavo v računalniku.\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Prenesite brskalnik dilobra za računalnike Mac ali Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Brskajte zasebno in blokirajte sledilnike z namiznim brskalnikom dilobra. Za prenos obiščite to povezavo v računalniku.\n\n%1$s</string>
     <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">Sinhronizacija z namizjem</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopTitle">Uvoz iz namiznega brskalnika:</string>
-    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Odprite DuckDuckGo v sistemu Mac ali Windows</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Odprite dilobra v sistemu Mac ali Windows</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[Pojdite v <b>Nastavitve</b> > <b>Gesla</b>]]>"</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree"><![CDATA[Izberite <b>Uvozi gesla</b> ... in upoštevajte korake za uvoz]]></string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">Ko jih uvozite v računalnik, lahko nastavite sinhronizacijo v tej napravi</string>
 
     <string name="autofillManagementImportPasswordsGetDesktopAppTitle">Pridobite namizno aplikacijo</string>
-    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Prenesite DuckDuckGo za računalnike Mac ali Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Prenesite dilobra za računalnike Mac ali Windows</string>
     <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">V računalniku odprite:</string>
 
     <string name="autofillManagementReportBreakagePromptTitle">Prijavite težavo s samodejnim izpolnjevanjem</string>
     <string name="autofillManagementReportBreakagePromptSubtitle">Anonimno prijavite, da samodejno izpolnjevanje ne deluje na tem spletnem mestu. Gesla niso nikoli deljena.</string>
     <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">Želite prijaviti, da samodejno izpolnjevanje ne deluje na spletnem mestu %1$s?</string>
-    <string name="autofillManagementReportBreakageDialogMessage">Poročila, poslana DuckDuckGo, so anonimna in ne vključujejo vašega uporabniškega imena, gesla ali drugih osebnih podatkov, ki omogočajo individualno prepoznavanje.\n\nPoročilo vključuje samo URL spletnega mesta in stanje nekaterih nastavitev samodejnega izpolnjevanja.</string>
+    <string name="autofillManagementReportBreakageDialogMessage">Poročila, poslana dilobra, so anonimna in ne vključujejo vašega uporabniškega imena, gesla ali drugih osebnih podatkov, ki omogočajo individualno prepoznavanje.\n\nPoročilo vključuje samo URL spletnega mesta in stanje nekaterih nastavitev samodejnega izpolnjevanja.</string>
     <string name="autofillManagementReportBreakageDialogPositiveButton">Pošljite poročilo</string>
     <string name="autofillManagementReportBreakageDialogNegativeButton">Prekliči</string>
-    <string name="autofillManagementReportBreakageSuccessMessage">Hvala! Vaše poročilo nam bo pomagalo izboljšati DuckDuckGo za vse.</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">Hvala! Vaše poročilo nam bo pomagalo izboljšati dilobra za vse.</string>
 
     <!-- Save Dialog -->
     <string name="onboardingSaveDialogKeyFeatureTitle">Ključne lastnosti</string>
@@ -266,7 +266,7 @@
     <string name="importPasswordsChooseMethodDialogCsvButton">Izberite datoteko CSV</string>
     <string name="importPasswordsChooseMethodDialogDesktopSyncButton">Uvoz iz namiznega brskalnika</string>
 
-    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Uvoz v DuckDuckGo</string>
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Uvoz v dilobra</string>
     <string name="importPasswordsProcessingResultDialogDoneButtonText">Razumem</string>
     <string name="importPasswordsProcessingResultDialogResultImportFailed">Uvoz gesel ni uspel</string>
     <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped"><![CDATA[Preskočeno (podvojeno ali neveljavno): <b>%1$d</b>]]></string>
@@ -290,12 +290,12 @@
     <string name="autofillSettingsImportFromDesktopSync">Sinhroniziraj gesla za namizje</string>
     <string name="autofillSettingsResetExcludedSitesTitle">Ponastavi izključena spletna mesta</string>
 
-    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Prenesite gesla iz&lt;br /&gt;Googla v DuckDuckGo</string>
-    <string name="passwords_import_promo_subtitle">Hitro in varno uvozite svoja gesla v DuckDuckGo. Google vas bo morda prosil, da vnesete geslo.</string>
-    <string name="passwords_import_promo_subtitle_device_auth">Hitro in varno uvozite svoja gesla v DuckDuckGo. Vaša naprava vas bo morda prosila, da za potrditev vnesete kodo PIN, geslo ali vzorec.</string>
+    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Prenesite gesla iz&lt;br /&gt;Googla v dilobra</string>
+    <string name="passwords_import_promo_subtitle">Hitro in varno uvozite svoja gesla v dilobra. Google vas bo morda prosil, da vnesete geslo.</string>
+    <string name="passwords_import_promo_subtitle_device_auth">Hitro in varno uvozite svoja gesla v dilobra. Vaša naprava vas bo morda prosila, da za potrditev vnesete kodo PIN, geslo ali vzorec.</string>
     <string name="passwords_import_promo_action">Uvozi iz Googla</string>
-    <string name="passwords_import_promo_in_browser_title">Prenesite gesla iz Googla v DuckDuckGo</string>
-    <string name="passwords_import_promo_in_browser_title_device_auth">Uvozite gesla iz Googla v DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_title">Prenesite gesla iz Googla v dilobra</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">Uvozite gesla iz Googla v dilobra</string>
     <string name="passwords_import_promo_in_browser_secondary_action_button">Ne vprašaj več</string>
     <string name="passwords_import_promo_in_settings_title">Uvozi gesla iz Googla</string>
     <string name="passwords_import_promo_in_settings_dismiss_text">Skrij se</string>
@@ -328,11 +328,11 @@
     <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported"><![CDATA[Uvoženi zaznamki: <b>%1$d</b>]]></string>
 
     <!-- Passwords import promo on the bookmarks import result screen -->
-    <string name="passwords_import_promo_in_bookmarks_import_title">Prenesite gesla iz Googla v DuckDuckGo.</string>
+    <string name="passwords_import_promo_in_bookmarks_import_title">Prenesite gesla iz Googla v dilobra.</string>
     <string name="passwords_import_promo_in_bookmarks_import_button">Uvozi gesla iz Googla</string>
 
     <!-- Bookmarks import promo on the passwords import result screen -->
-    <string name="bookmarks_import_promo_in_passwords_import_title">Prenesite zaznamke iz Googla v DuckDuckGo.</string>
+    <string name="bookmarks_import_promo_in_passwords_import_title">Prenesite zaznamke iz Googla v dilobra.</string>
     <string name="bookmarks_import_promo_in_passwords_import_button">Uvozi zaznamke iz Googla</string>
 
 </resources>

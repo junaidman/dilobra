@@ -22,7 +22,7 @@
     <!-- Inactivity timeout -->
     <string name="afterInactivityOptionTitle">After Inactivity</string>
     <string name="afterInactivityTimeoutTitle">Inactivity Timer</string>
-    <string name="afterInactivityScreenDescription">Choose what you see when you return to DuckDuckGo after inactivity</string>
+    <string name="afterInactivityScreenDescription">Choose what you see when you return to dilobra after inactivity</string>
     <string name="afterInactivityOptionMessage" instruction="'%1$s' is a placeholder and will be replaced with the number of minutes, e.g. 'after 5 minutes of inactivity'">Choose what you see when you return after %1$s minutes of inactivity.</string>
     <string name="afterInactivityTimeoutAlways">Always</string>
     <string name="afterInactivityTimeout1Minute">1 minute</string>

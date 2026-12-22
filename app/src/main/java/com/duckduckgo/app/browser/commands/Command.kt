@@ -49,7 +49,6 @@ import com.duckduckgo.browser.api.brokensite.BrokenSiteData
 import com.duckduckgo.duckchat.api.DuckAiPdfMetadata
 import com.duckduckgo.duckchat.api.DuckChatHistorySource
 import com.duckduckgo.js.messaging.api.JsCallbackData
-import com.duckduckgo.js.messaging.api.SubscriptionEventData
 import com.duckduckgo.malicioussiteprotection.api.MaliciousSiteProtection.Feed
 import com.duckduckgo.privacy.dashboard.api.ui.DashboardOpener
 import com.duckduckgo.savedsites.api.models.SavedSite
@@ -403,15 +402,6 @@ sealed class Command {
         override fun toString(): String = "SendResponseToJs"
     }
 
-    data class SendResponseToDuckPlayer(
-        val data: JsCallbackData,
-    ) : Command()
-
-    data class SendSubscriptions(
-        val cssData: SubscriptionEventData,
-        val duckPlayerData: SubscriptionEventData,
-    ) : Command()
-
     data class WebShareRequest(
         val data: JsCallbackData,
     ) : Command()
@@ -467,12 +457,6 @@ sealed class Command {
     ) : Command()
 
     data object AutocompleteItemRemoved : Command()
-
-    data object OpenDuckPlayerSettings : Command()
-
-    data object OpenDuckPlayerOverlayInfo : Command()
-
-    data object OpenDuckPlayerPageInfo : Command()
 
     class SetBrowserBackground(
         @DrawableRes val backgroundRes: Int,

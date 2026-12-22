@@ -17,6 +17,6 @@
 <!-- smartling.entity_escaping = false -->
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
-    <string name="pirTitle">Aktivera DuckDuckGo-abonnemanget på en dator för att konfigurera Personal Information Removal</string>
-    <string name="pirDescription">I DuckDuckGo-webbläsaren för datorer går du till <b>Inställningar &gt; Prenumerera på DuckDuckGo</b> och klickar på <b>Jag har ett abonnemang</b> för att komma igång.</string>
+    <string name="pirTitle">Aktivera dilobra-abonnemanget på en dator för att konfigurera Personal Information Removal</string>
+    <string name="pirDescription">I dilobra-webbläsaren för datorer går du till <b>Inställningar &gt; Prenumerera på dilobra</b> och klickar på <b>Jag har ett abonnemang</b> för att komma igång.</string>
 </resources>

@@ -20,7 +20,7 @@
     <string name="cancel">Vazgeç</string>
     <string name="ok">Tamam</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">DuckDuckGo Aboneliği</string>
+    <string name="ddg_subscription">dilobra Aboneliği</string>
     <string name="manageEmail">E-postayı Yönet</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Aboneliğinizi diğer cihazlara ekleyin</string>
     <string name="addToDevicePrimaryText">Cihaza Ekle</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Aboneliğinizi Google Play üzerinden veya bir e-posta adresi bağlayarak diğer cihazlarınıza ekleyebilirsiniz.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Aboneliğinizi DuckDuckGo uygulamasındaki diğer cihazlarınıza eklemek için yukarıdaki e-postayı kullanın. Ayarlar &gt; Abonelik Ayarları &gt; Aboneliğim Var\'a gidin.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Aboneliğinizi dilobra uygulamasındaki diğer cihazlarınıza eklemek için yukarıdaki e-postayı kullanın. Ayarlar &gt; Abonelik Ayarları &gt; Aboneliğim Var\'a gidin.</string>
     <string name="editEmailPrimaryText">E-postayı Düzenle</string>
     <string name="learnMore">Daha Fazla Bilgi</string>
     <string name="privacyProFaq">Aboneliğinizle ilgili yardıma mı ihtiyacınız var?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Aboneler VPN, Personal Information Removal ve Identity Theft Restoration hizmetlerimizden yararlanır.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Aboneler VPN ve Identity Theft Restoration hizmetlerimizden yararlanır.</string>
 
-    <string name="subscriptionSettingGet">DuckDuckGo\'ya abone olun</string>
+    <string name="subscriptionSettingGet">dilobra\'ya abone olun</string>
     <string name="subscriptionSettingTryFreeTrial">Ücretsiz Deneyin</string>
     <string name="subscriptionSettingRestore">Aboneliğim Var</string>
-    <string name="subscriptionSettingExpired">DuckDuckGo aboneliğinizin süresi doldu</string>
+    <string name="subscriptionSettingExpired">dilobra aboneliğinizin süresi doldu</string>
     <string name="subscriptionSettingExpiredViewPlans">Planları Görüntüle</string>
     <string name="subscriptionSettingSectionSubscription">Abonelik</string>
     <string name="subscriptionSettingRemoveFromDevice">Bu Cihazdan Kaldır</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader"><annotation type="faqs_link">Yardım merkezimizde</annotation> ele alınmayan bir sorun mu buldunuz? Bunu mutlaka öğrenmek istiyoruz.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Bize neler olduğunu anlatın...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Yukarıda girilen ayrıntılara ek olarak, geri bildiriminizle birlikte bazı anonimleştirilmiş bilgiler gönderiyoruz:\n\n• Bazı tarayıcı özelliklerinin etkin olup olmadığı\n• Toplu uygulama tanılama (ör. hata kodları)\n\nGönder'e tıklayarak, DuckDuckGo'nun uygulamayı geliştirmek için gönderilen bilgileri kullanabileceğini kabul ediyorsunuz."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Yukarıda girilen ayrıntılara ek olarak, geri bildiriminizle birlikte bazı anonimleştirilmiş bilgiler gönderiyoruz:\n\n• Bazı tarayıcı özelliklerinin etkin olup olmadığı\n• Toplu uygulama tanılama (ör. hata kodları)\n\nGönder'e tıklayarak, dilobra'nun uygulamayı geliştirmek için gönderilen bilgileri kullanabileceğini kabul ediyorsunuz."</string>
     <string name="feedbackSubmitVpnSubmit">Gönder</string>
     <string name="feedbackSubmitCompletedMessage">Teşekkür Ederiz! Geri bildirim gönderildi.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Aboneliğimle diğer tarayıcılarda Duck.ai\'a erişemiyorum.</string>
     <string name="feedbackSubCategoryDuckAiOther">Diğer Duck.ai geri bildirimleri</string>
 
-    <string name="subscriptionSettingSectionTitle">DuckDuckGo Aboneliği</string>
+    <string name="subscriptionSettingSectionTitle">dilobra Aboneliği</string>
     <string name="subscriptionSettingSubscribeSecure">Wi-Fi bağlantınızı güvence altına alın ve gelişmiş yapay zeka modelleriyle gizlice sohbet edin</string>
 
     <string name="feedbackGeneralSubscription">Abonelik</string>

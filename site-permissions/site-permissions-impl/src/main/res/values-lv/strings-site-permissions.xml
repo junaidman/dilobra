@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Atļaut</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Atcelt</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Balss funkcijām nepieciešama mikrofona atļauja</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo ir nepieciešama piekļuve tavam mikrofonam</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra ir nepieciešama piekļuve tavam mikrofonam</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Ja vēlies izmantot balss tērzēšanu vietnē Duck.ai, ir nepieciešamas mikrofona atļaujas</string>
 
     <string name="sitePermissionsSettingsLocation">Atrašanās vieta</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Mainīt atļaujas</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo ir nepieciešama piekļuve tavai atrašanās vietai</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra ir nepieciešama piekļuve tavai atrašanās vietai</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Ja vēlies izmantot atrašanās vietas funkcijas šajā vietnē, ir nepieciešamas atrašanās vietas atļaujas.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo ir nepieciešama piekļuve tavai kamerai</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra ir nepieciešama piekļuve tavai kamerai</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Ja vēlies izmantot kameras funkcijas šajā vietnē, ir nepieciešamas kameras atļaujas.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo ir nepieciešama piekļuve mikrofonam</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra ir nepieciešama piekļuve mikrofonam</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Ja vēlies izmantot mikrofona funkcijas šajā vietnē, ir nepieciešamas mikrofona atļaujas.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo ir nepieciešama piekļuve tavai kamerai un mikrofonam</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra ir nepieciešama piekļuve tavai kamerai un mikrofonam</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Ja šajā vietnē vēlies izmantot kameras un mikrofona funkcijas, ir nepieciešamas kameras un mikrofona atļaujas.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo nevarēja kopīgot atrašanās vietu ar šo vietni</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo nevarēja piešķirt šai vietnei piekļuvi kamerai</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo nevarēja piešķirt šai vietnei piekļuvi mikrofonam</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo nevarēja piešķirt šai vietnei piekļuvi kamerai un mikrofonam</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra nevarēja kopīgot atrašanās vietu ar šo vietni</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra nevarēja piešķirt šai vietnei piekļuvi kamerai</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra nevarēja piešķirt šai vietnei piekļuvi mikrofonam</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra nevarēja piešķirt šai vietnei piekļuvi kamerai un mikrofonam</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Vienmēr atļaut</string>

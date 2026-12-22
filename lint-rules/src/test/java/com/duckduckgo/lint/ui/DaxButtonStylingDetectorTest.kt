@@ -348,7 +348,7 @@ class DaxButtonStylingDetectorTest {
                       android:id="@+id/button"
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
-                      android:fontFamily="@font/ducksansproduct_regular"
+                      android:fontFamily="@font/comfortaa_regular"
                       tools:ignore="RtlHardcoded"/>
 
                 </android.support.design.widget.CoordinatorLayout>
@@ -387,7 +387,7 @@ class DaxButtonStylingDetectorTest {
                       android:id="@+id/button"
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
-                      app:fontFamily="@font/ducksansproduct_regular"
+                      app:fontFamily="@font/comfortaa_regular"
                       tools:ignore="RtlHardcoded"/>
 
                 </android.support.design.widget.CoordinatorLayout>

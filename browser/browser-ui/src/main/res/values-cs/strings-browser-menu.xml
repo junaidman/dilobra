@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Hesla</string>
     <string name="browserMenuDownloads">Stahování</string>
     <string name="browserMenuSettings">Nastavení</string>
-    <string name="browserMenuOpenInDDG">Otevřít v DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">Spuštěno v DuckDuckGo</string>
+    <string name="browserMenuOpenInDDG">Otevřít v Dilobra</string>
+    <string name="browserMenuRunningInDDG">Spuštěno v Dilobra</string>
     <string name="browserMenuSetAsDefaultBrowser">Nastavit jako výchozí prohlížeč</string>
     <string name="browserMenuNewChat">Nový chat</string>
     <string name="browserMenuNewAIChat">Nový AI Chat</string>

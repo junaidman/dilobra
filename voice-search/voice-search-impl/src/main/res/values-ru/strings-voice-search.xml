@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Что-то пошло не так. Повторите попытку позже.</string>
     <string name="voiceSearchIconContentDescription">Голосовой поиск</string>
     <string name="voiceSearchListening">Слушаем вас!</string>
-    <string name="voiceSearchListeningFooter">Аудио обрабатывается непосредственно на устройстве, не хранится и не передается никому, даже DuckDuckGo.</string>
+    <string name="voiceSearchListeningFooter">Аудио обрабатывается непосредственно на устройстве, не хранится и не передается никому, даже dilobra.</string>
     <string name="voiceSearchNegativeAction">Отменить</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">DuckDuckGo требуется доступ к вашему микрофону</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">dilobra требуется доступ к вашему микрофону</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Для использования приватного голосового поиска требуется доступ к микрофону.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Для использования приватных голосовых функций требуется доступ к микрофону.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Изменить разрешения</string>

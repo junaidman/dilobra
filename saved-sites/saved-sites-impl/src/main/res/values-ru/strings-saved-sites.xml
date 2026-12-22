@@ -93,7 +93,7 @@
     <string name="deleteBookmark" instruction="%1$s is the bookmark name">"Удалить закладку «%1$s»?"</string>
     <string name="addToFavorites">Добавить в избранное</string>
     <string name="editBookmark">Редактировать закладку</string>
-    <string name="importBookmarksDescription">Если ваши закладки хранятся в другом браузере, вы можете импортировать их в DuckDuckGo.</string>
+    <string name="importBookmarksDescription">Если ваши закладки хранятся в другом браузере, вы можете импортировать их в dilobra.</string>
     <string name="importBookmarks">Импортировать закладки</string>
     <string name="noResultsFor" instruction="%1$s is the search term">Поиск «%1$s» не дал результатов</string>
     <string name="removeFromFavorites">Удалить из избранного</string>

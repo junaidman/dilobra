@@ -19,7 +19,7 @@
 <resources>
     <string name="desktopAppPromotionToolbarTitle" instruction="Toolbar title of the screen promoting the DuckDuckGo desktop browser">Skaff deg nettleseren for datamaskin</string>
     <string name="desktopAppPromotionTitle">Beskytt personopplysningene dine på Mac og Windows også!</string>
-    <string name="desktopAppPromotionBody">For å laste ned DuckDuckGo på Mac eller Windows kan du gå til:</string>
+    <string name="desktopAppPromotionBody">For å laste ned dilobra på Mac eller Windows kan du gå til:</string>
     <string name="desktopAppPromotionUrl" instruction="The download URL shown on screen; not a full link">duckduckgo.com/browser</string>
     <string name="desktopAppPromotionShareDownloadLink">Del nedlastingslenke</string>
     <string name="desktopAppPromotionNoThanks">Nei takk</string>

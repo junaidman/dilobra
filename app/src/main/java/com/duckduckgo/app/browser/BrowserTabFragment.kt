@@ -113,8 +113,6 @@ import androidx.webkit.WebMessageCompat
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayerSettingsNoParams
 import com.duckduckgo.app.accessibility.data.AccessibilitySettingsDataStore
 import com.duckduckgo.app.bookmarks.dialog.BookmarkAddedConfirmationDialog
 import com.duckduckgo.app.bookmarks.dialog.BookmarkAddedConfirmationDialogFactory
@@ -218,7 +216,6 @@ import com.duckduckgo.app.browser.viewstate.SavedSiteChangedViewState
 import com.duckduckgo.app.browser.webauthn.WebViewPasskeyInitializer
 import com.duckduckgo.app.browser.webshare.WebShareChooser
 import com.duckduckgo.app.browser.webshare.WebViewCompatWebShareChooser
-import com.duckduckgo.app.browser.localai.LocalAiDialogFragment
 import com.duckduckgo.app.browser.mediaplayback.background.MediaPlaybackBridge
 import com.duckduckgo.app.browser.webview.ClipboardImageInjector
 import com.duckduckgo.app.browser.webview.MaliciousSiteBlockedWarningLayout
@@ -667,10 +664,6 @@ class BrowserTabFragment :
     lateinit var contentScopeScripts: JsMessaging
 
     @Inject
-    @Named("DuckPlayer")
-    lateinit var duckPlayerScripts: JsMessaging
-
-    @Inject
     lateinit var webContentDebugging: WebContentDebugging
 
     @Inject
@@ -705,9 +698,6 @@ class BrowserTabFragment :
 
     @Inject
     lateinit var newTabPageProvider: NewTabPageProvider
-
-    @Inject
-    lateinit var duckPlayer: DuckPlayer
 
     @Inject
     lateinit var duckChat: DuckChat
@@ -1718,7 +1708,7 @@ class BrowserTabFragment :
 
     private fun onTabsButtonPressed() {
         val isFocusedNtp = isFocusedNtp()
-        launch { viewModel.userLaunchingTabSwitcher(omnibar.viewMode, isFocusedNtp) }
+        viewModel.userLaunchingTabSwitcher(omnibar.viewMode, isFocusedNtp)
     }
 
     private fun isFocusedNtp(): Boolean = omnibar.viewMode == ViewMode.NewTab && nativeInputManager.hasInputFocus()
@@ -1767,52 +1757,6 @@ class BrowserTabFragment :
         contentScopeScripts.sendSubscriptionEvent(createBreakageReportingEventData())
         intent?.let { activityResultPrivacyDashboard.launch(intent) }
         pixel.fire(CustomTabPixelNames.CUSTOM_TABS_PRIVACY_DASHBOARD_OPENED)
-    }
-
-    private fun onDilobraAiPressed() {
-        val currentWebView = webView
-        val currentUrl = currentWebView?.url
-        val isPrivateTab = browserMode == BrowserMode.FIRE
-        if (currentWebView == null || currentUrl.isNullOrBlank() ||
-            (!currentUrl.startsWith("https://") && !currentUrl.startsWith("http://"))
-        ) {
-            LocalAiDialogFragment.showFullScreen(parentFragmentManager)
-            return
-        }
-        val title = currentWebView.title.orEmpty().ifBlank { currentUrl }
-        val extractJs = """
-            (() => {
-                const clone = document.body ? document.body.cloneNode(true) : null;
-                if (!clone) return '';
-                for (const el of clone.querySelectorAll('script,style,noscript,nav,footer,iframe')) {
-                    el.remove();
-                }
-                return (clone.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 8000);
-            })()
-        """.trimIndent()
-        currentWebView.evaluateJavascript(extractJs) { result ->
-            if (!isAdded) return@evaluateJavascript
-            val decoded = try {
-                if (result.isNullOrBlank() || result == "null") {
-                    ""
-                } else {
-                    org.json.JSONArray("[$result]").optString(0, "")
-                }
-            } catch (_: Exception) {
-                ""
-            }
-            if (decoded.isBlank()) {
-                LocalAiDialogFragment.showFullScreen(parentFragmentManager)
-            } else {
-                LocalAiDialogFragment.showForPage(
-                    fragmentManager = parentFragmentManager,
-                    pageTitle = title,
-                    pageUrl = currentUrl,
-                    pageText = decoded,
-                    isPrivate = isPrivateTab,
-                )
-            }
-        }
     }
 
     private fun onFireButtonPressed() {
@@ -2139,36 +2083,47 @@ class BrowserTabFragment :
 
     private fun launchBottomSheetMenu(addExtraDelay: Boolean) {
         val isFocusedNtp = isFocusedNtp()
-        val delay = if (addExtraDelay) BOTTOM_SHEET_MENU_DELAY * 2 else BOTTOM_SHEET_MENU_DELAY
-        // small delay added to let keyboard disappear and avoid jarring transition
-        binding.rootView.postDelayed(delay) {
-            if (isAdded) {
-                bottomSheetMenu?.show()
-                if (bottomSheetMenu?.isShowing != true) {
-                    return@postDelayed
-                }
-                viewModel.onBrowserMenuLaunched(omnibar.viewMode)
-                val viewState = viewModel.browserViewState.value
-                if (viewState != null) {
-                    val shouldShowVpnMenuItem = !viewState.browserShowing && !isActiveCustomTab()
-                    if (viewState.vpnMenuState == VpnMenuState.NotSubscribed && shouldShowVpnMenuItem) {
-                        vpnMenuStore.incrementVpnMenuShownCount()
-                    }
-                }
-                if (isActiveCustomTab()) {
-                    pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED_CUSTOMTABS)
-                } else if (omnibar.viewMode == ViewMode.DuckAI) {
-                    pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED_AICHAT)
-                } else if (omnibar.viewMode == ViewMode.NewTab) {
-                    pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED_NTP)
-                } else if (viewState != null && (viewState.sslError != NONE || viewState.browserError != OMITTED)) {
-                    pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED_ERROR)
-                } else {
-                    pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED)
-                }
-                fireMenuOpenedPixels(isFocusedNtp, viewState)
+        val isImeVisible = ViewCompat.getRootWindowInsets(binding.rootView)?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        val delay = when {
+            addExtraDelay -> BOTTOM_SHEET_MENU_DELAY
+            isImeVisible -> BOTTOM_SHEET_MENU_IME_DELAY
+            else -> 0L
+        }
+        if (delay == 0L) {
+            showBottomSheetMenu(isFocusedNtp)
+        } else {
+            // Delay only while IME is closing so the sheet slides up cleanly without layout jump.
+            binding.rootView.postDelayed(delay) {
+                showBottomSheetMenu(isFocusedNtp)
             }
         }
+    }
+
+    private fun showBottomSheetMenu(isFocusedNtp: Boolean) {
+        if (!isAdded) return
+        val menu = bottomSheetMenu ?: return
+        menu.show()
+        if (!menu.isShowing) return
+        viewModel.onBrowserMenuLaunched(omnibar.viewMode)
+        val viewState = viewModel.browserViewState.value
+        if (viewState != null) {
+            val shouldShowVpnMenuItem = !viewState.browserShowing && !isActiveCustomTab()
+            if (viewState.vpnMenuState == VpnMenuState.NotSubscribed && shouldShowVpnMenuItem) {
+                vpnMenuStore.incrementVpnMenuShownCount()
+            }
+        }
+        if (isActiveCustomTab()) {
+            pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED_CUSTOMTABS)
+        } else if (omnibar.viewMode == ViewMode.DuckAI) {
+            pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED_AICHAT)
+        } else if (omnibar.viewMode == ViewMode.NewTab) {
+            pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED_NTP)
+        } else if (viewState != null && (viewState.sslError != NONE || viewState.browserError != OMITTED)) {
+            pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED_ERROR)
+        } else {
+            pixel.fire(AppPixelName.BROWSING_MENU_DISPLAYED)
+        }
+        fireMenuOpenedPixels(isFocusedNtp, viewState)
     }
 
     private fun fireMenuOpenedPixels(
@@ -2226,7 +2181,8 @@ class BrowserTabFragment :
         val intent = TabSwitcherActivity.intent(activity)
         val webView = webView
         if (webView == null || !canZoomIntoTabSwitcher(webView)) {
-            tabSwitcherActivityResult.launch(intent)
+            val options = ActivityOptionsCompat.makeCustomAnimation(activity, android.R.anim.fade_in, android.R.anim.fade_out)
+            tabSwitcherActivityResult.launch(intent, options)
             return
         }
         tabSwitcherLaunchJob = launch {
@@ -3388,7 +3344,6 @@ class BrowserTabFragment :
             is OpenBrokenSiteLearnMore -> openBrokenSiteLearnMore(it.url)
             is ReportBrokenSiteError -> openBrokenSiteReportError(it.url)
             is Command.SendResponseToJs -> contentScopeScripts.onResponse(it.data)
-            is Command.SendResponseToDuckPlayer -> duckPlayerScripts.onResponse(it.data)
             is Command.WebShareRequest -> webShareRequest.launch(it.data)
             is Command.WebViewCompatWebShareRequest -> {
                 currentWebShareReplyCallback = it.onResponse
@@ -3410,24 +3365,6 @@ class BrowserTabFragment :
             is Command.HideOnboardingDaxBubbleCta -> hideOnboardingDaxBubbleCta(it.daxBubbleCta)
             is Command.ShowRemoveSearchSuggestionDialog -> showRemoveSearchSuggestionDialog(it.suggestion)
             is Command.AutocompleteItemRemoved -> autocompleteItemRemoved()
-            is Command.OpenDuckPlayerSettings -> globalActivityStarter.start(binding.root.context, DuckPlayerSettingsNoParams)
-            is Command.OpenDuckPlayerPageInfo -> {
-                context?.resources?.configuration?.let {
-                    duckPlayer.showDuckPlayerPrimeModal(it, childFragmentManager, fromDuckPlayerPage = true)
-                }
-            }
-
-            is Command.OpenDuckPlayerOverlayInfo -> {
-                context?.resources?.configuration?.let {
-                    duckPlayer.showDuckPlayerPrimeModal(it, childFragmentManager, fromDuckPlayerPage = false)
-                }
-            }
-
-            is Command.SendSubscriptions -> {
-                contentScopeScripts.sendSubscriptionEvent(it.cssData)
-                duckPlayerScripts.sendSubscriptionEvent(it.duckPlayerData)
-            }
-
             is Command.SetBrowserBackground -> {
                 setBrowserBackgroundRes(it.backgroundRes, it.useRebrandBackground, it.fillHeightDp, it.fillMaxHeightFraction)
                 if (it.backgroundColorAttr != 0) {
@@ -4398,10 +4335,6 @@ class BrowserTabFragment :
                     this@BrowserTabFragment.onFireButtonPressed()
                 }
 
-                override fun onDilobraAiPressed() {
-                    this@BrowserTabFragment.onDilobraAiPressed()
-                }
-
                 override fun onPlusButtonPressed(anchor: View) {
                     val activity = activity ?: return
                     val plusMenuUpdateEnabled = tabManagerFeatureFlags.duckAiPlusMenuUpdate().isEnabled()
@@ -4774,21 +4707,6 @@ class BrowserTabFragment :
                         data: JSONObject?,
                     ) {
                         viewModel.processJsCallbackMessage(featureName, method, id, data, isActiveCustomTab(), context = requireActivity()) {
-                            it.url
-                        }
-                    }
-                },
-            )
-            duckPlayerScripts.register(
-                it,
-                object : JsMessageCallback() {
-                    override fun process(
-                        featureName: String,
-                        method: String,
-                        id: String?,
-                        data: JSONObject?,
-                    ) {
-                        viewModel.processJsCallbackMessage(featureName, method, id, data, isActiveCustomTab()) {
                             it.url
                         }
                     }
@@ -6079,7 +5997,8 @@ class BrowserTabFragment :
         private val TAB_SWITCHER_PREVIEW_SAVE_DELAY = 1.seconds
         const val KEYBOARD_DELAY = 200L
         private const val NAVIGATION_DELAY = 100L
-        private const val BOTTOM_SHEET_MENU_DELAY = 300L
+        private const val BOTTOM_SHEET_MENU_DELAY = 180L
+        private const val BOTTOM_SHEET_MENU_IME_DELAY = 120L
         private const val CHECK_IF_ABOUT_BLANK_DELAY = 200L
 
         private const val REQUEST_CODE_CHOOSE_FILE = 100
@@ -7043,8 +6962,25 @@ class BrowserTabFragment :
         }
 
         fun recreateNewTabPageContent() {
-            newBrowserTab.newTabContainerLayout.removeAllViews()
-            addNewTabPageContent()
+            if (newBrowserTab.newTabContainerLayout.childCount == 0) {
+                addNewTabPageContent()
+                return
+            }
+            newTabPageProvider
+                .provideNewTabPageVersion()
+                .onEach { newTabPage ->
+                    val existing = newBrowserTab.newTabContainerLayout.getChildAt(0)
+                    val pluginClassName = newTabPage::class.java.name
+                    if (existing == null || existing.getTag(R.id.newTabContainerLayout) != pluginClassName) {
+                        newBrowserTab.newTabContainerLayout.removeAllViews()
+                        attachNewTabPageView(
+                            newTabPage.getView(requireContext(), showLogo = false),
+                            pluginClassName,
+                        )
+                    } else if (!isFullyDrawnReported()) {
+                        reportFullyDrawnIfSelected()
+                    }
+                }.launchIn(viewLifecycleOwner.lifecycleScope)
         }
 
         fun addNewTabPageContent() {
@@ -7052,18 +6988,29 @@ class BrowserTabFragment :
                 .provideNewTabPageVersion()
                 .onEach { newTabPage ->
                     if (newBrowserTab.newTabContainerLayout.childCount == 0) {
-                        newBrowserTab.newTabContainerLayout.addView(
+                        attachNewTabPageView(
                             newTabPage.getView(requireContext(), showLogo = false),
-                            LayoutParams(
-                                LayoutParams.MATCH_PARENT,
-                                LayoutParams.MATCH_PARENT,
-                            ),
+                            newTabPage::class.java.name,
                         )
-                        if (!isFullyDrawnReported()) {
-                            newBrowserTab.newTabContainerLayout.doOnPreDraw { reportFullyDrawnIfSelected() }
-                        }
                     }
                 }.launchIn(viewLifecycleOwner.lifecycleScope)
+        }
+
+        private fun attachNewTabPageView(
+            view: View,
+            pluginClassName: String,
+        ) {
+            view.setTag(R.id.newTabContainerLayout, pluginClassName)
+            newBrowserTab.newTabContainerLayout.addView(
+                view,
+                LayoutParams(
+                    LayoutParams.MATCH_PARENT,
+                    LayoutParams.MATCH_PARENT,
+                ),
+            )
+            if (!isFullyDrawnReported()) {
+                newBrowserTab.newTabContainerLayout.doOnPreDraw { reportFullyDrawnIfSelected() }
+            }
         }
 
         fun showNewTab() {

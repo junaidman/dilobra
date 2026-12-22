@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Consenti</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Annulla</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Autorizzazione del microfono necessaria per le funzioni vocali</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo deve accedere al microfono</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra deve accedere al microfono</string>
     <string name="duckAiMicPermissionDeniedDialogContent">I permessi del microfono sono necessari se vuoi usare la chat vocale su Duck.ai</string>
 
     <string name="sitePermissionsSettingsLocation">Posizione</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Modifica autorizzazioni</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo deve accedere alla posizione</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra deve accedere alla posizione</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">I permessi per la posizione sono necessari se vuoi usare le funzionalità per la posizione su questo sito.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo deve accedere alla fotocamera</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra deve accedere alla fotocamera</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Le autorizzazioni della fotocamera sono necessarie se vuoi usare le funzionalità della fotocamera su questo sito.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo deve accedere al microfono</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra deve accedere al microfono</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">I permessi per il microfono sono necessari se vuoi usare le funzionalità del microfono su questo sito.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo deve accedere alla fotocamera e al microfono</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra deve accedere alla fotocamera e al microfono</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Le autorizzazioni della fotocamera e del microfono sono necessarie se vuoi usare le funzionalità della fotocamera e del microfono su questo sito.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo non è riuscito a condividere la posizione con questo sito</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo non ha potuto concedere l’accesso alla fotocamera a questo sito</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo non ha potuto concedere l’accesso al microfono a questo sito</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo non ha potuto concedere l’accesso alla fotocamera e al microfono a questo sito</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra non è riuscito a condividere la posizione con questo sito</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra non ha potuto concedere l’accesso alla fotocamera a questo sito</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra non ha potuto concedere l’accesso al microfono a questo sito</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra non ha potuto concedere l’accesso alla fotocamera e al microfono a questo sito</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Consenti sempre</string>

@@ -1,0 +1,5 @@
+Dilobra is an independent Android browser based on DuckDuckGo for Android.
+
+Choose a search engine, block ads on websites and open links in private tabs. Videos play on their original websites. If a page fails to load while you’re offline, play Dilobra Roll.
+
+The optional Duck.ai shortcut on Home opens an online chat service. Turn it off in AI Features at any time.

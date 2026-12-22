@@ -10,7 +10,7 @@ appId: com.duckduckgo.mobile.android
     id: "omnibarTextInput|inputField"
 - inputText: "https://m.youtube.com/watch?v=wHAT_JDwFOY"
 - pressKey: Enter
-- runFlow: ../../duckplayer/common/handle_youtube_cookies.yaml
+- runFlow: handle_youtube_cookies.yaml
 - tapOn:
     id: "omnibarTextInput|inputField"
 - eraseText: 100

@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-22. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2024 DuckDuckGo
  *
@@ -69,10 +70,10 @@ interface TabManagerFeatureFlags {
     /**
      * Whether to animate the new tabs opened from the browser or the tab manager with the new transitions.
      */
-    @Toggle.DefaultValue(DefaultFeatureValue.INTERNAL)
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
     fun newTabTransitions(): Toggle
 
-    @Toggle.DefaultValue(DefaultFeatureValue.INTERNAL)
+    @Toggle.DefaultValue(DefaultFeatureValue.TRUE)
     fun tabSwitcherOpenTransition(): Toggle
 
     /**

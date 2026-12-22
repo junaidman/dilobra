@@ -22,7 +22,7 @@
     <!-- Inactivity timeout -->
     <string name="afterInactivityOptionTitle">Μετά από αδράνεια</string>
     <string name="afterInactivityTimeoutTitle">Χρονόμετρο αδράνειας</string>
-    <string name="afterInactivityScreenDescription">Διάλεξε τι θα βλέπεις όταν επιστρέφεις στο DuckDuckGo μετά από αδράνεια</string>
+    <string name="afterInactivityScreenDescription">Διάλεξε τι θα βλέπεις όταν επιστρέφεις στο dilobra μετά από αδράνεια</string>
     <string name="afterInactivityOptionMessage" instruction="&apos;%1$s&apos; is a placeholder and will be replaced with the number of minutes, e.g. &apos;after 5 minutes of inactivity&apos;">Επιλέξτε τι θα βλέπετε όταν επιστρέφετε μετά από %1$s λεπτά αδράνειας.</string>
     <string name="afterInactivityTimeoutAlways">Πάντα</string>
     <string name="afterInactivityTimeout1Minute">1 λεπτό</string>

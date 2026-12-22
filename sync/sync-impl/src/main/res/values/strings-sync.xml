@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">The recovery code allows you to sync your passwords, autofill data, and Duck.ai chats across multiple devices, and recover your synced data if you lose access to a device.</string>
     <string name="sync_code_box_title">Keep this information safe and secure.</string>
     <string name="sync_instructions_title">How does this code work?</string>
-    <string name="sync_instructions_step1">Open DuckDuckGo on the device you want to sync and go to Sync &amp; Backup in Settings.</string>
+    <string name="sync_instructions_step1">Open dilobra on the device you want to sync and go to Sync &amp; Backup in Settings.</string>
     <string name="sync_instructions_step2">Select \'Sync With Another Device\' and scan the QR code or enter the text code.</string>
     <string name="sync_instructions_step3">Sync will be activated and you\'ll once again have access to all your data.</string>
-    <string name="sync_pdf_retention_notice">If you go more than 18 months without using a DuckDuckGo browser with Sync &amp; Backup enabled, your data will be deleted from the server and cannot be restored.</string>
+    <string name="sync_pdf_retention_notice">If you go more than 18 months without using a dilobra browser with Sync &amp; Backup enabled, your data will be deleted from the server and cannot be restored.</string>
     <string name="edit_device_dialog_hint">Device Name</string>
     <string name="sync_code_copied_message">Recovery Code Copied</string>
     <string name="sync_general_error">Something went wrong</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Sync &amp; Backup Locked</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Get DuckDuckGo on Other Devices</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Get DuckDuckGo on other devices to sync with this one</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Get DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">To download DuckDuckGo on desktop or another mobile device, visit:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Get dilobra on Other Devices</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Get dilobra on other devices to sync with this one</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Get dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">To download dilobra on desktop or another mobile device, visit:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Share Download Link</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Link copied</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Get Desktop Browser</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo for Mac and Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra for Mac and Windows</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Access your chats across your devices using Sync &amp; Backup.</string>
     <string name="sync_chat_promo_banner_cta_title">Sync With Another Device</string>
     <string name="sync_chat_bottom_sheet_title">Let’s sync your chats across\nyour devices!</string>
-    <string name="sync_chat_bottom_sheet_description">Find the QR Code on the DuckDuckGo app on your other device by going to Settings › Sync &amp; Backup › Sync With Another Device.</string>
+    <string name="sync_chat_bottom_sheet_description">Find the QR Code on the dilobra app on your other device by going to Settings › Sync &amp; Backup › Sync With Another Device.</string>
     <string name="sync_chat_bottom_sheet_positive">Scan QR code</string>
     <string name="sync_chat_bottom_sheet_negative">Not Now</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\" will be able to access your synced DuckDuckGo passwords, autofill data, and Duck.ai chats.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\" will be able to access your synced dilobra passwords, autofill data, and Duck.ai chats.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\" will be able to access your synced Duck.ai chats.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">The other device will be able to access your synced DuckDuckGo passwords, autofill data, and Duck.ai chats.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">The other device will be able to access your synced dilobra passwords, autofill data, and Duck.ai chats.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">The other device will be able to access your synced Duck.ai chats.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Sync failed.</string>
     <string name="sync_v2_error_pairing_rejected">Sync canceled from your other device.</string>
     <string name="sync_v2_error_pairing_canceled">Sync canceled.</string>
-    <string name="sync_v2_error_upgrade_required">Update the DuckDuckGo browser and try again.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Please Sync this device from an already-connected DuckDuckGo browser on another device</string>
+    <string name="sync_v2_error_upgrade_required">Update the dilobra browser and try again.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Please Sync this device from an already-connected dilobra browser on another device</string>
     <string name="sync_v2_error_try_again">Please try again.</string>
     <string name="sync_v2_error_got_it">Got It</string>
     <string name="sync_v2_already_paired_title">Already synced.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Keep DuckDuckGo in sync!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo is in sync.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Sync and back up your autofill data and bookmarks end-to-end encrypted across your DuckDuckGo&#160;apps.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sync and back up your autofill data, bookmarks, and Duck.ai&#160;chats, end-to-end encrypted across your DuckDuckGo&#160;apps.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Keep dilobra in sync!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra is in sync.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Sync and back up your autofill data and bookmarks end-to-end encrypted across your dilobra&#160;apps.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sync and back up your autofill data, bookmarks, and Duck.ai&#160;chats, end-to-end encrypted across your dilobra&#160;apps.</string>
     <string name="sync_simplified_settings_header_body_enabled">Your bookmarks and autofill data are being synced and backed up with end-to-end encryption.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Your bookmarks, autofill data, and Duck.ai&#160;chats, are being synced and backed up with end-to-end encryption.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Bookmarks</string>
     <string name="sync_simplified_settings_recovery_section_header">Recovery</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Restore on App Reinstall</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">If you reinstall the DuckDuckGo&#160;app, we’ll ask if you want to restore your data on this device.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">If you reinstall the dilobra&#160;app, we’ll ask if you want to restore your data on this device.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Copy Your Recovery Code</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Download Your Recovery Code</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Use this code to recover your data if you lose access to this device — keep it safe.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Notifications are disabled</string>
     <string name="sync_simplified_settings_notify_me_body">Get notified in the event Sync&#160;&amp;&#160;Backup encounters an error.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Get DuckDuckGo on Other Devices</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Get dilobra on Other Devices</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Get Desktop Browser</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Scan QR&#160;code to sync</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Scan QR&#160;code</string>
-    <string name="sync_simplified_scanner_camera_header_body">Open <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;for&#160;Desktop</annotation></b>\n<annotation type="gap">\n</annotation>and go to <annotation type="highlight">Sync&#160;&amp;&#160;Backup</annotation> › <annotation type="highlight">Sync&#160;With&#160;Another&#160;Device</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;for&#160;Desktop</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> to get the QR&#160;code.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> to get the QR&#160;Code.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Open <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra&#160;for&#160;Desktop</annotation></b>\n<annotation type="gap">\n</annotation>and go to <annotation type="highlight">Sync&#160;&amp;&#160;Backup</annotation> › <annotation type="highlight">Sync&#160;With&#160;Another&#160;Device</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra&#160;for&#160;Desktop</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> to get the QR&#160;code.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> to get the QR&#160;Code.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Got It</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo needs to access your&#160;camera.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra needs to access your&#160;camera.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">Camera permissions are required to scan the QR&#160;code.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Change Permissions</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Camera Unavailable</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Enter the Sync&#160;code</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Open your other <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>Go to <annotation type="highlight">Sync&#160;&amp;&#160;Backup</annotation> › <annotation type="highlight">Sync&#160;With&#160;Another&#160;Device</annotation> › <annotation type="highlight">Copy&#160;Text&#160;Code</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> and Copy Text Code.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> to copy the Text&#160;Code and&#160;paste the code below.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Open your other <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>Go to <annotation type="highlight">Sync&#160;&amp;&#160;Backup</annotation> › <annotation type="highlight">Sync&#160;With&#160;Another&#160;Device</annotation> › <annotation type="highlight">Copy&#160;Text&#160;Code</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> and Copy Text Code.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> to copy the Text&#160;Code and&#160;paste the code below.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Example Code:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Paste Sync Code</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Sorry, the pasted code is invalid.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">QR Code</string>
     <string name="sync_simplified_qr_code_header_headline">Scan from another device</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Scan QR with another device</string>
-    <string name="sync_simplified_qr_code_header_body">On another device, open <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>and go to <annotation type="highlight">Sync&#160;&amp;&#160;Backup</annotation> › <annotation type="highlight">Sync&#160;With&#160;Another&#160;Device</annotation> and scan this code:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> and scan this code:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">DuckDuckGo&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> and scan this code.</string>
+    <string name="sync_simplified_qr_code_header_body">On another device, open <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>and go to <annotation type="highlight">Sync&#160;&amp;&#160;Backup</annotation> › <annotation type="highlight">Sync&#160;With&#160;Another&#160;Device</annotation> and scan this code:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> and scan this code:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Open another <annotation type="icon">&#65532;</annotation>&#160;<b><annotation type="highlight">dilobra&#160;App</annotation></b>\n<annotation type="gap">\n</annotation>go to <b><annotation type="url">%1$s</annotation></b> and scan this code.</string>
     <string name="sync_simplified_qr_code_copy_button">Copy Text Code</string>
     <string name="sync_simplified_qr_code_share_button">Share</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Recovery Code</string>
     <string name="sync_simplified_recovery_code_download_button">Download Your Recovery Code</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Restore on App Reinstall</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">If you reinstall the DuckDuckGo&#160;app, we’ll ask if you want to restore your data on this device.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">If you reinstall the dilobra&#160;app, we’ll ask if you want to restore your data on this device.</string>
     <string name="sync_simplified_recovery_code_primary_button">Done</string>
     <string name="sync_simplified_recovery_code_copied_message">Recovery Code Copied</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Save recovery PDF requires storage permission</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Sync New Device?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s” will be able to access your synced DuckDuckGo&#160;data.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s” will be able to access your synced dilobra&#160;data.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Sync Now</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Cancel</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Set up Sync&#160;&amp;&#160;Backup</string>
@@ -404,7 +404,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Notify on New Connections</string>
     <string name="syncNewLoginNotificationsDescription">Get notified whenever a new device is added to Sync &amp; Backup.</string>
     <string name="syncNewLoginNotificationsEnable">Enable Notifications</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Requires notification permission for DuckDuckGo</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Enable notifications for DuckDuckGo in system Settings to turn on New Device Notifications.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Requires notification permission for dilobra</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Enable notifications for dilobra in system Settings to turn on New Device Notifications.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Go to Settings…</string>
 </resources>

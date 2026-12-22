@@ -18,7 +18,7 @@
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
     <string name="broken_site_prompt_title">Stránka nefunguje? Dej nám vědět.</string>
-    <string name="broken_site_prompt_description">Pomůžeš nám prohlížeč DuckDuckGo vylepšit.</string>
+    <string name="broken_site_prompt_description">Pomůžeš nám prohlížeč dilobra vylepšit.</string>
     <string name="broken_site_prompt_button_dismiss">Odmítnout</string>
     <string name="broken_site_prompt_button_report">Nahlásit nefunkční webové stránky</string>
 </resources>

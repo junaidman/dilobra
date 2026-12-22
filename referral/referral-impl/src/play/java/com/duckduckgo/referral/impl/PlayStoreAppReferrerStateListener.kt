@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-22. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2019 DuckDuckGo
  *
@@ -211,6 +212,10 @@ class PlayStoreAppReferrerStateListener @Inject constructor(
 
     private fun referralResultFailed(reason: ParseFailureReason) {
         referralResult = ParseFailure(reason)
+        // Cache permanent or unavailable referral states so subsequent cold starts skip repeating Play Store IPC.
+        if (reason != ServiceDisconnected) {
+            appReferrerDataStore.referrerCheckedPreviously = true
+        }
     }
 
     override fun onInstallReferrerServiceDisconnected() {

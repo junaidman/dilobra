@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Αποδοχή</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Ακύρωση</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Απαιτείται δικαίωμα πρόσβασης στο μικρόφωνο για τις φωνητικές λειτουργίες</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">Το DuckDuckGo χρειάζεται πρόσβαση στο μικρόφωνό σου</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">Το dilobra χρειάζεται πρόσβαση στο μικρόφωνό σου</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Απαιτούνται δικαιώματα πρόσβασης στο μικρόφωνο αν θέλεις να χρησιμοποιήσεις τη φωνητική συνομιλία στο Duck.ai</string>
 
     <string name="sitePermissionsSettingsLocation">Τοποθεσία</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Αλλαγή δικαιωμάτων</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">Το DuckDuckGo χρειάζεται πρόσβαση στην τοποθεσία σου</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">Το dilobra χρειάζεται πρόσβαση στην τοποθεσία σου</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Απαιτούνται δικαιώματα πρόσβασης στην τοποθεσία αν θέλεις να χρησιμοποιήσεις λειτουργίες τοποθεσίας σε αυτόν τον ιστότοπο.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">Το DuckDuckGo χρειάζεται πρόσβαση στην κάμερά σου</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">Το dilobra χρειάζεται πρόσβαση στην κάμερά σου</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Απαιτούνται δικαιώματα πρόσβασης στην κάμερα αν θέλεις να χρησιμοποιήσεις λειτουργίες κάμερας σε αυτόν τον ιστότοπο.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">Το DuckDuckGo χρειάζεται πρόσβαση στο μικρόφωνό σου</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">Το dilobra χρειάζεται πρόσβαση στο μικρόφωνό σου</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Απαιτούνται δικαιώματα πρόσβασης στο μικρόφωνο αν θέλεις να χρησιμοποιήσεις λειτουργίες μικροφώνου σε αυτόν τον ιστότοπο.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">Το DuckDuckGo χρειάζεται πρόσβαση στην κάμερα και στο μικρόφωνό σου</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">Το dilobra χρειάζεται πρόσβαση στην κάμερα και στο μικρόφωνό σου</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Απαιτούνται δικαιώματα πρόσβασης στην κάμερα και στο μικρόφωνο αν θέλεις να χρησιμοποιήσεις τις λειτουργίες κάμερας και μικροφώνου σε αυτόν τον ιστότοπο.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">Το DuckDuckGo δεν μπόρεσε να κοινοποιήσει την τοποθεσία σε αυτόν τον ιστότοπο</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">Το DuckDuckGo δεν μπόρεσε να δώσει πρόσβαση στην κάμερα σε αυτόν τον ιστότοπο</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">Το DuckDuckGo δεν μπόρεσε να δώσει πρόσβαση στο μικρόφωνο σε αυτόν τον ιστότοπο</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">Το DuckDuckGo δεν μπόρεσε να δώσει πρόσβαση στην κάμερα και στο μικρόφωνο σε αυτόν τον ιστότοπο</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">Το dilobra δεν μπόρεσε να κοινοποιήσει την τοποθεσία σε αυτόν τον ιστότοπο</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">Το dilobra δεν μπόρεσε να δώσει πρόσβαση στην κάμερα σε αυτόν τον ιστότοπο</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">Το dilobra δεν μπόρεσε να δώσει πρόσβαση στο μικρόφωνο σε αυτόν τον ιστότοπο</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">Το dilobra δεν μπόρεσε να δώσει πρόσβαση στην κάμερα και στο μικρόφωνο σε αυτόν τον ιστότοπο</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Να επιτρέπεται πάντα</string>

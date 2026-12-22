@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Permitir</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Cancelar</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">É necessária permissão de microfone para as funcionalidades de voz</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">O DuckDuckGo precisa de aceder ao teu microfone</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">O dilobra precisa de aceder ao teu microfone</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Precisas de permissões de microfone se quiseres utilizar o chat de voz no Duck.ai</string>
 
     <string name="sitePermissionsSettingsLocation">Localização</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Alterar permissões</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">O DuckDuckGo precisa de aceder à tua localização</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">O dilobra precisa de aceder à tua localização</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Precisas de permissões de localização se quiseres usar funcionalidades de localização neste site.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">O DuckDuckGo precisa de aceder à tua câmara</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">O dilobra precisa de aceder à tua câmara</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Precisas de permissões da câmara se quiseres usar funcionalidades da câmara neste site.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">O DuckDuckGo precisa de aceder ao teu microfone</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">O dilobra precisa de aceder ao teu microfone</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Precisas de permissões de microfone se quiseres usar as funcionalidades de microfone neste site.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">O DuckDuckGo precisa de aceder à tua câmara e ao teu microfone</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">O dilobra precisa de aceder à tua câmara e ao teu microfone</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Precisas de permissões de câmara e microfone se quiseres usar as funcionalidades de câmara e microfone neste site.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">O DuckDuckGo não conseguiu partilhar a localização com este site</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">O DuckDuckGo não conseguiu dar acesso à câmara a este site</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">O DuckDuckGo não conseguiu dar acesso ao microfone a este site</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">O DuckDuckGo não conseguiu dar acesso à câmara e ao microfone a este site</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">O dilobra não conseguiu partilhar a localização com este site</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">O dilobra não conseguiu dar acesso à câmara a este site</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">O dilobra não conseguiu dar acesso ao microfone a este site</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">O dilobra não conseguiu dar acesso à câmara e ao microfone a este site</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Permitir sempre</string>

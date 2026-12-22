@@ -16,44 +16,15 @@
 
 package com.duckduckgo.adblocking.impl.duckplayer
 
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.DuckPlayerState.ENABLED
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayerFeatureName
-import com.duckduckgo.appbuildconfig.api.AppBuildConfig
-import com.duckduckgo.appbuildconfig.api.isInternalBuild
 import com.duckduckgo.contentscopescripts.api.ContentScopeConfigPlugin
 import com.duckduckgo.di.scopes.AppScope
 import dev.zacsweers.metro.ContributesIntoSet
-import kotlinx.coroutines.runBlocking
-import org.json.JSONObject
 import javax.inject.Inject
 
 @ContributesIntoSet(AppScope::class)
-class DuckPlayerContentScopeConfigPlugin @Inject constructor(
-    private val duckPlayerFeatureRepository: DuckPlayerFeatureRepository,
-    private val appBuildConfig: AppBuildConfig,
-    private val duckPlayer: DuckPlayer,
-) : ContentScopeConfigPlugin {
+class DuckPlayerContentScopeConfigPlugin @Inject constructor() : ContentScopeConfigPlugin {
+    // A remote config update must never re-enable the overlay on a website.
+    override fun config(): String = "\"duckPlayer\":{\"state\":\"disabled\"}"
 
-    override fun config(): String {
-        val featureName = DuckPlayerFeatureName.DuckPlayer.value
-
-        val config = duckPlayerFeatureRepository.getDuckPlayerRemoteConfigJson().let { jsonString ->
-            if (appBuildConfig.isInternalBuild() && runBlocking { duckPlayer.getDuckPlayerState() == ENABLED }) {
-                runCatching {
-                    JSONObject(jsonString).takeIf { it.getString("state") == "internal" }?.apply {
-                        put("state", "enabled")
-                    }?.toString() ?: jsonString
-                }.getOrDefault(jsonString)
-            } else {
-                jsonString
-            }
-        }
-
-        return "\"$featureName\":$config"
-    }
-
-    override fun preferences(): String? {
-        return null
-    }
+    override fun preferences(): String? = null
 }

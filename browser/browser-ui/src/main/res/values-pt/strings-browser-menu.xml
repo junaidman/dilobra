@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Palavras-passe</string>
     <string name="browserMenuDownloads">Transferências</string>
     <string name="browserMenuSettings">Definições</string>
-    <string name="browserMenuOpenInDDG">Abrir no DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">Em execução no DuckDuckGo</string>
+    <string name="browserMenuOpenInDDG">Abrir no Dilobra</string>
+    <string name="browserMenuRunningInDDG">Em execução no Dilobra</string>
     <string name="browserMenuSetAsDefaultBrowser">Definir como navegador padrão</string>
     <string name="browserMenuNewChat">Nova conversa</string>
     <string name="browserMenuNewAIChat">Novo AI Chat</string>

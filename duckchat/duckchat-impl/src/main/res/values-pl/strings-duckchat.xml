@@ -26,19 +26,19 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Prześlij obraz</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Wybierz plik</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Zrób zdjęcie</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Pozwól DuckDuckGo prosić o dostęp do kamery na tym urządzeniu</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">Witryny mogą korzystać z Twojej kamery tylko wtedy, gdy pozwolisz DuckDuckGo poprosić o dostęp.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Pozwól dilobra prosić o dostęp do kamery na tym urządzeniu</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">Witryny mogą korzystać z Twojej kamery tylko wtedy, gdy pozwolisz dilobra poprosić o dostęp.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Otwórz ustawienia</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Anuluj</string>
 
     <!-- Content capture for upload -->
     <string name="audioCaptureSoundRecorderUnavailable">Nie można uzyskać dostępu do rejestratora dźwięku</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Zezwól DuckDuckGo na żądanie dostępu do rejestratora dźwięku na tym urządzeniu</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Witryny mogą korzystać z rejestratora dźwięku tylko po zezwoleniu DuckDuckGo na żądanie dostępu.</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Zezwól dilobra na żądanie dostępu do rejestratora dźwięku na tym urządzeniu</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Witryny mogą korzystać z rejestratora dźwięku tylko po zezwoleniu dilobra na żądanie dostępu.</string>
 
     <!-- Settings -->
     <string name="duck_chat_ai_features_title">Funkcje AI</string>
-    <string name="duck_chat_settings_activity_description">Funkcje sztucznej inteligencji DuckDuckGo są prywatne i opcjonalne.Twoje dane nie są używane do trenowania AI.\n<annotation type="learn_more_link">Dowiedz się więcej</annotation></string>
+    <string name="duck_chat_settings_activity_description">Funkcje sztucznej inteligencji dilobra są prywatne i opcjonalne.Twoje dane nie są używane do trenowania AI.\n<annotation type="learn_more_link">Dowiedz się więcej</annotation></string>
     <string name="duck_chat_enable_duck_ai_setting">Duck.ai</string>
     <string name="duck_chat_enable_duck_ai_setting_description">Czatuj prywatnie z popularnymi modelami AI innych firm</string>
     <string name="duck_chat_visibility_setting">Menu przeglądarki</string>
@@ -99,7 +99,7 @@
     <string name="duckAiSearchAssistVisibilityOften">Często</string>
 
     <!-- Duck AI Use Without AI Settings Option -->
-    <string name="duckAiUseWithoutAiTitle">Korzystaj z DuckDuckGo bez AI</string>
+    <string name="duckAiUseWithoutAiTitle">Korzystaj z dilobra bez AI</string>
     <string name="duckAiUseWithoutAiDescription">Wyłącza Duck.ai, ukrywa odpowiedzi wspomagane sztuczną inteligencją w wyszukiwaniu i odfiltrowuje znane strony ze spamem AI w wynikach wyszukiwania obrazów.</string>
     <string name="duckAiUseWithoutAiDisabledDescription">Sztuczna inteligencja jest obecnie wyłączona w przeglądarce, więc nie zobaczysz już odpowiedzi wspomaganych sztuczną inteligencją oraz uzyskasz mniej obrazów generowanych przez sztuczną inteligencję w wynikach wyszukiwania obrazów.</string>
 
@@ -270,7 +270,7 @@
     <string name="duck_ai_chat_history_download_error">Nie udało się wyeksportować czatu</string>
     <string name="duck_ai_chat_history_bulk_download_error">Nie udało się wyeksportować czatów</string>
 
-    <string name="duckAiChatSearchDuckDuckGo">Szukaj w DuckDuckGo</string>
+    <string name="duckAiChatSearchDuckDuckGo">Szukaj w dilobra</string>
     <string name="native_input_chat_hint">Zapytaj o cokolwiek prywatnie…</string>
     <string name="native_input_chat_duck_mode_hint">Odpowiedz…</string>
 
@@ -406,7 +406,7 @@
     <!-- Duck.ai ToS consent submit button -->
     <string name="duckChatSubmitAskLabel" instruction="Label of the submit button while the Duck.ai terms are not yet accepted. Required wording from legal, tapping it is how the user accepts.">Zapytaj</string>
     <!-- Duck.ai ToS consent footer -->
-    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">DuckDuckGo anonimizuje Twoje czaty. Klikając „^1”, akceptujesz naszą <annotation type="privacy_link">Politykę prywatności</annotation> i <annotation type="terms_link">Warunki korzystania z usługi</annotation>.</string>
+    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">dilobra anonimizuje Twoje czaty. Klikając „^1”, akceptujesz naszą <annotation type="privacy_link">Politykę prywatności</annotation> i <annotation type="terms_link">Warunki korzystania z usługi</annotation>.</string>
     <!-- Duck.ai tab switcher card -->
     <string name="duckAiTabCardChatTypeLabel" instruction="Label on a tab switcher card marking the Duck.ai tab as a text or image chat, as opposed to a voice chat.">Czat</string>
     <string name="duckAiTabCardThinkingTitle" instruction="Header on a tab switcher card for a Duck.ai chat whose question has been sent but whose reply has not started yet. The chat title, if any, is shown below it.">Zastanawiam się…</string>

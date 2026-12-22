@@ -18,7 +18,6 @@ package com.duckduckgo.app.settings
 
 import android.annotation.SuppressLint
 import app.cash.turbine.test
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer
 import com.duckduckgo.app.FakeSettingsDataStore
 import com.duckduckgo.app.browser.defaultbrowsing.DefaultBrowserDetector
 import com.duckduckgo.app.browser.omnibar.OmnibarType
@@ -40,7 +39,6 @@ import com.duckduckgo.autofill.api.email.EmailManager
 import com.duckduckgo.browser.feature.toggles.AndroidBrowserConfigFeature
 import com.duckduckgo.common.test.CoroutineTestRule
 import com.duckduckgo.common.utils.DispatcherProvider
-import com.duckduckgo.duckchat.api.DuckAiFeatureState
 import com.duckduckgo.duckchat.api.DuckChat
 import com.duckduckgo.feature.toggles.api.FakeFeatureToggleFactory
 import com.duckduckgo.feature.toggles.api.Toggle.State
@@ -52,7 +50,6 @@ import com.duckduckgo.subscriptions.api.SubscriptionUnifiedFeedback
 import com.duckduckgo.subscriptions.api.Subscriptions
 import com.duckduckgo.sync.api.DeviceSyncState
 import com.duckduckgo.voice.api.VoiceSearchAvailability
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -91,7 +88,6 @@ class SettingsViewModelTest {
 
     private val subscriptionsMock: Subscriptions = mock()
 
-    private val duckPlayerMock: DuckPlayer = mock()
 
     private val duckChatMock: DuckChat = mock()
 
@@ -111,8 +107,6 @@ class SettingsViewModelTest {
 
     private val mockWidgetCapabilities: WidgetCapabilities = mock()
 
-    private val mockDuckAiFeatureState: DuckAiFeatureState = mock()
-    private val duckAiShowSettingsFlow = MutableStateFlow(false)
 
     private val modalSurfaceStoreMock: ModalSurfaceStore = mock()
 
@@ -126,7 +120,6 @@ class SettingsViewModelTest {
         whenever(appTrackingProtectionMock.isRunning()).thenReturn(true)
         whenever(autofillCapabilityCheckerMock.canAccessCredentialManagementScreen()).thenReturn(true)
         whenever(subscriptionsMock.isEligible()).thenReturn(true)
-        whenever(mockDuckAiFeatureState.showSettings).thenReturn(duckAiShowSettingsFlow)
         whenever(mockAppInstallStore.hasInstallTimestampRecorded()).thenReturn(true)
         whenever(mockAppInstallStore.installTimestamp).thenReturn(System.currentTimeMillis())
 
@@ -141,7 +134,6 @@ class SettingsViewModelTest {
             autoconsent = autoconsentMock,
             subscriptions = subscriptionsMock,
             duckChat = duckChatMock,
-            duckAiFeatureState = mockDuckAiFeatureState,
             voiceSearchAvailability = voiceSearchAvailabilityMock,
             modalSurfaceStore = modalSurfaceStoreMock,
             subscriptionUnifiedFeedback = subscriptionUnifiedFeedbackMock,
@@ -272,24 +264,6 @@ class SettingsViewModelTest {
 
             assertEquals(false, testee.viewState().value.widgetsInstalled)
         }
-
-    @Test
-    fun `when duck AI settings disabled then state updated`() = runTest {
-        duckAiShowSettingsFlow.value = false
-
-        testee.viewState().test {
-            assertFalse(awaitItem().isDuckChatEnabled)
-        }
-    }
-
-    @Test
-    fun `when duck AI settings enabled then state updated`() = runTest {
-        duckAiShowSettingsFlow.value = true
-
-        testee.viewState().test {
-            assertTrue(awaitItem().isDuckChatEnabled)
-        }
-    }
 
     @Test
     fun `when fire button setting clicked then launch data clearing settings screen`() = runTest {

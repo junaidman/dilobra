@@ -148,5 +148,12 @@
     "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/unbreak.txt",
     "header": "! Title: uBlock filters – Unbreak",
     "bytes": 282275
+  },
+  {
+    "file": "filters/hagezi-light.txt",
+    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/light.txt",
+    "header": "! Title: HaGeZi's Multi LIGHT - basic protection",
+    "bytes": 2412174,
+    "thirdPartyDomains": true
   }
 ]

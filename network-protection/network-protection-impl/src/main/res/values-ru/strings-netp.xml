@@ -19,15 +19,15 @@
 <resources>
     <string name="netp_name" translatable="false">DuckDuckGo VPN</string>
     <string name="netpManagementTitle" translatable="false">DuckDuckGo VPN</string>
-    <string name="netpManagementHeadlineStatusOn">DuckDuckGo VPN включен</string>
-    <string name="netpManagementHeadlineStatusOff">DuckDuckGo VPN отключен</string>
+    <string name="netpManagementHeadlineStatusOn">dilobra VPN включен</string>
+    <string name="netpManagementHeadlineStatusOff">dilobra VPN отключен</string>
     <string name="netpManagementDescriptionOff">Выполните подключение для защиты\nтрафика всех устройств.</string>
     <string name="netpManagementDescriptionOn">Трафик всех устройств \nзащищен по VPN.</string>
     <string name="netpManagementToggleTitle" translatable="false">VPN</string>
     <string name="netpManagementToggleSubtitleConnecting">Выполняется подключение...</string>
     <string name="netpManagementToggleSubtitleConnected" instruction="Placeholder is elapsed time in hh:MM:ss format.">Подключено · %1$s</string>
     <string name="netpManagementToggleSubtitleDisconnected">Не подключен</string>
-    <string name="netpManagementBetaDescription">Сервис DuckDuckGo VPN пока что работает в бета-версии. <annotation type="report_issues_link">Поделитесь отзывом</annotation>, чтобы улучшить его!</string>
+    <string name="netpManagementBetaDescription">Сервис dilobra VPN пока что работает в бета-версии. <annotation type="report_issues_link">Поделитесь отзывом</annotation>, чтобы улучшить его!</string>
 
     <!-- Exclude App Prompt -->
     <string name="netpManagementExcludeAppPromptTitle">VPN вызывает сбои в приложении?</string>
@@ -55,19 +55,19 @@
 
     <!-- VPN conflict -->
     <string name="netpVpnConflictTitle">Возможно, отключено VPN-приложение</string>
-    <string name="netpVpnConflictMessage">Android допускает только одно активное VPN-подключение за раз. Активация DuckDuckGo VPN может привести к отключению VPN на устройстве.</string>
+    <string name="netpVpnConflictMessage">Android допускает только одно активное VPN-подключение за раз. Активация dilobra VPN может привести к отключению VPN на устройстве.</string>
     <string name="netpActionGotIt">Понятно</string>
 
     <!-- Always on -->
-    <string name="netpAlwaysOnVpnConflictTitle">Ваше VPN-приложение блокирует DuckDuckGo VPN</string>
+    <string name="netpAlwaysOnVpnConflictTitle">Ваше VPN-приложение блокирует dilobra VPN</string>
     <string name="netpAlwaysOnVpnConflictMessage">Android допускает только одно активное VPN-подключение за раз. Чтобы продолжить, откройте «Настройки сети &gt; VPN». Найдите приложение VPN, которое «всегда включено», и отключите его.</string>
     <string name="netpActionOpenSettings">Открыть Настройки</string>
     <string name="netpActionCancel">Отменить</string>
     <string name="netpActionNotNow">Не сейчас</string>
     <string name="netpActionGoToSettings">Открыть «Настройки»</string>
     <string name="netpAlwaysOnPromotionHeading">Задать «Всегда включено»</string>
-    <string name="netpAlwaysOnPromotionBody">Чтобы Android не отключил вам защиту в будущем, откройте настройки VPN для DuckDuckGo на своем устройстве и выберите для VPN вариант «<b>Всегда включено</b>».\n\nУбедись, что другой параметр ВЫКЛЮЧЕН.</string>
-    <string name="netpAlwaysOnLockdownBody">Чтобы приложение работало без перебоев, откройте на устройстве <b>настройки VPN для DuckDuckGo</b> и отключите опцию «<b>Блокировать подключения без VPN</b>».</string>
+    <string name="netpAlwaysOnPromotionBody">Чтобы Android не отключил вам защиту в будущем, откройте настройки VPN для dilobra на своем устройстве и выберите для VPN вариант «<b>Всегда включено</b>».\n\nУбедись, что другой параметр ВЫКЛЮЧЕН.</string>
+    <string name="netpAlwaysOnLockdownBody">Чтобы приложение работало без перебоев, откройте на устройстве <b>настройки VPN для dilobra</b> и отключите опцию «<b>Блокировать подключения без VPN</b>».</string>
     <string name="netpAlwaysOnLockdownHeading">Измените настройки VPN</string>
     <string name="netpBannerVpnRevoked"><b>VPN отключен.</b>\nВозможно, его отключило VPN-приложение. Снова активируйте защиту с помощью переключателя.</string>
     <string name="netpBannerAlwaysOnLockDownEnabled"><b>Внимание!</b> Измените настройки Android, чтобы приложение работало без перебоев. <annotation type="open_settings_link">Изменить настройки</annotation></string>
@@ -82,7 +82,7 @@
     <string name="netpReportBreakageCategoryFeatureRequest">Запрос функции</string>
     <string name="netpReportBreakageCategoryOther">Что-то другое</string>
 
-    <string name="netpBetaDisclaimerFooter">В период бета-тестирования сервисом DuckDuckGo VPN можно пользоваться бесплатно.</string>
+    <string name="netpBetaDisclaimerFooter">В период бета-тестирования сервисом dilobra VPN можно пользоваться бесплатно.</string>
 
     <!-- Manage -->
     <string name="netpManagementManageHeader">Настроить</string>
@@ -110,21 +110,21 @@
     <string name="netpVpnSettingAlwaysOnByline">Автоматически восстанавливать VPN-соединение в случае его прерывания</string>
     <string name="netpVpnSettingExcludeLocalNetworks">Исключить локальные сети</string>
     <string name="netpVpnSettingExcludeLocalNetworksByline">Обход VPN при локальных сетевых подключениях (например, к принтеру).</string>
-    <string name="netpVpnSettingDnsLeak">DuckDuckGo VPN предотвращает утечку данных через DNS вашему интернет-провайдеру, направляя DNS-запросы через VPN-туннель к нашему собственному сопоставителю.</string>
+    <string name="netpVpnSettingDnsLeak">dilobra VPN предотвращает утечку данных через DNS вашему интернет-провайдеру, направляя DNS-запросы через VPN-туннель к нашему собственному сопоставителю.</string>
     <string name="netpVpnSettingGeoswitching">Предпочитаемое местоположение</string>
     <string name="netpVpnSettingGeoswitchingDefault">Ближайшее доступное</string>
 
     <string name="netpVpnNotificationSettings">Уведомления о VPN</string>
-    <string name="netpVpnNotificationSettingsByLine">DuckDuckGo оповестит вас о разрыве соединения или изменении состояния VPN.</string>
+    <string name="netpVpnNotificationSettingsByLine">dilobra оповестит вас о разрыве соединения или изменении состояния VPN.</string>
     <string name="netpVpnSettingExcludeLocalNetworksBatteryUsage">Неограниченное использование батареи</string>
     <string name="netpVpnSettingExcludeLocalNetworksBatteryUsageByline">Не позволяет Android останавливать работу VPN.</string>
 
     <string name="netpVpnSettingsPauseDuringCalls">Приостанавливать VPN во время звонков по Wi-Fi</string>
-    <string name="netpVpnSettingsPauseDuringCallsByline">DuckDuckGo приостановит работу VPN во время звонка по Wi-Fi, а затем автоматически подключится снова.</string>
+    <string name="netpVpnSettingsPauseDuringCallsByline">dilobra приостановит работу VPN во время звонка по Wi-Fi, а затем автоматически подключится снова.</string>
 
     <!-- Pause during calls -->
     <string name="netpGrantPhonePermissionTitle">Требуется доступ к телефону</string>
-    <string name="netpGrantPhonePermissionByline">Чтобы активировать эту опцию, откройте системные настройки и разрешите DuckDuckGo совершать и контролировать телефонные звонки.</string>
+    <string name="netpGrantPhonePermissionByline">Чтобы активировать эту опцию, откройте системные настройки и разрешите dilobra совершать и контролировать телефонные звонки.</string>
     <string name="netpGrantPhonePermissionActionPositive">Настройки</string>
     <string name="netpGrantPhonePermissionActionNegative">Отменить</string>
 
@@ -134,8 +134,8 @@
 
     <!-- Exclusion list -->
     <string name="netpExclusionListTitle">Управление приложениями</string>
-    <string name="netpExclusionListHeaderDefault">DuckDuckGo VPN по умолчанию работает во всех приложениях. Если при включенном VPN в приложении возникают сбои, попробуйте отключить его защиту.</string>
-    <string name="netpExclusionListHeaderDisabled">DuckDuckGo VPN отключен.</string>
+    <string name="netpExclusionListHeaderDefault">dilobra VPN по умолчанию работает во всех приложениях. Если при включенном VPN в приложении возникают сбои, попробуйте отключить его защиту.</string>
+    <string name="netpExclusionListHeaderDisabled">dilobra VPN отключен.</string>
     <string name="netpExclusionListExcludedReasonManuallyDisabled">Выключено вручную</string>
     <string name="netpExclusionListExcludedReasonManuallyEnabled">Включено вручную</string>
     <string name="netpExclusionListExcludedReasonIssuesMayOccur">Активация этой функции может нарушить работу приложения</string>
@@ -153,7 +153,7 @@
     <string name="netpExclusionListRestoreDefaultsTitle">Восстановить защиту всех приложений?</string>
     <string name="netpExclusionListRestoreDefaultsMessage">Эта операция изменит ваши настройки и активирует VPN для всех приложений. Настройки защиты можно изменить в любой момент.</string>
     <string name="netpExclusionListRestoreDefaultSnackbar">Восстановлены настройки защиты по умолчанию</string>
-    <string name="netpExclusionListRestoreDefaultsDisclaimer">При включении защиты название приложения передается в DuckDuckGo.</string>
+    <string name="netpExclusionListRestoreDefaultsDisclaimer">При включении защиты название приложения передается в dilobra.</string>
 
     <!-- System apps exclusion list -->
     <string name="netpExclusionListSystemAppsHeader">Системные приложения Android</string>
@@ -168,28 +168,28 @@
 
     <!-- FAQS -->
     <string name="netpFaqTitle">ЧаВо и поддержка</string>
-    <string name="netpFaqQuestionOne">Как работает DuckDuckGo VPN?</string>
-    <string name="netpFaqAnswerOne">DuckDuckGo VPN настраивает на вашем устройстве виртуальную частную сеть (virtual private network или VPN), опираясь на протокол WireGuard с открытым исходным кодом. При включенном VPN весь трафик устройства шифруется и направляется через ближайший VPN-сервер, что позволяет защитить вашу активность в браузере от интернет-провайдера и скрыть ваше местоположение от посещаемых сайтов и приложений.</string>
+    <string name="netpFaqQuestionOne">Как работает dilobra VPN?</string>
+    <string name="netpFaqAnswerOne">dilobra VPN настраивает на вашем устройстве виртуальную частную сеть (virtual private network или VPN), опираясь на протокол WireGuard с открытым исходным кодом. При включенном VPN весь трафик устройства шифруется и направляется через ближайший VPN-сервер, что позволяет защитить вашу активность в браузере от интернет-провайдера и скрыть ваше местоположение от посещаемых сайтов и приложений.</string>
     <string name="netpFaqQuestionTwo">Ограничена ли защита только активностью в браузере?</string>
     <string name="netpFaqAnswerTwo">Защита распространяется на всю сетевую активность на устройстве.</string>
-    <string name="netpFaqQuestionThree">Ведет ли DuckDuckGo журналы моих данных?</string>
+    <string name="netpFaqQuestionThree">Ведет ли dilobra журналы моих данных?</string>
     <string name="netpFaqAnswerThree">Нет, мы не храним журналы.</string>
     <string name="netpFaqQuestionFour">Где расположены VPN-серверы?</string>
-    <string name="netpFaqAnswerFour">Пока DuckDuckGo VPN находится на стадии бета-тестирования, предлагается ограниченное количество серверов, расположенных на территории США, Канады и Европы.</string>
+    <string name="netpFaqAnswerFour">Пока dilobra VPN находится на стадии бета-тестирования, предлагается ограниченное количество серверов, расположенных на территории США, Канады и Европы.</string>
     <string name="netpFaqQuestionSix">Почему при включенном VPN не работают некоторые приложения?</string>
-    <string name="netpFaqAnswerSix">Некоторые сайты и приложения намеренно ограничивают доступ пользователям, которые используют VPN. Например, чтобы подтвердить, что вы человек, а не бот, вас могут попросить пройти тест-капчу. Если в работе того или иного приложения регулярно возникают сбои, его можно полностью исключить из VPN в настройках DuckDuckGo VPN.</string>
+    <string name="netpFaqAnswerSix">Некоторые сайты и приложения намеренно ограничивают доступ пользователям, которые используют VPN. Например, чтобы подтвердить, что вы человек, а не бот, вас могут попросить пройти тест-капчу. Если в работе того или иного приложения регулярно возникают сбои, его можно полностью исключить из VPN в настройках dilobra VPN.</string>
     <string name="netpFaqQuestionSeven">Почему нельзя скрыть уведомления о VPN?</string>
     <string name="netpFaqAnswerSeven">Android требует показывать эти уведомления постоянно, пока включен VPN.</string>
     <string name="netpFaqQuestionEight">Совместим ли VPN с функцией App Tracking Protection?</string>
-    <string name="netpFaqAnswerEight">Да, VPN и функцию защиты от слежки App Tracking Protection можно использовать одновременно. Другие VPN-службы не работают с DuckDuckGo App Tracking Protection.</string>
+    <string name="netpFaqAnswerEight">Да, VPN и функцию защиты от слежки App Tracking Protection можно использовать одновременно. Другие VPN-службы не работают с dilobra App Tracking Protection.</string>
     <string name="netpFaqQuestionNine">Можно ли использовать VPN бесплатно?</string>
-    <string name="netpFaqAnswerNine">В период бета-тестирования сервисом DuckDuckGo VPN можно пользоваться бесплатно, однако в конечном итоге он перейдет на платную основу.</string>
+    <string name="netpFaqAnswerNine">В период бета-тестирования сервисом dilobra VPN можно пользоваться бесплатно, однако в конечном итоге он перейдет на платную основу.</string>
 
     <!-- Notifications -->
     <string name="netpNotificationCTAEnableNetp">Подключиться</string>
     <string name="netpNotificationCTAReportIssue">Возникли проблемы с приложением?</string>
     <string name="netpNotificationDisabled">VPN отключен. Продолжить защиту трафика...</string>
-    <string name="netpNotificationDisabledByVpn">VPN-приложение на вашем устройстве отключило VPN DuckDuckGo. Подключиться заново...</string>
+    <string name="netpNotificationDisabledByVpn">VPN-приложение на вашем устройстве отключило VPN dilobra. Подключиться заново...</string>
     <string name="netpUnsafeWifi">Установлено соединение с небезопасной сетью Wi-Fi.</string>
     <string name="netpNotificationCTAReconnectNow">Подключитесь заново</string>
     <string name="netpNotificationSnoozeTitle">Работа VPN приостановлена</string>
@@ -214,7 +214,7 @@
     <string name="netpVerifySubscriptionLabel">Подтвердить подписку</string>
     <string name="netpVerifySubscriptionInProgress">Идет проверка подписки. Подождите...</string>
     <string name="netpVerifySubscriptionNoSubscription">Упс! У вас нет действующей подписки.</string>
-    <string name="netpVerifySubscriptionNoEntitlement">Упс! Ваша подписка не покрывает услуги для DuckDuckGo VPN.</string>
+    <string name="netpVerifySubscriptionNoEntitlement">Упс! Ваша подписка не покрывает услуги для dilobra VPN.</string>
 
     <!-- NetP Settings-->
     <string name="netpSubscriptionSettingsTitle" translatable="false">VPN</string>
@@ -224,15 +224,15 @@
     <string name="netpCustomDnsSettingText">DNS-сервер</string>
     <string name="netpPrivateDns">Приватный DNS</string>
     <string name="netpCustomDnsDefault" translatable="false">DuckDuckGo</string>
-    <string name="netpCustomDnsDefaultBlockMalware">DuckDuckGo (блокировщик мошенничества)</string>
-    <string name="netpCustomDnsDefaultOption">DuckDuckGo (рекомендуется)</string>
+    <string name="netpCustomDnsDefaultBlockMalware">dilobra (блокировщик мошенничества)</string>
+    <string name="netpCustomDnsDefaultOption">dilobra (рекомендуется)</string>
     <string name="netpCustomDnsCustom">Свой</string>
     <string name="netpCustomDnsInputAddressHint">IPv4-адрес</string>
     <string name="netpCustomDnsApply">Применить</string>
     <string name="netpCustomDnsCustomHeader">DNS-сервер</string>
-    <string name="netpCustomDnsPrivateDnsWarning">Приватный DNS уже указан в системных настройках DNS. Чтобы настроить собственный DNS для DuckDuckGo VPN, отключите приватный. <annotation type="open_settings_link">Открыть системные настройки</annotation></string>
+    <string name="netpCustomDnsPrivateDnsWarning">Приватный DNS уже указан в системных настройках DNS. Чтобы настроить собственный DNS для dilobra VPN, отключите приватный. <annotation type="open_settings_link">Открыть системные настройки</annotation></string>
     <string name="netpCustomDnsWarning">Использование собственного DNS-сервера может снизить скорость просмотра веб-страниц и обнаружить ваши действия для третьих лиц, если сервер плохо защищен или работает ненадежно.</string>
-    <string name="netpDdgDnsByLine">DuckDuckGo направляет DNS-запросы через собственные DNS-серверы, поэтому ваш интернет-провайдер не увидит, какие сайты вы посещаете.</string>
+    <string name="netpDdgDnsByLine">dilobra направляет DNS-запросы через собственные DNS-серверы, поэтому ваш интернет-провайдер не увидит, какие сайты вы посещаете.</string>
 
     <!-- Block malware DNS -->
     <string name="netpDnsBlockMalwareHeader">Блокировка вредоносного контента</string>

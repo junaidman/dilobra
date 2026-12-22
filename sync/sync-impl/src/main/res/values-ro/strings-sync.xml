@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Codul de recuperare îți permite să sincronizezi parolele, datele de completare automată și chaturile Duck.ai pe mai multe dispozitive și să recuperezi datele sincronizate dacă pierzi accesul la un dispozitiv.</string>
     <string name="sync_code_box_title">Păstrează aceste informații în siguranță.</string>
     <string name="sync_instructions_title">Cum funcționează acest cod?</string>
-    <string name="sync_instructions_step1">Deschide DuckDuckGo pe dispozitivul pe care vrei să îl sincronizezi și mergi la Sync &amp; Backup în Setări.</string>
+    <string name="sync_instructions_step1">Deschide dilobra pe dispozitivul pe care vrei să îl sincronizezi și mergi la Sync &amp; Backup în Setări.</string>
     <string name="sync_instructions_step2">Selectează „Sincronizează cu un alt dispozitiv” și scanează codul QR sau completează codul text.</string>
     <string name="sync_instructions_step3">Sincronizarea va fi activată și vei avea din nou acces la toate datele tale.</string>
-    <string name="sync_pdf_retention_notice">Dacă trec mai mult de 18 luni fără să folosești un browser DuckDuckGo cu Sync &amp; Backup activat, datele tale vor fi șterse de pe server și nu vor mai putea fi recuperate.</string>
+    <string name="sync_pdf_retention_notice">Dacă trec mai mult de 18 luni fără să folosești un browser dilobra cu Sync &amp; Backup activat, datele tale vor fi șterse de pe server și nu vor mai putea fi recuperate.</string>
     <string name="edit_device_dialog_hint">Numele dispozitivului</string>
     <string name="sync_code_copied_message">Codul de recuperare a fost copiat</string>
     <string name="sync_general_error">Ceva nu a funcționat corect</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Sync &amp; Backup blocat</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Obține DuckDuckGo pe alte dispozitive</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Obține DuckDuckGo pe alte dispozitive pentru a le sincroniza cu acesta</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Obține DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Pentru a descărca DuckDuckGo pe desktop sau pe un alt dispozitiv mobil, vizitează:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Obține dilobra pe alte dispozitive</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Obține dilobra pe alte dispozitive pentru a le sincroniza cu acesta</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Obține dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Pentru a descărca dilobra pe desktop sau pe un alt dispozitiv mobil, vizitează:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Trimite linkul de descărcare</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Link copiat</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Obține browserul pentru desktop</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo pentru Mac și Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra pentru Mac și Windows</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Accesează-ți chaturile pe toate dispozitivele folosind Sync &amp; Backup.</string>
     <string name="sync_chat_promo_banner_cta_title">Sincronizează cu un alt dispozitiv</string>
     <string name="sync_chat_bottom_sheet_title">Haide să-ți sincronizăm chaturile pe toate dispozitivele!</string>
-    <string name="sync_chat_bottom_sheet_description">Găsește codul QR în aplicația DuckDuckGo de pe celălalt dispozitiv, accesând Setări › Sync &amp; Backup › Sincronizează cu un alt dispozitiv.</string>
+    <string name="sync_chat_bottom_sheet_description">Găsește codul QR în aplicația dilobra de pe celălalt dispozitiv, accesând Setări › Sync &amp; Backup › Sincronizează cu un alt dispozitiv.</string>
     <string name="sync_chat_bottom_sheet_positive">Scanează codul QR</string>
     <string name="sync_chat_bottom_sheet_negative">Nu acum</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">„%1$s” va putea accesa parolele tale sincronizate din DuckDuckGo, datele de completare automată și conversațiile din Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">„%1$s” va putea accesa parolele tale sincronizate din dilobra, datele de completare automată și conversațiile din Duck.ai.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">„%1$s” va putea accesa chaturile tale Duck.ai sincronizate.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Celălalt dispozitiv va avea acces la parolele tale sincronizate din DuckDuckGo, la datele de completare automată și la chaturile Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Celălalt dispozitiv va avea acces la parolele tale sincronizate din dilobra, la datele de completare automată și la chaturile Duck.ai.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Celălalt dispozitiv va putea accesa chaturile tale Duck.ai sincronizate.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Sincronizarea nu a reușit.</string>
     <string name="sync_v2_error_pairing_rejected">Sincronizarea a fost anulată de pe celălalt dispozitiv.</string>
     <string name="sync_v2_error_pairing_canceled">Sincronizare anulată.</string>
-    <string name="sync_v2_error_upgrade_required">Actualizează browserul DuckDuckGo și încearcă din nou.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Sincronizează acest dispozitiv dintr-un browser DuckDuckGo deja conectat pe un alt dispozitiv</string>
+    <string name="sync_v2_error_upgrade_required">Actualizează browserul dilobra și încearcă din nou.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Sincronizează acest dispozitiv dintr-un browser dilobra deja conectat pe un alt dispozitiv</string>
     <string name="sync_v2_error_try_again">Încearcă din nou.</string>
     <string name="sync_v2_error_got_it">Am înțeles</string>
     <string name="sync_v2_already_paired_title">Deja sincronizat.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Păstrează DuckDuckGo sincronizat!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo este sincronizat.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Sincronizează și efectuează copii de rezervă pentru datele de completare automată și marcajele tale, criptate de la un capăt la altul în aplicațiile tale DuckDuckGo.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sincronizează și efectuează copii de rezervă pentru datele de completare automată, marcajele și chaturile Duck.ai, care vor fi criptate de la un capăt la altul în aplicațiile tale DuckDuckGo.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Păstrează dilobra sincronizat!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra este sincronizat.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Sincronizează și efectuează copii de rezervă pentru datele de completare automată și marcajele tale, criptate de la un capăt la altul în aplicațiile tale dilobra.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sincronizează și efectuează copii de rezervă pentru datele de completare automată, marcajele și chaturile Duck.ai, care vor fi criptate de la un capăt la altul în aplicațiile tale dilobra.</string>
     <string name="sync_simplified_settings_header_body_enabled">Marcajele și datele de completare automată sunt sincronizate și beneficiază de copiere de rezervă, cu criptare de la un capăt la altul.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Marcajele, datele de completare automată și chaturile Duck.ai sunt sincronizate și beneficiază de copiere de rezervă, cu criptare de la un capăt la altul.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Marcaje</string>
     <string name="sync_simplified_settings_recovery_section_header">Recuperare</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Restaurează la reinstalarea aplicației</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Dacă reinstalezi aplicația DuckDuckGo, te vom întreba dacă dorești să restaurezi datele pe acest dispozitiv.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Dacă reinstalezi aplicația dilobra, te vom întreba dacă dorești să restaurezi datele pe acest dispozitiv.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Copiază codul de recuperare</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Descarcă-ți codul de recuperare</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Folosește acest cod pentru a-ți recupera datele dacă pierzi accesul la acest dispozitiv – păstrează-l în siguranță.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Notificările sunt dezactivate</string>
     <string name="sync_simplified_settings_notify_me_body">Primește o notificare în cazul în care Sync &amp; Backup întâmpină o eroare.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Obține DuckDuckGo pe alte dispozitive</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Obține dilobra pe alte dispozitive</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Obține browserul pentru desktop</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Scanează codul QR pentru sincronizare</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Scanează codul QR</string>
-    <string name="sync_simplified_scanner_camera_header_body">Deschide <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo pentru desktop</annotation></b>\n<annotation type="gap">\n</annotation>și accesează <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sincronizează cu un alt dispozitiv</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Deschide <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo pentru desktop</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> pentru a obține codul QR.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplicație DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> pentru a obține codul QR.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Deschide <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra pentru desktop</annotation></b>\n<annotation type="gap">\n</annotation>și accesează <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sincronizează cu un alt dispozitiv</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Deschide <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra pentru desktop</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> pentru a obține codul QR.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplicație dilobra</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> pentru a obține codul QR.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Am înțeles</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo are nevoie de acces la cameră.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra are nevoie de acces la cameră.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">Sunt necesare permisiuni pentru cameră pentru a scana codul QR.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Modifică permisiunile</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Cameră indisponibilă</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Completează codul de sincronizare</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Deschide celălalt <annotation type="icon">￼</annotation> <b><annotation type="highlight">browser DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>Accesează <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sincronizează cu un alt dispozitiv</annotation> › <annotation type="highlight">Copiază codul text</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplicație DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> și copiază codul text.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplicație DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> pentru a copia codul text și a lipi codul de mai jos.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Deschide celălalt <annotation type="icon">￼</annotation> <b><annotation type="highlight">browser dilobra</annotation></b>\n<annotation type="gap">\n</annotation>Accesează <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sincronizează cu un alt dispozitiv</annotation> › <annotation type="highlight">Copiază codul text</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplicație dilobra</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> și copiază codul text.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplicație dilobra</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> pentru a copia codul text și a lipi codul de mai jos.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Exemplu de cod:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Lipește codul de sincronizare</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Ne pare rău, codul lipit este incorect.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">Cod QR</string>
     <string name="sync_simplified_qr_code_header_headline">Scanează de pe un alt dispozitiv</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Scanează codul QR cu un alt dispozitiv</string>
-    <string name="sync_simplified_qr_code_header_body">Pe un alt dispozitiv, deschide <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>și accesează <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sincronizează cu un alt dispozitiv</annotation> și scanează acest cod:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> și scanează acest cod:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplicație DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> și scanează acest cod.</string>
+    <string name="sync_simplified_qr_code_header_body">Pe un alt dispozitiv, deschide <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>și accesează <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sincronizează cu un alt dispozitiv</annotation> și scanează acest cod:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> și scanează acest cod:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Deschide o altă <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplicație dilobra</annotation></b>\n<annotation type="gap">\n</annotation>accesează <b><annotation type="url">%1$s</annotation></b> și scanează acest cod.</string>
     <string name="sync_simplified_qr_code_copy_button">Copiază codul text</string>
     <string name="sync_simplified_qr_code_share_button">Distribuie</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Cod de recuperare</string>
     <string name="sync_simplified_recovery_code_download_button">Descarcă-ți codul de recuperare</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Restaurează la reinstalarea aplicației</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Dacă reinstalezi aplicația DuckDuckGo, te vom întreba dacă dorești să restaurezi datele pe acest dispozitiv.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Dacă reinstalezi aplicația dilobra, te vom întreba dacă dorești să restaurezi datele pe acest dispozitiv.</string>
     <string name="sync_simplified_recovery_code_primary_button">Finalizat</string>
     <string name="sync_simplified_recovery_code_copied_message">Codul de recuperare a fost copiat</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Salvarea PDF-ului de recuperare necesită permisiunea de stocare</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Sincronizezi un nou dispozitiv?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">\"%1$s\" va putea accesa datele tale sincronizate de pe DuckDuckGo.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">\"%1$s\" va putea accesa datele tale sincronizate de pe dilobra.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Sincronizează acum</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Anulează</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Configurează Sync &amp; Backup</string>
@@ -411,7 +411,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Notificări la conexiuni noi</string>
     <string name="syncNewLoginNotificationsDescription">Primește o notificare de fiecare dată când se adaugă un dispozitiv nou la Sync &amp; Backup.</string>
     <string name="syncNewLoginNotificationsEnable">Activează notificările</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Necesită permisiunea de notificare pentru DuckDuckGo</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Activează notificările pentru DuckDuckGo în Setările de sistem pentru a activa notificările pentru dispozitive noi.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Necesită permisiunea de notificare pentru dilobra</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Activează notificările pentru dilobra în Setările de sistem pentru a activa notificările pentru dispozitive noi.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Accesează setările…</string>
 </resources>

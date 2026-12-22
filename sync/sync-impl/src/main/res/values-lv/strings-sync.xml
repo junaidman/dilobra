@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Atkopšanas kods ļauj sinhronizēt paroles, automātiskās aizpildes datus un Duck.ai tērzēšanu vairākās ierīcēs, kā arī atgūt sinhronizētos datus, ja tu zaudē piekļuvi ierīcei.</string>
     <string name="sync_code_box_title">Glabā šo informāciju drošībā.</string>
     <string name="sync_instructions_title">Kā šis kods darbojas?</string>
-    <string name="sync_instructions_step1">Atver DuckDuckGo ierīcē, kuru vēlies sinhronizēt, un iestatījumos dodies uz sadaļu Sync &amp; Backup.</string>
+    <string name="sync_instructions_step1">Atver dilobra ierīcē, kuru vēlies sinhronizēt, un iestatījumos dodies uz sadaļu Sync &amp; Backup.</string>
     <string name="sync_instructions_step2">Izvēlies \'Sinhronizēt ar citu ierīci\' un noskenē kvadrātkodu vai ievadi teksta kodu.</string>
     <string name="sync_instructions_step3">Sinhronizācija tiks aktivizēta, un tev atkal būs pieejami visi savi dati.</string>
-    <string name="sync_pdf_retention_notice">Ja tu vairāk nekā 18 mēnešus nelietosi DuckDuckGo pārlūku ar iespējotu Sync &amp; Backup, tavi dati tiks izdzēsti no servera un tos nevarēs atjaunot.</string>
+    <string name="sync_pdf_retention_notice">Ja tu vairāk nekā 18 mēnešus nelietosi dilobra pārlūku ar iespējotu Sync &amp; Backup, tavi dati tiks izdzēsti no servera un tos nevarēs atjaunot.</string>
     <string name="edit_device_dialog_hint">Ierīces nosaukums</string>
     <string name="sync_code_copied_message">Atgūšanas kods nokopēts</string>
     <string name="sync_general_error">Kaut kas notika nepareizi</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Sinhronizēšana un dublēšana ir bloķēta</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Iegūt DuckDuckGo citās ierīcēs</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Iegūsti DuckDuckGo citās ierīcēs, lai sinhronizētu ar šo ierīci</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Iegūsti DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Lai lejupielādētu DuckDuckGo datorā vai citā mobilajā ierīcē, apmeklē:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Iegūt dilobra citās ierīcēs</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Iegūsti dilobra citās ierīcēs, lai sinhronizētu ar šo ierīci</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Iegūsti dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Lai lejupielādētu dilobra datorā vai citā mobilajā ierīcē, apmeklē:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Kopīgot lejupielādes saiti</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Saite nokopēta</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Iegūsti galddatora pārlūku</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo operētājsistēmām Mac un Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra operētājsistēmām Mac un Windows</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Piekļūsti savām tērzēšanas sarunām visās savās ierīcēs, izmantojot Sync &amp; Backup.</string>
     <string name="sync_chat_promo_banner_cta_title">Sinhronizēt ar citu ierīci</string>
     <string name="sync_chat_bottom_sheet_title">Sinhronizēsim tērzēšanas sarunas visās tavās ierīcēs!</string>
-    <string name="sync_chat_bottom_sheet_description">Atrodi QR kodu DuckDuckGo lietotnē savā otrā ierīcē, dodoties uz Iestatījumi › Sync &amp; Backup › Sinhronizēt ar citu ierīci.</string>
+    <string name="sync_chat_bottom_sheet_description">Atrodi QR kodu dilobra lietotnē savā otrā ierīcē, dodoties uz Iestatījumi › Sync &amp; Backup › Sinhronizēt ar citu ierīci.</string>
     <string name="sync_chat_bottom_sheet_positive">Kvadrātkoda skenēšana</string>
     <string name="sync_chat_bottom_sheet_negative">Ne tagad</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">“%1$s” varēs piekļūt tavām sinhronizētajām DuckDuckGo parolēm, automātiskās aizpildīšanas datiem un Duck.ai tērzēšanām.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">“%1$s” varēs piekļūt tavām sinhronizētajām dilobra parolēm, automātiskās aizpildīšanas datiem un Duck.ai tērzēšanām.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">“%1$s” varēs piekļūt tavām sinhronizētajām Duck.ai tērzēšanām.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Otra ierīce varēs piekļūt tavām sinhronizētajām DuckDuckGo parolēm, automātiskās aizpildīšanas datiem un Duck.ai tērzēšanām.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Otra ierīce varēs piekļūt tavām sinhronizētajām dilobra parolēm, automātiskās aizpildīšanas datiem un Duck.ai tērzēšanām.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Otra ierīce varēs piekļūt tavām sinhronizētajām Duck.ai tērzēšanām.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Sinhronizācija neizdevās.</string>
     <string name="sync_v2_error_pairing_rejected">Sinhronizācija atcelta otrā ierīcē.</string>
     <string name="sync_v2_error_pairing_canceled">Sinhronizācija atcelta.</string>
-    <string name="sync_v2_error_upgrade_required">Atjaunini DuckDuckGo pārlūkprogrammu un mēģini vēlreiz.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Lūdzu, sinhronizē šo ierīci no jau pievienotas DuckDuckGo pārlūkprogrammas citā ierīcē</string>
+    <string name="sync_v2_error_upgrade_required">Atjaunini dilobra pārlūkprogrammu un mēģini vēlreiz.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Lūdzu, sinhronizē šo ierīci no jau pievienotas dilobra pārlūkprogrammas citā ierīcē</string>
     <string name="sync_v2_error_try_again">Lūdzu, mēģini vēlreiz.</string>
     <string name="sync_v2_error_got_it">Sapratu</string>
     <string name="sync_v2_already_paired_title">Jau sinhronizēts.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Sinhronizēt DuckDuckGo!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo tiek sinhronizēts.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Sinhronizē un dublē savus automātiskās aizpildes datus un grāmatzīmes, izmantojot pilnīgu šifrēšanu visās savās DuckDuckGo lietotnēs.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sinhronizē un dublē savus automātiskās aizpildes datus, grāmatzīmes un Duck.ai tērzēšanas sarunas, izmantojot pilnīgu šifrēšanu visās savās DuckDuckGo lietotnēs.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Sinhronizēt dilobra!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra tiek sinhronizēts.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Sinhronizē un dublē savus automātiskās aizpildes datus un grāmatzīmes, izmantojot pilnīgu šifrēšanu visās savās dilobra lietotnēs.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sinhronizē un dublē savus automātiskās aizpildes datus, grāmatzīmes un Duck.ai tērzēšanas sarunas, izmantojot pilnīgu šifrēšanu visās savās dilobra lietotnēs.</string>
     <string name="sync_simplified_settings_header_body_enabled">Tavas grāmatzīmes un automātiskās aizpildes dati tiek sinhronizēti un dublēti, izmantojot pilnīgu šifrēšanu.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Tavas grāmatzīmes, automātiskās aizpildes dati un Duck.ai tērzēšanas sarunas tiek sinhronizēti un dublēti, izmantojot pilnīgu šifrēšanu.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Grāmatzīmes</string>
     <string name="sync_simplified_settings_recovery_section_header">Atgūšana</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Atjauno, atkārtoti instalējot lietotni</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Ja atkārtoti instalēsi lietotni DuckDuckGo, mēs jautāsim, vai vēlies atjaunot datus šajā ierīcē.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Ja atkārtoti instalēsi lietotni dilobra, mēs jautāsim, vai vēlies atjaunot datus šajā ierīcē.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Kopēt atkopšanas kodu</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Lejupielādēt atkopšanas kodu</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Izmanto šo kodu, lai atgūtu datus, ja zaudēsi piekļuvi šai ierīcei — glabā to drošībā.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Paziņojumi ir atspējoti</string>
     <string name="sync_simplified_settings_notify_me_body">Saņem paziņojumu, ja Sync &amp; Backup rodas kļūda.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Iegūt DuckDuckGo citās ierīcēs</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Iegūt dilobra citās ierīcēs</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Iegūt datora pārlūkprogrammu</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Skenē kvadrātkodu, lai sinhronizētu</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Skenēt kvadrātkodu</string>
-    <string name="sync_simplified_scanner_camera_header_body">Atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo for Desktop</annotation></b>\n<annotation type="gap">\n</annotation>un dodies uz <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhronizēt ar citu ierīci</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo datoriem</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b>, lai iegūtu kvadrātkodu.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b>, lai iegūtu kvadrātkodu.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra for Desktop</annotation></b>\n<annotation type="gap">\n</annotation>un dodies uz <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhronizēt ar citu ierīci</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra datoriem</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b>, lai iegūtu kvadrātkodu.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b>, lai iegūtu kvadrātkodu.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Sapratu</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo ir nepieciešama piekļuve tavai kamerai.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra ir nepieciešama piekļuve tavai kamerai.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">Lai skenētu kvadrātkodu, nepieciešama atļauja piekļūt kamerai.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Mainīt atļaujas</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Kamera nav pieejama</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Ievadi sinhronizācijas kodu</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Atver savu citu <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhronizēt ar citu ierīci</annotation> › <annotation type="highlight">Kopēt teksta kodu</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b> un izvēlies „Kopēt teksta kodu”.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b>, lai nokopētu teksta kodu un ielīmētu zemāk redzamo kodu.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Atver savu citu <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhronizēt ar citu ierīci</annotation> › <annotation type="highlight">Kopēt teksta kodu</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b> un izvēlies „Kopēt teksta kodu”.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b>, lai nokopētu teksta kodu un ielīmētu zemāk redzamo kodu.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Koda piemērs:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Ielīmēt sinhronizācijas kodu</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Atvaino, ielīmētais kods nav derīgs.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">Kvadrātkods</string>
     <string name="sync_simplified_qr_code_header_headline">Skenē no citas ierīces</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Skenē kvadrātkodu ar citu ierīci</string>
-    <string name="sync_simplified_qr_code_header_body">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>un dodies uz <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhronizēt ar citu ierīci</annotation> un skenē šo kodu:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b> un skenē šo kodu:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b> un skenē šo kodu.</string>
+    <string name="sync_simplified_qr_code_header_body">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>un dodies uz <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhronizēt ar citu ierīci</annotation> un skenē šo kodu:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b> un skenē šo kodu:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Citā ierīcē atver <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra lietotni</annotation></b>\n<annotation type="gap">\n</annotation>Dodies uz <b><annotation type="url">%1$s</annotation></b> un skenē šo kodu.</string>
     <string name="sync_simplified_qr_code_copy_button">Kopēt teksta kodu</string>
     <string name="sync_simplified_qr_code_share_button">Kopīgot</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Atkopšanas kods</string>
     <string name="sync_simplified_recovery_code_download_button">Lejupielādēt atkopšanas kodu</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Atjauno, atkārtoti instalējot lietotni</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Ja atkārtoti instalēsi lietotni DuckDuckGo, mēs jautāsim, vai vēlies atjaunot datus šajā ierīcē.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Ja atkārtoti instalēsi lietotni dilobra, mēs jautāsim, vai vēlies atjaunot datus šajā ierīcē.</string>
     <string name="sync_simplified_recovery_code_primary_button">Gatavs</string>
     <string name="sync_simplified_recovery_code_copied_message">Atgūšanas kods nokopēts</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Lai saglabātu atkopšanas PDF failu, ir nepieciešama krātuves atļauja</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Vai sinhronizēt jaunu ierīci?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s” varēs piekļūt taviem sinhronizētajiem DuckDuckGo datiem.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s” varēs piekļūt taviem sinhronizētajiem dilobra datiem.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Sinhronizēt tagad</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Atcelt</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Iestatīt Sync &amp; Backup</string>
@@ -411,7 +411,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Paziņot par jaunām ierīcēm</string>
     <string name="syncNewLoginNotificationsDescription">Saņem paziņojumu ikreiz, kad pakalpojumam Sync &amp; Backup tiek pievienota jauna ierīce.</string>
     <string name="syncNewLoginNotificationsEnable">Ieslēgt paziņojumus</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">DuckDuckGo nepieciešama atļauja rādīt paziņojumus</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Lai ieslēgtu paziņojumus par jaunām ierīcēm, ieslēdz DuckDuckGo paziņojumus sistēmas iestatījumos.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">dilobra nepieciešama atļauja rādīt paziņojumus</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Lai ieslēgtu paziņojumus par jaunām ierīcēm, ieslēdz dilobra paziņojumus sistēmas iestatījumos.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Atver iestatījumus…</string>
 </resources>

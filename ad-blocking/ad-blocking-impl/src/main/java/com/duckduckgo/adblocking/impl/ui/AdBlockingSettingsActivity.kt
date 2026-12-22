@@ -24,13 +24,9 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayerSettingsNoParams
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.Disabled
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.Enabled
 import com.duckduckgo.adblocking.impl.R
 import com.duckduckgo.adblocking.impl.databinding.ActivityAdBlockingSettingsBinding
 import com.duckduckgo.adblocking.impl.segmentskip.SegmentSkipMode
-import com.duckduckgo.adblocking.impl.ui.AdBlockingSettingsViewModel.DuckPlayerSection
 import com.duckduckgo.app.tabs.BrowserNav
 import com.duckduckgo.browser.api.ui.BrowserScreens
 import com.duckduckgo.codegen.annotations.ContributeToActivityStarter
@@ -103,9 +99,6 @@ class AdBlockingSettingsActivity : DuckDuckGoActivity() {
         binding.testAdBlocking.setClickListener {
             startActivity(browserNav.openInNewTab(this, "https://superadblocktest.com/"))
         }
-        binding.duckPlayerEntry.setClickListener { viewModel.onDuckPlayerClicked() }
-        binding.duckPlayerDescription.setOnClickListener { viewModel.onDuckPlayerClicked() }
-        binding.duckPlayerSettingsLink.setOnClickListener { viewModel.onDuckPlayerClicked() }
         binding.segmentSkipModeEntry.setClickListener { viewModel.onSegmentSkipModeClicked() }
 
         configureEdgeToEdgeInsets()
@@ -125,16 +118,6 @@ class AdBlockingSettingsActivity : DuckDuckGoActivity() {
         if (state.disabledUntilRelaunch) {
             binding.blockAdsToggleUntilRelaunch.quietlySetIsChecked(state.isEnabled, untilRelaunchToggleListener)
         }
-        binding.duckPlayerEntry.isVisible = state.duckPlayerSection == DuckPlayerSection.Entry
-        binding.duckPlayerDescription.isVisible = state.duckPlayerSection == DuckPlayerSection.Entry
-        binding.duckPlayerSettingsLink.isVisible = state.duckPlayerSection == DuckPlayerSection.Link
-        binding.duckPlayerEntry.setSecondaryText(
-            when (state.duckPlayerMode) {
-                Enabled -> getString(R.string.duck_player_mode_always)
-                Disabled -> getString(R.string.duck_player_mode_never)
-                else -> getString(R.string.duck_player_mode_always_ask)
-            },
-        )
         binding.segmentSkipModeEntry.isVisible = state.segmentSkipMode != null
         binding.segmentSkipDescription.isVisible = state.segmentSkipMode != null
         binding.segmentSkipDisclaimer.isVisible = state.segmentSkipMode != null && state.showSegmentSkipConsent
@@ -157,10 +140,6 @@ class AdBlockingSettingsActivity : DuckDuckGoActivity() {
                             url = command.url,
                             screenTitle = getString(R.string.ad_blocking_settings_title_v2),
                         ),
-                    )
-                    AdBlockingSettingsViewModel.Command.OpenDuckPlayerSettings -> globalActivityStarter.start(
-                        this,
-                        DuckPlayerSettingsNoParams,
                     )
                     is AdBlockingSettingsViewModel.Command.ShowSegmentSkipModeDialog -> showSegmentSkipModeDialog(command.mode)
                 }

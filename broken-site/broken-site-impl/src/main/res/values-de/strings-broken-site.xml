@@ -18,7 +18,7 @@
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
     <string name="broken_site_prompt_title">Webseite funktioniert nicht? Lass es uns wissen.</string>
-    <string name="broken_site_prompt_description">Das hilft uns, den DuckDuckGo-Browser zu verbessern.</string>
+    <string name="broken_site_prompt_description">Das hilft uns, den dilobra-Browser zu verbessern.</string>
     <string name="broken_site_prompt_button_dismiss">Verwerfen</string>
     <string name="broken_site_prompt_button_report">Fehlerhafte Seite melden</string>
 </resources>

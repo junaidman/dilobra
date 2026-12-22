@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Пароли</string>
     <string name="browserMenuDownloads">Изтеглени файлове</string>
     <string name="browserMenuSettings">Настройки</string>
-    <string name="browserMenuOpenInDDG">Отваряне в DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">Работи в DuckDuckGo</string>
+    <string name="browserMenuOpenInDDG">Отваряне в Dilobra</string>
+    <string name="browserMenuRunningInDDG">Работи в Dilobra</string>
     <string name="browserMenuSetAsDefaultBrowser">Задаване като браузър по подразбиране</string>
     <string name="browserMenuNewChat">Нов чат</string>
     <string name="browserMenuNewAIChat">AI Chat</string>

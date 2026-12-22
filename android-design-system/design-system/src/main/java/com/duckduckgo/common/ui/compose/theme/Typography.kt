@@ -24,7 +24,6 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.duckduckgo.mobile.android.R
 import com.duckduckgo.fonts.R as FontsR
 
 /**
@@ -33,20 +32,16 @@ import com.duckduckgo.fonts.R as FontsR
  * Figma: https://www.figma.com/design/jHLwh4erLbNc2YeobQpGFt/Design-System-Guidelines?node-id=1313-19967
  */
 
-private val RobotoMono = FontFamily(
-    Font(R.font.roboto_mono, FontWeight.Normal),
+private val PlayfairDisplay = FontFamily(
+    Font(FontsR.font.playfair_display_regular, FontWeight.Normal),
+    Font(FontsR.font.playfair_display_medium, FontWeight.Medium),
+    Font(FontsR.font.playfair_display_bold, FontWeight.Bold),
 )
 
-private val DuckSansDisplay = FontFamily(
-    Font(FontsR.font.ducksansdisplay_regular, FontWeight.Normal),
-    Font(FontsR.font.ducksansdisplay_medium, FontWeight.Medium),
-    Font(FontsR.font.ducksansdisplay_bold, FontWeight.Bold),
-)
-
-internal val DuckSansProduct = FontFamily(
-    Font(FontsR.font.ducksansproduct_regular, FontWeight.Normal),
-    Font(FontsR.font.ducksansproduct_medium, FontWeight.Medium),
-    Font(FontsR.font.ducksansproduct_bold, FontWeight.Bold),
+internal val Comfortaa = FontFamily(
+    Font(FontsR.font.comfortaa_regular, FontWeight.Normal),
+    Font(FontsR.font.comfortaa_medium, FontWeight.Medium),
+    Font(FontsR.font.comfortaa_bold, FontWeight.Bold),
 )
 
 @Immutable
@@ -55,6 +50,7 @@ data class DuckDuckGoTypography(
     val title: DuckDuckGoTextStyle =
         DuckDuckGoTextStyle(
             TextStyle(
+                fontFamily = PlayfairDisplay,
                 fontSize = 32.sp,
                 lineHeight = 36.sp,
                 fontWeight = FontWeight.Bold,
@@ -64,6 +60,7 @@ data class DuckDuckGoTypography(
     val h1: DuckDuckGoTextStyle =
         DuckDuckGoTextStyle(
             TextStyle(
+                fontFamily = PlayfairDisplay,
                 fontSize = 24.sp,
                 lineHeight = 30.sp,
                 fontWeight = FontWeight.Bold,
@@ -73,6 +70,7 @@ data class DuckDuckGoTypography(
     val h2: DuckDuckGoTextStyle =
         DuckDuckGoTextStyle(
             TextStyle(
+                fontFamily = PlayfairDisplay,
                 fontSize = 20.sp,
                 lineHeight = 24.sp,
                 letterSpacing = 0.3.sp,
@@ -83,6 +81,7 @@ data class DuckDuckGoTypography(
     val h3: DuckDuckGoTextStyle =
         DuckDuckGoTextStyle(
             TextStyle(
+                fontFamily = PlayfairDisplay,
                 fontSize = 16.sp,
                 lineHeight = 21.sp,
                 fontWeight = FontWeight.Medium,
@@ -92,6 +91,7 @@ data class DuckDuckGoTypography(
     val h4: DuckDuckGoTextStyle =
         DuckDuckGoTextStyle(
             TextStyle(
+                fontFamily = Comfortaa,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 letterSpacing = 0.3.sp,
@@ -102,6 +102,7 @@ data class DuckDuckGoTypography(
     val h5: DuckDuckGoTextStyle =
         DuckDuckGoTextStyle(
             TextStyle(
+                fontFamily = Comfortaa,
                 fontSize = 13.sp,
                 lineHeight = 16.sp,
                 fontWeight = FontWeight.Medium,
@@ -110,6 +111,7 @@ data class DuckDuckGoTypography(
 
     val body1: DuckDuckGoTextStyle = DuckDuckGoTextStyle(
         TextStyle(
+            fontFamily = Comfortaa,
             fontSize = 16.sp,
             lineHeight = 20.sp,
         ),
@@ -123,12 +125,13 @@ data class DuckDuckGoTypography(
 
     val body1Mono: DuckDuckGoTextStyle = DuckDuckGoTextStyle(
         body1.textStyle.copy(
-            fontFamily = RobotoMono,
+            fontFamily = FontFamily.Monospace,
         ),
     ),
 
     val body2: DuckDuckGoTextStyle = DuckDuckGoTextStyle(
         TextStyle(
+            fontFamily = Comfortaa,
             fontSize = 14.sp,
             lineHeight = 18.sp,
             letterSpacing = 0.2.sp,
@@ -144,6 +147,7 @@ data class DuckDuckGoTypography(
 
     val button: DuckDuckGoTextStyle = DuckDuckGoTextStyle(
         TextStyle(
+            fontFamily = Comfortaa,
             fontSize = 15.sp,
             lineHeight = 20.sp,
             fontWeight = FontWeight.Bold,
@@ -152,6 +156,7 @@ data class DuckDuckGoTypography(
 
     val caption: DuckDuckGoTextStyle = DuckDuckGoTextStyle(
         TextStyle(
+            fontFamily = Comfortaa,
             fontSize = 12.sp,
             lineHeight = 16.sp,
             letterSpacing = 0.2.sp,
@@ -162,7 +167,7 @@ data class DuckDuckGoTypography(
         TextStyle(
             fontSize = 24.sp,
             lineHeight = 28.sp,
-            fontFamily = DuckSansDisplay,
+            fontFamily = PlayfairDisplay,
             fontWeight = FontWeight.Bold,
         ),
     ),
@@ -171,7 +176,7 @@ data class DuckDuckGoTypography(
         TextStyle(
             fontSize = 18.sp,
             lineHeight = 22.sp,
-            fontFamily = DuckSansProduct,
+            fontFamily = Comfortaa,
             fontWeight = FontWeight.Normal,
         ),
     ),
@@ -179,19 +184,21 @@ data class DuckDuckGoTypography(
     val onboardingButton: DuckDuckGoTextStyle = DuckDuckGoTextStyle(
         TextStyle(
             fontSize = 18.sp,
-            fontFamily = DuckSansProduct,
+            fontFamily = Comfortaa,
             fontWeight = FontWeight.Normal,
         ),
     ),
 
     val onboardingTitleInContext: DuckDuckGoTextStyle = DuckDuckGoTextStyle(
         onboardingTitle.textStyle.copy(
+            fontFamily = PlayfairDisplay,
             fontSize = 20.sp,
         ),
     ),
 
     val onboardingBodyInContext: DuckDuckGoTextStyle = DuckDuckGoTextStyle(
         onboardingBody.textStyle.copy(
+            fontFamily = Comfortaa,
             fontSize = 16.sp,
         ),
     ),

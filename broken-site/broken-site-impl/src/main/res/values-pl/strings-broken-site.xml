@@ -18,7 +18,7 @@
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
     <string name="broken_site_prompt_title">Witryna nie działa? Daj nam znać.</string>
-    <string name="broken_site_prompt_description">To pomaga nam ulepszyć przeglądarkę DuckDuckGo.</string>
+    <string name="broken_site_prompt_description">To pomaga nam ulepszyć przeglądarkę dilobra.</string>
     <string name="broken_site_prompt_button_dismiss">Odrzuć</string>
     <string name="broken_site_prompt_button_report">Zgłoś uszkodzoną witrynę</string>
 </resources>

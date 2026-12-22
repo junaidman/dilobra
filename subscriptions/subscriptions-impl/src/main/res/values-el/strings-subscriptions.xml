@@ -20,7 +20,7 @@
     <string name="cancel">Ακύρωση</string>
     <string name="ok">Εντάξει</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">Συνδρομή DuckDuckGo</string>
+    <string name="ddg_subscription">Συνδρομή dilobra</string>
     <string name="manageEmail">Διαχείριση Email</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Προσθέστε τη συνδρομή σας σε άλλες συσκευές</string>
     <string name="addToDevicePrimaryText">Προσθήκη σε συσκευή</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Προσθέστε τη συνδρομή σας στις άλλες συσκευές σας μέσω Google Play ή συνδέοντας μια διεύθυνση email.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Χρησιμοποιήστε το παραπάνω email για να προσθέσετε τη συνδρομή σας στις άλλες συσκευές σας στην εφαρμογή DuckDuckGo. Μεταβείτε στις Ρυθμίσεις &gt; Ρυθμίσεις συνδρομής &gt; Έχω συνδρομή.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Χρησιμοποιήστε το παραπάνω email για να προσθέσετε τη συνδρομή σας στις άλλες συσκευές σας στην εφαρμογή dilobra. Μεταβείτε στις Ρυθμίσεις &gt; Ρυθμίσεις συνδρομής &gt; Έχω συνδρομή.</string>
     <string name="editEmailPrimaryText">Επεξεργασία email</string>
     <string name="learnMore">Μάθετε περισσότερα</string>
     <string name="privacyProFaq">Χρειάζεστε βοήθεια με τη συνδρομή σας;</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Οι συνδρομητές αποκτούν το VPN, το Personal Information Removal και το Identity Theft Restoration.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Οι συνδρομητές λαμβάνουν το VPN μας και τo Identity Theft Restoration.</string>
 
-    <string name="subscriptionSettingGet">Εγγραφείτε στο DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Εγγραφείτε στο dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Δοκιμάστε το δωρεάν</string>
     <string name="subscriptionSettingRestore">Έχω συνδρομή</string>
-    <string name="subscriptionSettingExpired">Η συνδρομή σας στο DuckDuckGo έληξε</string>
+    <string name="subscriptionSettingExpired">Η συνδρομή σας στο dilobra έληξε</string>
     <string name="subscriptionSettingExpiredViewPlans">Προβολή προγραμμάτων</string>
     <string name="subscriptionSettingSectionSubscription">Συνδρομή</string>
     <string name="subscriptionSettingRemoveFromDevice">Αφαίρεση από αυτήν τη συσκευή</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Βρήκατε ένα πρόβλημα που δεν καλύπτεται στο <annotation type="faqs_link">κέντρο βοήθειας</annotation>; Θέλουμε σίγουρα να μάθουμε γι\' αυτό.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Πείτε μας τι συμβαίνει...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Εκτός από τις λεπτομέρειες που καταχωρήθηκαν παραπάνω, στέλνουμε κάποιες ανώνυμες πληροφορίες με τα σχόλιά σας:\n\n• Εάν κάποιες λειτουργίες του προγράμματος περιήγησης είναι ενεργές\n• Συγκεντρωτικά διαγνωστικά της εφαρμογής (π.χ. κωδικοί σφάλματος)\n\nΚάνοντας κλικ στην επιλογή Υποβολή, συμφωνείτε ότι το DuckDuckGo μπορεί να χρησιμοποιήσει τις πληροφορίες που υποβάλλονται για βελτίωση της εφαρμογής."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Εκτός από τις λεπτομέρειες που καταχωρήθηκαν παραπάνω, στέλνουμε κάποιες ανώνυμες πληροφορίες με τα σχόλιά σας:\n\n• Εάν κάποιες λειτουργίες του προγράμματος περιήγησης είναι ενεργές\n• Συγκεντρωτικά διαγνωστικά της εφαρμογής (π.χ. κωδικοί σφάλματος)\n\nΚάνοντας κλικ στην επιλογή Υποβολή, συμφωνείτε ότι το dilobra μπορεί να χρησιμοποιήσει τις πληροφορίες που υποβάλλονται για βελτίωση της εφαρμογής."</string>
     <string name="feedbackSubmitVpnSubmit">Υποβολή</string>
     <string name="feedbackSubmitCompletedMessage">Σας ευχαριστούμε! Το σχόλιο υποβλήθηκε.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Δεν μπορώ να αποκτήσω πρόσβαση στο Duck.ai με τη συνδρομή μου σε άλλα προγράμματα περιήγησης</string>
     <string name="feedbackSubCategoryDuckAiOther">Άλλα σχόλια για το Duck.ai</string>
 
-    <string name="subscriptionSettingSectionTitle">Συνδρομή DuckDuckGo</string>
+    <string name="subscriptionSettingSectionTitle">Συνδρομή dilobra</string>
     <string name="subscriptionSettingSubscribeSecure">Ασφαλίστε το Wi-Fi σας και συνομιλήστε ιδιωτικά με προηγμένα μοντέλα τεχνητής νοημοσύνης</string>
 
     <string name="feedbackGeneralSubscription">Συνδρομή</string>

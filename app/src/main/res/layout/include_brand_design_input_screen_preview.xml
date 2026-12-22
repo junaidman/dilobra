@@ -74,7 +74,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:background="@null"
-                android:fontFamily="sans-serif"
+                android:fontFamily="@font/comfortaa"
                 android:gravity="start|top"
                 android:hint="@string/preOnboardingInputModeDemoSearchHint"
                 android:importantForAutofill="no"

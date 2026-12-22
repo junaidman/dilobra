@@ -19,7 +19,7 @@
 <resources>
     <string name="desktopAppPromotionToolbarTitle" instruction="Toolbar title of the screen promoting the DuckDuckGo desktop browser">Obține browserul pentru desktop</string>
     <string name="desktopAppPromotionTitle">Protejează-ți informațiile personale și pe Mac și Windows!</string>
-    <string name="desktopAppPromotionBody">Pentru a descărca DuckDuckGo pe Mac sau Windows, vizitează:</string>
+    <string name="desktopAppPromotionBody">Pentru a descărca dilobra pe Mac sau Windows, vizitează:</string>
     <string name="desktopAppPromotionUrl" instruction="The download URL shown on screen; not a full link">duckduckgo.com/browser</string>
     <string name="desktopAppPromotionShareDownloadLink">Trimite linkul de descărcare</string>
     <string name="desktopAppPromotionNoThanks">Nu, mulțumesc</string>

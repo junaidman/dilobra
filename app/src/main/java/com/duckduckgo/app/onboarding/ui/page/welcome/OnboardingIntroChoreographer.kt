@@ -299,7 +299,7 @@ class OnboardingIntroChoreographer(
 
             setFontAssetDelegate(object : FontAssetDelegate() {
                 override fun fetchFont(fontFamily: String): Typeface {
-                    return ResourcesCompat.getFont(context, FontsR.font.ducksansdisplay_regular)
+                    return ResourcesCompat.getFont(context, FontsR.font.playfair_display_regular)
                         ?: Typeface.DEFAULT
                 }
             })

@@ -19,7 +19,7 @@
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">DuckDuckGo Subscription</string>
+    <string name="ddg_subscription">dilobra Subscription</string>
     <string name="manageEmail">Manage Email</string>
 
     <!--Restore Subscriptions Activity-->
@@ -54,7 +54,7 @@
     <string name="activateOnOtherDevices">Add Your Subscription to Other Devices</string>
     <string name="addToDevicePrimaryText">Add to Device</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Add your subscription to your other devices via Google Play or by linking an email address.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Use the email above to add your subscription on your other devices in the DuckDuckGo app. Go to Settings > Subscription Settings > I Have a Subscription.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Use the email above to add your subscription on your other devices in the dilobra app. Go to Settings > Subscription Settings > I Have a Subscription.</string>
     <string name="editEmailPrimaryText">Edit Email</string>
     <string name="learnMore">Learn More</string>
     <string name="privacyProFaq">Need help with your subscription?</string>
@@ -73,10 +73,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Subscribers get our VPN, Personal Information Removal, and Identity Theft Restoration.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Subscribers get our VPN and Identity Theft Restoration.</string>
 
-    <string name="subscriptionSettingGet">Subscribe to DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Subscribe to dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Try Free</string>
     <string name="subscriptionSettingRestore">I Have a Subscription</string>
-    <string name="subscriptionSettingExpired">Your DuckDuckGo subscription expired</string>
+    <string name="subscriptionSettingExpired">Your dilobra subscription expired</string>
     <string name="subscriptionSettingExpiredViewPlans">View Plans</string>
     <string name="subscriptionSettingSectionSubscription">Subscription</string>
     <string name="subscriptionSettingRemoveFromDevice">Remove From This Device</string>
@@ -145,7 +145,7 @@
 
     <string name="feedbackSubmitVpnHeader">Found an issue not covered in our <annotation type="faqs_link">help center</annotation> ? We definitely want to know about it.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Tell us what’s going on…</string>
-    <string name="feedbackSubmitVpnDisclaimer">In addition to details entered above, we send some anonymized info with your feedback:\n\n• Whether some browser features are active\n• Aggregate app diagnostics (e.g., error codes)\n\nBy clicking "Submit" you agree that DuckDuckGo may use information submitted to improve the app.</string>
+    <string name="feedbackSubmitVpnDisclaimer">In addition to details entered above, we send some anonymized info with your feedback:\n\n• Whether some browser features are active\n• Aggregate app diagnostics (e.g., error codes)\n\nBy clicking "Submit" you agree that dilobra may use information submitted to improve the app.</string>
     <string name="feedbackSubmitVpnSubmit">Submit</string>
     <string name="feedbackSubmitCompletedMessage">Thank You! Feedback submitted.</string>
 
@@ -167,7 +167,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Can\'t access Duck.ai with my subscription in other browsers</string>
     <string name="feedbackSubCategoryDuckAiOther">Other Duck.ai feedback</string>
 
-    <string name="subscriptionSettingSectionTitle">DuckDuckGo Subscription</string>
+    <string name="subscriptionSettingSectionTitle">dilobra Subscription</string>
     <string name="subscriptionSettingSubscribeSecure">Secure your Wi-Fi, and chat privately with advanced AI models</string>
 
     <string name="feedbackGeneralSubscription">Subscription</string>

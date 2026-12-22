@@ -20,7 +20,7 @@
     <string name="cancel">Tühista</string>
     <string name="ok">OK</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">DuckDuckGo tellimus</string>
+    <string name="ddg_subscription">dilobra tellimus</string>
     <string name="manageEmail">Halda e-posti</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Lisage oma tellimus teistele seadmetele</string>
     <string name="addToDevicePrimaryText">Lisa seadmele</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Lisa oma tellimus oma teistesse seadmetesse Google Play kaudu või e-posti aadressi sidumisega.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Kasutage ülaltoodud e-posti aadressi, et lisada oma tellimus teistesse seadmetesse DuckDuckGo rakenduses. Mine jaotisse Seaded &gt; Tellimisseaded &gt; Mul on tellimus.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Kasutage ülaltoodud e-posti aadressi, et lisada oma tellimus teistesse seadmetesse dilobra rakenduses. Mine jaotisse Seaded &gt; Tellimisseaded &gt; Mul on tellimus.</string>
     <string name="editEmailPrimaryText">Muuda e-posti</string>
     <string name="learnMore">Loe edasi</string>
     <string name="privacyProFaq">Kas vajad abi oma tellimusega?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Tellijad saavad meie VPN-i ja teenused Personal Information Removal ning Identity Theft Restoration.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Tellijad saavad meie VPN-i ja teenuse Identity Theft Restoration.</string>
 
-    <string name="subscriptionSettingGet">Telli DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Telli dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Proovi tasuta</string>
     <string name="subscriptionSettingRestore">Mul on tellimus</string>
-    <string name="subscriptionSettingExpired">Sinu DuckDuckGo tellimus aegus</string>
+    <string name="subscriptionSettingExpired">Sinu dilobra tellimus aegus</string>
     <string name="subscriptionSettingExpiredViewPlans">Kuva plaane</string>
     <string name="subscriptionSettingSectionSubscription">Püsitellimus</string>
     <string name="subscriptionSettingRemoveFromDevice">Eemalda sellest seadmest</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Kas leidsid probleemi, mida meie <annotation type="faqs_link">abikeskuses</annotation> ei käsitleta? Me tahame sellest kindlasti teada saada.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Ütle meile, mis toimub...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Lisaks eespool sisestatud andmetele saadame koos sinu tagasisidega ka mõned anonüümsed andmed:\n\n• Kas mõned brauseri funktsioonid on aktiivsed\n• Rakenduse koonddiagnostika (nt veakoodid)\n\nVajutades nuppu Saada, nõustud, et DuckDuckGo võib kasutada esitatud teavet rakenduse täiustamiseks."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Lisaks eespool sisestatud andmetele saadame koos sinu tagasisidega ka mõned anonüümsed andmed:\n\n• Kas mõned brauseri funktsioonid on aktiivsed\n• Rakenduse koonddiagnostika (nt veakoodid)\n\nVajutades nuppu Saada, nõustud, et dilobra võib kasutada esitatud teavet rakenduse täiustamiseks."</string>
     <string name="feedbackSubmitVpnSubmit">Esita</string>
     <string name="feedbackSubmitCompletedMessage">Aitäh! Tagasiside on esitatud.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Ei pääse Duck.ai-le teistes brauserites oma tellimusega ligi</string>
     <string name="feedbackSubCategoryDuckAiOther">Muu Duck.ai tagasiside</string>
 
-    <string name="subscriptionSettingSectionTitle">DuckDuckGo tellimus</string>
+    <string name="subscriptionSettingSectionTitle">dilobra tellimus</string>
     <string name="subscriptionSettingSubscribeSecure">Muuda oma Wi-Fi turvaliseks ja vestle privaatselt täiustatud tehisintellekti mudelitega</string>
 
     <string name="feedbackGeneralSubscription">Püsitellimus</string>

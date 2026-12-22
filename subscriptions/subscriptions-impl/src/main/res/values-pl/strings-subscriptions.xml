@@ -20,7 +20,7 @@
     <string name="cancel">Anuluj</string>
     <string name="ok">OK</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">Subskrypcja DuckDuckGo</string>
+    <string name="ddg_subscription">Subskrypcja dilobra</string>
     <string name="manageEmail">Zarządzaj adresem e-mail</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Dodaj subskrypcję do innych urządzeń</string>
     <string name="addToDevicePrimaryText">Dodaj do urządzenia</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Dodaj subskrypcję do innych urządzeń za pośrednictwem Google Play lub połączenia adresu e-mail.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Użyj powyższego adresu e-mail, aby dodać subskrypcję na innych urządzeniach w aplikacji DuckDuckGo. Wybierz kolejno Ustawienia &gt; Ustawienia subskrypcji &gt; Mam subskrypcję.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Użyj powyższego adresu e-mail, aby dodać subskrypcję na innych urządzeniach w aplikacji dilobra. Wybierz kolejno Ustawienia &gt; Ustawienia subskrypcji &gt; Mam subskrypcję.</string>
     <string name="editEmailPrimaryText">Edytuj adres e-mail</string>
     <string name="learnMore">Dowiedz się więcej</string>
     <string name="privacyProFaq">Potrzebujesz pomocy z subskrypcją?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Subskrybenci otrzymują usługi VPN, Personal Information Removal oraz Identity Theft Restoration.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Subskrybenci otrzymują usługi VPN oraz Identity Theft Restoration.</string>
 
-    <string name="subscriptionSettingGet">Subskrybuj DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Subskrybuj dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Wypróbuj za darmo</string>
     <string name="subscriptionSettingRestore">Mam subskrypcję</string>
-    <string name="subscriptionSettingExpired">Twoja subskrypcja DuckDuckGo wygasła</string>
+    <string name="subscriptionSettingExpired">Twoja subskrypcja dilobra wygasła</string>
     <string name="subscriptionSettingExpiredViewPlans">Wyświetl plany</string>
     <string name="subscriptionSettingSectionSubscription">Subskrypcja</string>
     <string name="subscriptionSettingRemoveFromDevice">Usuń z tego urządzenia</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Wystąpił problem, który nie został omówiony w naszym <annotation type="faqs_link">centrum pomocy</annotation>? Zdecydowanie chcemy o tym wiedzieć.\n\n</string>
     <string name="feedbackSubmitVpnDescriptionHint">Powiedz nam, co się dzieje…</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Oprócz szczegółów podanych powyżej wysyłamy wraz z opinią następujące zanonimizowane informacje:\n\n• Czy niektóre funkcje przeglądarki są aktywne\n• Zbiorcza diagnostyka aplikacji (np. kody błędów)\n\n Klikając przycisk przesyłania, wyrażasz zgodę na możliwość wykorzystania przez DuckDuckGo przesłanych informacji w celu ulepszenia aplikacji."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Oprócz szczegółów podanych powyżej wysyłamy wraz z opinią następujące zanonimizowane informacje:\n\n• Czy niektóre funkcje przeglądarki są aktywne\n• Zbiorcza diagnostyka aplikacji (np. kody błędów)\n\n Klikając przycisk przesyłania, wyrażasz zgodę na możliwość wykorzystania przez dilobra przesłanych informacji w celu ulepszenia aplikacji."</string>
     <string name="feedbackSubmitVpnSubmit">Wyślij</string>
     <string name="feedbackSubmitCompletedMessage">Dziękujemy! Informacje zostały przekazane.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Nie można uzyskać dostępu do Duck.ai przy użyciu mojej subskrypcji w innych przeglądarkach</string>
     <string name="feedbackSubCategoryDuckAiOther">Inne opinie o Duck.ai</string>
 
-    <string name="subscriptionSettingSectionTitle">Subskrypcja DuckDuckGo</string>
+    <string name="subscriptionSettingSectionTitle">Subskrypcja dilobra</string>
     <string name="subscriptionSettingSubscribeSecure">Zabezpiecz Wi-Fi i czatuj prywatnie z zaawansowanymi modelami AI</string>
 
     <string name="feedbackGeneralSubscription">Subskrypcja</string>

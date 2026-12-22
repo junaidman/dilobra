@@ -70,6 +70,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -87,6 +88,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import java.io.IOException
 
 @RunWith(AndroidJUnit4::class)
 class WebViewRequestInterceptorTest {
@@ -158,20 +160,38 @@ class WebViewRequestInterceptorTest {
     }
 
     @Test
-    fun blockedAdResourcesReturnForbiddenForWebViewsAndServiceWorkers() = runTest {
+    fun blockedFetchesFailBeforeHeadersForWebViewsAndServiceWorkers() = runTest {
         blockAdRequests = true
         val page = "https://news.example/article".toUri()
         whenever(mockRequest.url).thenReturn("https://ads.example/banner.js".toUri())
         whenever(mockRequest.isForMainFrame).thenReturn(false)
         whenever(mockRequest.requestHeaders).thenReturn(emptyMap())
 
+        whenever(mockRequest.method).thenReturn("HEAD")
         val webResponse = testee.shouldIntercept(mockRequest, webView, page, null)
+        whenever(mockRequest.method).thenReturn("GET")
+        whenever(mockRequest.requestHeaders).thenReturn(mapOf("sec-fetch-dest" to "empty"))
         val workerResponse = testee.shouldInterceptFromServiceWorker(mockRequest, page)
+
+        for (response in listOf(webResponse, workerResponse)) {
+            val stream = requireNotNull(response?.data)
+            assertThrows(IOException::class.java) { stream.available() }
+            assertThrows(IOException::class.java) { stream.read() }
+        }
 
         assertEquals(403, webResponse?.statusCode)
         assertEquals(403, workerResponse?.statusCode)
         assertEquals("no-store", webResponse?.responseHeaders?.get("Cache-Control"))
         assertEquals("same-origin", workerResponse?.responseHeaders?.get("Cross-Origin-Resource-Policy"))
+    }
+
+    @Test
+    fun blockedSubresourcesKeepAnEmptyBodyForTypedLoadsButFailClosedWhenFetchMetadataIsMissing() {
+        whenever(mockRequest.method).thenReturn("GET")
+        whenever(mockRequest.requestHeaders).thenReturn(mapOf("Sec-Fetch-Dest" to "image"))
+        assertEquals(-1, blockedResourceBody(mockRequest).read())
+        whenever(mockRequest.requestHeaders).thenReturn(emptyMap())
+        assertThrows(IOException::class.java) { blockedResourceBody(mockRequest).available() }
     }
 
     @Test

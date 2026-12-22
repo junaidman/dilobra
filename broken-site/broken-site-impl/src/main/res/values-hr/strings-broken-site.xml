@@ -18,7 +18,7 @@
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
     <string name="broken_site_prompt_title">Mrežna lokacija ne funkcionira? Javi nam.</string>
-    <string name="broken_site_prompt_description">Ovo nam pomaže da poboljšamo preglednik DuckDuckGo.</string>
+    <string name="broken_site_prompt_description">Ovo nam pomaže da poboljšamo preglednik dilobra.</string>
     <string name="broken_site_prompt_button_dismiss">Odbaci</string>
     <string name="broken_site_prompt_button_report">Prijavi neispravno web-mjesto</string>
 </resources>

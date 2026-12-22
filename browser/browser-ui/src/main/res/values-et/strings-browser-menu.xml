@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Paroolid</string>
     <string name="browserMenuDownloads">Allalaadimised</string>
     <string name="browserMenuSettings">Sätted</string>
-    <string name="browserMenuOpenInDDG">Ava saidil DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">DuckDuckGo-s käivitamine</string>
+    <string name="browserMenuOpenInDDG">Ava saidil Dilobra</string>
+    <string name="browserMenuRunningInDDG">Dilobra-s käivitamine</string>
     <string name="browserMenuSetAsDefaultBrowser">Määrake vaikebrauseriks</string>
     <string name="browserMenuNewChat">Uus vestlus</string>
     <string name="browserMenuNewAIChat">Uus AI vestlus</string>

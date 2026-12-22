@@ -38,7 +38,7 @@
     <string name="updateLoginDialogButtonUpdateUsername">Kullanıcı Adını Güncelle</string>
 
     <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user&apos;s username for this site">%1$s için şifre güncellensin mi?</string>
-    <string name="updateLoginUpdatePasswordExplanation">DuckDuckGo bu kayıtlı şifreyi cihazınızda güncelleyecektir.</string>
+    <string name="updateLoginUpdatePasswordExplanation">dilobra bu kayıtlı şifreyi cihazınızda güncelleyecektir.</string>
 
     <string name="autofillDialogCloseButtonContentDescription">Otomatik Doldurma İletişim Kutusunu Kapat</string>
 
@@ -72,7 +72,7 @@
     <string name="autofillManagementUsernameCopied">Kullanıcı adı kopyalandı</string>
     <string name="autofillManagementPasswordCopied">Şifre kopyalandı</string>
 
-    <string name="autofill_password_generation_offer_title">DuckDuckGo\'nun oluşturduğu güçlü bir şifre kullanmak ister misiniz?</string>
+    <string name="autofill_password_generation_offer_title">dilobra\'nun oluşturduğu güçlü bir şifre kullanmak ister misiniz?</string>
     <string name="autofill_password_generation_offer_accept">Güçlü Şifre Kullan</string>
     <string name="autofill_password_generation_offer_decline">Kendiminkini Oluştur</string>
 
@@ -125,7 +125,7 @@
     <string name="credentialManagementAutofillToggleLabel">Şifreleri kaydedin ve otomatik doldurun</string>
     <string name="credentialManagementAutofillSubtitle">Parolalar şifrelenir. Onları sizden başka kimse göremez. Biz bile. <annotation type="learn_more_link">Daha Fazla Bilgi</annotation></string>
     <string name="credentialManagementAutofillHelpPageTitle">Parola Yöneticisi Güvenliği</string>
-    <string name="saveLoginDialogSubtitle">DuckDuckGo Parolalar ve Otomatik Doldurma ile parolanızı cihazınızda güvenle saklayın.</string>
+    <string name="saveLoginDialogSubtitle">dilobra Parolalar ve Otomatik Doldurma ile parolanızı cihazınızda güvenle saklayın.</string>
     <string name="autofillManagementAddLogin">Şifre Ekle</string>
     <string name="credentialManagementEditLoginTitleHint">Title</string>
     <string name="autofillManagementDeletedConfirmation">Şifre silindi</string>
@@ -194,34 +194,34 @@
         <item quantity="other">Hesaplarınıza başka bir şekilde erişebileceğinizden emin olun.</item>
     </plurals>
 
-    <string name="credentialManagementNoLoginsSavedSubtitle">Kayıtlı parolaları başka bir tarayıcıdan DuckDuckGo\'ya aktarabilirsiniz.</string>
+    <string name="credentialManagementNoLoginsSavedSubtitle">Kayıtlı parolaları başka bir tarayıcıdan dilobra\'ya aktarabilirsiniz.</string>
 
     <string name="autofillManagementImportPasswords">Şifreleri İçe Aktar</string>
     <string name="autofillManagementHowToSyncDesktopPasswords">Masaüstü Şifrelerini Senkronize Et</string>
     <string name="autofillManagementImportPasswordsHowToTitle">Şifreler Nasıl Aktarılır</string>
     <string name="autofillManagementHowToSyncDesktopPasswordsTitle">Masaüstü Şifreleri Nasıl Senkronize Edilir</string>
-    <string name="autofillManagementImportPasswordsHowToInstruction">DuckDuckGo tarayıcısının masaüstü sürümünde şifreleri içe aktarın, ardından cihazlar arasında senkronize edin.</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">dilobra tarayıcısının masaüstü sürümünde şifreleri içe aktarın, ardından cihazlar arasında senkronize edin.</string>
     <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">Masaüstü Tarayıcısını Edinin</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Mac veya Windows için DuckDuckGo Tarayıcısını edinin</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">DuckDuckGo masaüstü tarayıcısı ile gizli arama yapın ve izleyicileri engelleyin. Bugün indirmek için bilgisayarınızda bu bağlantıyı ziyaret edin.\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Mac veya Windows için dilobra Tarayıcısını edinin</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">dilobra masaüstü tarayıcısı ile gizli arama yapın ve izleyicileri engelleyin. Bugün indirmek için bilgisayarınızda bu bağlantıyı ziyaret edin.\n\n%1$s</string>
     <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">Masaüstü ile Senkronize Et</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopTitle">Masaüstü tarayıcısından içe aktarın:</string>
-    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">DuckDuckGo\'yu Mac veya Windows\'ta açın</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">dilobra\'yu Mac veya Windows\'ta açın</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[<b>Ayarlar</b> > <b>Şifreler</b>'e gidin]]>"</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree"><![CDATA[<b>Şifreleri İçe Aktar</b>… öğesini seçin ve içe aktarma adımlarını izleyin]]></string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">Bilgisayarınıza aktarıldıktan sonra bu cihazda senkronizasyonu ayarlayabilirsiniz</string>
 
     <string name="autofillManagementImportPasswordsGetDesktopAppTitle">Masaüstü Uygulamasını İndirin</string>
-    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Mac veya Windows için DuckDuckGo\'yu edinin</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Mac veya Windows için dilobra\'yu edinin</string>
     <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">Bilgisayarınızda şu adrese gidin:</string>
 
     <string name="autofillManagementReportBreakagePromptTitle">Otomatik Doldurmayla ilgili bir sorunu bildirin</string>
     <string name="autofillManagementReportBreakagePromptSubtitle">Otomatik doldurmanın bu sitede çalışmadığını anonim olarak bildirin. Şifreler asla paylaşılmaz.</string>
     <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">%1$s adresinde otomatik doldurmanın çalışmadığı bildirilsin mi?</string>
-    <string name="autofillManagementReportBreakageDialogMessage">DuckDuckGo\'ya gönderilen raporlar anonimdir ve kullanıcı adınızı, şifrenizi veya diğer kişisel olarak tanımlanabilir bilgilerinizi içermez.\n\nRapor yalnızca web sitesi URL\'sini ve bazı otomatik doldurma ayarlarının durumunu içerir.</string>
+    <string name="autofillManagementReportBreakageDialogMessage">dilobra\'ya gönderilen raporlar anonimdir ve kullanıcı adınızı, şifrenizi veya diğer kişisel olarak tanımlanabilir bilgilerinizi içermez.\n\nRapor yalnızca web sitesi URL\'sini ve bazı otomatik doldurma ayarlarının durumunu içerir.</string>
     <string name="autofillManagementReportBreakageDialogPositiveButton">Rapor gönder</string>
     <string name="autofillManagementReportBreakageDialogNegativeButton">Vazgeç</string>
-    <string name="autofillManagementReportBreakageSuccessMessage">Teşekkür ederiz! Raporunuz DuckDuckGo\'yu herkes için daha iyi hale getirmemize yardımcı olacak.</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">Teşekkür ederiz! Raporunuz dilobra\'yu herkes için daha iyi hale getirmemize yardımcı olacak.</string>
 
     <!-- Save Dialog -->
     <string name="onboardingSaveDialogKeyFeatureTitle">Temel Özellikler</string>
@@ -254,7 +254,7 @@
     <string name="importPasswordsChooseMethodDialogCsvButton">Bir CSV dosyası seç</string>
     <string name="importPasswordsChooseMethodDialogDesktopSyncButton">Masaüstü Tarayıcısından İçe Aktar</string>
 
-    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">DuckDuckGo\'ya Aktar</string>
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">dilobra\'ya Aktar</string>
     <string name="importPasswordsProcessingResultDialogDoneButtonText">Anladım</string>
     <string name="importPasswordsProcessingResultDialogResultImportFailed">Şifre içe aktarma başarısız</string>
     <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped"><![CDATA[Atlandı (yinelenen veya geçersiz): <b>%1$d</b>]]></string>
@@ -278,12 +278,12 @@
     <string name="autofillSettingsImportFromDesktopSync">Masaüstü Şifrelerini Senkronize Et</string>
     <string name="autofillSettingsResetExcludedSitesTitle">Hariç Tutulan Siteleri Sıfırla</string>
 
-    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Şifrelerinizi Google\'dan&lt;br /&gt;DuckDuckGo\'ya getirin</string>
-    <string name="passwords_import_promo_subtitle">Şifrelerinizi hızlı ve güvenli bir şekilde DuckDuckGo\'ya aktarın. Google sizden şifrenizi girmenizi isteyebilir.</string>
-    <string name="passwords_import_promo_subtitle_device_auth">Şifrelerini hızlı ve güvenli bir şekilde DuckDuckGo\'ya aktar. Cihazın, onaylamak için PIN\'ini, şifreni veya desenini girmeni isteyebilir.</string>
+    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Şifrelerinizi Google\'dan&lt;br /&gt;dilobra\'ya getirin</string>
+    <string name="passwords_import_promo_subtitle">Şifrelerinizi hızlı ve güvenli bir şekilde dilobra\'ya aktarın. Google sizden şifrenizi girmenizi isteyebilir.</string>
+    <string name="passwords_import_promo_subtitle_device_auth">Şifrelerini hızlı ve güvenli bir şekilde dilobra\'ya aktar. Cihazın, onaylamak için PIN\'ini, şifreni veya desenini girmeni isteyebilir.</string>
     <string name="passwords_import_promo_action">Google\'dan İçe Aktar</string>
-    <string name="passwords_import_promo_in_browser_title">Şifrelerinizi Google\'dan DuckDuckGo\'ya taşıyın</string>
-    <string name="passwords_import_promo_in_browser_title_device_auth">Şifrelerini Google\'dan DuckDuckGo\'ya aktar</string>
+    <string name="passwords_import_promo_in_browser_title">Şifrelerinizi Google\'dan dilobra\'ya taşıyın</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">Şifrelerini Google\'dan dilobra\'ya aktar</string>
     <string name="passwords_import_promo_in_browser_secondary_action_button">Bir Daha Sorma</string>
     <string name="passwords_import_promo_in_settings_title">Google\'dan Şifreleri İçe Aktar</string>
     <string name="passwords_import_promo_in_settings_dismiss_text">Gizle</string>
@@ -316,11 +316,11 @@
     <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported"><![CDATA[İçe aktarılan yer işaretleri: <b>%1$d</b>]]></string>
 
     <!-- Passwords import promo on the bookmarks import result screen -->
-    <string name="passwords_import_promo_in_bookmarks_import_title">Şifrelerinizi Google\'dan DuckDuckGo\'ya taşıyın.</string>
+    <string name="passwords_import_promo_in_bookmarks_import_title">Şifrelerinizi Google\'dan dilobra\'ya taşıyın.</string>
     <string name="passwords_import_promo_in_bookmarks_import_button">Google\'dan Şifreleri İçe Aktar</string>
 
     <!-- Bookmarks import promo on the passwords import result screen -->
-    <string name="bookmarks_import_promo_in_passwords_import_title">Yer işaretlerinizi Google\'dan DuckDuckGo\'ya taşıyın.</string>
+    <string name="bookmarks_import_promo_in_passwords_import_title">Yer işaretlerinizi Google\'dan dilobra\'ya taşıyın.</string>
     <string name="bookmarks_import_promo_in_passwords_import_button">Google\'dan Yer İşaretlerini İçe Aktar</string>
 
 </resources>

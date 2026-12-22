@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">A helyreállítási kód lehetővé teszi, hogy a jelszavaidat, az automatikus kitöltési adatokat és a Duck.ai csevegéseket több eszközön szinkronizáld, és visszaállítsd a szinkronizált adataidat, ha elveszíted az eszközödhöz való hozzáférést.</string>
     <string name="sync_code_box_title">Tartsd biztonságban ezeket az információkat.</string>
     <string name="sync_instructions_title">Hogyan működik ez a kód?</string>
-    <string name="sync_instructions_step1">Nyisd meg a DuckDuckGo alkalmazást azon az eszközön, amelyet szinkronizálni szeretnél, és lépj a Beállítások menü Sync &amp; Backup pontjára.</string>
+    <string name="sync_instructions_step1">Nyisd meg a dilobra alkalmazást azon az eszközön, amelyet szinkronizálni szeretnél, és lépj a Beállítások menü Sync &amp; Backup pontjára.</string>
     <string name="sync_instructions_step2">Válaszd a „Szinkronizálás másik eszközzel” lehetőséget, majd olvasd be a QR-kódot vagy add meg a szöveges kódot.</string>
     <string name="sync_instructions_step3">A szinkronizálás aktiválódik, és ismét hozzáférhetsz minden adathoz.</string>
-    <string name="sync_pdf_retention_notice">Ha több mint 18 hónapig nem használod a DuckDuckGo böngészőt a Sync &amp; Backup engedélyezett állapotában, az adataid törölve lesznek a szerverről, és nem állíthatók vissza.</string>
+    <string name="sync_pdf_retention_notice">Ha több mint 18 hónapig nem használod a dilobra böngészőt a Sync &amp; Backup engedélyezett állapotában, az adataid törölve lesznek a szerverről, és nem állíthatók vissza.</string>
     <string name="edit_device_dialog_hint">Eszköz neve</string>
     <string name="sync_code_copied_message">Helyreállítási kód másolva</string>
     <string name="sync_general_error">Hiba történt</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">A Szinkronizálás és biztonsági mentés funkció zárolva</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">DuckDuckGo letöltése más eszközökre</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">DuckDuckGo letöltése más eszközökre ezen eszközzel való szinkronizáláshoz</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">DuckDuckGo letöltése</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">A DuckDuckGo asztali számítógépre vagy más mobileszközre való letöltése:</string>
+    <string name="syncGetAppsOnOtherPlatforms">dilobra letöltése más eszközökre</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">dilobra letöltése más eszközökre ezen eszközzel való szinkronizáláshoz</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">dilobra letöltése</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">A dilobra asztali számítógépre vagy más mobileszközre való letöltése:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Letöltési link megosztása</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Link másolva</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Asztali böngésző letöltése</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo Mac és Windows rendszerre</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra Mac és Windows rendszerre</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Hozzáférés a csevegésekhez minden eszközödön a Sync &amp; Backup használatával.</string>
     <string name="sync_chat_promo_banner_cta_title">Szinkronizálás másik eszközzel</string>
     <string name="sync_chat_bottom_sheet_title">Szinkronizáld a csevegéseket az eszközeid között!</string>
-    <string name="sync_chat_bottom_sheet_description">A másik eszközödön keresd meg a QR-kódot a DuckDuckGo alkalmazás Beállítások › Sync &amp; Backup › Szinkronizálás másik eszközzel menüpontjában.</string>
+    <string name="sync_chat_bottom_sheet_description">A másik eszközödön keresd meg a QR-kódot a dilobra alkalmazás Beállítások › Sync &amp; Backup › Szinkronizálás másik eszközzel menüpontjában.</string>
     <string name="sync_chat_bottom_sheet_positive">QR-kód beolvasása</string>
     <string name="sync_chat_bottom_sheet_negative">Most nem</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">A(z) „%1$s” hozzáférhet a szinkronizált DuckDuckGo-jelszavaidhoz, az automatikus kitöltési adataidhoz és a Duck.ai-csevegéseidhez.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">A(z) „%1$s” hozzáférhet a szinkronizált dilobra-jelszavaidhoz, az automatikus kitöltési adataidhoz és a Duck.ai-csevegéseidhez.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">A(z) „%1$s” hozzáférhet a szinkronizált Duck.ai-csevegéseidhez.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">A másik eszköz hozzáférhet a szinkronizált DuckDuckGo-jelszavaidhoz, az automatikus kitöltési adataidhoz és a Duck.ai-csevegéseidhez.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">A másik eszköz hozzáférhet a szinkronizált dilobra-jelszavaidhoz, az automatikus kitöltési adataidhoz és a Duck.ai-csevegéseidhez.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">A másik eszköz hozzáférhet a szinkronizált Duck.ai-csevegéseidhez.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">A szinkronizálás sikertelen.</string>
     <string name="sync_v2_error_pairing_rejected">A szinkronizálás megszakítva a másik eszközödről.</string>
     <string name="sync_v2_error_pairing_canceled">A szinkronizálás megszakítva.</string>
-    <string name="sync_v2_error_upgrade_required">Frissítsd a DuckDuckGo böngészőt, és próbálkozz újra.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Szinkronizáld ezt az eszközt egy másik eszközön már csatlakoztatott DuckDuckGo böngészőből.</string>
+    <string name="sync_v2_error_upgrade_required">Frissítsd a dilobra böngészőt, és próbálkozz újra.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Szinkronizáld ezt az eszközt egy másik eszközön már csatlakoztatott dilobra böngészőből.</string>
     <string name="sync_v2_error_try_again">Próbálkozz újra.</string>
     <string name="sync_v2_error_got_it">Értem</string>
     <string name="sync_v2_already_paired_title">Már szinkronizálva.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">DuckDuckGo szinkronban tartása!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">A DuckDuckGo szinkronizálva van.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Szinkronizáld és készíts biztonsági mentést automatikusan kitöltött adataidról és könyvjelzőidről végpontok közötti titkosítással a DuckDuckGo alkalmazásaid között.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Szinkronizáld és készíts biztonsági mentést automatikusan kitöltött adataidról, könyvjelzőidről és Duck.ai-csevegéseidről végpontok közötti titkosítással a DuckDuckGo alkalmazásaid között.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">dilobra szinkronban tartása!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">A dilobra szinkronizálva van.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Szinkronizáld és készíts biztonsági mentést automatikusan kitöltött adataidról és könyvjelzőidről végpontok közötti titkosítással a dilobra alkalmazásaid között.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Szinkronizáld és készíts biztonsági mentést automatikusan kitöltött adataidról, könyvjelzőidről és Duck.ai-csevegéseidről végpontok közötti titkosítással a dilobra alkalmazásaid között.</string>
     <string name="sync_simplified_settings_header_body_enabled">Könyvjelzőid és automatikus kitöltési adataid végpontok közötti titkosítással szinkronizálódnak, és biztonsági mentés készül róluk.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Könyvjelzőid, automatikus kitöltési adataid és Duck.ai-csevegéseid végpontok közötti titkosítással szinkronizálódnak és biztonsági mentés készül róluk.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Könyvjelzők</string>
     <string name="sync_simplified_settings_recovery_section_header">Helyreállítás</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Visszaállítás az alkalmazás újratelepítésekor</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Ha újratelepíted a DuckDuckGo alkalmazást, megkérdezzük, hogy szeretnéd-e visszaállítani az adataidat ezen az eszközön.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Ha újratelepíted a dilobra alkalmazást, megkérdezzük, hogy szeretnéd-e visszaállítani az adataidat ezen az eszközön.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Helyreállítási kód másolása</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Helyreállítási kód letöltése</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Használd ezt a kódot az adataid helyreállításához, ha elveszíted a hozzáférést ehhez az eszközhöz – őrizd meg egy biztonságos helyen.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Az értesítések le vannak tiltva</string>
     <string name="sync_simplified_settings_notify_me_body">Értesítést kaphatsz, ha a Sync &amp; Backup funkció hibát észlel.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">DuckDuckGo letöltése más eszközökre</string>
+    <string name="sync_simplified_settings_get_other_devices_item">dilobra letöltése más eszközökre</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Asztali böngésző letöltése</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,9 +206,9 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Olvasd be a QR-kódot a szinkronizáláshoz</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">QR-kód beolvasása</string>
-    <string name="sync_simplified_scanner_camera_header_body">Nyisd meg a <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo for Desktop</annotation></b>\n<annotation type="gap">\n</annotation>alkalmazást, és lépj a <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Szinkronizálás másik eszközzel</annotation> menüpontra</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo asztali verzióját</annotation></b>\n<annotation type="gap">\n</annotation>a QR-kód megjelenítéséhez nyisd meg a következő webcímet: <b><annotation type="url">%1$s</annotation></b>.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>lépj a <b><annotation type="url">%1$s</annotation></b> címre a QR-kód megjelenítéséhez.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Nyisd meg a <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra for Desktop</annotation></b>\n<annotation type="gap">\n</annotation>alkalmazást, és lépj a <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Szinkronizálás másik eszközzel</annotation> menüpontra</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra asztali verzióját</annotation></b>\n<annotation type="gap">\n</annotation>a QR-kód megjelenítéséhez nyisd meg a következő webcímet: <b><annotation type="url">%1$s</annotation></b>.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>lépj a <b><annotation type="url">%1$s</annotation></b> címre a QR-kód megjelenítéséhez.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Értem</string>
     <string name="sync_simplified_scanner_no_permission_headline_v2">A DuckDuckGónak hozzá kell férnie a kamerádhoz.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">A QR-kód beolvasásához kamera-hozzáférési engedély szükséges.</string>
@@ -217,9 +217,9 @@
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Add meg a szinkronizálási kódot</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>Lépj a <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Szinkronizálás másik eszközzel</annotation> › <annotation type="highlight">Szöveges kód másolása</annotation> menüpontra</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>lépj a <b><annotation type="url">%1$s</annotation></b> címre, és másold ki a szöveges kódot.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>lépj a <b><annotation type="url">%1$s</annotation></b> címre, másold ki a szöveges kódot, majd illeszd be alább.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>Lépj a <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Szinkronizálás másik eszközzel</annotation> › <annotation type="highlight">Szöveges kód másolása</annotation> menüpontra</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>lépj a <b><annotation type="url">%1$s</annotation></b> címre, és másold ki a szöveges kódot.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>lépj a <b><annotation type="url">%1$s</annotation></b> címre, másold ki a szöveges kódot, majd illeszd be alább.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Példakód:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Szinkronizálási kód beillesztése</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Sajnáljuk, a beillesztett kód érvénytelen.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">QR-kód</string>
     <string name="sync_simplified_qr_code_header_headline">Beolvasás másik eszközről</string>
     <string name="sync_simplified_qr_code_header_headline_v2">QR-kód beolvasása másik eszközzel</string>
-    <string name="sync_simplified_qr_code_header_body">Egy másik eszközön nyisd meg a <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>alkalmazást, és lépj a <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Szinkronizálás másik eszközzel</annotation> menüpontra, majd olvasd be ezt a kódot:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b> alkalmazást\n<annotation type="gap">\n</annotation>lépj a megnyitandó <b><annotation type="url">%1$s</annotation></b> URL-re, és olvasd be ezt a kódot:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>lépj a <b><annotation type="url">%1$s</annotation></b> címre, és olvasd be ezt a kódot.</string>
+    <string name="sync_simplified_qr_code_header_body">Egy másik eszközön nyisd meg a <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>alkalmazást, és lépj a <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Szinkronizálás másik eszközzel</annotation> menüpontra, majd olvasd be ezt a kódot:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b> alkalmazást\n<annotation type="gap">\n</annotation>lépj a megnyitandó <b><annotation type="url">%1$s</annotation></b> URL-re, és olvasd be ezt a kódot:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Nyisd meg a másik <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra alkalmazást</annotation></b>\n<annotation type="gap">\n</annotation>lépj a <b><annotation type="url">%1$s</annotation></b> címre, és olvasd be ezt a kódot.</string>
     <string name="sync_simplified_qr_code_copy_button">Szöveges kód másolása</string>
     <string name="sync_simplified_qr_code_share_button">Megosztás</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Helyreállítási kód</string>
     <string name="sync_simplified_recovery_code_download_button">Helyreállítási kód letöltése</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Visszaállítás az alkalmazás újratelepítésekor</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Ha újratelepíted a DuckDuckGo alkalmazást, megkérdezzük, hogy szeretnéd-e visszaállítani az adataidat ezen az eszközön.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Ha újratelepíted a dilobra alkalmazást, megkérdezzük, hogy szeretnéd-e visszaállítani az adataidat ezen az eszközön.</string>
     <string name="sync_simplified_recovery_code_primary_button">Kész</string>
     <string name="sync_simplified_recovery_code_copied_message">Helyreállítási kód másolva</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">A helyreállítási PDF mentéséhez tárolási engedély szükséges</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Szinkronizálod az új eszközt?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">A(z) „%1$s” hozzáférhet a szinkronizált DuckDuckGo-adataidhoz.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">A(z) „%1$s” hozzáférhet a szinkronizált dilobra-adataidhoz.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Szinkronizálás</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Mégsem</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Sync &amp; Backup beállítása</string>
@@ -404,7 +404,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Értesítés az új kapcsolatokról</string>
     <string name="syncNewLoginNotificationsDescription">Értesítést kapsz, valahányszor új eszköz kerül hozzáadásra a Sync &amp; Backup szolgáltatáshoz.</string>
     <string name="syncNewLoginNotificationsEnable">Értesítések engedélyezése</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Értesítési engedélyt igényel a DuckDuckGo számára</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Az új eszköz értesítéseinek bekapcsolásához engedélyezd a DuckDuckGo értesítéseit a rendszerbeállításokban.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Értesítési engedélyt igényel a dilobra számára</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Az új eszköz értesítéseinek bekapcsolásához engedélyezd a dilobra értesítéseit a rendszerbeállításokban.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Beállítások megnyitása…</string>
 </resources>

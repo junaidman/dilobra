@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Atkūrimo kodas leidžia sinchronizuoti slaptažodžius, automatinio pildymo duomenis ir „Duck.ai“ pokalbius keliuose įrenginiuose bei atkurti sinchronizuotus duomenis, jei prarandate prieigą prie įrenginio.</string>
     <string name="sync_code_box_title">Saugokite šią informaciją.</string>
     <string name="sync_instructions_title">Kaip naudoti šį kodą?</string>
-    <string name="sync_instructions_step1">Atidarykite „DuckDuckGo“ įrenginyje, kurį norite sinchronizuoti, ir eikite į „Nustatymai“ skiltį „Sync &amp; Backup“.</string>
+    <string name="sync_instructions_step1">Atidarykite „dilobra“ įrenginyje, kurį norite sinchronizuoti, ir eikite į „Nustatymai“ skiltį „Sync &amp; Backup“.</string>
     <string name="sync_instructions_step2">Pasirinkite „Sinchronizuoti su kitu įrenginiu“ ir nuskaitykite QR kodą arba įveskite tekstinį kodą.</string>
     <string name="sync_instructions_step3">Sinchronizavimas bus aktyvuotas ir vėl turėsite prieigą prie visų savo duomenų.</string>
-    <string name="sync_pdf_retention_notice">Jei daugiau nei 18 mėnesių nenaudosite naršyklės „DuckDuckGo“ su įjungta funkcija „Sync &amp; Backup“, jūsų duomenys bus ištrinti iš serverio ir jų nebus galima atkurti.</string>
+    <string name="sync_pdf_retention_notice">Jei daugiau nei 18 mėnesių nenaudosite naršyklės „dilobra“ su įjungta funkcija „Sync &amp; Backup“, jūsų duomenys bus ištrinti iš serverio ir jų nebus galima atkurti.</string>
     <string name="edit_device_dialog_hint">Įrenginio pavadinimas</string>
     <string name="sync_code_copied_message">Atkūrimo kodas nukopijuotas</string>
     <string name="sync_general_error">Įvyko klaida</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Funkcija „Sync &amp; Backup“ užrakinta</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Atsisiųskite „DuckDuckGo“ į kitus įrenginius</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Atsisiųskite „DuckDuckGo“ į kitus įrenginius, kad sinchronizuotumėte su šiuo įrenginiu</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Atsisiųskite „DuckDuckGo“</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Norėdami atsisiųsti „DuckDuckGo“ į kompiuterį arba kitą mobilųjį įrenginį, apsilankykite:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Atsisiųskite „dilobra“ į kitus įrenginius</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Atsisiųskite „dilobra“ į kitus įrenginius, kad sinchronizuotumėte su šiuo įrenginiu</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Atsisiųskite „dilobra“</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Norėdami atsisiųsti „dilobra“ į kompiuterį arba kitą mobilųjį įrenginį, apsilankykite:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Bendrinti atsisiuntimo nuorodą</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Nuoroda nukopijuota</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Gaukite kompiuterio naršyklę</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">„DuckDuckGo“, skirta „Mac“ ir „Windows“</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">„dilobra“, skirta „Mac“ ir „Windows“</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Pasiekite savo pokalbius visuose įrenginiuose – naudokite „Sync &amp; Backup“.</string>
     <string name="sync_chat_promo_banner_cta_title">Sinchronizuoti su kitu įrenginiu</string>
     <string name="sync_chat_bottom_sheet_title">Sinchronizuokime pokalbius visuose įrenginiuose!</string>
-    <string name="sync_chat_bottom_sheet_description">Kitame įrenginyje esančioje programėlėje „DuckDuckGo“ rasite QR kodą nuėję į Nustatymai › Sync &amp; Backup › Sinchronizuoti su kitu įrenginiu.</string>
+    <string name="sync_chat_bottom_sheet_description">Kitame įrenginyje esančioje programėlėje „dilobra“ rasite QR kodą nuėję į Nustatymai › Sync &amp; Backup › Sinchronizuoti su kitu įrenginiu.</string>
     <string name="sync_chat_bottom_sheet_positive">Nuskaityti QR kodą</string>
     <string name="sync_chat_bottom_sheet_negative">Ne dabar</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">„%1$s“ turės prieigą prie tavo sinchronizuotų „DuckDuckGo“ slaptažodžių, automatinio pildymo duomenų ir „Duck.ai“ pokalbių.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">„%1$s“ turės prieigą prie tavo sinchronizuotų „dilobra“ slaptažodžių, automatinio pildymo duomenų ir „Duck.ai“ pokalbių.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">„%1$s“ turės prieigą prie tavo sinchronizuotų „Duck.ai“ pokalbių.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Kitas įrenginys turės prieigą prie tavo sinchronizuotų „DuckDuckGo“ slaptažodžių, automatinio pildymo duomenų ir „Duck.ai“ pokalbių.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Kitas įrenginys turės prieigą prie tavo sinchronizuotų „dilobra“ slaptažodžių, automatinio pildymo duomenų ir „Duck.ai“ pokalbių.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Kitas įrenginys turės prieigą prie tavo sinchronizuotų „Duck.ai“ pokalbių.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Sinchronizavimas nepavyko.</string>
     <string name="sync_v2_error_pairing_rejected">Sinchronizavimas atšauktas iš kito tavo įrenginio.</string>
     <string name="sync_v2_error_pairing_canceled">Sinchronizavimas atšauktas.</string>
-    <string name="sync_v2_error_upgrade_required">Atnaujink „DuckDuckGo“ naršyklę ir bandyk dar kartą.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Sinchronizuok šį įrenginį naudodamas jau prijungtą „DuckDuckGo“ naršyklę kitame įrenginyje.</string>
+    <string name="sync_v2_error_upgrade_required">Atnaujink „dilobra“ naršyklę ir bandyk dar kartą.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Sinchronizuok šį įrenginį naudodamas jau prijungtą „dilobra“ naršyklę kitame įrenginyje.</string>
     <string name="sync_v2_error_try_again">Bandyk dar kartą.</string>
     <string name="sync_v2_error_got_it">Supratau</string>
     <string name="sync_v2_already_paired_title">Jau sinchronizuota.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Sinchronizuokite „DuckDuckGo“!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">„DuckDuckGo“ yra sinchronizuota.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Sinchronizuokite ir kurkite atsargines automatinio pildymo duomenų ir žymių kopijas visose savo programose „DuckDuckGo“ su ištisiniu šifravimu.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sinchronizuokite ir kurkite atsargines automatinio pildymo duomenų, žymių ir „Duck.ai“ pokalbių kopijas visose savo programose „DuckDuckGo“ su ištisiniu šifravimu.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Sinchronizuokite „dilobra“!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">„dilobra“ yra sinchronizuota.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Sinchronizuokite ir kurkite atsargines automatinio pildymo duomenų ir žymių kopijas visose savo programose „dilobra“ su ištisiniu šifravimu.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sinchronizuokite ir kurkite atsargines automatinio pildymo duomenų, žymių ir „Duck.ai“ pokalbių kopijas visose savo programose „dilobra“ su ištisiniu šifravimu.</string>
     <string name="sync_simplified_settings_header_body_enabled">Jūsų žymių ir automatinio pildymo duomenų sinchronizavimas bei atsarginių kopijų kūrimas vyksta naudojant ištisinį šifravimą.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Jūsų parankinių, automatinio pildymo duomenų ir „Duck.ai“ pokalbių sinchronizavimas bei atsarginių kopijų kūrimas vyksta naudojant ištisinį šifravimą.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Žymės</string>
     <string name="sync_simplified_settings_recovery_section_header">Atkūrimas</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Atkurti iš naujo įdiegus programą</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Jei iš naujo įdiegsite programą „DuckDuckGo“, paklausime, ar norite atkurti duomenis šiame įrenginyje.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Jei iš naujo įdiegsite programą „dilobra“, paklausime, ar norite atkurti duomenis šiame įrenginyje.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Nukopijuoti atkūrimo kodą</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Atsisiųsti atkūrimo kodą</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Naudokite šį kodą duomenims atkurti, jei prarastumėte prieigą prie šio įrenginio. Saugokite šį kodą.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Pranešimai yra išjungti</string>
     <string name="sync_simplified_settings_notify_me_body">Gaukite pranešimą, kai „Sync &amp; Backup“ susiduria su klaida.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Atsisiųskite „DuckDuckGo“ į kitus įrenginius</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Atsisiųskite „dilobra“ į kitus įrenginius</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Gaukite kompiuterio naršyklę</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Nuskaitykite QR kodą, kad sinchronizuotumėte</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Nuskaityti QR kodą</string>
-    <string name="sync_simplified_scanner_camera_header_body">Atidarykite <annotation type="icon">￼</annotation> <b><annotation type="highlight">„DuckDuckGo“ kompiuteriui</annotation></b>\n<annotation type="gap">\n</annotation>ir eikite į <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinchronizuoti su kitu įrenginiu</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk <annotation type="icon">￼</annotation> <b><annotation type="highlight">„DuckDuckGo“ kompiuteriui</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b>, kad gautum greitojo atsakymo (angl. „Quick Response“, QR) kodą.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„DuckDuckGo“ programėlę,</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b>, kad gautum QR kodą.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Atidarykite <annotation type="icon">￼</annotation> <b><annotation type="highlight">„dilobra“ kompiuteriui</annotation></b>\n<annotation type="gap">\n</annotation>ir eikite į <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinchronizuoti su kitu įrenginiu</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk <annotation type="icon">￼</annotation> <b><annotation type="highlight">„dilobra“ kompiuteriui</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b>, kad gautum greitojo atsakymo (angl. „Quick Response“, QR) kodą.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„dilobra“ programėlę,</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b>, kad gautum QR kodą.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Supratau</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">„DuckDuckGo“ reikia pasiekti jūsų kamerą.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">„dilobra“ reikia pasiekti jūsų kamerą.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">QR kodui nuskaityti reikia leidimo naudoti kamerą.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Keisti leidimus</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Kamera nepasiekiama</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Įveskite sinchronizavimo kodą</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Atverkite kitoje <annotation type="icon">￼</annotation> <b><annotation type="highlight">programoje „DuckDuckGo“</annotation></b>\n<annotation type="gap">\n</annotation>Eikite į <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinchronizuoti su kitu įrenginiu</annotation> › <annotation type="highlight">Kopijuoti tekstinį kodą</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Atidarykite kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„DuckDuckGo“ programėlę</annotation></b>\n<annotation type="gap">\n</annotation>eikite į <b><annotation type="url">%1$s</annotation></b> ir nukopijuokite tekstinį kodą.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„DuckDuckGo“ programėlę,</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b>, nukopijuok tekstinį kodą ir įklijuok jį žemiau.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Atverkite kitoje <annotation type="icon">￼</annotation> <b><annotation type="highlight">programoje „dilobra“</annotation></b>\n<annotation type="gap">\n</annotation>Eikite į <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinchronizuoti su kitu įrenginiu</annotation> › <annotation type="highlight">Kopijuoti tekstinį kodą</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Atidarykite kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„dilobra“ programėlę</annotation></b>\n<annotation type="gap">\n</annotation>eikite į <b><annotation type="url">%1$s</annotation></b> ir nukopijuokite tekstinį kodą.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„dilobra“ programėlę,</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b>, nukopijuok tekstinį kodą ir įklijuok jį žemiau.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Kodo pavyzdys:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Įklijuoti sinchronizavimo kodą</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Deja, įklijuotas kodas yra netinkamas.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">QR kodas</string>
     <string name="sync_simplified_qr_code_header_headline">Nuskaityti iš kito įrenginio</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Nuskaityti QR kodą kitu įrenginiu</string>
-    <string name="sync_simplified_qr_code_header_body">Kitame įrenginyje atidarykite <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>ir eikite į <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinchronizuoti su kitu įrenginiu</annotation> ir nuskaityk šį kodą:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„DuckDuckGo“</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b> ir nuskaityk šį kodą:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„DuckDuckGo“ programėlę,</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b> ir nuskaityk šį kodą.</string>
+    <string name="sync_simplified_qr_code_header_body">Kitame įrenginyje atidarykite <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>ir eikite į <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinchronizuoti su kitu įrenginiu</annotation> ir nuskaityk šį kodą:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„dilobra“</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b> ir nuskaityk šį kodą:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Atidaryk kitą <annotation type="icon">￼</annotation> <b><annotation type="highlight">„dilobra“ programėlę,</annotation></b>\n<annotation type="gap">\n</annotation>eik į <b><annotation type="url">%1$s</annotation></b> ir nuskaityk šį kodą.</string>
     <string name="sync_simplified_qr_code_copy_button">Kopijuoti teksto kodą</string>
     <string name="sync_simplified_qr_code_share_button">Bendrinti</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Atkūrimo kodas</string>
     <string name="sync_simplified_recovery_code_download_button">Atsisiųsti atkūrimo kodą</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Atkurti iš naujo įdiegus programą</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Jei iš naujo įdiegsite programą „DuckDuckGo“, paklausime, ar norite atkurti duomenis šiame įrenginyje.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Jei iš naujo įdiegsite programą „dilobra“, paklausime, ar norite atkurti duomenis šiame įrenginyje.</string>
     <string name="sync_simplified_recovery_code_primary_button">Atlikta</string>
     <string name="sync_simplified_recovery_code_copied_message">Atkūrimo kodas nukopijuotas</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Išsaugoti atkūrimo PDF reikia saugojimo leidimo</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Ar sinchronizuoti naują įrenginį?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">„%1$s“ galės pasiekti jūsų sinchronizuotus „DuckDuckGo“ duomenis.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">„%1$s“ galės pasiekti jūsų sinchronizuotus „dilobra“ duomenis.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Sinchronizuoti dabar</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Atšaukti</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Nustatyti „Sync &amp; Backup“</string>
@@ -418,7 +418,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Pranešti apie naujus prisijungimus</string>
     <string name="syncNewLoginNotificationsDescription">Gausite pranešimą kaskart, kai prie „Sync &amp; Backup“ bus pridėtas naujas įrenginys.</string>
     <string name="syncNewLoginNotificationsEnable">Įjungti pranešimus</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Reikia leisti „DuckDuckGo“ siųsti pranešimus</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Norėdami įjungti pranešimus apie naujus įrenginius, sistemos nustatymuose įjunkite „DuckDuckGo“ pranešimus.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Reikia leisti „dilobra“ siųsti pranešimus</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Norėdami įjungti pranešimus apie naujus įrenginius, sistemos nustatymuose įjunkite „dilobra“ pranešimus.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Eikite į „Nustatymai“…</string>
 </resources>

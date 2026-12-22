@@ -17,6 +17,6 @@
 <!-- smartling.entity_escaping = false -->
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
-    <string name="pirTitle">Ativa a subscrição da DuckDuckGo no computador para configurar a Personal Information Removal</string>
-    <string name="pirDescription">No navegador DuckDuckGo para computador, acede a <b>Definições &gt; Subscrição da DuckDuckGo</b> e clica em <b>Tenho uma subscrição</b> para começar.</string>
+    <string name="pirTitle">Ativa a subscrição da dilobra no computador para configurar a Personal Information Removal</string>
+    <string name="pirDescription">No navegador dilobra para computador, acede a <b>Definições &gt; Subscrição da dilobra</b> e clica em <b>Tenho uma subscrição</b> para começar.</string>
 </resources>

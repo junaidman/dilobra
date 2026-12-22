@@ -19,7 +19,7 @@
 <resources>
     <string name="desktopAppPromotionToolbarTitle" instruction="Toolbar title of the screen promoting the DuckDuckGo desktop browser">Nainstaluj si prohlížeč pro počítač</string>
     <string name="desktopAppPromotionTitle">Chraň své osobní údaje i na Macu a Windows!</string>
-    <string name="desktopAppPromotionBody">DuckDuckGo pro Mac nebo Windows si můžeš stáhnout na:</string>
+    <string name="desktopAppPromotionBody">dilobra pro Mac nebo Windows si můžeš stáhnout na:</string>
     <string name="desktopAppPromotionUrl" instruction="The download URL shown on screen; not a full link">duckduckgo.com/browser</string>
     <string name="desktopAppPromotionShareDownloadLink">Sdílet odkaz ke stažení</string>
     <string name="desktopAppPromotionNoThanks">Ne, děkuji</string>

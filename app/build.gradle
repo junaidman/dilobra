@@ -43,7 +43,6 @@ android {
                 }
                 assets {
                     srcDirs += files("$projectDir/../node_modules/@duckduckgo/privacy-dashboard/build/app".toString())
-                    srcDirs += files("$projectDir/../node_modules/@duckduckgo/content-scope-scripts/build/android/pages".toString())
                 }
             }
         }
@@ -215,6 +214,12 @@ android {
             useLegacyPackaging = true
         }
     }
+
+    dependenciesInfo {
+        // Disables embedded Google dependency metadata blocks required for F-Droid reproducible builds.
+        includeInApk = false
+        includeInBundle = false
+    }
 }
 
 baselineProfile {
@@ -225,32 +230,6 @@ baselineProfile {
 
 base {
     archivesName = "dilobra-${buildVersionName()}"
-}
-
-if (!rootProject.ext.proprietaryFontAvailable && !rootProject.ext.proprietaryFontOptOut) {
-    def protectedVariants = ['PlayRelease', 'InternalRelease']
-
-    protectedVariants.each { variantName ->
-        tasks.register("validateDuckSansFont${variantName}") {
-            doLast {
-                throw new GradleException(
-                    "DUCKSANS: ${variantName} builds require the proprietary DuckSans font.\n" +
-                    "Set DUCKSANS_PACKAGE_AUTH_USER and DUCKSANS_PACKAGE_AUTH_TOKEN environment variables,\n" +
-                    "or ducksans.gpr.user and ducksans.gpr.key in gradle.properties,\n" +
-                    "or pass -PuseProprietaryFont=false to use placeholder fallback fonts.\n" +
-                    "Example: ./gradlew assembleInternalDebug -PuseProprietaryFont=false"
-                )
-            }
-        }
-    }
-
-    tasks.configureEach { task ->
-        protectedVariants.each { variantName ->
-            if (task.name == "assemble${variantName}" || task.name == "bundle${variantName}") {
-                task.dependsOn("validateDuckSansFont${variantName}")
-            }
-        }
-    }
 }
 
 static def isValidSigningConfig(signingConfig) {
@@ -525,7 +504,6 @@ dependencies {
     internalImplementation project(':design-system-internal')
     internalImplementation project(":duckchat-internal")
     internalImplementation project(":feature-toggles-internal")
-    internalImplementation project(':local-models-internal')
     internalImplementation project(':network-protection-internal')
     internalImplementation project(':persistent-storage-impl')
     internalImplementation project(":pir-api")

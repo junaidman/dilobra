@@ -26,19 +26,19 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Kép feltöltése</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Fájl kiválasztása</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Fénykép készítése</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Engedélyezés, hogy a DuckDuckGo hozzáférést kérjen a kamerához ezen az eszközön</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">A webhelyek csak akkor használhatják a kamerát, ha engedélyezed, hogy a DuckDuckGo hozzáférést kérjen.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Engedélyezés, hogy a dilobra hozzáférést kérjen a kamerához ezen az eszközön</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">A webhelyek csak akkor használhatják a kamerát, ha engedélyezed, hogy a dilobra hozzáférést kérjen.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Beállítások megnyitása</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Mégsem</string>
 
     <!-- Content capture for upload -->
     <string name="audioCaptureSoundRecorderUnavailable">Nem sikerült hozzáférni a hangrögzítőhöz</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Engedélyezd, hogy a DuckDuckGo hozzáférést kérhessen az eszközöd hangrögzítőjéhez</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">A webhelyek csak akkor használhatják a hangrögzítőt, ha engedélyezed, hogy a DuckDuckGo hozzáférést kérhessen.</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Engedélyezd, hogy a dilobra hozzáférést kérhessen az eszközöd hangrögzítőjéhez</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">A webhelyek csak akkor használhatják a hangrögzítőt, ha engedélyezed, hogy a dilobra hozzáférést kérhessen.</string>
 
     <!-- Settings -->
     <string name="duck_chat_ai_features_title">AI funkciók</string>
-    <string name="duck_chat_settings_activity_description">A DuckDuckGo AI-funkciói privátak és opcionálisak.\nAz adataidat nem használjuk fel az AI tanítására.\n<annotation type="learn_more_link">További részletek</annotation></string>
+    <string name="duck_chat_settings_activity_description">A dilobra AI-funkciói privátak és opcionálisak.\nAz adataidat nem használjuk fel az AI tanítására.\n<annotation type="learn_more_link">További részletek</annotation></string>
     <string name="duck_chat_enable_duck_ai_setting">Duck.ai</string>
     <string name="duck_chat_enable_duck_ai_setting_description">Privát csevegés harmadik féltől származó népszerű AI-modellekkel</string>
     <string name="duck_chat_visibility_setting">Böngészési menü</string>
@@ -99,7 +99,7 @@
     <string name="duckAiSearchAssistVisibilityOften">Gyakran</string>
 
     <!-- Duck AI Use Without AI Settings Option -->
-    <string name="duckAiUseWithoutAiTitle">DuckDuckGo használata AI nélkül</string>
+    <string name="duckAiUseWithoutAiTitle">dilobra használata AI nélkül</string>
     <string name="duckAiUseWithoutAiDescription">Kikapcsolja a Duck.ai-t, elrejti az AI segítségével létrehozott válaszokat a keresésben, és kiszűri az ismert AI-spam-webhelyeket a képkeresési eredmények közül.</string>
     <string name="duckAiUseWithoutAiDisabledDescription">Az AI jelenleg ki van kapcsolva a böngészőben, így a továbbiakban nem fogsz AI segítségével létrehozott válaszokat látni, és kevesebb AI által generált kép jelenik meg a képkeresési találatok között.</string>
 
@@ -268,7 +268,7 @@
     <string name="duck_ai_chat_history_download_error">Nem sikerült exportálni a csevegést</string>
     <string name="duck_ai_chat_history_bulk_download_error">Nem sikerült exportálni a csevegéseket</string>
 
-    <string name="duckAiChatSearchDuckDuckGo">DuckDuckGo-keresés</string>
+    <string name="duckAiChatSearchDuckDuckGo">dilobra-keresés</string>
     <string name="native_input_chat_hint">Kérdezz bármit privátban…</string>
     <string name="native_input_chat_duck_mode_hint">Válasz…</string>
 
@@ -398,7 +398,7 @@
     <!-- Duck.ai ToS consent submit button -->
     <string name="duckChatSubmitAskLabel" instruction="Label of the submit button while the Duck.ai terms are not yet accepted. Required wording from legal, tapping it is how the user accepts.">Kérdezés</string>
     <!-- Duck.ai ToS consent footer -->
-    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">A DuckDuckGo anonimizálja a csevegéseidet. A(z) „^1” gombra kattintva elfogadod az <annotation type="privacy_link">adatvédelmi szabályzatunkat</annotation> és a <annotation type="terms_link">szolgáltatási feltételeinket</annotation>.</string>
+    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">A dilobra anonimizálja a csevegéseidet. A(z) „^1” gombra kattintva elfogadod az <annotation type="privacy_link">adatvédelmi szabályzatunkat</annotation> és a <annotation type="terms_link">szolgáltatási feltételeinket</annotation>.</string>
     <!-- Duck.ai tab switcher card -->
     <string name="duckAiTabCardChatTypeLabel" instruction="Label on a tab switcher card marking the Duck.ai tab as a text or image chat, as opposed to a voice chat.">Csevegés</string>
     <string name="duckAiTabCardThinkingTitle" instruction="Header on a tab switcher card for a Duck.ai chat whose question has been sent but whose reply has not started yet. The chat title, if any, is shown below it.">Gondolkodom…</string>

@@ -28,7 +28,7 @@
     <dimen name="rebrandPillMinHeight">20dp</dimen>
 
     <style name="Typography.DuckDuckGo.Pill.Rebrand" parent="Typography.DuckDuckGo">
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/comfortaa</item>
         <item name="android:textFontWeight">600</item>
         <item name="android:textSize">@dimen/rebrandPillTextSize</item>
         <item name="android:lineHeight">@dimen/rebrandPillTextSize</item>

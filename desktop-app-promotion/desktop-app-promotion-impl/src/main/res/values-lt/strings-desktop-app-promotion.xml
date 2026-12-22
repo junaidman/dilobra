@@ -19,7 +19,7 @@
 <resources>
     <string name="desktopAppPromotionToolbarTitle" instruction="Toolbar title of the screen promoting the DuckDuckGo desktop browser">Gaukite naršyklę kompiuteriui</string>
     <string name="desktopAppPromotionTitle">Apsaugokite savo asmeninę informaciją sistemose „Mac“, ir „Windows“!</string>
-    <string name="desktopAppPromotionBody">Norėdami atsisiųsti „DuckDuckGo“, skirtą „macOS“ arba „Windows“, apsilankykite svetainėje</string>
+    <string name="desktopAppPromotionBody">Norėdami atsisiųsti „dilobra“, skirtą „macOS“ arba „Windows“, apsilankykite svetainėje</string>
     <string name="desktopAppPromotionUrl" instruction="The download URL shown on screen; not a full link">duckduckgo.com/browser</string>
     <string name="desktopAppPromotionShareDownloadLink">Bendrinti atsisiuntimo nuorodą</string>
     <string name="desktopAppPromotionNoThanks">Ne, ačiū</string>

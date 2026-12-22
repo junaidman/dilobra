@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Salasanat</string>
     <string name="browserMenuDownloads">Lataukset</string>
     <string name="browserMenuSettings">Asetukset</string>
-    <string name="browserMenuOpenInDDG">Avaa DuckDuckGo:ssa</string>
-    <string name="browserMenuRunningInDDG">Käynnissä DuckDuckGossa</string>
+    <string name="browserMenuOpenInDDG">Avaa Dilobra:ssa</string>
+    <string name="browserMenuRunningInDDG">Käynnissä Dilobrassa</string>
     <string name="browserMenuSetAsDefaultBrowser">Aseta oletusselaimeksi</string>
     <string name="browserMenuNewChat">Uusi keskustelu</string>
     <string name="browserMenuNewAIChat">Uusi AI Chat</string>

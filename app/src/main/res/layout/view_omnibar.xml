@@ -325,7 +325,7 @@
                                 android:enabled="false"
                                 android:focusable="false"
                                 android:focusableInTouchMode="false"
-                                android:fontFamily="sans-serif"
+                                android:fontFamily="@font/comfortaa"
                                 android:hint="@string/search"
                                 android:inputType="textUri|textNoSuggestions"
                                 android:maxLines="1"
@@ -526,33 +526,12 @@
                 </FrameLayout>
 
                 <FrameLayout
-                    android:id="@+id/dilobraAiIconMenu"
-                    android:layout_width="36dp"
-                    android:layout_height="@dimen/toolbarIcon"
-                    android:background="@drawable/selectable_item_rounded_corner_background"
-                    android:visibility="gone"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:visibility="visible">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="@string/dilobraAiTitle"
-                        android:scaleType="centerInside"
-                        app:srcCompat="@drawable/dilobra_ai_sparkle_24" />
-                </FrameLayout>
-
-                <FrameLayout
                     android:id="@+id/fireIconMenu"
                     android:layout_width="@dimen/toolbarIcon"
                     android:layout_height="@dimen/toolbarIcon"
                     android:background="@drawable/selectable_item_rounded_corner_background"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/dilobraAiIconMenu"
-                    app:layout_goneMarginStart="0dp"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
                     <ImageView
@@ -572,8 +551,7 @@
                     android:background="@drawable/selectable_item_rounded_corner_background"
                     android:visibility="gone"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/dilobraAiIconMenu"
-                    app:layout_goneMarginStart="0dp"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
                     <ImageView

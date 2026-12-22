@@ -18,7 +18,7 @@
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
     <string name="broken_site_prompt_title">Nem működik a webhely? Jelezd nekünk.</string>
-    <string name="broken_site_prompt_description">Ez segít minket a DuckDuckGo böngésző tökéletesítésében.</string>
+    <string name="broken_site_prompt_description">Ez segít minket a dilobra böngésző tökéletesítésében.</string>
     <string name="broken_site_prompt_button_dismiss">Elutasítás</string>
     <string name="broken_site_prompt_button_report">Hibás weboldal jelentése</string>
 </resources>

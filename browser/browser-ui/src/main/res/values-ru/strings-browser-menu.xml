@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Пароли</string>
     <string name="browserMenuDownloads">Загрузки</string>
     <string name="browserMenuSettings">Настройки</string>
-    <string name="browserMenuOpenInDDG">Открыть в DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">Выполняется в DuckDuckGo</string>
+    <string name="browserMenuOpenInDDG">Открыть в Dilobra</string>
+    <string name="browserMenuRunningInDDG">Выполняется в Dilobra</string>
     <string name="browserMenuSetAsDefaultBrowser">Сделать браузером по умолчанию</string>
     <string name="browserMenuNewChat">Запустить чат</string>
     <string name="browserMenuNewAIChat">Запустить AI Chat</string>

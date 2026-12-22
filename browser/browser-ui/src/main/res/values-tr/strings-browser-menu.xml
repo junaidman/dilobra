@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Şifreler</string>
     <string name="browserMenuDownloads">İndirilenler</string>
     <string name="browserMenuSettings">Ayarlar</string>
-    <string name="browserMenuOpenInDDG">DuckDuckGo\'da aç</string>
-    <string name="browserMenuRunningInDDG">DuckDuckGo\'da Çalışıyor</string>
+    <string name="browserMenuOpenInDDG">Dilobra\'da aç</string>
+    <string name="browserMenuRunningInDDG">Dilobra\'da Çalışıyor</string>
     <string name="browserMenuSetAsDefaultBrowser">Varsayılan tarayıcı olarak ayarla</string>
     <string name="browserMenuNewChat">Yeni Sohbet</string>
     <string name="browserMenuNewAIChat">Yeni Yapay Zeka Sohbeti</string>

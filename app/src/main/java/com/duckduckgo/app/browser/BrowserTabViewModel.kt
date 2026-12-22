@@ -190,9 +190,6 @@ import com.duckduckgo.app.browser.customtabs.CustomTabPixelNames
 import com.duckduckgo.app.browser.customtabs.CustomTabsFeature
 import com.duckduckgo.app.browser.defaultbrowsing.prompts.AdditionalDefaultBrowserPrompts
 import com.duckduckgo.app.browser.duckchat.isEmptyDuckAiChat
-import com.duckduckgo.app.browser.duckplayer.DUCK_PLAYER_FEATURE_NAME
-import com.duckduckgo.app.browser.duckplayer.DUCK_PLAYER_PAGE_FEATURE_NAME
-import com.duckduckgo.app.browser.duckplayer.DuckPlayerJSHelper
 import com.duckduckgo.app.browser.errorpage.BadUrlErrorPageWideEvent
 import com.duckduckgo.app.browser.favicon.FaviconFetchingFixFeature
 import com.duckduckgo.app.browser.favicon.FaviconManager
@@ -584,7 +581,6 @@ class BrowserTabViewModel @Inject constructor(
     private val syncUrlIdentifier: SyncUrlIdentifier,
     private val duckAiFeatureState: DuckAiFeatureState,
     private val duckChatInputModeState: DuckChatInputModeState,
-    private val duckPlayerJSHelper: DuckPlayerJSHelper,
     private val refreshPixelSender: RefreshPixelSender,
     private val privacyProtectionTogglePlugin: PluginPoint<PrivacyProtectionTogglePlugin>,
     private val showOnAppLaunchOptionHandler: ShowOnAppLaunchOptionHandler,
@@ -1022,13 +1018,6 @@ class BrowserTabViewModel @Inject constructor(
                 val bookmark = bookmarks.firstOrNull { it.url == url }
                 val isFavorite = currentBrowserViewState().favorite != null
                 browserViewState.value = currentBrowserViewState().copy(bookmark = bookmark?.copy(isFavorite = isFavorite))
-            }.flowOn(dispatchers.main())
-            .launchIn(viewModelScope)
-
-        duckPlayer
-            .observeUserPreferences()
-            .onEach { preferences ->
-                command.value = duckPlayerJSHelper.userPreferencesUpdated(preferences)
             }.flowOn(dispatchers.main())
             .launchIn(viewModelScope)
 
@@ -5567,18 +5556,6 @@ class BrowserTabViewModel @Inject constructor(
                     "uiLockChanged" -> {
                         val locked = data?.optBoolean("locked", false) ?: false
                         uiLockChanged(locked)
-                    }
-                }
-            }
-
-            DUCK_PLAYER_FEATURE_NAME, DUCK_PLAYER_PAGE_FEATURE_NAME -> {
-                viewModelScope.launch(dispatchers.io()) {
-                    val webViewUrl = withContext(dispatchers.main()) { getWebViewUrl() }
-                    val response = duckPlayerJSHelper.processJsCallbackMessage(featureName, method, id, data, webViewUrl, tabId, isActiveCustomTab)
-                    withContext(dispatchers.main()) {
-                        response?.let {
-                            command.value = it
-                        }
                     }
                 }
             }

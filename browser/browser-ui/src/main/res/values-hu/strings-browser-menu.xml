@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Jelszavak</string>
     <string name="browserMenuDownloads">Letöltések</string>
     <string name="browserMenuSettings">Beállítások</string>
-    <string name="browserMenuOpenInDDG">Megnyitás DuckDuckGo-ban</string>
-    <string name="browserMenuRunningInDDG">Futtatás a DuckDuckGo-ban</string>
+    <string name="browserMenuOpenInDDG">Megnyitás Dilobra-ban</string>
+    <string name="browserMenuRunningInDDG">Futtatás a Dilobra-ban</string>
     <string name="browserMenuSetAsDefaultBrowser">Beállítás alapértelmezett böngészőként</string>
     <string name="browserMenuNewChat">Új csevegés</string>
     <string name="browserMenuNewAIChat">Új AI-csevegés</string>

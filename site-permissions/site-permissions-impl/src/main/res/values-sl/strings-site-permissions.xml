@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Dovoli</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Preklic</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Za glasovne funkcije je potrebno dovoljenje za mikrofon</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo potrebuje dostop do mikrofona</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra potrebuje dostop do mikrofona</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Dovoljenja za mikrofon so potrebna, če želite uporabljati glasovni klepet v Duck.ai</string>
 
     <string name="sitePermissionsSettingsLocation">Lokacija</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Sprememba dovoljenj</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo potrebuje dostop do lokacije</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra potrebuje dostop do lokacije</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Če želite uporabljati lokacijske funkcije na tem spletnem mestu, so potrebna dovoljenja za lokacijo.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo potrebuje dostop do fotoaparata</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra potrebuje dostop do fotoaparata</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Če želite uporabljati funkcije fotoaparata na tem spletnem mestu, so potrebna dovoljenja za fotoaparat.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo potrebuje dostop do mikrofona</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra potrebuje dostop do mikrofona</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Dovoljenja za mikrofon so potrebna, če želite uporabljati funkcije mikrofona na tem spletnem mestu.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo potrebuje dostop do kamere in mikrofona</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra potrebuje dostop do kamere in mikrofona</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Dovoljenja za fotoaparat in mikrofon so potrebna, če želite uporabljati funkcije fotoaparata in mikrofona na tem spletnem mestu.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo ni mogel deliti lokacije s tem spletnim mestom</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo temu spletnemu mestu ni mogel omogočiti dostopa do fotoaparata</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo temu spletnemu mestu ni mogel omogočiti dostopa do mikrofona</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo temu spletnemu mestu ni mogel omogočiti dostopa do kamere in mikrofona</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra ni mogel deliti lokacije s tem spletnim mestom</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra temu spletnemu mestu ni mogel omogočiti dostopa do fotoaparata</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra temu spletnemu mestu ni mogel omogočiti dostopa do mikrofona</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra temu spletnemu mestu ni mogel omogočiti dostopa do kamere in mikrofona</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Vedno dovoli</string>

@@ -26,19 +26,19 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Učitaj sliku</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Odaberi datoteku</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Snimi fotografiju</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Dopusti DuckDuckGou da zatraži pristup kameri na ovom uređaju</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">Stranice mogu koristiti tvoju kameru samo ako dopustiš DuckDuckGou da zatraži pristup.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Dopusti dilobrau da zatraži pristup kameri na ovom uređaju</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">Stranice mogu koristiti tvoju kameru samo ako dopustiš dilobrau da zatraži pristup.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Otvori postavke</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Odustani</string>
 
     <!-- Content capture for upload -->
     <string name="audioCaptureSoundRecorderUnavailable">Pristup snimaču zvuka nije bio moguć</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Dopusti DuckDuckGou da zatraži pristup snimaču zvuka na ovom uređaju</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Mrežne lokacije mogu koristiti snimač zvuka samo ako dopustiš DuckDuckGou da zatraži pristup.</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Dopusti dilobrau da zatraži pristup snimaču zvuka na ovom uređaju</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Mrežne lokacije mogu koristiti snimač zvuka samo ako dopustiš dilobrau da zatraži pristup.</string>
 
     <!-- Settings -->
     <string name="duck_chat_ai_features_title">AI značajke</string>
-    <string name="duck_chat_settings_activity_description">DuckDuckGo AI značajke privatne su i neobavezne.Tvoji podaci se ne koriste za obuku umjetne inteligencije.\n<annotation type="learn_more_link">Saznaj više</annotation></string>
+    <string name="duck_chat_settings_activity_description">dilobra AI značajke privatne su i neobavezne.Tvoji podaci se ne koriste za obuku umjetne inteligencije.\n<annotation type="learn_more_link">Saznaj više</annotation></string>
     <string name="duck_chat_enable_duck_ai_setting">Duck.ai</string>
     <string name="duck_chat_enable_duck_ai_setting_description">Privatno čavrljaj s popularnim modelima umjetne inteligencije trećih strana</string>
     <string name="duck_chat_visibility_setting">Izbornik preglednika</string>
@@ -99,7 +99,7 @@
     <string name="duckAiSearchAssistVisibilityOften">Često</string>
 
     <!-- Duck AI Use Without AI Settings Option -->
-    <string name="duckAiUseWithoutAiTitle">Koristi DuckDuckGo bez AI</string>
+    <string name="duckAiUseWithoutAiTitle">Koristi dilobra bez AI</string>
     <string name="duckAiUseWithoutAiDescription">Onemogućuje Duck.ai, skriva odgovore potpomognute umjetnom inteligencijom u pretraživanju i filtrira poznata web-mjesta s neželjenom umjetnom inteligencijom u rezultatima pretraživanja slika.</string>
     <string name="duckAiUseWithoutAiDisabledDescription">Umjetna inteligencija trenutno je onemogućena u pregledniku pa više nećeš vidjeti odgovore potpomognute umjetnom inteligencijom i vidjet ćeš manje slika generiranih umjetnom inteligencijom u rezultatima pretraživanja slika.</string>
 
@@ -270,7 +270,7 @@
     <string name="duck_ai_chat_history_download_error">Izvoz čavrljanja nije moguć</string>
     <string name="duck_ai_chat_history_bulk_download_error">Izvoz čavrljanja nije uspio</string>
 
-    <string name="duckAiChatSearchDuckDuckGo">Pretraži DuckDuckGo</string>
+    <string name="duckAiChatSearchDuckDuckGo">Pretraži dilobra</string>
     <string name="native_input_chat_hint">Privatno pitaj bilo što…</string>
     <string name="native_input_chat_duck_mode_hint">Odgovori…</string>
 
@@ -406,7 +406,7 @@
     <!-- Duck.ai ToS consent submit button -->
     <string name="duckChatSubmitAskLabel" instruction="Label of the submit button while the Duck.ai terms are not yet accepted. Required wording from legal, tapping it is how the user accepts.">Zatraži</string>
     <!-- Duck.ai ToS consent footer -->
-    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">DuckDuckGo anonimizira tvoje razgovore. Klikom na „^1” pristaješ na naša <annotation type="privacy_link">Pravila o privatnosti</annotation> i <annotation type="terms_link">Uvjete pružanja usluge</annotation>.</string>
+    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">dilobra anonimizira tvoje razgovore. Klikom na „^1” pristaješ na naša <annotation type="privacy_link">Pravila o privatnosti</annotation> i <annotation type="terms_link">Uvjete pružanja usluge</annotation>.</string>
     <!-- Duck.ai tab switcher card -->
     <string name="duckAiTabCardChatTypeLabel" instruction="Label on a tab switcher card marking the Duck.ai tab as a text or image chat, as opposed to a voice chat.">Čavrljanje</string>
     <string name="duckAiTabCardThinkingTitle" instruction="Header on a tab switcher card for a Duck.ai chat whose question has been sent but whose reply has not started yet. The chat title, if any, is shown below it.">Razmišljam…</string>

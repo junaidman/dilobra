@@ -52,9 +52,6 @@ android {
     }
 }
 
-// The dependency sorter can't handle conditionals inside the dependencies block, so we pick the font module out here.
-def fontsDependency = rootProject.ext.proprietaryFontAvailable ? "com.duckduckgo:ddg-proprietary-fonts:1.0.2" : project(':fonts')
-
 dependencies {
     api(platform("io.coil-kt.coil3:coil-bom:_"))
     api(platform(AndroidX.compose.bom))
@@ -70,7 +67,7 @@ dependencies {
     api(AndroidX.compose.runtime)
     api(AndroidX.compose.ui)
     api(AndroidX.compose.ui.tooling)
-    api fontsDependency
+    api project(':fonts')
 
     implementation project(path: ':codegen-annotations')
     implementation project(path: ':di')

@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Luba</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Tühista</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Häälfunktsioonide jaoks on tarvis mikrofoni luba</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo vajab juurdepääsu teie mikrofonile</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra vajab juurdepääsu teie mikrofonile</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Mikrofoni juurdepääsu on tarvis, kui soovite Duck.ai-s häälvestlust kasutada.</string>
 
     <string name="sitePermissionsSettingsLocation">Asukoht</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Muuda load</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo vajab juurdepääsu sinu asukohale</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra vajab juurdepääsu sinu asukohale</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Asukoha load on vajalikud, kui soovid sellel saidil asukohafunktsioone kasutada.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo vajab juurdepääsu kaamerale</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra vajab juurdepääsu kaamerale</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Kaamera load on vajalikud, kui soovid sellel saidil kaamerafunktsioone kasutada.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo vajab juurdepääsu sinu mikrofonile</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra vajab juurdepääsu sinu mikrofonile</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Mikrofoni load on vajalikud, kui soovid sellel saidil kasutada mikrofoni funktsioone.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo vajab juurdepääsu sinu kaamerale ja mikrofonile</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra vajab juurdepääsu sinu kaamerale ja mikrofonile</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Kaamera ja mikrofoni load on vajalikud, kui soovid sellel saidil kaamera ja mikrofoni funktsioone kasutada.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo ei saanud selle saidiga asukohta jagada</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo ei saanud sellele saidile kaamerale juurdepääsu anda</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo ei saanud sellele saidile mikrofoni ligipääsu anda</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo ei saanud sellele saidile kaamerale ja mikrofonile juurdepääsu anda</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra ei saanud selle saidiga asukohta jagada</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra ei saanud sellele saidile kaamerale juurdepääsu anda</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra ei saanud sellele saidile mikrofoni ligipääsu anda</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra ei saanud sellele saidile kaamerale ja mikrofonile juurdepääsu anda</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Luba alati</string>

@@ -37,7 +37,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/keyline_3"
         android:layout_weight="1"
-        android:fontFamily="@font/ducksansproduct_regular"
+        android:fontFamily="@font/comfortaa_regular"
         app:typography="body1"
         tools:text="@string/preOnboardingImportCompleteImported" />
 

@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-22. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2018 DuckDuckGo
  *
@@ -28,7 +29,6 @@ import com.duckduckgo.common.utils.SingleLiveEvent
 import com.duckduckgo.di.scopes.ActivityScope
 import com.duckduckgo.onboarding.api.LinearOnboardingHost
 import com.duckduckgo.referral.api.AppInstallationReferrerStateListener
-import com.duckduckgo.referral.api.AppInstallationReferrerStateListener.Companion.MAX_REFERRER_WAIT_TIME_MS
 import com.duckduckgo.testseeder.api.TestScenarioSeeder
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -98,7 +98,7 @@ class LaunchViewModel @Inject constructor(
     private suspend fun waitForReferrerData() {
         val startTime = System.currentTimeMillis()
 
-        withTimeoutOrNull(MAX_REFERRER_WAIT_TIME_MS) {
+        withTimeoutOrNull(REFERRER_WAIT_TIME_MS) {
             logcat { "Waiting for referrer" }
             return@withTimeoutOrNull appReferrerStateListener.waitForReferrerCode()
         } ?: onReferrerTimeout()
@@ -109,5 +109,10 @@ class LaunchViewModel @Inject constructor(
     private fun onReferrerTimeout() {
         logcat(LogPriority.ERROR) { "LaunchViewModel timed out waiting for referrer" }
         pixel.fire(AppPixelName.TIMEOUT_WAITING_FOR_APP_REFERRER)
+    }
+
+    companion object {
+        // Bound cold-launch splash screen wait so slow/unavailable referrer IPC never stalls opening.
+        private const val REFERRER_WAIT_TIME_MS = 200L
     }
 }

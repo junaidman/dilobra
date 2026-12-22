@@ -1,12 +1,16 @@
 """Collect the notices for the Android Rust dependency tree into an APK asset."""
 import json
+import os
 import subprocess
 from pathlib import Path
 
-metadata = subprocess.check_output([
+cmd = [
     "cargo", "metadata", "--locked", "--format-version", "1",
     "--filter-platform", "aarch64-linux-android",
-])
+]
+if os.environ.get("DILOBRA_CARGO_OFFLINE") == "1":
+    cmd.append("--offline")
+metadata = subprocess.check_output(cmd)
 packages = json.loads(metadata)["packages"]
 texts = {}
 notices = [
@@ -28,11 +32,17 @@ notices = [
     "https://github.com/brave/adblock-lists",
     "Source and regeneration instructions: https://github.com/junaidman/dilobra/tree/main/ad-blocking/ad-blocking-impl/native",
     "",
+    "HaGeZi Multi LIGHT, HaGeZi and contributors (GPL v3).",
+    "https://github.com/hagezi/dns-blocklists",
+    "Dilobra restricts these domain rules to third-party requests in the Brave engine.",
+    *Path("filters/hagezi-light.txt").read_text().splitlines()[9:11],
+    "",
     "Filter sources",
     *[entry["url"] for entry in json.loads(Path("../src/main/assets/dilobra-lists.json").read_text())],
     "",
     Path("filters/COPYING-uAssets").read_text(),
     Path("filters/LICENSE-Brave").read_text(),
+    Path("filters/LICENSE-HaGeZi").read_text(),
     "",
     "Rust dependencies",
 ]
@@ -59,4 +69,7 @@ for package in packages:
     notices.append("https://crates.io/crates/" + name + "/" + package["version"])
 for content, number in texts.items():
     notices.extend(["", f"[{number}]", content, ""])
-Path("../src/main/assets/dilobra-adblock-notices.txt").write_text("\n".join(notices))
+notices_out = Path("../src/main/assets/dilobra-adblock-notices.txt")
+new_text = "\n".join(notices)
+if not notices_out.is_file() or notices_out.read_text() != new_text:
+    notices_out.write_text(new_text)

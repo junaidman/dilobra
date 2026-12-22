@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Kažkas atsitiko. Pabandykite dar kartą vėliau.</string>
     <string name="voiceSearchIconContentDescription">Paieška balsu</string>
     <string name="voiceSearchListening">Kalbėkite dabar</string>
-    <string name="voiceSearchListeningFooter">Garsas apdorojamas įrenginyje. Jis nesaugomas ir su niekuo, įskaitant „DuckDuckGo“, nebendrinamas.</string>
+    <string name="voiceSearchListeningFooter">Garsas apdorojamas įrenginyje. Jis nesaugomas ir su niekuo, įskaitant „dilobra“, nebendrinamas.</string>
     <string name="voiceSearchNegativeAction">Atšaukti</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">„DuckDuckGo“ reikia prieigos prie tavo mikrofono</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">„dilobra“ reikia prieigos prie tavo mikrofono</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Jei nori naudotis mūsų privačia paieška balsu, reikia leidimo naudoti mikrofoną.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Norint naudotis mūsų privačiomis balso funkcijomis, reikia leidimo naudoti mikrofoną.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Keisti leidimus</string>

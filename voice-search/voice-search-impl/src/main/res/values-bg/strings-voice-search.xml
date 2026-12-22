@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Възникна някаква грешка. Моля, опитайте отново по-късно.</string>
     <string name="voiceSearchIconContentDescription">Гласово търсене</string>
     <string name="voiceSearchListening">Говорете сега</string>
-    <string name="voiceSearchListeningFooter">Аудиото се обработва на устройството. То не се съхранява или споделя с никого, включително DuckDuckGo.</string>
+    <string name="voiceSearchListeningFooter">Аудиото се обработва на устройството. То не се съхранява или споделя с никого, включително dilobra.</string>
     <string name="voiceSearchNegativeAction">Отмени</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">DuckDuckGo има нужда от достъп до микрофона</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">dilobra има нужда от достъп до микрофона</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Ако искате да използвате нашето поверително гласово търсене, трябва да разрешите достъп до микрофона.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Ако искате да използвате нашите поверителни гласови функции, трябва да разрешите достъп до микрофона.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Промяна на разрешенията</string>

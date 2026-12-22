@@ -38,7 +38,7 @@
     <string name="updateLoginDialogButtonUpdateUsername">Actualizar nombre de usuario</string>
 
     <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user&apos;s username for this site">¿Actualizar contraseña de \n%1$s?</string>
-    <string name="updateLoginUpdatePasswordExplanation">DuckDuckGo actualizará esta contraseña almacenada en tu dispositivo.</string>
+    <string name="updateLoginUpdatePasswordExplanation">dilobra actualizará esta contraseña almacenada en tu dispositivo.</string>
 
     <string name="autofillDialogCloseButtonContentDescription">Cerrar cuadro de diálogo de Autocompletar</string>
 
@@ -72,7 +72,7 @@
     <string name="autofillManagementUsernameCopied">Nombre de usuario copiado</string>
     <string name="autofillManagementPasswordCopied">Contraseña copiada</string>
 
-    <string name="autofill_password_generation_offer_title">¿Usar una contraseña segura de DuckDuckGo?</string>
+    <string name="autofill_password_generation_offer_title">¿Usar una contraseña segura de dilobra?</string>
     <string name="autofill_password_generation_offer_accept">Usar contraseña segura</string>
     <string name="autofill_password_generation_offer_decline">Crear la mía propia</string>
 
@@ -125,7 +125,7 @@
     <string name="credentialManagementAutofillToggleLabel">Guardar y autocompletar contraseñas</string>
     <string name="credentialManagementAutofillSubtitle">Las contraseñas están cifradas. Nadie más que tú puede verlas, ni siquiera nosotros. <annotation type="learn_more_link">Más información</annotation></string>
     <string name="credentialManagementAutofillHelpPageTitle">Seguridad del administrador de contraseñas</string>
-    <string name="saveLoginDialogSubtitle">Almacena de forma segura tu contraseña en el dispositivo con DuckDuckGo Contraseñas y Autocompletar.</string>
+    <string name="saveLoginDialogSubtitle">Almacena de forma segura tu contraseña en el dispositivo con dilobra Contraseñas y Autocompletar.</string>
     <string name="autofillManagementAddLogin">Añadir contraseña</string>
     <string name="credentialManagementEditLoginTitleHint">Título</string>
     <string name="autofillManagementDeletedConfirmation">Contraseña borrada</string>
@@ -194,34 +194,34 @@
         <item quantity="other">Asegúrate de seguir teniendo una forma de acceder a tus cuentas.</item>
     </plurals>
 
-    <string name="credentialManagementNoLoginsSavedSubtitle">Puedes importar contraseñas guardadas de otro navegador a DuckDuckGo.</string>
+    <string name="credentialManagementNoLoginsSavedSubtitle">Puedes importar contraseñas guardadas de otro navegador a dilobra.</string>
 
     <string name="autofillManagementImportPasswords">Importar contraseñas</string>
     <string name="autofillManagementHowToSyncDesktopPasswords">Sincronizar contraseñas de escritorio</string>
     <string name="autofillManagementImportPasswordsHowToTitle">Cómo importar contraseñas</string>
     <string name="autofillManagementHowToSyncDesktopPasswordsTitle">Cómo sincronizar las contraseñas de escritorio</string>
-    <string name="autofillManagementImportPasswordsHowToInstruction">Importa contraseñas en la versión de escritorio del navegador DuckDuckGo y, a continuación, sincronízalas entre dispositivos.</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">Importa contraseñas en la versión de escritorio del navegador dilobra y, a continuación, sincronízalas entre dispositivos.</string>
     <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">Obtén el navegador de escritorio</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Consigue el navegador DuckDuckGo para Mac o Windows</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Busca de forma privada y bloquea los rastreadores con el navegador de escritorio DuckDuckGo. Visita este enlace en tu ordenador para descargarlo hoy mismo.\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Consigue el navegador dilobra para Mac o Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Busca de forma privada y bloquea los rastreadores con el navegador de escritorio dilobra. Visita este enlace en tu ordenador para descargarlo hoy mismo.\n\n%1$s</string>
     <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">Sincronizar con el escritorio</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopTitle">Importar desde el navegador de escritorio:</string>
-    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Abre DuckDuckGo en Mac o Windows</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Abre dilobra en Mac o Windows</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[Ve a <b>Ajustes</b> > <b>Contraseñas</b>]]>"</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree"><![CDATA[Selecciona <b>Importar contraseñas</b>... y sigue los pasos para importar]]></string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">Una vez importado a tu ordenador, puedes configurar la sincronización en este dispositivo</string>
 
     <string name="autofillManagementImportPasswordsGetDesktopAppTitle">Obtener la aplicación de escritorio</string>
-    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Consigue DuckDuckGo para Mac o Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Consigue dilobra para Mac o Windows</string>
     <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">En tu ordenador, ve a:</string>
 
     <string name="autofillManagementReportBreakagePromptTitle">Informar de un problema con la función Autocompletar</string>
     <string name="autofillManagementReportBreakagePromptSubtitle">Informar de forma anónima de que la función Autocompletar no funciona en esta página. Las contraseñas nunca se comparten.</string>
     <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">¿Autocompletar informes no funciona en %1$s?</string>
-    <string name="autofillManagementReportBreakageDialogMessage">Los informes que se envían a DuckDuckGo son anónimos y no incluyen tu nombre de usuario, contraseña ni ninguna otra información de identificación personal.\n\nEl informe solo incluye la URL del sitio web y el estado de algunas configuraciones de Autocompletar.</string>
+    <string name="autofillManagementReportBreakageDialogMessage">Los informes que se envían a dilobra son anónimos y no incluyen tu nombre de usuario, contraseña ni ninguna otra información de identificación personal.\n\nEl informe solo incluye la URL del sitio web y el estado de algunas configuraciones de Autocompletar.</string>
     <string name="autofillManagementReportBreakageDialogPositiveButton">Enviar informe</string>
     <string name="autofillManagementReportBreakageDialogNegativeButton">Cancelar</string>
-    <string name="autofillManagementReportBreakageSuccessMessage">¡Gracias! Tu informe ayuda a que DuckDuckGo sea mejor para todos.</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">¡Gracias! Tu informe ayuda a que dilobra sea mejor para todos.</string>
 
     <!-- Save Dialog -->
     <string name="onboardingSaveDialogKeyFeatureTitle">Características principales</string>
@@ -254,7 +254,7 @@
     <string name="importPasswordsChooseMethodDialogCsvButton">Elige un archivo CSV</string>
     <string name="importPasswordsChooseMethodDialogDesktopSyncButton">Importar desde el navegador del escritorio</string>
 
-    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Importar a DuckDuckGo</string>
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Importar a dilobra</string>
     <string name="importPasswordsProcessingResultDialogDoneButtonText">Entendido</string>
     <string name="importPasswordsProcessingResultDialogResultImportFailed">Se ha producido un error al importar tu contraseña</string>
     <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped"><![CDATA[Omitido (duplicado o no válido): <b>%1$d</b>]]></string>
@@ -278,12 +278,12 @@
     <string name="autofillSettingsImportFromDesktopSync">Sincronizar contraseñas de escritorio</string>
     <string name="autofillSettingsResetExcludedSitesTitle">Restablecer sitios excluidos</string>
 
-    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Trae tus contraseñas de&lt;br /&gt;Google a DuckDuckGo</string>
-    <string name="passwords_import_promo_subtitle">Importa tus contraseñas a DuckDuckGo de forma rápida y segura. Google puede pedirte que introduzcas tu contraseña.</string>
-    <string name="passwords_import_promo_subtitle_device_auth">Importa tus contraseñas a DuckDuckGo de forma rápida y segura. Es posible que el dispositivo te pida que introduzcas tu PIN, contraseña o patrón para confirmar.</string>
+    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Trae tus contraseñas de&lt;br /&gt;Google a dilobra</string>
+    <string name="passwords_import_promo_subtitle">Importa tus contraseñas a dilobra de forma rápida y segura. Google puede pedirte que introduzcas tu contraseña.</string>
+    <string name="passwords_import_promo_subtitle_device_auth">Importa tus contraseñas a dilobra de forma rápida y segura. Es posible que el dispositivo te pida que introduzcas tu PIN, contraseña o patrón para confirmar.</string>
     <string name="passwords_import_promo_action">Importar desde Google</string>
-    <string name="passwords_import_promo_in_browser_title">Trae tus contraseñas de Google a DuckDuckGo</string>
-    <string name="passwords_import_promo_in_browser_title_device_auth">Importa tus contraseñas de Google a DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_title">Trae tus contraseñas de Google a dilobra</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">Importa tus contraseñas de Google a dilobra</string>
     <string name="passwords_import_promo_in_browser_secondary_action_button">No volver a preguntar</string>
     <string name="passwords_import_promo_in_settings_title">Importar contraseñas de Google</string>
     <string name="passwords_import_promo_in_settings_dismiss_text">Ocultar</string>
@@ -316,11 +316,11 @@
     <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported"><![CDATA[Marcadores importados: <b>%1$d</b>]]></string>
 
     <!-- Passwords import promo on the bookmarks import result screen -->
-    <string name="passwords_import_promo_in_bookmarks_import_title">Trae tus contraseñas de Google a DuckDuckGo.</string>
+    <string name="passwords_import_promo_in_bookmarks_import_title">Trae tus contraseñas de Google a dilobra.</string>
     <string name="passwords_import_promo_in_bookmarks_import_button">Importar contraseñas de Google</string>
 
     <!-- Bookmarks import promo on the passwords import result screen -->
-    <string name="bookmarks_import_promo_in_passwords_import_title">Trae tus marcadores de Google a DuckDuckGo.</string>
+    <string name="bookmarks_import_promo_in_passwords_import_title">Trae tus marcadores de Google a dilobra.</string>
     <string name="bookmarks_import_promo_in_passwords_import_button">Importa marcadores desde Google</string>
 
 </resources>

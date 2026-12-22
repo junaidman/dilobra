@@ -20,7 +20,7 @@
     <string name="cancel">Atšaukti</string>
     <string name="ok">Gerai</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">„DuckDuckGo“ prenumerata</string>
+    <string name="ddg_subscription">„dilobra“ prenumerata</string>
     <string name="manageEmail">Tvarkyti el. paštą</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Pridėkite savo prenumeratą prie kitų įrenginių</string>
     <string name="addToDevicePrimaryText">Pridėti prie įrenginio</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Pridėkite prenumeratą į kitus įrenginius per „Google Play“ arba susiedami el. pašto adresą.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Naudokite pirmiau nurodytą el. paštą prenumeratą kituose savo įrenginiuose programėlėje „DuckDuckGo“ pridėti. Eikite į Nustatymai &gt; Prenumeratos nustatymai &gt; Turiu prenumeratą.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Naudokite pirmiau nurodytą el. paštą prenumeratą kituose savo įrenginiuose programėlėje „dilobra“ pridėti. Eikite į Nustatymai &gt; Prenumeratos nustatymai &gt; Turiu prenumeratą.</string>
     <string name="editEmailPrimaryText">Redaguoti el. pašto adresą</string>
     <string name="learnMore">Sužinoti daugiau</string>
     <string name="privacyProFaq">Reikia pagalbos su prenumerata?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Prenumeratoriai gauna mūsų VPN, asmeninės informacijos pašalinimo ir tapatybės vagystės atkūrimo paslaugas.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Prenumeratoriai gauna mūsų VPN ir tapatybės vagystės atkūrimą.</string>
 
-    <string name="subscriptionSettingGet">Prenumeruok „DuckDuckGo“</string>
+    <string name="subscriptionSettingGet">Prenumeruok „dilobra“</string>
     <string name="subscriptionSettingTryFreeTrial">Išbandyk nemokamai</string>
     <string name="subscriptionSettingRestore">Turiu prenumeratą</string>
-    <string name="subscriptionSettingExpired">Jūsų „DuckDuckGo“ prenumerata baigėsi</string>
+    <string name="subscriptionSettingExpired">Jūsų „dilobra“ prenumerata baigėsi</string>
     <string name="subscriptionSettingExpiredViewPlans">Peržiūrėti planus</string>
     <string name="subscriptionSettingSectionSubscription">Prenumerata</string>
     <string name="subscriptionSettingRemoveFromDevice">Pašalinti iš šio įrenginio</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Ar radote problemą, kurios nėra mūsų <annotation type="faqs_link">pagalbos centre</annotation> ? Mes tikrai norime apie tai sužinoti.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Praneškite, kas vyksta...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Be pirmiau įvestos informacijos, kartu su jūsų atsiliepimais siunčiame anoniminę informaciją:\n\n• Ar kai kurios naršyklės funkcijos yra aktyvios\n• Apibendrinta programėlės diagnostika (pvz., klaidų kodai)\n\nSpausdami „Pateikti“ sutinkate, kad „DuckDuckGo“ gali naudoti pateiktą informaciją programėlei tobulinti."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Be pirmiau įvestos informacijos, kartu su jūsų atsiliepimais siunčiame anoniminę informaciją:\n\n• Ar kai kurios naršyklės funkcijos yra aktyvios\n• Apibendrinta programėlės diagnostika (pvz., klaidų kodai)\n\nSpausdami „Pateikti“ sutinkate, kad „dilobra“ gali naudoti pateiktą informaciją programėlei tobulinti."</string>
     <string name="feedbackSubmitVpnSubmit">Pateikti</string>
     <string name="feedbackSubmitCompletedMessage">Dėkojame! Atsiliepimas pateiktas.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Negaliu pasiekti „Duck.ai“ su savo prenumerata kitose naršyklėse.</string>
     <string name="feedbackSubCategoryDuckAiOther">Kiti „Duck.ai“ atsiliepimai</string>
 
-    <string name="subscriptionSettingSectionTitle">„DuckDuckGo“ prenumerata</string>
+    <string name="subscriptionSettingSectionTitle">„dilobra“ prenumerata</string>
     <string name="subscriptionSettingSubscribeSecure">Apsaugok savo Wi-Fi ir kalbėkis privačiai su pažangiais DI modeliais</string>
 
     <string name="feedbackGeneralSubscription">Prenumerata</string>

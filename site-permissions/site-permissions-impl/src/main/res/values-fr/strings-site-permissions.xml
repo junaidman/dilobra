@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Autoriser</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Annuler</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Autorisation d’accès au micro requise pour les fonctionnalités vocales</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo a besoin d’accéder à votre micro</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra a besoin d’accéder à votre micro</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Les autorisations d’accès au micro sont nécessaires si vous souhaitez utiliser le chat vocal dans Duck.ai</string>
 
     <string name="sitePermissionsSettingsLocation">Localisation</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Modifier les autorisations</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo a besoin d’accéder à votre position</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra a besoin d’accéder à votre position</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Les autorisations de localisation sont nécessaires si tu souhaites utiliser les fonctionnalités de localisation sur ce site.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo a besoin d\'accéder à votre appareil photo</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra a besoin d\'accéder à votre appareil photo</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Les autorisations d\'accès à l\'appareil photo sont nécessaires si tu souhaites utiliser les fonctionnalités de l\'appareil photo sur ce site.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo a besoin d\'accéder à votre micro</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra a besoin d\'accéder à votre micro</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Les autorisations d’accès au micro sont nécessaires si tu souhaites utiliser les fonctionnalités du micro sur ce site.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo a besoin d’accéder à votre appareil photo et à votre micro</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra a besoin d’accéder à votre appareil photo et à votre micro</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Les autorisations d’accès à l’appareil photo et au micro sont nécessaires si tu souhaites utiliser les fonctionnalités de l’appareil photo et du micro sur ce site.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">Impossible pour DuckDuckGo de partager ta position avec ce site</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo n’a pas pu donner l’accès à l’appareil photo à ce site</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo n’a pas pu donner l’accès au micro à ce site</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo n’a pas pu donner l’accès à l’appareil photo et au micro à ce site</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">Impossible pour dilobra de partager ta position avec ce site</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra n’a pas pu donner l’accès à l’appareil photo à ce site</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra n’a pas pu donner l’accès au micro à ce site</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra n’a pas pu donner l’accès à l’appareil photo et au micro à ce site</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Toujours autoriser</string>

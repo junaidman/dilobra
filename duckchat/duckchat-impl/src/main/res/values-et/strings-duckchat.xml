@@ -26,19 +26,19 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Laadi pilt üles</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Vali fail</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Tee pilt</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Luba DuckDuckGo’l küsida juurdepääsu selle seadme kaamerale</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">Saidid saavad sinu kaamerat kasutada ainult siis, kui lubad DuckDuckGo’l küsida sellele juurdepääsu.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Luba dilobra’l küsida juurdepääsu selle seadme kaamerale</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">Saidid saavad sinu kaamerat kasutada ainult siis, kui lubad dilobra’l küsida sellele juurdepääsu.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Ava sätted</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Loobu</string>
 
     <!-- Content capture for upload -->
     <string name="audioCaptureSoundRecorderUnavailable">Ei saanud juurdepääsu helisalvestile</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Luba DuckDuckGo’l küsida juurdepääsu selle seadme helisalvestile</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Saidid saavad helisalvestit kasutada ainult siis, kui lubad DuckDuckGo’l küsida sellele juurdepääsu.</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Luba dilobra’l küsida juurdepääsu selle seadme helisalvestile</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Saidid saavad helisalvestit kasutada ainult siis, kui lubad dilobra’l küsida sellele juurdepääsu.</string>
 
     <!-- Settings -->
     <string name="duck_chat_ai_features_title">AI funktsioonid</string>
-    <string name="duck_chat_settings_activity_description">DuckDuckGo tehisintellekti funktsioonid on privaatsed ja valikulised.Sinu andmeid ei kasutata tehisintellekti treenimiseks.\n<annotation type="learn_more_link">Lisateave</annotation></string>
+    <string name="duck_chat_settings_activity_description">dilobra tehisintellekti funktsioonid on privaatsed ja valikulised.Sinu andmeid ei kasutata tehisintellekti treenimiseks.\n<annotation type="learn_more_link">Lisateave</annotation></string>
     <string name="duck_chat_enable_duck_ai_setting">Duck.ai</string>
     <string name="duck_chat_enable_duck_ai_setting_description">Vestle privaatselt populaarsete kolmanda osapoole tehisintellekti mudelitega</string>
     <string name="duck_chat_visibility_setting">Brauseri menüü</string>
@@ -99,7 +99,7 @@
     <string name="duckAiSearchAssistVisibilityOften">Sageli</string>
 
     <!-- Duck AI Use Without AI Settings Option -->
-    <string name="duckAiUseWithoutAiTitle">Kasuta DuckDuckGo-d ilma tehisintellektita</string>
+    <string name="duckAiUseWithoutAiTitle">Kasuta dilobra-d ilma tehisintellektita</string>
     <string name="duckAiUseWithoutAiDescription">Keelab Duck.ai, peidab otsingus tehisintellektiga toetatud vastused ja filtreerib pildiotsingu tulemustest teadaolevaid tehisintellekti rämpsposti saite.</string>
     <string name="duckAiUseWithoutAiDisabledDescription">Tehisintellekt on brauseris praegu keelatud, seega sa ei näe enam tehisintellekti abil saadud vastuseid ja näed pildiotsingu tulemustes vähem tehisintellekti loodud pilte.</string>
 
@@ -268,7 +268,7 @@
     <string name="duck_ai_chat_history_download_error">Vestlust ei õnnestunud eksportida</string>
     <string name="duck_ai_chat_history_bulk_download_error">Vestlusi ei õnnestunud eksportida</string>
 
-    <string name="duckAiChatSearchDuckDuckGo">DuckDuckGo otsing</string>
+    <string name="duckAiChatSearchDuckDuckGo">dilobra otsing</string>
     <string name="native_input_chat_hint">Küsi ükskõik mida privaatselt…</string>
     <string name="native_input_chat_duck_mode_hint">Vasta...</string>
 
@@ -398,7 +398,7 @@
     <!-- Duck.ai ToS consent submit button -->
     <string name="duckChatSubmitAskLabel" instruction="Label of the submit button while the Duck.ai terms are not yet accepted. Required wording from legal, tapping it is how the user accepts.">Küsi</string>
     <!-- Duck.ai ToS consent footer -->
-    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">DuckDuckGo anonümiseerib sinu vestlused. Kui klõpsad nupul „^1”, nõustud meie <annotation type="privacy_link">privaatsuspoliitika</annotation> ja <annotation type="terms_link">kasutustingimustega</annotation>.</string>
+    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">dilobra anonümiseerib sinu vestlused. Kui klõpsad nupul „^1”, nõustud meie <annotation type="privacy_link">privaatsuspoliitika</annotation> ja <annotation type="terms_link">kasutustingimustega</annotation>.</string>
     <!-- Duck.ai tab switcher card -->
     <string name="duckAiTabCardChatTypeLabel" instruction="Label on a tab switcher card marking the Duck.ai tab as a text or image chat, as opposed to a voice chat.">Vestlus</string>
     <string name="duckAiTabCardThinkingTitle" instruction="Header on a tab switcher card for a Duck.ai chat whose question has been sent but whose reply has not started yet. The chat title, if any, is shown below it.">Mõtlemine...</string>

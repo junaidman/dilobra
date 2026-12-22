@@ -26,19 +26,19 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Încarcă o imagine</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Alege fișierul</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Fă o fotografie</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Permite ca DuckDuckGo să solicite accesul la cameră pe acest dispozitiv</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">Site-urile îți pot utiliza camera numai dacă permiți ca DuckDuckGo să solicite accesul.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Permite ca dilobra să solicite accesul la cameră pe acest dispozitiv</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">Site-urile îți pot utiliza camera numai dacă permiți ca dilobra să solicite accesul.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Deschide Setări</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Anulare</string>
 
     <!-- Content capture for upload -->
     <string name="audioCaptureSoundRecorderUnavailable">Nu s-a putut accesa înregistratorul de sunet</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Permite ca DuckDuckGo să solicite accesul la înregistratorul de sunet pe acest dispozitiv</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Site-urile pot utiliza înregistratorul de sunet numai dacă permiți ca DuckDuckGo să solicite accesul.</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Permite ca dilobra să solicite accesul la înregistratorul de sunet pe acest dispozitiv</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Site-urile pot utiliza înregistratorul de sunet numai dacă permiți ca dilobra să solicite accesul.</string>
 
     <!-- Settings -->
     <string name="duck_chat_ai_features_title">Caracteristici AI</string>
-    <string name="duck_chat_settings_activity_description">Funcțiile IA ale DuckDuckGo sunt private și opționale.Datele tale nu sunt folosite pentru a antrena IA.\n<annotation type="learn_more_link">Află mai multe</annotation></string>
+    <string name="duck_chat_settings_activity_description">Funcțiile IA ale dilobra sunt private și opționale.Datele tale nu sunt folosite pentru a antrena IA.\n<annotation type="learn_more_link">Află mai multe</annotation></string>
     <string name="duck_chat_enable_duck_ai_setting">Duck.ai</string>
     <string name="duck_chat_enable_duck_ai_setting_description">Discută în privat cu modele AI populare de la entități externe</string>
     <string name="duck_chat_visibility_setting">Meniu browser</string>
@@ -99,7 +99,7 @@
     <string name="duckAiSearchAssistVisibilityOften">Adesea</string>
 
     <!-- Duck AI Use Without AI Settings Option -->
-    <string name="duckAiUseWithoutAiTitle">Folosește DuckDuckGo fără IA</string>
+    <string name="duckAiUseWithoutAiTitle">Folosește dilobra fără IA</string>
     <string name="duckAiUseWithoutAiDescription">Dezactivează Duck.ai, ascunde răspunsurile asistate de IA în căutare și filtrează site-urile de spam cunoscute bazate pe IA din rezultatele căutării de imagini.</string>
     <string name="duckAiUseWithoutAiDisabledDescription">IA este în prezent dezactivată în browser, așa că nu vei mai vedea răspunsuri asistate de IA și vei vedea mai puține imagini generate de IA în rezultatele căutării de imagini.</string>
 
@@ -269,7 +269,7 @@
     <string name="duck_ai_chat_history_download_error">Nu s-a putut exporta chatul</string>
     <string name="duck_ai_chat_history_bulk_download_error">Nu s-au putut exporta chaturile</string>
 
-    <string name="duckAiChatSearchDuckDuckGo">Caută pe DuckDuckGo</string>
+    <string name="duckAiChatSearchDuckDuckGo">Caută pe dilobra</string>
     <string name="native_input_chat_hint">Întreabă orice în mod privat…</string>
     <string name="native_input_chat_duck_mode_hint">Răspunde…</string>
 
@@ -402,7 +402,7 @@
     <!-- Duck.ai ToS consent submit button -->
     <string name="duckChatSubmitAskLabel" instruction="Label of the submit button while the Duck.ai terms are not yet accepted. Required wording from legal, tapping it is how the user accepts.">Întreabă</string>
     <!-- Duck.ai ToS consent footer -->
-    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">DuckDuckGo îți anonimizează chaturile. Dacă apeși pe „^1”, ești de acord cu <annotation type="privacy_link">Politica de confidențialitate</annotation> și cu <annotation type="terms_link">Condițiile de utilizare</annotation>.</string>
+    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">dilobra îți anonimizează chaturile. Dacă apeși pe „^1”, ești de acord cu <annotation type="privacy_link">Politica de confidențialitate</annotation> și cu <annotation type="terms_link">Condițiile de utilizare</annotation>.</string>
     <!-- Duck.ai tab switcher card -->
     <string name="duckAiTabCardChatTypeLabel" instruction="Label on a tab switcher card marking the Duck.ai tab as a text or image chat, as opposed to a voice chat.">Chat</string>
     <string name="duckAiTabCardThinkingTitle" instruction="Header on a tab switcher card for a Duck.ai chat whose question has been sent but whose reply has not started yet. The chat title, if any, is shown below it.">Mă gândesc...</string>

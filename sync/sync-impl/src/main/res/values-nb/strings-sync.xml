@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Med gjenopprettingskoden kan du synkronisere passord, autofylldata og Duck.ai-chatter over flere enheter samt gjenopprette synkroniserte data hvis du mister tilgang til en enhet.</string>
     <string name="sync_code_box_title">Ta godt vare på denne informasjonen.</string>
     <string name="sync_instructions_title">Hvordan fungerer koden?</string>
-    <string name="sync_instructions_step1">Åpne DuckDuckGo på enheten du vil synkronisere, og gå til Sync &amp; Backup i innstillingene.</string>
+    <string name="sync_instructions_step1">Åpne dilobra på enheten du vil synkronisere, og gå til Sync &amp; Backup i innstillingene.</string>
     <string name="sync_instructions_step2">Velg «Synkroniser med en annen enhet» og skann QR-koden eller skriv inn tekstkoden.</string>
     <string name="sync_instructions_step3">Synkronisering blir aktivert, og du får igjen tilgang til alle dataene dine.</string>
-    <string name="sync_pdf_retention_notice">Hvis det går mer enn 18 måneder uten at du bruker en DuckDuckGo-nettleser med Sync &amp; Backup aktivert, blir dataene dine slettet fra serveren og kan ikke gjenopprettes.</string>
+    <string name="sync_pdf_retention_notice">Hvis det går mer enn 18 måneder uten at du bruker en dilobra-nettleser med Sync &amp; Backup aktivert, blir dataene dine slettet fra serveren og kan ikke gjenopprettes.</string>
     <string name="edit_device_dialog_hint">Enhetsnavn</string>
     <string name="sync_code_copied_message">Gjenopprettingskoden er kopiert</string>
     <string name="sync_general_error">Noe gikk galt</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Sync &amp; Backup er låst</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Få DuckDuckGo på andre enheter</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Få DuckDuckGo på andre enheter for å synkronisere med denne</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Få DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">For å laste ned DuckDuckGo på skrivebordet eller en annen mobil enhet, besøk:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Få dilobra på andre enheter</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Få dilobra på andre enheter for å synkronisere med denne</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Få dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">For å laste ned dilobra på skrivebordet eller en annen mobil enhet, besøk:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Del nedlastingslenke</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Lenken er kopiert</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Skaff deg nettleseren for datamaskin</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo for Mac og Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra for Mac og Windows</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Få tilgang til chattene på alle enhetene dine med Sync &amp; Backup.</string>
     <string name="sync_chat_promo_banner_cta_title">Synkroniser med en annen enhet</string>
     <string name="sync_chat_bottom_sheet_title">La oss synkronisere chattene på\nalle enhetene dine!</string>
-    <string name="sync_chat_bottom_sheet_description">Finn QR-koden på DuckDuckGo-appen på den andre enheten din ved å gå til Innstillinger › Sync &amp; Backup › Synkroniser med en annen enhet.</string>
+    <string name="sync_chat_bottom_sheet_description">Finn QR-koden på dilobra-appen på den andre enheten din ved å gå til Innstillinger › Sync &amp; Backup › Synkroniser med en annen enhet.</string>
     <string name="sync_chat_bottom_sheet_positive">Skann QR-kode</string>
     <string name="sync_chat_bottom_sheet_negative">Ikke nå</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">«%1$s» får tilgang til dine synkroniserte DuckDuckGo-passord, autofylldata og Duck.ai-chatter.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">«%1$s» får tilgang til dine synkroniserte dilobra-passord, autofylldata og Duck.ai-chatter.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">«%1$s» får tilgang til dine synkroniserte Duck.ai-chatter.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Den andre enheten får tilgang til dine synkroniserte DuckDuckGo-passord, autofylldata og Duck.ai-chatter.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Den andre enheten får tilgang til dine synkroniserte dilobra-passord, autofylldata og Duck.ai-chatter.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Den andre enheten får tilgang til dine synkroniserte Duck.ai-chatter.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Synkroniseringen mislyktes.</string>
     <string name="sync_v2_error_pairing_rejected">Synkroniseringen er avbrutt fra den andre enheten.</string>
     <string name="sync_v2_error_pairing_canceled">Synkronisering avbrutt.</string>
-    <string name="sync_v2_error_upgrade_required">Oppdater DuckDuckGo-nettleseren og prøv igjen.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Synkroniser denne enheten fra en allerede tilkoblet DuckDuckGo-nettleser på en annen enhet</string>
+    <string name="sync_v2_error_upgrade_required">Oppdater dilobra-nettleseren og prøv igjen.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Synkroniser denne enheten fra en allerede tilkoblet dilobra-nettleser på en annen enhet</string>
     <string name="sync_v2_error_try_again">Prøv igjen.</string>
     <string name="sync_v2_error_got_it">Den er grei</string>
     <string name="sync_v2_already_paired_title">Allerede synkronisert.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Hold DuckDuckGo synkronisert!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo er synkronisert.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Synkroniser og sikkerhetskopier autofylldata og bokmerker ende-til-ende-kryptert i alle DuckDuckGo-appene dine.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Synkroniser og sikkerhetskopier autofylldata, bokmerker og Duck.ai-chatter ende-til-ende-kryptert i alle DuckDuckGo-appene dine.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Hold dilobra synkronisert!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra er synkronisert.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Synkroniser og sikkerhetskopier autofylldata og bokmerker ende-til-ende-kryptert i alle dilobra-appene dine.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Synkroniser og sikkerhetskopier autofylldata, bokmerker og Duck.ai-chatter ende-til-ende-kryptert i alle dilobra-appene dine.</string>
     <string name="sync_simplified_settings_header_body_enabled">Bokmerkene og autofylldataene dine synkroniseres og sikkerhetskopieres med ende-til-ende-kryptering.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Bokmerkene, autofylldataene og Duck.ai-chattene dine synkroniseres og sikkerhetskopieres med ende-til-ende-kryptering.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Bokmerker</string>
     <string name="sync_simplified_settings_recovery_section_header">Gjenoppretting</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Gjenopprett ved ny appinstallasjon</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Hvis du installerer DuckDuckGo-appen på nytt, spør vi deg om du vil gjenopprette dataene dine på denne enheten.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Hvis du installerer dilobra-appen på nytt, spør vi deg om du vil gjenopprette dataene dine på denne enheten.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Kopier gjenopprettingskoden</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Last ned gjenopprettingskoden</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Bruk denne koden til å gjenopprette dataene dine hvis du mister tilgang til denne enheten. Oppbevar den på et trygt sted.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Varsler er deaktivert</string>
     <string name="sync_simplified_settings_notify_me_body">Få varsel hvis det skulle oppstå en feil ved Sync &amp; Backup.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Få DuckDuckGo på andre enheter</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Få dilobra på andre enheter</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Skaff deg nettleseren for datamaskin</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Skann QR-kode for å synkronisere</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Skann QR-koden</string>
-    <string name="sync_simplified_scanner_camera_header_body">Åpne <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo for datamaskin</annotation></b>\n<annotation type="gap">\n</annotation>og gå til <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkroniser med en annen  enhet</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Åpne <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo for datamaskin</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> for å få QR-koden.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> for å få QR-koden.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Åpne <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra for datamaskin</annotation></b>\n<annotation type="gap">\n</annotation>og gå til <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkroniser med en annen  enhet</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Åpne <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra for datamaskin</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> for å få QR-koden.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> for å få QR-koden.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Den er grei</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo trenger tilgang til kameraet ditt.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra trenger tilgang til kameraet ditt.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">Kameratilgang kreves for å skanne QR-koden.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Endre tillatelser</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Kameraet er utilgjengelig</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Skriv inn synkroniseringskoden</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Åpne din andre <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>Gå til <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkroniser med en annen enhet</annotation> › <annotation type="highlight">Kopier tekstkode</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> og kopier tekstkode.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> for å kopiere tekstkoden og lime inn koden nedenfor.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Åpne din andre <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>Gå til <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkroniser med en annen enhet</annotation> › <annotation type="highlight">Kopier tekstkode</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> og kopier tekstkode.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> for å kopiere tekstkoden og lime inn koden nedenfor.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Eksempelkode:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Lim inn synkroniseringskoden</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Beklager, den innlimte koden er ugyldig.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">QR-kode</string>
     <string name="sync_simplified_qr_code_header_headline">Skann fra en annen enhet</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Skann QR-koden med en annen enhet</string>
-    <string name="sync_simplified_qr_code_header_body">På en annen enhet, åpne <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>og gå til <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkroniser med en annen enhet</annotation> og skann denne koden:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> og skann denne koden:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-app</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> og skann denne koden.</string>
+    <string name="sync_simplified_qr_code_header_body">På en annen enhet, åpne <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>og gå til <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkroniser med en annen enhet</annotation> og skann denne koden:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> og skann denne koden:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Åpne en annen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-app</annotation></b>\n<annotation type="gap">\n</annotation>gå til <b><annotation type="url">%1$s</annotation></b> og skann denne koden.</string>
     <string name="sync_simplified_qr_code_copy_button">Kopier tekstkode</string>
     <string name="sync_simplified_qr_code_share_button">Del</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Gjenopprettingskode</string>
     <string name="sync_simplified_recovery_code_download_button">Last ned gjenopprettingskoden</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Gjenopprett ved ny appinstallasjon</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Hvis du installerer DuckDuckGo-appen på nytt, spør vi deg om du vil gjenopprette dataene dine på denne enheten.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Hvis du installerer dilobra-appen på nytt, spør vi deg om du vil gjenopprette dataene dine på denne enheten.</string>
     <string name="sync_simplified_recovery_code_primary_button">Ferdig</string>
     <string name="sync_simplified_recovery_code_copied_message">Gjenopprettingskoden er kopiert</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Lagring av gjenopprettings-PDF krever lagringstillatelse</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Vil du synkronisere en ny enhet?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">«%1$s» kan få tilgang til dine synkroniserte DuckDuckGo-data.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">«%1$s» kan få tilgang til dine synkroniserte dilobra-data.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Synkroniser nå</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Avbryt</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Konfigurer Sync &amp; Backup</string>
@@ -404,7 +404,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Varsle om nye tilkoblinger</string>
     <string name="syncNewLoginNotificationsDescription">Få et varsel hver gang en ny enhet legges til i Sync &amp; Backup.</string>
     <string name="syncNewLoginNotificationsEnable">Aktiver varslinger</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Krever tillatelse til varsler for DuckDuckGo</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Aktiver varsler for DuckDuckGo i systeminnstillingene for å slå på varsler om nye enheter.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Krever tillatelse til varsler for dilobra</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Aktiver varsler for dilobra i systeminnstillingene for å slå på varsler om nye enheter.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Gå til Innstillinger…</string>
 </resources>

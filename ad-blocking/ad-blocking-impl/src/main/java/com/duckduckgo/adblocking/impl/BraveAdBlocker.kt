@@ -42,7 +42,9 @@ class BraveAdBlocker @Inject constructor(
 
     override suspend fun pageScript(page: Uri, tokens: String): String? {
         if (!page.isWebPage() || !enabledFor(page)) return null
-        return engine.pageScript(page.toString(), tokens)
+        val script = engine.pageScript(page.toString(), tokens)
+        if (page.host?.lowercase() !in youtubeHosts) return script
+        return script.orEmpty() + "\n;" + youtubeAdStyles
     }
 
     private suspend fun enabledFor(page: Uri): Boolean {
@@ -57,6 +59,26 @@ class BraveAdBlocker @Inject constructor(
 
     private fun Uri.isWebPage(): Boolean =
         (scheme.equals("https", ignoreCase = true) || scheme.equals("http", ignoreCase = true)) && !host.isNullOrEmpty()
+
+    private companion object {
+        val youtubeHosts = setOf("youtube.com", "www.youtube.com", "m.youtube.com")
+
+        // Keep video controls and streams intact. CSS also covers cards loaded by in-page navigation.
+        val youtubeAdStyles = """
+            (() => {
+                if (!['youtube.com','www.youtube.com','m.youtube.com'].includes(location.hostname)) return;
+                if (!document.documentElement || document.getElementById('dilobra-yt-ads')) return;
+                const style = document.createElement('style');
+                style.id = 'dilobra-yt-ads';
+                style.textContent = 'ytd-ad-slot-renderer,ytm-ad-slot-renderer,ytd-display-ad-renderer,' +
+                    'ytd-promoted-video-renderer,ytm-promoted-video-renderer,ytd-in-feed-ad-layout-renderer,' +
+                    'ytm-promoted-sparkles-web-renderer,ytd-promoted-sparkles-web-renderer,' +
+                    'ytd-banner-promo-renderer,#masthead-ad,#player-ads,.ytp-ad-overlay-container' +
+                    '{display:none!important}';
+                (document.head || document.documentElement).appendChild(style);
+            })();
+        """.trimIndent()
+    }
 }
 
 internal fun resourceType(headers: Map<String, String>, file: String): String {
@@ -93,7 +115,7 @@ internal fun resourceType(headers: Map<String, String>, file: String): String {
 
 @SingleIn(AppScope::class)
 class BraveEngine @Inject constructor(private val context: Context) {
-    private val snapshot by lazy { AtomicFile(File(context.noBackupFilesDir, "dilobra-filter-v2.dat")) }
+    private val snapshot by lazy { AtomicFile(File(context.noBackupFilesDir, "dilobra-filter-v3.dat")) }
 
     private val ready by lazy {
         try {

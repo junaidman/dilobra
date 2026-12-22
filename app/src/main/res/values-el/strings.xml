@@ -19,7 +19,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="appName" translatable="false">DuckDuckGo</string>
     <string name="appDescription" translatable="false">DuckDuckGo</string>
-    <string name="duckDuckGoLogoDescription">Λογότυπο DuckDuckGo</string>
+    <string name="duckDuckGoLogoDescription">Λογότυπο dilobra</string>
     <string name="duckDuckGoProtectionPrivacyPeaceTagLine">Προστασία. Ιδιωτικότητα. Ηρεμία.</string>
     <string name="yes">Ναι</string>
     <string name="no">Όχι</string>
@@ -30,15 +30,15 @@
     <string name="duckAiChatDeletedSnackbar">Η συνομιλία διαγράφηκε</string>
 
     <!-- Onboarding Activity -->
-    <string name="onboardingDefaultBrowserDescription">Επισκεφθείτε τις Ρυθμίσεις για να εκτελείτε κάθε φορά αναζήτηση και περιήγηση με το DuckDuckGo.</string>
-    <string name="onboardingDefaultBrowserTitle">Κάντε το DuckDuckGo το δικό σας προεπιλεγμένο πρόγραμμα περιήγησης</string>
+    <string name="onboardingDefaultBrowserDescription">Επισκεφθείτε τις Ρυθμίσεις για να εκτελείτε κάθε φορά αναζήτηση και περιήγηση με το dilobra.</string>
+    <string name="onboardingDefaultBrowserTitle">Κάντε το dilobra το δικό σας προεπιλεγμένο πρόγραμμα περιήγησης</string>
 
     <!-- Default Browser -->
     <string name="cannotLaunchDefaultAppSettings">Αδυναμία εκκίνησης προεπιλεγμένης οθόνης ρυθμίσεων εφαρμογής</string>
     <string name="setAsDefaultBrowser">Ορισμός ως προεπιλεγμένο πρόγραμμα περιήγησης</string>
     <string name="defaultBrowserMaybeLater">Ίσως αργότερα</string>
     <string name="defaultBrowserDescriptionNoDefault">Ανοίξτε συνδέσμους με ηρεμία και ασφάλεια, κάθε φορά.</string>
-    <string name="defaultBrowserInstructions">Επιλέξτε DuckDuckGo και πιέστε <font color="#678fff"> Always </font>.</string>
+    <string name="defaultBrowserInstructions">Επιλέξτε dilobra και πιέστε <font color="#678fff"> Always </font>.</string>
 
     <!-- Browser Activity -->
     <string name="browserPopupMenu">Μενού προγράμματος περιήγησης</string>
@@ -93,7 +93,7 @@
     <!-- Opening external apps -->
     <string name="openExternalApp">Άνοιγμα εξωτερικής εφαρμογής</string>
     <string name="launchingExternalApp">Άνοιγμα σε άλλη εφαρμογή</string>
-    <string name="confirmOpenExternalApp">Θα θέλατε να επιτρέψετε στο DuckDuckGo να προβάλει αυτό το περιεχόμενο;</string>
+    <string name="confirmOpenExternalApp">Θα θέλατε να επιτρέψετε στο dilobra να προβάλει αυτό το περιεχόμενο;</string>
     <string name="unableToOpenLink">Αδυναμία ανοίγματος αυτού του τύπου συνδέσμου</string>
 
     <!-- Tabs -->
@@ -132,7 +132,7 @@
     <string name="settingsHeadingAppearance">Εμφάνιση</string>
     <string name="settingsWhatsNew">Τι νέο υπάρχει</string>
     <string name="settingsHeadingAbout">Σχετικά</string>
-    <string name="settingsAboutDuckduckgo">Πληροφορίες για το DuckDuckGo</string>
+    <string name="settingsAboutDuckduckgo">Πληροφορίες για το dilobra</string>
     <string name="settingsVersion">Έκδοση</string>
     <string name="leaveFeedback">Κοινοποίηση σχολίου</string>
     <string name="leaveFeedbackNew">Αποστολή σχολίου</string>
@@ -163,12 +163,12 @@
     <string name="settingsAddWidget">Προσθήκη μικροεφαρμογής στην Αρχική οθόνη</string>
     <string name="settingsAddressBarPosition">Ορίστε τη θέση της γραμμής διευθύνσεών σας</string>
     <string name="settingsEnableVoiceSearch">Ενεργοποίηση της Ιδιωτικής φωνητικής αναζήτησης</string>
-    <string name="settingsDDGOnOtherPlatforms">Το DuckDuckGo σε άλλες πλατφόρμες</string>
+    <string name="settingsDDGOnOtherPlatforms">Το dilobra σε άλλες πλατφόρμες</string>
     <string name="settingsDuckAi">Λειτουργίες τεχνητής νοημοσύνης</string>
 
     <!-- Private Search -->
     <string name="privateSearchActivityTitle">ιδιωτική αναζήτηση</string>
-    <string name="privateSearchDescription">Το DuckDuckGo Private Search αποτελεί την προεπιλεγμένη μηχανή αναζήτησης, ώστε να μπορείτε να πραγματοποιείτε αναζήτηση στο διαδίκτυο χωρίς να σας παρακολουθούν.</string>
+    <string name="privateSearchDescription">Το dilobra Private Search αποτελεί την προεπιλεγμένη μηχανή αναζήτησης, ώστε να μπορείτε να πραγματοποιείτε αναζήτηση στο διαδίκτυο χωρίς να σας παρακολουθούν.</string>
     <string name="privateSearchMoreSearchSettingsPrimaryText">Περισσότερες ρυθμίσεις αναζήτησης</string>
     <string name="privateSearchMoreSearchSettingsSecondaryText">Προσαρμόστε τη γλώσσα αναζήτησης, την περιοχή και πολλά άλλα</string>
     <string name="privateSearchMoreSearchSettingsTitle">Περισσότερες ρυθμίσεις αναζήτησης</string>
@@ -186,7 +186,7 @@
     <string name="webTrackingProtectionActivityTitle">Προστασία παρακολούθησης ιστού</string>
     <string name="webTrackingProtectionLearnMoreTitle">Προστασία παρακολούθησης ιστού</string>
     <string name="webTrackingProtectionTitle">Προστασία παρακολούθησης ιστού</string>
-    <string name="webTrackingProtectionExplanationDescription"><![CDATA[Το πρόγραμμα περιήγησης DuckDuckGo παρέχει προστασίες παρακολούθησης, οι οποίες είναι πάντα ενεργές.\n<a href=\"\">Μάθετε περισσότερα</a>]]></string>
+    <string name="webTrackingProtectionExplanationDescription"><![CDATA[Το πρόγραμμα περιήγησης dilobra παρέχει προστασίες παρακολούθησης, οι οποίες είναι πάντα ενεργές.\n<a href=\"\">Μάθετε περισσότερα</a>]]></string>
     <string name="webTrackingProtectionExplanationTitle">Πώς σας προστατεύουμε</string>
     <string name="webTrackingProtectionThirdPartyTrackersTitle">Αποκλείει τις εφαρμογές παρακολούθησης τρίτων</string>
     <string name="webTrackingProtectionThirdPartyTrackersDescription">Βοηθά στον αποκλεισμό των cookie τρίτων μερών που σας παρακολουθούν από ιστότοπο σε ιστότοπο, εμποδίζοντας εξαρχής τη φόρτωση των εφαρμογών παρακολούθησης τρίτων μερών.</string>
@@ -211,7 +211,7 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Αποκτήστε το πρόγραμμα περιήγησης για υπολογιστές</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo για Mac και Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra για Mac και Windows</string>
     <string name="getDesktopBrowserHideItem">Αποκρυψη</string>
 
     <!-- Cookie Pop-Up Protection -->
@@ -283,10 +283,10 @@
     <string name="settingsDeleteAllIncludesAiChatsTitle" instruction="Title of a switch in Settings &gt; Data Clearing. Delete All is the button in the Fire Button confirmation that deletes all tabs and site data; translate it exactly as that button is translated. When the switch is on, that button also deletes Duck.ai chats">Η Διαγραφή όλων περιλαμβάνει και τις συνομιλίες Duck.ai</string>
     <string name="settingsDeleteAllIncludesAiChatsMessage" instruction="Description under the Delete All Includes Duck.ai Chats switch in Settings &gt; Data Clearing. Delete All is the button in the Fire Button confirmation that deletes all tabs and site data; translate it exactly as that button is translated">Όταν έχει ενεργοποιηθεί, η επιλογή Διαγραφή όλων με το Fire Button διαγράφει επίσης τις συνομιλίες σας στο Duck.ai, καθώς και τις καρφιτσωμένες συνομιλίες.</string>
     <!-- About Activity -->
-    <string name="aboutActivityTitle">Σχετικά με το DuckDuckGo</string>
+    <string name="aboutActivityTitle">Σχετικά με το dilobra</string>
     <string name="aboutActivityTitleNew">Σχετικά</string>
     <string name="aboutHeaderNewTagLine">Προστασία. Ιδιωτικότητα. Ηρεμία.</string>
-    <string name="aboutDescriptionBrandUpdate2025">Welcome to the Duck Side!\n\nΗ DuckDuckGo αποτελεί ανεξάρτητη εταιρεία διαδικτυακής προστασίας για οποιονδήποτε επιθυμεί να ανακτήσει τον έλεγχο των προσωπικών πληροφοριών του.\n\nΠιστεύουμε ότι ο καλύτερος τρόπος για να προστατέψετε τις προσωπικές πληροφορίες σας από χάκερ, απατεώνες και εταιρείες που παραβιάζουν την ιδιωτικότητα είναι να μη συλλέγονται καθόλου. Αυτός είναι ο λόγος για τον οποίον εκατομμύρια άνθρωποι <annotation type="chart_comparison">επιλέγουν το DuckDuckGo έναντι του Chrome και άλλων προγραμμάτων περιήγησης</annotation> για να πραγματοποιήσουν αναζητήσεις και να περιηγηθούν στο διαδίκτυο. Η ενσωματωμένη μηχανή αναζήτησής μας είναι σαν της Google, ωστόσο δεν παρακολουθεί ποτέ τις αναζητήσεις σας. Και οι προστασίες περιήγησής μας, όπως ο αποκλεισμός παρακολούθησης διαφημίσεων και ο αποκλεισμός cookie, βοηθούν ώστε να σταματήσουν άλλες εταιρείες να συλλέγουν τα δεδομένα σας. Και, φυσικά, το πρόγραμμα περιήγησής μας είναι δωρεάν. Κερδίζουμε χρήματα από <annotation type="privacy_respecting_ads">διαφημίσεις αναζήτησης που σέβονται την ιδιωτικότητα</annotation>, όχι από την εκμετάλλευση των δεδομένων σας.Επιπλέον, προσφέρουμε επίσης τη <annotation type="ppro_help_page">συνδρομή DuckDuckGo</annotation> ενοποιημένη στο πρόγραμμα περιήγησής μας. Οι συνδρομητές απολαμβάνουν ακόμα μεγαλύτερη προστασία απορρήτου με ένα γρήγορο και απλό <annotation type="vpn_help_page">VPN</annotation>, που βοηθά στην ασφάλεια της διαδικτυακής δραστηριότητάς σας, πρόσβαση σε προηγμένα μοντέλα τεχνητής νοημοσύνης στην ιδιωτική υπηρεσία συνομιλίας AI Duck.ai, μια υπηρεσία που εντοπίζει και αφαιρεί τα προσωπικά στοιχεία σας από ιστότοπους εύρεσης ατόμων και μια υπηρεσία που αποκαθιστά την ταυτότητά σας σε περίπτωση κλοπής.\n\nΑνακτήστε τον έλεγχο των προσωπικών πληροφοριών σας με το πρόγραμμα περιήγησης που έχει σχεδιαστεί για προστασία δεδομένων και όχι για συλλογή δεδομένων.</string>
+    <string name="aboutDescriptionBrandUpdate2025">Welcome to dilobra!\n\nΗ dilobra αποτελεί ανεξάρτητη εταιρεία διαδικτυακής προστασίας για οποιονδήποτε επιθυμεί να ανακτήσει τον έλεγχο των προσωπικών πληροφοριών του.\n\nΠιστεύουμε ότι ο καλύτερος τρόπος για να προστατέψετε τις προσωπικές πληροφορίες σας από χάκερ, απατεώνες και εταιρείες που παραβιάζουν την ιδιωτικότητα είναι να μη συλλέγονται καθόλου. Αυτός είναι ο λόγος για τον οποίον εκατομμύρια άνθρωποι <annotation type="chart_comparison">επιλέγουν το dilobra έναντι του Chrome και άλλων προγραμμάτων περιήγησης</annotation> για να πραγματοποιήσουν αναζητήσεις και να περιηγηθούν στο διαδίκτυο. Η ενσωματωμένη μηχανή αναζήτησής μας είναι σαν της Google, ωστόσο δεν παρακολουθεί ποτέ τις αναζητήσεις σας. Και οι προστασίες περιήγησής μας, όπως ο αποκλεισμός παρακολούθησης διαφημίσεων και ο αποκλεισμός cookie, βοηθούν ώστε να σταματήσουν άλλες εταιρείες να συλλέγουν τα δεδομένα σας. Και, φυσικά, το πρόγραμμα περιήγησής μας είναι δωρεάν. Κερδίζουμε χρήματα από <annotation type="privacy_respecting_ads">διαφημίσεις αναζήτησης που σέβονται την ιδιωτικότητα</annotation>, όχι από την εκμετάλλευση των δεδομένων σας.Επιπλέον, προσφέρουμε επίσης τη <annotation type="ppro_help_page">συνδρομή dilobra</annotation> ενοποιημένη στο πρόγραμμα περιήγησής μας. Οι συνδρομητές απολαμβάνουν ακόμα μεγαλύτερη προστασία απορρήτου με ένα γρήγορο και απλό <annotation type="vpn_help_page">VPN</annotation>, που βοηθά στην ασφάλεια της διαδικτυακής δραστηριότητάς σας, πρόσβαση σε προηγμένα μοντέλα τεχνητής νοημοσύνης στην ιδιωτική υπηρεσία συνομιλίας AI Duck.ai, μια υπηρεσία που εντοπίζει και αφαιρεί τα προσωπικά στοιχεία σας από ιστότοπους εύρεσης ατόμων και μια υπηρεσία που αποκαθιστά την ταυτότητά σας σε περίπτωση κλοπής.\n\nΑνακτήστε τον έλεγχο των προσωπικών πληροφοριών σας με το πρόγραμμα περιήγησης που έχει σχεδιαστεί για προστασία δεδομένων και όχι για συλλογή δεδομένων.</string>
     <string name="no_suggestions">Δεν υπάρχουν προτάσεις</string>
 
     <!-- Broken Site Activity -->
@@ -297,7 +297,7 @@
     <string name="brokenSiteProtectionsOnBannerMessage">Η απενεργοποίηση της προστασίας μπορεί να βοηθήσει.</string>
 
     <!-- Widget -->
-    <string name="searchWidgetTextHint">Αναζήτηση DuckDuckGo</string>
+    <string name="searchWidgetTextHint">Αναζήτηση dilobra</string>
 
     <!-- Favorites widget -->
     <string name="addFavoriteMenuTitleHighlighted">👋 Προσθήκη στα Αγαπημένα</string>
@@ -322,7 +322,7 @@
     <string name="surveyCtaLaunchButton">Πάρτε μέρος στην έρευνα</string>
     <string name="surveyCtaDismissButton">Όχι, ευχαριστώ</string>
     <string name="surveyActivityTitle">Έρευνα χρηστών</string>
-    <string name="surveyTitle">Έρευνα DuckDuckGo</string>
+    <string name="surveyTitle">Έρευνα dilobra</string>
     <string name="surveyDismissContentDescription">Απόρριψη έρευνας</string>
     <string name="surveyLoadingErrorTitle">Ωχ, όχι!</string>
     <string name="surveyLoadingErrorText">Η έρευνά μας δεν φορτώνει αυτήν τη στιγμή.\nΠροσπαθήστε ξανά αργότερα.</string>
@@ -332,14 +332,14 @@
     <string name="addWidgetInstruction1Label">1</string>
     <string name="addWidgetInstruction1">Πατήστε παρατεταμένα στην αρχική οθόνη και ανοίξτε το μενού γραφικών στοιχείων.</string>
     <string name="addWidgetInstruction2Label">2</string>
-    <string name="addWidgetInstruction2">Εύρεση του γραφικού στοιχείου DuckDuckGo.</string>
+    <string name="addWidgetInstruction2">Εύρεση του γραφικού στοιχείου dilobra.</string>
     <string name="addWidgetInstruction3Label">3</string>
     <string name="addWidgetInstruction3">Σύρετε το γραφικό στοιχείο στην αρχική οθόνη σας.</string>
     <string name="addWidgetInstructionsButtonGoHome">Μετάβαση στην αρχική οθόνη</string>
     <string name="addWidgetInstructionsButtonClose">Κλείσιμο</string>
 
     <!-- App Enjoyment / Rating / Feedback -->
-    <string name="appEnjoymentDialogTitle">Απολαμβάνετε το DuckDuckGo;</string>
+    <string name="appEnjoymentDialogTitle">Απολαμβάνετε το dilobra;</string>
     <string name="appEnjoymentDialogMessage">Θα θέλαμε να μάθουμε τη γνώμη σας.</string>
     <string name="appEnjoymentDialogPositiveButton">Μου αρέσει</string>
     <string name="appEnjoymentDialogNegativeButton">Χρειάζεται βελτιώσεις</string>
@@ -361,15 +361,15 @@
 
     <!-- Clear Notification -->
     <string name="clearNotificationTitle">Η εκκαθάριση δεδομένων έχει οριστεί ως χειροκίνητη</string>
-    <string name="clearNotificationDescription">Προσαρμόστε το DuckDuckGo για αυτόματη εκκαθάριση των δεδομένων περιήγησης μετά από κάθε περίοδο λειτουργίας.</string>
+    <string name="clearNotificationDescription">Προσαρμόστε το dilobra για αυτόματη εκκαθάριση των δεδομένων περιήγησης μετά από κάθε περίοδο λειτουργίας.</string>
 
     <!-- Privacy Protection Notification -->
     <string name="privacyProtectionNotificationDefaultTitle">Προστατεύουμε την ιδιωτικότητά σας</string>
     <string name="privacyProtectionNotificationReportTitle">Η αναφορά ιδιωτικότητάς σας</string>
-    <string name="privacyProtectionNotificationDefaultDescription">Η χρήση της εφαρμογής DuckDuckGo προστατεύει τα δεδομένα σας αποκλείοντας παρακολουθήσεις και κρυπτογραφώντας συνδέσεις.</string>
-    <string name="privacyProtectionNotificationUpgadeDescription" instruction="Placeholder is a the number of connections we have protected">Προστατεύσατε τα δεδομένα σας διασφαλίζοντας %1$d μη κρυπτογραφημένες συνδέσεις κατά τη χρήση του DuckDuckGo.</string>
-    <string name="privacyProtectionNotificationTrackerDescription" instruction="Placeholder is the numer of trackers blocked">Προστατεύσατε τα δεδομένα σας αποκλείοντας %1$d παρακολουθήσεις κατά τη χρήση του DuckDuckGo.</string>
-    <string name="privacyProtectionNotificationBothDescription" instruction="%1$d is the number of trackers blocked and %2$d is the number of unencrypted connections">Προστατεύσατε τα δεδομένα σας αποκλείοντας %1$d παρακολουθήσεις και διασφαλίζοντας %2$d μη κρυπτογραφημένες συνδέσεις κατά τη χρήση του DuckDuckGo.</string>
+    <string name="privacyProtectionNotificationDefaultDescription">Η χρήση της εφαρμογής dilobra προστατεύει τα δεδομένα σας αποκλείοντας παρακολουθήσεις και κρυπτογραφώντας συνδέσεις.</string>
+    <string name="privacyProtectionNotificationUpgadeDescription" instruction="Placeholder is a the number of connections we have protected">Προστατεύσατε τα δεδομένα σας διασφαλίζοντας %1$d μη κρυπτογραφημένες συνδέσεις κατά τη χρήση του dilobra.</string>
+    <string name="privacyProtectionNotificationTrackerDescription" instruction="Placeholder is the numer of trackers blocked">Προστατεύσατε τα δεδομένα σας αποκλείοντας %1$d παρακολουθήσεις κατά τη χρήση του dilobra.</string>
+    <string name="privacyProtectionNotificationBothDescription" instruction="%1$d is the number of trackers blocked and %2$d is the number of unencrypted connections">Προστατεύσατε τα δεδομένα σας αποκλείοντας %1$d παρακολουθήσεις και διασφαλίζοντας %2$d μη κρυπτογραφημένες συνδέσεις κατά τη χρήση του dilobra.</string>
     <string name="privacyProtectionNotificationLaunchButton">Συνέχιση περιήγησης</string>
 
     <!-- Authentication -->
@@ -381,7 +381,7 @@
     <string name="authenticationDialogPasswordHint">Κωδικός πρόσβασης</string>
 
     <!-- User-facing label for when a user selects text and might want to search for that text -->
-    <string name="systemTextSearchMessage">Αναζήτηση DuckDuckGo</string>
+    <string name="systemTextSearchMessage">Αναζήτηση dilobra</string>
 
     <!-- Webview Recovery -->
     <string name="crashedWebViewErrorMessage">"Δεν ήταν δυνατή η εμφάνιση της ιστοσελίδας."</string>
@@ -389,8 +389,8 @@
 
     <!-- System Search-->
     <string name="systemSearchAppNotFound">Η εφαρμογή δεν βρέθηκε</string>
-    <string name="systemSearchOnboardingThanks">Σας ευχαριστούμε που επιλέξατε το DuckDuckGo!\nΗ χρήση του προγράμματος περιήγησής μας συμβάλλει στην προστασία σας από χάκερ, απατεώνες και εταιρείες που διψούν για δεδομένα.</string>
-    <string name="systemSearchOnboardingFeaturesIntroText">Η εφαρμογή DuckDuckGo επίσης:</string>
+    <string name="systemSearchOnboardingThanks">Σας ευχαριστούμε που επιλέξατε το dilobra!\nΗ χρήση του προγράμματος περιήγησής μας συμβάλλει στην προστασία σας από χάκερ, απατεώνες και εταιρείες που διψούν για δεδομένα.</string>
+    <string name="systemSearchOnboardingFeaturesIntroText">Η εφαρμογή dilobra επίσης:</string>
     <string name="systemSearchOnboardingFeatureOneText">Αποκλείει μη ασφαλείς παρακολουθήσεις.</string>
     <string name="systemSearchOnboardingFeatureTwoText">Επιβάλλει την κρυπτογράφηση στους ιστότοπους.</string>
     <string name="systemSearchOnboardingFeatureThreeText">Καθαρίζει τα δεδομένα με ένα άγγιγμα.</string>
@@ -408,7 +408,7 @@
     <string name="daxDialogAppTpRetentionSecondaryButtonText">Όχι τώρα</string>
 
     <!-- New Onboarding Experience -->
-    <string name="onboardingWelcomeTitle">"Καλώς ορίσατε στον DuckDuckGo!"</string>
+    <string name="onboardingWelcomeTitle">"Καλώς ορίσατε στον dilobra!"</string>
     <string name="onboardingDaxText"><![CDATA[Το Διαδίκτυο μπορεί να είναι κάπως ανατριχιαστικό.<br/><br/>Μην ανησυχείτε! Η ιδιωτική έρευνα και φυλλομέτρηση είναι ευκολότερες από όσο νομίζετε.]]></string>
     <string name="onboardingLetsDoItButton">Ας ξεκινήσουμε!</string>
     <string name="daxNonSerpCtaText"><![CDATA[Καθώς πιέζετε και μετακινείτε τον δρομέα, θα μπλοκάρω ενοχλητικούς ιχνηλάτες. <br/><br/> Εμπρός - συνεχίστε την περιήγηση!]]></string>
@@ -498,7 +498,7 @@
     <string name="dosErrorMessage">Η σύνδεση ματαιώθηκε. Ο ιστότοπος αυτός μπορεί να είναι επιβλαβής για τη συσκευή σας.</string>
 
     <!-- Precise Location -->
-    <string name="preciseLocationSystemDialogTitle">Ενεργοποίηση της τοποθεσίας συσκευής για το DuckDuckGo Privacy Browser;</string>
+    <string name="preciseLocationSystemDialogTitle">Ενεργοποίηση της τοποθεσίας συσκευής για το dilobra Privacy Browser;</string>
     <string name="preciseLocationSystemDialogSubtitle" instruction="%1$s and %2$s are both the name of the website requesting the location">Η εφαρμογή %1$s ζητάει την τοποθεσία της συσκευής σας. Αρχικά, θα πρέπει να επιτρέψετε στην εφαρμογή να στείλει την τοποθεσία της συσκευής σας και έπειτα η εφαρμογή %2$s μπορεί να ζητήσει άδεια.</string>
     <string name="preciseLocationSystemDialogAllow">Ενεργοποίηση</string>
     <string name="preciseLocationSystemDialogDeny">Ίσως αργότερα</string>
@@ -510,7 +510,7 @@
     <string name="preciseLocationSiteDialogAllowOnce">Μόνο γι\' αυτή τη σύνδεση</string>
     <string name="preciseLocationSiteDialogDenyAlways">Άρνηση για πάντα</string>
     <string name="preciseLocationSiteDialogDenyOnce">Άρνηση γι\' αυτή τη σύνδεση</string>
-    <string name="preciseLocationFeatureDescription">Οι ιστότοποι που επισκέπτεστε ίσως ζητήσουν να μάθουν την τοποθεσία της συσκευής σας. Δεν θα μπορούν να έχουν πρόσβαση έως ότου τους εκχωρήσετε ρητά άδεια. Το DuckDuckGo χρησιμοποιεί την τοποθεσία σας μόνο ανώνυμα για να παρέχει τοπικά αποτελέσματα αναζήτησης.</string>
+    <string name="preciseLocationFeatureDescription">Οι ιστότοποι που επισκέπτεστε ίσως ζητήσουν να μάθουν την τοποθεσία της συσκευής σας. Δεν θα μπορούν να έχουν πρόσβαση έως ότου τους εκχωρήσετε ρητά άδεια. Το dilobra χρησιμοποιεί την τοποθεσία σας μόνο ανώνυμα για να παρέχει τοπικά αποτελέσματα αναζήτησης.</string>
     <string name="preciseLocationToggleText">Οι ιστότοποι μπορούν να ζητήσουν την τοποθεσία μου</string>
     <string name="preciseLocationEmptyListHint">Δεν εκχωρήθηκε σε κανέναν ιστότοπο δικαίωμα πρόσβασης στην τοποθεσία</string>
     <string name="preciseLocationNoSystemPermission">Για να διαχειριστείτε τα δικαιώματα πρόσβασης τοποθεσίας που έχετε εκχωρήσει σε μεμονωμένους ιστότοπους, ενεργοποιήστε την τοποθεσία γι\' αυτή την εφαρμογή από τις Ρυθμίσεις Android.</string>
@@ -526,7 +526,7 @@
 
     <!--  Global Privacy Control-->
     <string name="globalPrivacyControlActivityTitle">Παγκόσμιος έλεγχος απορρήτου (GPC)</string>
-    <string name="globalPrivacyControlDescription"><![CDATA[Το DuckDuckGo αποκλείει αυτόματα πολλές εφαρμογές παρακολούθησης. Με τον Παγκόσμιο έλεγχο απορρήτου (GPC), μπορείτε επίσης να ζητήσετε από τους ιστότοπους που συμμετέχουν να περιορίσουν την πώληση ή την κοινοποίηση των προσωπικών δεδομένων σας σε άλλες εταιρείες. <u><a href=\"\">Μάθετε περισσότερα</a><u/>]]></string>
+    <string name="globalPrivacyControlDescription"><![CDATA[Το dilobra αποκλείει αυτόματα πολλές εφαρμογές παρακολούθησης. Με τον Παγκόσμιο έλεγχο απορρήτου (GPC), μπορείτε επίσης να ζητήσετε από τους ιστότοπους που συμμετέχουν να περιορίσουν την πώληση ή την κοινοποίηση των προσωπικών δεδομένων σας σε άλλες εταιρείες. <u><a href=\"\">Μάθετε περισσότερα</a><u/>]]></string>
     <string name="globalPrivacyControlSetting">Παγκόσμιος έλεγχος απορρήτου (GPC)</string>
     <string name="globalPrivacyControlToggle">Παγκόσμιος έλεγχος απορρήτου (GPC)</string>
     <string name="disabled">Απενεργοποιήθηκε</string>
@@ -562,11 +562,11 @@
     <string name="settingsAccessibility">Προσβασιμότητα</string>
     <string name="accessibilityActivityTitle">Προσβασιμότητα</string>
     <string name="accessibilityFontSizeTitle">Μέγεθος κειμένου</string>
-    <string name="accessibilityFontSizeHint">Μετακινήστε το ρυθμιστικό μέχρι να μπορείτε να διαβάσετε αυτό το κείμενο άνετα. Οι ιστότοποι που βλέπετε στο DuckDuckGo θα προσαρμοστούν σε αυτό.</string>
+    <string name="accessibilityFontSizeHint">Μετακινήστε το ρυθμιστικό μέχρι να μπορείτε να διαβάσετε αυτό το κείμενο άνετα. Οι ιστότοποι που βλέπετε στο dilobra θα προσαρμοστούν σε αυτό.</string>
     <string name="accessibilityForceZoomTitle">Επιβολή μη αυτόματης εστίασης στη σελίδα</string>
     <string name="accessibilityForceZoomSubtitle">Μεγεθύνετε χρησιμοποιώντας τα δάχτυλα σε οποιονδήποτε ιστότοπο, ακόμα και σε αυτούς που διαφορετικά θα το απέτρεπαν</string>
     <string name="accessibilityTextSizeOverrideTitle">Διαχείριση μεγέθους κειμένου</string>
-    <string name="accessibilityTextSizeOverrideSubtitle">Τα κείμενα στους ιστότοπους που βλέπετε στο DuckDuckGo θα προσαρμοστούν ώστε να ταιριάζουν στην πιο κάτω ρύθμιση</string>
+    <string name="accessibilityTextSizeOverrideSubtitle">Τα κείμενα στους ιστότοπους που βλέπετε στο dilobra θα προσαρμοστούν ώστε να ταιριάζουν στην πιο κάτω ρύθμιση</string>
 
     <!-- Privacy Policy -->
     <string name="settingsPrivacyPolicyDuckduckgo">Πολιτική προστασίας προσωπικών δεδομένων</string>
@@ -619,7 +619,7 @@
     <string name="tabSelectedIndicator">Ένδειξη επιλεγμένης καρτέλας</string>
     <string name="tabNotSelectedIndicator">Ένδειξη μη επιλεγμένης καρτέλας</string>
 
-    <string name="shareMultipleLinksTitle" tools:ignore="MissingInstruction">%1$d σύνδεσμοι από το DuckDuckGo</string>
+    <string name="shareMultipleLinksTitle" tools:ignore="MissingInstruction">%1$d σύνδεσμοι από το dilobra</string>
     <plurals name="shareLinksMenuItem" tools:ignore="ImpliedQuantity,MissingInstruction">
         <item quantity="one">Κοινοποίηση συνδέσμου</item>
         <item quantity="other">Κοινοποίηση %1$d συνδέσμων</item>
@@ -680,7 +680,7 @@
     </plurals>
 
     <!-- Private voice search -->
-    <string name="accessibilityVoiceSearchSubtitle">Προσθήκη της επιλογής Ιδιωτική φωνητική αναζήτηση στη γραμμή διευθύνσεων. Ο ήχος δεν αποθηκεύεται ούτε κοινοποιείται σε οποιονδήποτε, συμπεριλαμβανομένου του DuckDuckGo.</string>
+    <string name="accessibilityVoiceSearchSubtitle">Προσθήκη της επιλογής Ιδιωτική φωνητική αναζήτηση στη γραμμή διευθύνσεων. Ο ήχος δεν αποθηκεύεται ούτε κοινοποιείται σε οποιονδήποτε, συμπεριλαμβανομένου του dilobra.</string>
     <string name="accessibilityVoiceSearchTitle">Ιδιωτική φωνητική αναζήτηση</string>
 
     <!-- Uploading an image from the camera or choosing to use existing image -->
@@ -688,8 +688,8 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Μεταφορτώστε μια εικόνα</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Επιλέξτε αρχείο</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Τραβήξτε φωτογραφία</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Επιτρέψτε στο DuckDuckGo να αιτηθεί πρόσβαση στην κάμερα της συσκευής αυτής</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">Οι ιστότοποι μπορούν να χρησιμοποιούν την κάμερά σας μόνο εάν επιτρέψετε στο DuckDuckGo να αιτηθεί πρόσβαση.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Επιτρέψτε στο dilobra να αιτηθεί πρόσβαση στην κάμερα της συσκευής αυτής</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">Οι ιστότοποι μπορούν να χρησιμοποιούν την κάμερά σας μόνο εάν επιτρέψετε στο dilobra να αιτηθεί πρόσβαση.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Άνοιγμα ρυθμίσεων</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Ακύρωση</string>
 
@@ -703,7 +703,7 @@
     <string name="sslErrorHeadline" instruction="Placeholder is domain with certificate issues">Το πιστοποιητικό για τον ιστότοπο αυτόν δεν είναι έγκυρο. Ίσως συνδέεστε σε διακομιστή που προσποιείται ότι είναι ο τομέας %1$s, γεγονός που θα μπορούσε να θέσει σε κίνδυνο τις εμπιστευτικές πληροφορίες σας.</string>
     <string name="sslErrorLeaveCTA">Αποχωρήστε από τον ιστότοπο αυτόν</string>
     <string name="sslErrorAdvancedCTA">Προχωρημένο</string>
-    <string name="sslErrorExpandedHeadline">Το DuckDuckGo σάς προειδοποιεί όταν ένας ιστότοπος έχει μη έγκυρο πιστοποιητικό.</string>
+    <string name="sslErrorExpandedHeadline">Το dilobra σάς προειδοποιεί όταν ένας ιστότοπος έχει μη έγκυρο πιστοποιητικό.</string>
     <string name="sslErrorExpandedCTA"><![CDATA[<u>Αποδεχτείτε τον κίνδυνο και επισκεφτείτε τον ιστότοπο</u>]]></string>
     <string name="sslErrorExpiredMessage" instruction="Placeholder is domain with certificate issues">Το πιστοποιητικό ασφαλείας για τον τομέα %1$s έχει λήξει. Είναι πιθανόν ο ιστότοπος να μην έχει διαμορφωθεί σωστά, κάποιος εισβολέας να έχει παραβιάσει τη σύνδεσή σας ή το ρολόι του συστήματός σας να είναι λανθασμένο.</string>
     <string name="sslErrorWrongHostMessage" instruction="Placeholder is domain with certificate issues">Το πιστοποιητικό ασφάλειας για τον τομέα %1$s δεν ταιριάζει με το *.%2$s. Είναι πιθανόν ο ιστότοπος να μην έχει διαμορφωθεί σωστά ή κάποιος εισβολέας να έχει παραβιάσει τη σύνδεσή σας, ή το ρολόι του συστήματός σας να είναι λανθασμένο.</string>
@@ -736,7 +736,7 @@
     <string name="highlightsPreOnboardingAddressBarOption2Title">Κάτω μέρος</string>
     <string name="highlightsPreOnboardingAddressBarOption2Description">Εύκολη πρόσβαση</string>
     <string name="onboardingSearchDaxDialogTitle">Δοκίμασε μια αναζήτηση!</string>
-    <string name="onboardingSearchDaxDialogDescription">Οι αναζητήσεις σας στο DuckDuckGo είναι πάντα ιδιωτικές.</string>
+    <string name="onboardingSearchDaxDialogDescription">Οι αναζητήσεις σας στο dilobra είναι πάντα ιδιωτικές.</string>
     <string name="onboardingSearchQueryOption1">πώς να πείτε πάπια στα αγγλικά</string>
     <string name="onboardingSearchQueryOption1English">πώς μπορείτε να πείτε πάπια στα ισπανικά</string>
     <string name="onboardingSearchDaxDialogOption2">οι ηθοποιοί του avatar</string>
@@ -750,8 +750,8 @@
     <string name="onboardingSitesDaxDialogOption2">yahoo.com</string>
     <string name="onboardingSitesDaxDialogOption3">ebay.com</string>
     <string name="onboardingSitesDaxDialogOption4">Κάνε μου έκπληξη!</string>
-    <string name="onboardingSerpDaxDialogDescription"><![CDATA[Αυτό είναι το <b>DuckDuckGo Search</b>! Ιδιωτικά. Γρήγορα. Λιγότερες διαφημίσεις.]]></string>
-    <string name="onboardingSerpDaxDialogBrandDesignTitle">Αυτό είναι το DuckDuckGo Search!</string>
+    <string name="onboardingSerpDaxDialogDescription"><![CDATA[Αυτό είναι το <b>dilobra Search</b>! Ιδιωτικά. Γρήγορα. Λιγότερες διαφημίσεις.]]></string>
+    <string name="onboardingSerpDaxDialogBrandDesignTitle">Αυτό είναι το dilobra Search!</string>
     <string name="onboardingSerpDaxDialogBrandDesignDescription">Ιδιωτικά. Γρήγορα. Λιγότερες διαφημίσεις.</string>
     <string name="onboardingSerpDaxDialogButton">Το κατάλαβα!</string>
     <string name="onboardingSitesSuggestionsDaxDialogTitle">Στη συνέχεια, δοκιμάστε να επισκεφτείτε έναν ιστότοπο!</string>
@@ -772,7 +772,7 @@
     <string name="onboardingInContextEndDaxDialogDescription">Να θυμάστε: κάθε φορά που περιηγείστε μαζί μου, μια ανατριχιαστική διαφήμιση χάνει τη δύναμή της! 👌</string>
     <string name="onboardingEndDaxDialogButton">Κόλλα πέντε!</string>
     <string name="onboardingPrivacyProDaxDialogTitle">Πριν το ξεχάσω...</string>
-    <string name="onboardingPrivacyProDaxDialogDescription"><![CDATA[Το DuckDuckGo διαθέτει επίσης μια <b>προαιρετική επί πληρωμή συνδρομή</b>, με ασφαλές <b>VPN</b> και <b>προηγμένη, ιδιωτική τεχνητή νοημοσύνη</b>.]]></string>
+    <string name="onboardingPrivacyProDaxDialogDescription"><![CDATA[Το dilobra διαθέτει επίσης μια <b>προαιρετική επί πληρωμή συνδρομή</b>, με ασφαλές <b>VPN</b> και <b>προηγμένη, ιδιωτική τεχνητή νοημοσύνη</b>.]]></string>
     <string name="onboardingPrivacyProDaxDialogOkButton">Μάθετε περισσότερα</string>
     <string name="onboardingPrivacyProDaxDialogFreeTrialOkButton">Δοκίμασε δωρεάν!</string>
     <string name="onboardingPrivacyProDaxDialogFreeTrialOkButtonBrandDesign">Δοκιμάστε το δωρεάν!</string>
@@ -787,7 +787,7 @@
 
     <!--Onboarding Reinstall Quick Setup-->
     <string name="preOnboardingReinstallQuickSetupTitle">Καλώς ήρθες ξανά!&lt;br/&gt;Θέλεις να προσαρμόσεις κάτι;</string>
-    <string name="preOnboardingReinstallSetDefaultLabel">Ορισμός DuckDuckGo ως προεπιλογή</string>
+    <string name="preOnboardingReinstallSetDefaultLabel">Ορισμός dilobra ως προεπιλογή</string>
     <string name="preOnboardingReinstallAddHomeScreenWidgetLabel">Προσθήκη μικροεφαρμογής Αρχικής οθόνης</string>
     <string name="preOnboardingReinstallAddressBarLabel">Θέση γραμμής διευθύνσεων</string>
     <string name="preOnboardingReinstallAddressBarSearchOptionsLabel">Επιλογές αναζήτησης στη γραμμή διευθύνσεων</string>
@@ -819,23 +819,23 @@
     <string name="showOnAppLaunchOptionSpecificPage">Συγκεκριμένη σελίδα</string>
 
     <!-- Privacy Dashboard -->
-    <string name="brokenSiteSubmittedReportMessage">Σε ευχαριστούμε! Η αναφορά σας βοηθάει ώστε να γίνει το DuckDuckGo καλύτερο για όλους!</string>
+    <string name="brokenSiteSubmittedReportMessage">Σε ευχαριστούμε! Η αναφορά σας βοηθάει ώστε να γίνει το dilobra καλύτερο για όλους!</string>
 
     <!--    Default Browser Bottom Sheet Dialog -->
-    <string name="defaultBrowserBottomSheetDialogTitle">Αφήστε το DuckDuckGo να προστατεύσει περισσότερα από όσα κάνετε στο διαδίκτυο</string>
-    <string name="defaultBrowserBottomSheetDialogSubTitle">Αλλάξτε το προεπιλεγμένο πρόγραμμα περιήγησής σας ώστε οι σύνδεσμοι να ανοίγουν στο DuckDuckGo.</string>
+    <string name="defaultBrowserBottomSheetDialogTitle">Αφήστε το dilobra να προστατεύσει περισσότερα από όσα κάνετε στο διαδίκτυο</string>
+    <string name="defaultBrowserBottomSheetDialogSubTitle">Αλλάξτε το προεπιλεγμένο πρόγραμμα περιήγησής σας ώστε οι σύνδεσμοι να ανοίγουν στο dilobra.</string>
     <string name="defaultBrowserBottomSheetDialogGhostButton" instruction="This text appears on a button">Όχι τώρα</string>
 
     <!-- Default Browser message -->
-    <string name="newTabPageDefaultBrowserMessageHeading">Το DuckDuckGo δεν είναι το προεπιλεγμένο πρόγραμμα περιήγησής σας. Αποκτήστε περισσότερη προστασία.</string>
+    <string name="newTabPageDefaultBrowserMessageHeading">Το dilobra δεν είναι το προεπιλεγμένο πρόγραμμα περιήγησής σας. Αποκτήστε περισσότερη προστασία.</string>
     <string name="newTabPageDefaultBrowserMessagePrimaryCta" instruction="This text appears on a button">Ορίστε ως προεπιλογή</string>
     <string name="newTabPageDefaultBrowserMessageSecondaryCta" instruction="This text appears on a button">Να μην ερωτηθώ ξανά</string>
 
     <!-- Threat protection -->
     <string name="maliciousSiteTitle">Προειδοποίηση: Αυτός ο ιστότοπος μπορεί να είναι επικίνδυνος για την ασφάλεια</string>
-    <string name="maliciousSiteMalwareHeadline"><![CDATA[Το DuckDuckGo μπλόκαρε αυτήν τη σελίδα επειδή μπορεί να διανέμει κακόβουλο λογισμικό, το οποίο έχει σχεδιαστεί για να θέσει σε κίνδυνο τη συσκευή σας ή να υποκλέψει τα προσωπικά στοιχεία σας.\n<a href=\"\">Μάθετε περισσότερα</a>]]></string>
+    <string name="maliciousSiteMalwareHeadline"><![CDATA[Το dilobra μπλόκαρε αυτήν τη σελίδα επειδή μπορεί να διανέμει κακόβουλο λογισμικό, το οποίο έχει σχεδιαστεί για να θέσει σε κίνδυνο τη συσκευή σας ή να υποκλέψει τα προσωπικά στοιχεία σας.\n<a href=\"\">Μάθετε περισσότερα</a>]]></string>
     <string name="maliciousSitePhishingHeadline"><![CDATA[Ο ιστότοπος αυτός μπορεί να υποδύεται έναν νόμιμο ιστότοπο προκειμένου να σας εξαπατήσει ώστε να παράσχετε προσωπικές πληροφορίες, όπως κωδικούς πρόσβασης ή αριθμούς πιστωτικών καρτών.\n<a href=\"\">Μάθετε περισσότερα</a>]]></string>
-    <string name="maliciousSiteScamHeadline"><![CDATA[Το DuckDuckGo απέκλεισε αυτήν τη σελίδα επειδή μπορεί να προσπαθεί να σας εξαπατήσει ή να σας χειραγωγήσει για να μεταφέρετε χρήματα, να αγοράσετε παραποιημένα προϊόντα ή να εγκαταστήσετε κακόβουλο λογισμικό με ψευδείς προφάσεις.\n<a href=\"\">Μάθετε περισσότερα</a>]]></string>
+    <string name="maliciousSiteScamHeadline"><![CDATA[Το dilobra απέκλεισε αυτήν τη σελίδα επειδή μπορεί να προσπαθεί να σας εξαπατήσει ή να σας χειραγωγήσει για να μεταφέρετε χρήματα, να αγοράσετε παραποιημένα προϊόντα ή να εγκαταστήσετε κακόβουλο λογισμικό με ψευδείς προφάσεις.\n<a href=\"\">Μάθετε περισσότερα</a>]]></string>
     <string name="maliciousSiteLeaveCTA">Αποχωρήστε από τον ιστότοπο αυτόν</string>
     <string name="maliciousSiteAdvancedCTA">Προχωρημένο</string>
     <string name="maliciousSiteExpandedHeadline"><![CDATA[Εάν πιστεύετε ότι αυτός ο ιστότοπος είναι ασφαλής, μπορείτε να <a href=\"\">αναφέρετε ένα σφάλμα</a>. Μπορείτε ακόμα να επισκεφθείτε τον ιστότοπο, με δική σας ευθύνη.]]></string>
@@ -847,7 +847,7 @@
     <string name="maliciousSiteSettingLearnMore"><annotation type="learn_more_link">Μάθετε περισσότερα</annotation></string>
     <string name="maliciousSiteSettingDisabled">Η απενεργοποίηση της λειτουργίας αυτής μπορεί να θέσει σε κίνδυνο τα στοιχεία σας.</string>
     <string name="threatProtectionTitle">Προστασία από απειλές</string>
-    <string name="threatProtectionDescription">Οι βελτιωμένες προστασίες του DuckDuckGo σταματούν τις συνήθεις απειλές, διατηρώντας τη σύνδεσή σας ασφαλή.</string>
+    <string name="threatProtectionDescription">Οι βελτιωμένες προστασίες του dilobra σταματούν τις συνήθεις απειλές, διατηρώντας τη σύνδεσή σας ασφαλή.</string>
     <string name="smarterEncryptionTitle">Πιο έξυπνη κρυπτογράφηση</string>
     <string name="smarterEncryptionDescription"><![CDATA[Αναβαθμίζει αυτόματα τους συνδέσμους σε HTTPS όποτε είναι εφικτό.<a href=\"\">Μάθετε περισσότερα</a>]]></string>
     <string name="scamBlockerTitle">Πρόγραμμα αποκλεισμού απάτης</string>
@@ -879,19 +879,19 @@
 
     <!-- Widgets -->
     <string name="searchOnlyWidgetLabel" instruction="Label for the search-only widget">Αναζήτηση μόνο</string>
-    <string name="searchOnlyWidgetDescription" instruction="Description for the search-only widget">Ξεκινήστε γρήγορα μια ιδιωτική αναζήτηση με το DuckDuckGo.</string>
-    <string name="searchWidgetDescription" instruction="Description for the search widget, which may include Duck.ai and voice search">Πραγματοποιήστε αναζήτηση ιδιωτικά με το DuckDuckGo ή ρωτήστε το Duck.ai. Η φωνητική αναζήτηση και το Duck.ai είναι διαθέσιμα αν είναι ενεργοποιημένα.</string>
+    <string name="searchOnlyWidgetDescription" instruction="Description for the search-only widget">Ξεκινήστε γρήγορα μια ιδιωτική αναζήτηση με το dilobra.</string>
+    <string name="searchWidgetDescription" instruction="Description for the search widget, which may include Duck.ai and voice search">Πραγματοποιήστε αναζήτηση ιδιωτικά με το dilobra ή ρωτήστε το Duck.ai. Η φωνητική αναζήτηση και το Duck.ai είναι διαθέσιμα αν είναι ενεργοποιημένα.</string>
     <string name="searchAndFavoritesWidgetDescription" instruction="Description for the search and favorites widget">Κάντε αναζήτηση ή επισκεφτείτε τους αγαπημένους ιστότοπούς σας ιδιωτικά, με ένα πάτημα. Η φωνητική αναζήτηση και το Duck.ai είναι διαθέσιμα αν είναι ενεργοποιημένα.</string>
     <string name="duckAiOnlyPinShortcutLabel" instruction="Label for the Duck.ai pinned shortcut. Should be Duck.ai in all languages">Duck.ai</string>
 
     <!-- Sync Restore (onboarding) -->
     <string name="syncRestoreDialogTitle">Ας συνεχίσουμε από εκεί που μείνατε</string>
-    <string name="syncRestoreDialogDescription">Θέλετε να επαναφέρετε τους σελιδοδείκτες, τους κωδικούς πρόσβασης και άλλα στοιχεία από τον προηγούμενο συγχρονισμό σας με το DuckDuckGo;</string>
+    <string name="syncRestoreDialogDescription">Θέλετε να επαναφέρετε τους σελιδοδείκτες, τους κωδικούς πρόσβασης και άλλα στοιχεία από τον προηγούμενο συγχρονισμό σας με το dilobra;</string>
     <string name="syncRestoreDialogPrimaryCta">Επαναφορά των στοιχείων μου</string>
     <string name="syncRestoreDialogSecondaryCta">Παράλειψη</string>
 
     <!-- Sync Restore (brand-design onboarding) -->
-    <string name="syncRestoreDialogBrandDesignTitle">Ας συνεχίσουμε από εκεί που μείνατε στο DuckDuckGo.</string>
+    <string name="syncRestoreDialogBrandDesignTitle">Ας συνεχίσουμε από εκεί που μείνατε στο dilobra.</string>
     <string name="syncRestoreDialogBrandDesignBody1">Οι αποθηκευμένοι σελιδοδείκτες, οι κωδικοί πρόσβασης και πολλά άλλα είναι έτοιμα.</string>
 
     <!-- PDF download tooltip -->
@@ -940,7 +940,7 @@
     <!-- Pre-onboarding: input demo screen -->
     <string name="preOnboardingInputModeDemoTitleCustomAi">Τώρα, δοκιμάστε μια ιδιωτική συνομιλία με τεχνητή νοημοσύνη!</string>
     <!-- Pre-onboarding: browser comparison screen -->
-    <string name="preOnboardingDaxDialog2TitleCustomAi">Θέλετε να ορίσετε το DuckDuckGo ως το προεπιλεγμένο πρόγραμμα περιήγησής σας;</string>
+    <string name="preOnboardingDaxDialog2TitleCustomAi">Θέλετε να ορίσετε το dilobra ως το προεπιλεγμένο πρόγραμμα περιήγησής σας;</string>
 
     <!-- Pre-onboarding: widget prompt -->
     <string name="preOnboardingWidgetPromptTitle">Δοκιμάστε τη μικροεφαρμογή μας για την Αρχική οθόνη.</string>
@@ -1039,7 +1039,7 @@
     <string name="downloadsCannotOpenFileErrorMessage">Δεν ήταν δυνατό το άνοιγμα του αρχείου. Ελέγξτε για μια συμβατή εφαρμογή.</string>
 
     <!-- Error pages -->
-    <string name="webViewErrorTitle" instruction="Title shown on the error pages">Το DuckDuckGo δεν μπορεί να φορτώσει αυτή τη σελίδα</string>
+    <string name="webViewErrorTitle" instruction="Title shown on the error pages">Το dilobra δεν μπορεί να φορτώσει αυτή τη σελίδα</string>
     <string name="webViewErrorNoConnection" instruction="Message shown when the page fails to load because the device has no internet connection">Φαίνεται να μην υπάρχει ενεργή σύνδεση στο διαδίκτυο.</string>
     <string name="webViewErrorConnectionRefused" instruction="Message shown when the website&apos;s server actively refused the connection">Ο διακομιστής απέρριψε τη σύνδεση.</string>
     <string name="webViewErrorBadUrl" instruction="Message shown when the hostname of the website could not be resolved">Δεν ήταν δυνατή η εύρεση διακομιστή με το καθορισμένο όνομα κεντρικού υπολογιστή.</string>
@@ -1049,9 +1049,9 @@
 
     <!-- YouTube shortcut prompt and notification -->
     <string name="youTubeShortcutPromptTitle" instruction="Title of a bottom sheet asking the user to add a Home screen shortcut that opens YouTube in the DuckDuckGo browser, where YouTube ads are blocked">Πρόσθεσε μια συντόμευση για το YouTube χωρίς διαφημίσεις</string>
-    <string name="youTubeShortcutPromptDescription">Η συντόμευσή μας στην αρχική οθόνη σε μεταφέρει απευθείας στο YouTube για παρακολούθηση χωρίς διαφημίσεις στο DuckDuckGo.</string>
+    <string name="youTubeShortcutPromptDescription">Η συντόμευσή μας στην αρχική οθόνη σε μεταφέρει απευθείας στο YouTube για παρακολούθηση χωρίς διαφημίσεις στο dilobra.</string>
     <string name="youTubeShortcutPromptAddButton" instruction="Button that adds a shortcut to the device&apos;s Home screen. The shortcut opens YouTube in DuckDuckGo">Προσθήκη συντόμευσης στην αρχική οθόνη</string>
     <string name="youTubeShortcutPromptNoThanks" instruction="Button that closes the YouTube shortcut prompt without adding a shortcut">Όχι, ευχαριστώ</string>
     <string name="youTubeShortcutNotificationTitle" instruction="Title of a push notification offering a Home screen shortcut that opens YouTube in DuckDuckGo, where YouTube ads are blocked">Κουράστηκες από τις διαφημίσεις στο YouTube;</string>
-    <string name="youTubeShortcutNotificationDescription">Πρόσθεσε μια συντόμευση στην αρχική οθόνη για να παρακολουθείς το YouTube χωρίς διαφημίσεις στο DuckDuckGo.</string>
+    <string name="youTubeShortcutNotificationDescription">Πρόσθεσε μια συντόμευση στην αρχική οθόνη για να παρακολουθείς το YouTube χωρίς διαφημίσεις στο dilobra.</string>
 </resources>

@@ -44,6 +44,7 @@
 
         <LinearLayout
             android:id="@+id/dilobraAiPill"
+            android:visibility="gone"
             android:layout_width="0dp"
             android:layout_height="44dp"
             android:layout_marginEnd="6dp"
@@ -60,7 +61,7 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:importantForAccessibility="no"
-                app:srcCompat="@drawable/dilobra_ai_sparkle_24" />
+                app:srcCompat="@drawable/ic_ai_chat_24" />
 
             <TextView
                 android:layout_width="wrap_content"

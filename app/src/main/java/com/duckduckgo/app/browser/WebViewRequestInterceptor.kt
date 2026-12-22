@@ -57,6 +57,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import logcat.logcat
+import java.io.IOException
+import java.io.InputStream
 
 interface RequestInterceptor {
 
@@ -357,7 +359,7 @@ class WebViewRequestInterceptor(
                     "Cross-Origin-Resource-Policy" to "same-origin",
                     "X-Content-Type-Options" to "nosniff",
                 ),
-                byteArrayOf().inputStream(),
+                blockedResourceBody(request),
             )
         }
 
@@ -458,4 +460,18 @@ class WebViewRequestInterceptor(
 
     private fun appUrlPixel(url: Uri?): Boolean =
         url?.toString()?.startsWith(AppUrl.Url.PIXEL) == true
+}
+
+// Fetch resolves even on HTTP 403. WebView checks available() before sending headers,
+// so a failed stream cancels the request, including when no response body is read.
+internal fun blockedResourceBody(request: WebResourceRequest): InputStream {
+    val destination = request.requestHeaders.orEmpty().entries.firstOrNull { it.key.equals("Sec-Fetch-Dest", ignoreCase = true) }?.value
+    if (!request.method.equals("HEAD", ignoreCase = true) && !destination.isNullOrEmpty() && destination != "empty") {
+        return byteArrayOf().inputStream()
+    }
+    return object : InputStream() {
+        override fun available(): Int = throw IOException("Blocked by Dilobra")
+
+        override fun read(): Int = throw IOException("Blocked by Dilobra")
+    }
 }

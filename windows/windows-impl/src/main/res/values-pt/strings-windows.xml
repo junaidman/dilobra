@@ -17,9 +17,9 @@
 <!-- smartling.entity_escaping = false -->
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
-    <string name="windows_app">Aplicação DuckDuckGo para Windows</string>
-    <string name="windows_title">Obtém o DuckDuckGo para Windows!</string>
-    <string name="windows_description">O DuckDuckGo tem tudo o que precisas para navegar com mais privacidade — pesquisa privada, bloqueio de rastreadores, encriptação forçada e bloqueio de pop-ups de cookies — e há mais proteções líderes de mercado a caminho.\n\nNo teu computador Windows, acede a:</string>
+    <string name="windows_app">Aplicação dilobra para Windows</string>
+    <string name="windows_title">Obtém o dilobra para Windows!</string>
+    <string name="windows_description">O dilobra tem tudo o que precisas para navegar com mais privacidade — pesquisa privada, bloqueio de rastreadores, encriptação forçada e bloqueio de pop-ups de cookies — e há mais proteções líderes de mercado a caminho.\n\nNo teu computador Windows, acede a:</string>
     <string name="windows_description_link">duckduckgo.com/windows</string>
     <string name="windows_share_title">Partilhar ligação</string>
     <string name="windows_share_text">A postos para começares a navegar em privado no Windows?\n\nAcede a este URL no computador Windows para transferir:\nhttps://duckduckgo.com/windows?origin=funnel_browser_android_settings</string>

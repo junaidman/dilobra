@@ -19,7 +19,7 @@
 <resources>
     <string name="desktopAppPromotionToolbarTitle" instruction="Toolbar title of the screen promoting the DuckDuckGo desktop browser">Get Desktop Browser</string>
     <string name="desktopAppPromotionTitle">Protect your personal info on Mac and Windows too!</string>
-    <string name="desktopAppPromotionBody">To download DuckDuckGo on Mac or Windows, visit:</string>
+    <string name="desktopAppPromotionBody">To download dilobra on Mac or Windows, visit:</string>
     <string name="desktopAppPromotionUrl" instruction="The download URL shown on screen; not a full link">duckduckgo.com/browser</string>
     <string name="desktopAppPromotionShareDownloadLink">Share Download Link</string>
     <string name="desktopAppPromotionNoThanks">No Thanks</string>

@@ -103,6 +103,10 @@ open class DuckDuckGoApplication : HasInjector, MultiProcessApplication() {
         }
 
         appCoroutineScope.launch(dispatchers.io()) {
+            // Only remove the retired model and incomplete downloads, never the chat history.
+            val model = noBackupFilesDir.resolve("dilobra-ai/LFM2.5-350M-Q4_K_M.gguf")
+            model.delete()
+            model.resolveSibling(model.name + ".part").delete()
             referralStateListener.initialiseReferralRetrieval()
         }
     }

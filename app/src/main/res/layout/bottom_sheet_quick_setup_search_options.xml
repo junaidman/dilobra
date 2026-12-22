@@ -68,7 +68,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:fontFamily="@font/ducksansproduct_regular"
+                android:fontFamily="@font/comfortaa_regular"
                 android:gravity="start"
                 app:textType="secondary"
                 app:typography="body1"

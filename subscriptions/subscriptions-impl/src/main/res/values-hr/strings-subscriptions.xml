@@ -20,7 +20,7 @@
     <string name="cancel">Odustani</string>
     <string name="ok">U redu</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">DuckDuckGo pretplata</string>
+    <string name="ddg_subscription">dilobra pretplata</string>
     <string name="manageEmail">Upravljaj e-poštom</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Dodaj svoju pretplatu na druge uređaje</string>
     <string name="addToDevicePrimaryText">Dodaj na uređaj</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Dodaj svoju pretplatu na svoje druge uređaje putem Google Playa ili povezivanjem adrese e-pošte.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Koristi gore navedenu adresu e-pošte za dodavanje pretplate na svoje druge uređaje u aplikaciji DuckDuckGo. Idi na Postavke &gt; Postavke pretplate &gt; Imam pretplatu.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Koristi gore navedenu adresu e-pošte za dodavanje pretplate na svoje druge uređaje u aplikaciji dilobra. Idi na Postavke &gt; Postavke pretplate &gt; Imam pretplatu.</string>
     <string name="editEmailPrimaryText">Uredi e-poštu</string>
     <string name="learnMore">Saznajte više</string>
     <string name="privacyProFaq">Trebaš pomoć s pretplatom?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Pretplatnici dobivaju naš VPN te usluge Personal Information Removal (uklanjanje osobnih podataka) i Identity Theft Restoration (oporavak od krađe identiteta).</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Pretplatnici dobivaju naš VPN i uslugu Identity Theft Restoration (oporavak od krađe identiteta).</string>
 
-    <string name="subscriptionSettingGet">Pretplati se na DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Pretplati se na dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Isprobaj besplatno</string>
     <string name="subscriptionSettingRestore">Imam pretplatu</string>
-    <string name="subscriptionSettingExpired">Tvoja pretplata na DuckDuckGo je istekla</string>
+    <string name="subscriptionSettingExpired">Tvoja pretplata na dilobra je istekla</string>
     <string name="subscriptionSettingExpiredViewPlans">Pregledaj planove</string>
     <string name="subscriptionSettingSectionSubscription">Pretplata</string>
     <string name="subscriptionSettingRemoveFromDevice">Ukloni s ovog uređaja</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Pronašao si problem koji nije pokriven u našem <annotation type="faqs_link">centru za pomoć</annotation> ? Definitivno želimo znati više o tome.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Reci nam što se događa...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Osim gore unesenih pojedinosti, šaljemo neke anonimizirane podatke s tvojim povratnim informacijama:\n\n • Jesu li neke značajke preglednika aktivne\n • Objedinjena dijagnostika aplikacije (npr. kodovi pogrešaka)\n\nKlikom \"Pošalji\" slažeš se da DuckDuckGo može koristiti poslane podatke za poboljšanje aplikacije."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Osim gore unesenih pojedinosti, šaljemo neke anonimizirane podatke s tvojim povratnim informacijama:\n\n • Jesu li neke značajke preglednika aktivne\n • Objedinjena dijagnostika aplikacije (npr. kodovi pogrešaka)\n\nKlikom \"Pošalji\" slažeš se da dilobra može koristiti poslane podatke za poboljšanje aplikacije."</string>
     <string name="feedbackSubmitVpnSubmit">Pošalji</string>
     <string name="feedbackSubmitCompletedMessage">Hvala! Povratne informacije su poslane.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">U drugim preglednicima ne mogu pristupiti usluzi Duck.ai s mojom pretplatom</string>
     <string name="feedbackSubCategoryDuckAiOther">Ostale povratne informacije o Duck.ai</string>
 
-    <string name="subscriptionSettingSectionTitle">DuckDuckGo pretplata</string>
+    <string name="subscriptionSettingSectionTitle">dilobra pretplata</string>
     <string name="subscriptionSettingSubscribeSecure">Osiguraj svoj Wi-Fi i privatno čavrljaj s naprednim AI modelima</string>
 
     <string name="feedbackGeneralSubscription">Pretplata</string>

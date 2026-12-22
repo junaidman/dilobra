@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Tillåt</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Avbryt</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Mikrofonbehörighet krävs för röstfunktioner</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo behöver komma åt din mikrofon</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra behöver komma åt din mikrofon</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Mikrofonbehörighet behövs om du vill använda röstchatt i Duck.ai</string>
 
     <string name="sitePermissionsSettingsLocation">Plats</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Ändra behörigheter</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo behöver komma åt din plats</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra behöver komma åt din plats</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Platsbehörighet behövs om du vill använda platsfunktioner på den här webbplatsen.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo behöver komma åt din kamera</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra behöver komma åt din kamera</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Kamerabehörighet behövs om du vill använda kamerafunktioner på den här webbplatsen.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo behöver få åtkomst till din mikrofon</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra behöver få åtkomst till din mikrofon</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Mikrofonbehörighet behövs om du vill använda mikrofonfunktioner på den här webbplatsen.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo behöver komma åt din kamera och mikrofon</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra behöver komma åt din kamera och mikrofon</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Kamera- och mikrofonbehörighet behövs om du vill använda kamera- och mikrofonfunktioner på den här webbplatsen.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo kunde inte dela plats med den här webbplatsen</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo kunde inte ge den här webbplatsen kameraåtkomst</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo kunde inte ge mikrofonåtkomst till den här webbplatsen</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo kunde inte ge den här webbplatsen kamera- och mikrofonåtkomst</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra kunde inte dela plats med den här webbplatsen</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra kunde inte ge den här webbplatsen kameraåtkomst</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra kunde inte ge mikrofonåtkomst till den här webbplatsen</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra kunde inte ge den här webbplatsen kamera- och mikrofonåtkomst</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Tillåt alltid</string>

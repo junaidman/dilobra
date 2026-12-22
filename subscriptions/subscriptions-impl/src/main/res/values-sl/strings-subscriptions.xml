@@ -20,7 +20,7 @@
     <string name="cancel">Preklic</string>
     <string name="ok">V redu</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">Naročnina DuckDuckGo</string>
+    <string name="ddg_subscription">Naročnina dilobra</string>
     <string name="manageEmail">Upravljajte e-naslov</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Dodajte svojo naročnino v druge naprave</string>
     <string name="addToDevicePrimaryText">Dodajte v napravo</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Dodajte naročnino v svoje druge naprave prek Googla Play ali z uporabo e-poštnega naslova.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Uporabite zgornji e-naslov za dodajanje naročnine v drugih napravah v aplikaciji DuckDuckGo. Pojdi v Nastavitve &gt; Nastavitve naročnine &gt; Imam naročnino.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Uporabite zgornji e-naslov za dodajanje naročnine v drugih napravah v aplikaciji dilobra. Pojdi v Nastavitve &gt; Nastavitve naročnine &gt; Imam naročnino.</string>
     <string name="editEmailPrimaryText">Urejanje e-naslova</string>
     <string name="learnMore">Več</string>
     <string name="privacyProFaq">Potrebujete pomoč pri sklenitvi naročnine?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Naročnikom so na voljo naš VPN ter zaščiti Personal Information Removal in Identity Theft Restoration.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Naročnikom je sta voljo naš VPN in zaščita Identity Theft Restoration.</string>
 
-    <string name="subscriptionSettingGet">Naročite se na DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Naročite se na dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Poskusite brezplačno</string>
     <string name="subscriptionSettingRestore">Imam naročnino</string>
-    <string name="subscriptionSettingExpired">Vaša naročnina na DuckDuckGo je potekla</string>
+    <string name="subscriptionSettingExpired">Vaša naročnina na dilobra je potekla</string>
     <string name="subscriptionSettingExpiredViewPlans">Oglejte si načrte</string>
     <string name="subscriptionSettingSectionSubscription">Naročnina</string>
     <string name="subscriptionSettingRemoveFromDevice">Odstrani iz te naprave</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Ste našli težavo, ki ni zajeta v našem <annotation type="faqs_link">centru za pomoč</annotation>? Vsekakor želimo izvedeti o tem.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Povejte nam, kaj se dogaja ...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Poleg zgoraj vnesenih podatkov pošljemo s povratnimi informacijami tudi nekaj anonimnih informacij:\n\n• Ali so nekatere funkcije brskalnika aktivne.\n• Zbirna diagnostika aplikacije (npr. kode napak).\n\nS klikom možnosti »Pošlji« se strinjate, da lahko DuckDuckGo uporabi posredovane informacije za izboljšanje aplikacije."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Poleg zgoraj vnesenih podatkov pošljemo s povratnimi informacijami tudi nekaj anonimnih informacij:\n\n• Ali so nekatere funkcije brskalnika aktivne.\n• Zbirna diagnostika aplikacije (npr. kode napak).\n\nS klikom možnosti »Pošlji« se strinjate, da lahko dilobra uporabi posredovane informacije za izboljšanje aplikacije."</string>
     <string name="feedbackSubmitVpnSubmit">Potrdi</string>
     <string name="feedbackSubmitCompletedMessage">Hvala! Povratne informacije so poslane.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">V drugih brskalnikih ne morem dostopati do Duck.ai s svojo naročnino</string>
     <string name="feedbackSubCategoryDuckAiOther">Druge povratne informacije o Duck.ai</string>
 
-    <string name="subscriptionSettingSectionTitle">Naročnina DuckDuckGo</string>
+    <string name="subscriptionSettingSectionTitle">Naročnina dilobra</string>
     <string name="subscriptionSettingSubscribeSecure">Zagotovite varnost omrežja Wi-Fi in se zasebno pogovarjajte z naprednimi modeli umetne inteligence</string>
 
     <string name="feedbackGeneralSubscription">Naročnina</string>

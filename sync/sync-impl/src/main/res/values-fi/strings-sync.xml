@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Palautuskoodin avulla voit synkronoida salasanasi, automaattisen täytön tietosi ja Duck.ai-keskustelusi useiden laitteiden välillä ja palauttaa synkronoidut tietosi, jos menetät pääsyn laitteeseen.</string>
     <string name="sync_code_box_title">Säilytä nämä tiedot turvallisessa paikassa.</string>
     <string name="sync_instructions_title">Miten tämä koodi toimii?</string>
-    <string name="sync_instructions_step1">Avaa DuckDuckGo laitteella, jonka haluat synkronoida, ja siirry kohtaan Sync &amp; Backup asetuksissa.</string>
+    <string name="sync_instructions_step1">Avaa dilobra laitteella, jonka haluat synkronoida, ja siirry kohtaan Sync &amp; Backup asetuksissa.</string>
     <string name="sync_instructions_step2">Valitse ”Synkronoi toisen laitteen kanssa” ja skannaa QR-koodi tai syötä tekstikoodi.</string>
     <string name="sync_instructions_step3">Synkronointi käynnistetään ja saat taas kaikki tietosi haltuusi.</string>
-    <string name="sync_pdf_retention_notice">Jos et käytä DuckDuckGo-selainta yli 18 kuukauteen Sync &amp; Backup -toiminnon ollessa käytössä, tietosi poistetaan palvelimelta eikä niitä voi palauttaa.</string>
+    <string name="sync_pdf_retention_notice">Jos et käytä dilobra-selainta yli 18 kuukauteen Sync &amp; Backup -toiminnon ollessa käytössä, tietosi poistetaan palvelimelta eikä niitä voi palauttaa.</string>
     <string name="edit_device_dialog_hint">Laitteen nimi</string>
     <string name="sync_code_copied_message">Palautuskoodi kopioitu</string>
     <string name="sync_general_error">Jokin meni pieleen</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Sync &amp; Backup lukittu</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Hanki DuckDuckGo toiselle laitteelle</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Hanki DuckDuckGo toiseen laitteeseen synkronoitavaksi tämän laitteen kanssa</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Hanki DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Lataa DuckDuckGo tietokoneeseen tai toiseen mobiililaitteeseen täältä:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Hanki dilobra toiselle laitteelle</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Hanki dilobra toiseen laitteeseen synkronoitavaksi tämän laitteen kanssa</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Hanki dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Lataa dilobra tietokoneeseen tai toiseen mobiililaitteeseen täältä:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Jaa latauslinkki</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Linkki kopioitu</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Hanki pöytäkoneselain</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo Mac- ja Windows-laitteeseen</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra Mac- ja Windows-laitteeseen</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Pääset käsiksi keskusteluihisi kaikilla laitteillasi Sync &amp; Backup -toiminnon avulla.</string>
     <string name="sync_chat_promo_banner_cta_title">Synkronoi toisen laitteen kanssa</string>
     <string name="sync_chat_bottom_sheet_title">Synkronoidaan keskustelusi\nlaitteidesi välillä!</string>
-    <string name="sync_chat_bottom_sheet_description">Etsi QR-koodi DuckDuckGo-sovelluksesta toisella laitteellasi siirtymällä kohtaan Asetukset › Sync &amp; Backup › Synkronoi toisen laitteen kanssa.</string>
+    <string name="sync_chat_bottom_sheet_description">Etsi QR-koodi dilobra-sovelluksesta toisella laitteellasi siirtymällä kohtaan Asetukset › Sync &amp; Backup › Synkronoi toisen laitteen kanssa.</string>
     <string name="sync_chat_bottom_sheet_positive">Skannaa QR-koodi</string>
     <string name="sync_chat_bottom_sheet_negative">Ei nyt</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\" voi käyttää synkronoituja DuckDuckGo-salasanojasi, automaattisen täytön tietojasi ja Duck.ai-keskustelujasi.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\" voi käyttää synkronoituja dilobra-salasanojasi, automaattisen täytön tietojasi ja Duck.ai-keskustelujasi.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\" voi käyttää synkronoituja Duck.ai-keskustelujasi.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Toinen laite voi käyttää synkronoituja DuckDuckGo-salasanojasi, automaattisen täytön tietojasi ja Duck.ai-keskustelujasi.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Toinen laite voi käyttää synkronoituja dilobra-salasanojasi, automaattisen täytön tietojasi ja Duck.ai-keskustelujasi.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Toinen laite voi käyttää synkronoituja Duck.ai-keskustelujasi.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Synkronointi epäonnistui.</string>
     <string name="sync_v2_error_pairing_rejected">Synkronointi peruutettu toisesta laitteestasi.</string>
     <string name="sync_v2_error_pairing_canceled">Synkronointi peruutettu.</string>
-    <string name="sync_v2_error_upgrade_required">Päivitä DuckDuckGo-selain ja yritä uudelleen.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Synkronoi tämä laite jo yhdistetystä DuckDuckGo-selaimesta toisella laitteella</string>
+    <string name="sync_v2_error_upgrade_required">Päivitä dilobra-selain ja yritä uudelleen.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Synkronoi tämä laite jo yhdistetystä dilobra-selaimesta toisella laitteella</string>
     <string name="sync_v2_error_try_again">Yritä uudelleen.</string>
     <string name="sync_v2_error_got_it">Selvä</string>
     <string name="sync_v2_already_paired_title">Jo synkronoitu.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Pidä DuckDuckGo synkronoituna!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo on synkronoitu.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Synkronoi ja varmuuskopioi automaattisen täytön tiedot ja kirjanmerkit päästä päähän -salauksella DuckDuckGo-sovellustesi välillä.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Synkronoi ja varmuuskopioi automaattisen täytön tiedot, kirjanmerkit ja Duck.ai-keskustelut päästä päähän -salauksella DuckDuckGo-sovellustesi välillä.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Pidä dilobra synkronoituna!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra on synkronoitu.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Synkronoi ja varmuuskopioi automaattisen täytön tiedot ja kirjanmerkit päästä päähän -salauksella dilobra-sovellustesi välillä.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Synkronoi ja varmuuskopioi automaattisen täytön tiedot, kirjanmerkit ja Duck.ai-keskustelut päästä päähän -salauksella dilobra-sovellustesi välillä.</string>
     <string name="sync_simplified_settings_header_body_enabled">Kirjanmerkkisi ja automaattisen täytön tietosi synkronoidaan ja varmuuskopioidaan päästä päähän -salauksella.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Kirjanmerkkisi, automaattisen täytön tietosi ja Duck.ai-keskustelusi synkronoidaan ja varmuuskopioidaan päästä päähän -salauksella.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Kirjanmerkit</string>
     <string name="sync_simplified_settings_recovery_section_header">Palautus</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Palauta sovelluksen uudelleenasennuksen yhteydessä</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Jos asennat DuckDuckGo-sovelluksen uudelleen, kysymme, haluatko palauttaa tällä laitteella olevat tietosi.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Jos asennat dilobra-sovelluksen uudelleen, kysymme, haluatko palauttaa tällä laitteella olevat tietosi.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Kopioi palautuskoodisi</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Lataa palautuskoodisi</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Käytä koodia tietojesi palauttamiseen, jos menetät pääsyn tähän laitteeseen – pidä se turvassa.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Ilmoitukset on poistettu käytöstä</string>
     <string name="sync_simplified_settings_notify_me_body">Saat ilmoituksen, jos Sync &amp; Backup -toiminnossa tapahtuu virhe.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Hanki DuckDuckGo toiselle laitteelle</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Hanki dilobra toiselle laitteelle</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Hanki pöytäkoneselain</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Skannaa QR-koodi synkronointia varten</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Skannaa QR-koodi</string>
-    <string name="sync_simplified_scanner_camera_header_body">Avaa <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-työpöytäsovellus</annotation></b>\n<annotation type="gap">\n</annotation>ja siirry kohtaan <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkronoi toisen laitteen kanssa</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Avaa <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-työpöytäsovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> saadaksesi QR-koodin.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-sovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> saadaksesi QR-koodin.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Avaa <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-työpöytäsovellus</annotation></b>\n<annotation type="gap">\n</annotation>ja siirry kohtaan <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkronoi toisen laitteen kanssa</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Avaa <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-työpöytäsovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> saadaksesi QR-koodin.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-sovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> saadaksesi QR-koodin.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Selvä</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo tarvitsee kamerasi käyttöoikeuden.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra tarvitsee kamerasi käyttöoikeuden.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">QR-koodin skannaamiseen tarvitaan kameran käyttöoikeudet.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Muuta käyttöoikeuksia</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Kamera ei ole käytettävissä</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Lisää synkronointikoodi</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-sovelluksesi</annotation></b>\n<annotation type="gap">\n</annotation>Siirry kohtaan <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkronoi toisen laitteen kanssa</annotation> › <annotation type="highlight">Kopioi tekstikoodi</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-sovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> ja kopioi tekstikoodi.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-sovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> kopioidaksesi tekstikoodin ja liittääksesi sen alla olevaan kenttään.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-sovelluksesi</annotation></b>\n<annotation type="gap">\n</annotation>Siirry kohtaan <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkronoi toisen laitteen kanssa</annotation> › <annotation type="highlight">Kopioi tekstikoodi</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-sovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> ja kopioi tekstikoodi.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-sovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> kopioidaksesi tekstikoodin ja liittääksesi sen alla olevaan kenttään.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Esimerkkikoodi:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Liitä synkronointikoodi</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Liittämäsi koodi ei kelpaa.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">QR-koodi</string>
     <string name="sync_simplified_qr_code_header_headline">Skannaa toiselta laitteelta</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Skannaa QR-koodi toisella laitteella</string>
-    <string name="sync_simplified_qr_code_header_body">Avaa toisella laitteella <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>ja siirry kohtaan <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkronoi toisen laitteen kanssa</annotation> ja skannaa tämä koodi:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Avaa toisella laitteella <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> ja skannaa tämä koodi:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo-sovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> ja skannaa tämä koodi.</string>
+    <string name="sync_simplified_qr_code_header_body">Avaa toisella laitteella <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>ja siirry kohtaan <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Synkronoi toisen laitteen kanssa</annotation> ja skannaa tämä koodi:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Avaa toisella laitteella <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> ja skannaa tämä koodi:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Avaa toinen <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra-sovellus</annotation></b>\n<annotation type="gap">\n</annotation>siirry osoitteeseen <b><annotation type="url">%1$s</annotation></b> ja skannaa tämä koodi.</string>
     <string name="sync_simplified_qr_code_copy_button">Kopioi tekstikoodi</string>
     <string name="sync_simplified_qr_code_share_button">Jaa</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Palautuskoodi</string>
     <string name="sync_simplified_recovery_code_download_button">Lataa palautuskoodisi</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Palauta sovelluksen uudelleenasennuksen yhteydessä</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Jos asennat DuckDuckGo-sovelluksen uudelleen, kysymme, haluatko palauttaa tällä laitteella olevat tietosi.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Jos asennat dilobra-sovelluksen uudelleen, kysymme, haluatko palauttaa tällä laitteella olevat tietosi.</string>
     <string name="sync_simplified_recovery_code_primary_button">Valmis</string>
     <string name="sync_simplified_recovery_code_copied_message">Palautuskoodi kopioitu</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Palautus-PDF:n tallentaminen edellyttää tallennustilan käyttöoikeutta.</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Synkronoidaanko uusi laite?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">”%1$s” voi käyttää synkronoituja DuckDuckGo-tietojasi.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">”%1$s” voi käyttää synkronoituja dilobra-tietojasi.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Synkronoi nyt</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Peruuta</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Määritä Sync &amp; Backup</string>
@@ -404,7 +404,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Ilmoita uusista yhteyksistä</string>
     <string name="syncNewLoginNotificationsDescription">Saat ilmoituksen aina, kun uusi laite lisätään Sync &amp; Backup -ominaisuuteen.</string>
     <string name="syncNewLoginNotificationsEnable">Ota ilmoitukset käyttöön</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">DuckDuckGo tarvitsee ilmoitusluvan</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Ota DuckDuckGo-ilmoitukset käyttöön järjestelmäasetuksissa, jotta voit ottaa uusien laitteiden ilmoitukset käyttöön.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">dilobra tarvitsee ilmoitusluvan</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Ota dilobra-ilmoitukset käyttöön järjestelmäasetuksissa, jotta voit ottaa uusien laitteiden ilmoitukset käyttöön.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Siirry asetuksiin…</string>
 </resources>

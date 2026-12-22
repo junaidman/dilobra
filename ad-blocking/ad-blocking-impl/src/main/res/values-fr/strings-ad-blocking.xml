@@ -20,7 +20,7 @@
     <string name="segment_skip_settings_title">Ignorer le contenu sponsorisé</string>
     <string name="segment_skip_settings_description">Ignore les promotions payantes dans les vidéos YouTube.</string>
     <!-- smartling.entity_escaping = true -->
-    <string name="segment_skip_settings_disclaimer" instruction="Shown in the Skip Sponsored Content settings. Translate the link text and preserve the annotation and its type attribute.">Lorsque cette option est activée, DuckDuckGo détecte anonymement les interférences liées au blocage des contenus sponsorisés afin d\'améliorer l\'expérience de tous. <annotation type="learn_more_link">En savoir plus</annotation></string>
+    <string name="segment_skip_settings_disclaimer" instruction="Shown in the Skip Sponsored Content settings. Translate the link text and preserve the annotation and its type attribute.">Lorsque cette option est activée, dilobra détecte anonymement les interférences liées au blocage des contenus sponsorisés afin d\'améliorer l\'expérience de tous. <annotation type="learn_more_link">En savoir plus</annotation></string>
     <!-- smartling.entity_escaping = false -->
     <string name="segment_skip_mode_always_ask">Demander avant de passer</string>
     <string name="segment_skip_mode_always_skip">Toujours</string>
@@ -29,14 +29,11 @@
     <string name="ad_blocking_settings_toggle_title">Bloquer les publicités sur YouTube</string>
     <string name="ad_blocking_settings_youtube_header">YouTube</string>
     <!-- smartling.entity_escaping = true -->
-    <string name="ad_blocking_settings_disclaimer" instruction="Shown below the YouTube Ad Blocking toggle. Translate the link text and preserve the annotation and its type attribute.">Lorsque cette option est activée, DuckDuckGo détecte anonymement les erreurs de YouTube afin d\'améliorer l\'expérience de tous. <annotation type="learn_more_link">En savoir plus</annotation></string>
+    <string name="ad_blocking_settings_disclaimer" instruction="Shown below the YouTube Ad Blocking toggle. Translate the link text and preserve the annotation and its type attribute.">Lorsque cette option est activée, dilobra détecte anonymement les erreurs de YouTube afin d\'améliorer l\'expérience de tous. <annotation type="learn_more_link">En savoir plus</annotation></string>
     <!-- smartling.entity_escaping = false -->
-    <string name="ad_blocking_settings_duck_player_header">Duck Player</string>
-    <string name="ad_blocking_settings_duck_player_description">Ouvre les vidéos en mode « Salle de projection sans distractions », ce qui empêche ce que vous regardez d\'influencer votre fil d\'actualité YouTube.</string>
-    <string name="ad_blocking_settings_duck_player_link">Tu cherches Duck Player ?</string>
     <string name="ad_blocking_settings_title_v2">Blocage des publicités</string>
     <!-- smartling.entity_escaping = true -->
-    <string name="ad_blocking_settings_header_description_v2" instruction="Shown below the Ad Blocking settings title. Translate the link text and preserve the annotation and its type attribute.">Bloque les traqueurs avant leur chargement, ce qui élimine efficacement les publicités reposant sur le pistage. DuckDuckGo ne voit jamais les vidéos ni les sites que tu consultes. <annotation type="learn_more_link">En savoir plus</annotation></string>
+    <string name="ad_blocking_settings_header_description_v2" instruction="Shown below the Ad Blocking settings title. Translate the link text and preserve the annotation and its type attribute.">Bloque les traqueurs avant leur chargement, ce qui élimine efficacement les publicités reposant sur le pistage. dilobra ne voit jamais les vidéos ni les sites que tu consultes. <annotation type="learn_more_link">En savoir plus</annotation></string>
     <!-- smartling.entity_escaping = false -->
     <string name="contingencyMessageTitle">Blocage des publicités sur YouTube indisponible</string>
     <string name="contingencyMessageContent">Les récents changements apportés à YouTube ont affecté le blocage des publicités. Nous nous efforçons de résoudre ces problèmes et vous remercions de votre compréhension.</string>
@@ -50,7 +47,7 @@
     <string name="ad_blocking_menu_disable_until_relaunch">Désactiver jusqu\'au redémarrage</string>
     <string name="ad_blocking_menu_always_off">Toujours désactivé</string>
     <string name="ad_blocking_disabled_popup_title">Le blocage des publicités sur YouTube ne fonctionne pas ?</string>
-    <string name="ad_blocking_disabled_popup_description">Envoyez un rapport anonyme à DuckDuckGo et contribuez à améliorer le blocage des publicités pour tous !</string>
+    <string name="ad_blocking_disabled_popup_description">Envoyez un rapport anonyme à dilobra et contribuez à améliorer le blocage des publicités pour tous !</string>
     <string name="ad_blocking_disabled_primary_action">Envoyer un rapport de défaillance</string>
     <string name="ad_blocking_disabled_secondary_action">Annuler</string>
     <string name="ad_blocking_settings_disabled_until_relaunch">Désactivé jusqu\'au redémarrage</string>

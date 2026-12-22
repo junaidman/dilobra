@@ -17,6 +17,6 @@
 <!-- smartling.entity_escaping = false -->
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
-    <string name="pirTitle">Aktiviraj pretplatu DuckDuckGo na radnoj površini kako bi postavio Personal Information Removal</string>
-    <string name="pirDescription">Kako bi počeo s radom, u pregledniku DuckDuckGo za stolna računala idi na <b>Postavke &gt; DuckDuckGo pretplata</b> i klikni <b>Imam pretplatu</b>.</string>
+    <string name="pirTitle">Aktiviraj pretplatu dilobra na radnoj površini kako bi postavio Personal Information Removal</string>
+    <string name="pirDescription">Kako bi počeo s radom, u pregledniku dilobra za stolna računala idi na <b>Postavke &gt; dilobra pretplata</b> i klikni <b>Imam pretplatu</b>.</string>
 </resources>

@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Lozinke</string>
     <string name="browserMenuDownloads">Preuzimanja</string>
     <string name="browserMenuSettings">Postavke</string>
-    <string name="browserMenuOpenInDDG">Otvori u DuckDuckGou</string>
-    <string name="browserMenuRunningInDDG">Izvodi se u DuckDuckGou</string>
+    <string name="browserMenuOpenInDDG">Otvori u Dilobrau</string>
+    <string name="browserMenuRunningInDDG">Izvodi se u Dilobrau</string>
     <string name="browserMenuSetAsDefaultBrowser">Postavi kao zadani preglednik</string>
     <string name="browserMenuNewChat">Novo čavrljanje</string>
     <string name="browserMenuNewAIChat">Nova opcija AI čavrljanja</string>

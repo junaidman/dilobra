@@ -22,7 +22,7 @@
     <!-- Inactivity timeout -->
     <string name="afterInactivityOptionTitle">Pärast tegevusetust</string>
     <string name="afterInactivityTimeoutTitle">Tegevusetuse taimer</string>
-    <string name="afterInactivityScreenDescription">Vali, mida näed, kui naased DuckDuckGo-sse pärast tegevusetust</string>
+    <string name="afterInactivityScreenDescription">Vali, mida näed, kui naased dilobra-sse pärast tegevusetust</string>
     <string name="afterInactivityOptionMessage" instruction="&apos;%1$s&apos; is a placeholder and will be replaced with the number of minutes, e.g. &apos;after 5 minutes of inactivity&apos;">Vali, mida näed pärast %1$s minutilisest tegevusetusest naasmist.</string>
     <string name="afterInactivityTimeoutAlways">Alati</string>
     <string name="afterInactivityTimeout1Minute">1 minut</string>

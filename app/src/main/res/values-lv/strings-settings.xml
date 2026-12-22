@@ -22,7 +22,7 @@
     <!-- Inactivity timeout -->
     <string name="afterInactivityOptionTitle">Pēc neaktivitātes perioda</string>
     <string name="afterInactivityTimeoutTitle">Neaktivitātes taimeris</string>
-    <string name="afterInactivityScreenDescription">Izvēlies, ko redzēt, atgriežoties pie DuckDuckGo pēc neaktivitātes perioda</string>
+    <string name="afterInactivityScreenDescription">Izvēlies, ko redzēt, atgriežoties pie dilobra pēc neaktivitātes perioda</string>
     <string name="afterInactivityOptionMessage" instruction="&apos;%1$s&apos; is a placeholder and will be replaced with the number of minutes, e.g. &apos;after 5 minutes of inactivity&apos;">Izvēlies, ko redzēt, kad atgriezies pēc %1$s minūšu neaktivitātes.</string>
     <string name="afterInactivityTimeoutAlways">Vienmēr</string>
     <string name="afterInactivityTimeout1Minute">1 minūte</string>

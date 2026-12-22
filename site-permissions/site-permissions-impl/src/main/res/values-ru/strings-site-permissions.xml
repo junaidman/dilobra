@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Разрешить</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Отменить</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Для работы голосовых функций требуется разрешение на доступ к микрофону</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo требуется доступ к вашему микрофону</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra требуется доступ к вашему микрофону</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Для использования голосового чата в Duck.ai требуется доступ к микрофону</string>
 
     <string name="sitePermissionsSettingsLocation">Геопозиция</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Изменить разрешения</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo требуется доступ к твоему местоположению</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra требуется доступ к твоему местоположению</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Для использования функций геопозиции на этом сайте требуется доступ к геопозиции.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo требуется доступ к твоей камере</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra требуется доступ к твоей камере</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Для использования функций камеры на этом сайте требуется доступ к камере.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo требуется доступ к вашему микрофону</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra требуется доступ к вашему микрофону</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Для использования функций микрофона на этом сайте требуется доступ к микрофону.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo требуется доступ к твоей камере и микрофону</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra требуется доступ к твоей камере и микрофону</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Для использования функций камеры и микрофона на этом сайте требуется доступ к камере и микрофону.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo не удалось передать данные о местоположении этому сайту</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo не удалось предоставить этому сайту доступ к камере</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo не удалось предоставить этому сайту доступ к микрофону</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo не удалось предоставить этому сайту доступ к камере и микрофону</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra не удалось передать данные о местоположении этому сайту</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra не удалось предоставить этому сайту доступ к камере</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra не удалось предоставить этому сайту доступ к микрофону</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra не удалось предоставить этому сайту доступ к камере и микрофону</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Разрешать всегда</string>

@@ -19,15 +19,15 @@
 <resources>
     <string name="netp_name" translatable="false">DuckDuckGo VPN</string>
     <string name="netpManagementTitle" translatable="false">DuckDuckGo VPN</string>
-    <string name="netpManagementHeadlineStatusOn">Omrežje VPN DuckDuckGo je vklopljeno</string>
-    <string name="netpManagementHeadlineStatusOff">Omrežje VPN DuckDuckGo je izklopljeno</string>
+    <string name="netpManagementHeadlineStatusOn">Omrežje VPN dilobra je vklopljeno</string>
+    <string name="netpManagementHeadlineStatusOff">Omrežje VPN dilobra je izklopljeno</string>
     <string name="netpManagementDescriptionOff">Povežite se, da zaščitite ves internetni promet\nv svoji napravi.</string>
     <string name="netpManagementDescriptionOn">Ves internetni promet v napravi je zaščiten\nprek omrežja VPN.</string>
     <string name="netpManagementToggleTitle" translatable="false">VPN</string>
     <string name="netpManagementToggleSubtitleConnecting">Povezovanje ...</string>
     <string name="netpManagementToggleSubtitleConnected" instruction="Placeholder is elapsed time in hh:MM:ss format.">Povezano · %1$s</string>
     <string name="netpManagementToggleSubtitleDisconnected">Brez povezave</string>
-    <string name="netpManagementBetaDescription">DuckDuckGo VPN je trenutno v različici beta. <annotation type="report_issues_link">Pošljite nam povratne informacije</annotation> in nam pomagajte se izboljšati!</string>
+    <string name="netpManagementBetaDescription">dilobra VPN je trenutno v različici beta. <annotation type="report_issues_link">Pošljite nam povratne informacije</annotation> in nam pomagajte se izboljšati!</string>
 
     <!-- Exclude App Prompt -->
     <string name="netpManagementExcludeAppPromptTitle">Ali VPN povzroča težave z aplikacijo?</string>
@@ -55,19 +55,19 @@
 
     <!-- VPN conflict -->
     <string name="netpVpnConflictTitle">Vaša aplikacija VPN je morda prekinjena</string>
-    <string name="netpVpnConflictMessage">Android hkrati omogoča samo eno aktivno povezavo VPN. Omogočanje DuckDuckGo VPN lahko prekine morebitni aktivni VPN v vaši napravi.</string>
+    <string name="netpVpnConflictMessage">Android hkrati omogoča samo eno aktivno povezavo VPN. Omogočanje dilobra VPN lahko prekine morebitni aktivni VPN v vaši napravi.</string>
     <string name="netpActionGotIt">Razumem</string>
 
     <!-- Always on -->
-    <string name="netpAlwaysOnVpnConflictTitle">Vaša aplikacija VPN blokira DuckDuckGo VPN</string>
+    <string name="netpAlwaysOnVpnConflictTitle">Vaša aplikacija VPN blokira dilobra VPN</string>
     <string name="netpAlwaysOnVpnConflictMessage">Android hkrati omogoča samo eno aktivno povezavo VPN. Odprite Nastavitve omrežja &gt; VPN. Poiščite aplikacijo VPN, ki je vedno vključena (»Always-on«), in jo onemogočite, če želite nadaljevati.</string>
     <string name="netpActionOpenSettings">Odpri nastavitve</string>
     <string name="netpActionCancel">Prekliči</string>
     <string name="netpActionNotNow">Ne zdaj</string>
     <string name="netpActionGoToSettings">Odprite Nastavitve</string>
     <string name="netpAlwaysOnPromotionHeading">Nastavitev na Vedno vklopljeno</string>
-    <string name="netpAlwaysOnPromotionBody">Pojdite v nastavitve VPN naprave za DuckDuckGo in omogočite možnost <b>Vedno vklopljen VPN</b>, da preprečite, da Android onemogoči zaščito.\n\nDrugo nastavitev pustite IZKLOPLJENO.</string>
-    <string name="netpAlwaysOnLockdownBody">Če se želite izogniti težavam z aplikacijo, pojdite v <b>Nastavitve VPN za DuckDuckGo</b> v svoji napravi in onemogočite <b>Blokiraj povezave brez VPN.</b></string>
+    <string name="netpAlwaysOnPromotionBody">Pojdite v nastavitve VPN naprave za dilobra in omogočite možnost <b>Vedno vklopljen VPN</b>, da preprečite, da Android onemogoči zaščito.\n\nDrugo nastavitev pustite IZKLOPLJENO.</string>
+    <string name="netpAlwaysOnLockdownBody">Če se želite izogniti težavam z aplikacijo, pojdite v <b>Nastavitve VPN za dilobra</b> v svoji napravi in onemogočite <b>Blokiraj povezave brez VPN.</b></string>
     <string name="netpAlwaysOnLockdownHeading">Spreminjanje nastavitev VPN</string>
     <string name="netpBannerVpnRevoked"><b>VPN je onemogočen.</b>\nMorda ga je onemogočila aplikacija VPN v napravi. Če ga želite omogočiti znova, uporabite stikalo.</string>
     <string name="netpBannerAlwaysOnLockDownEnabled"><b>Potrebno je ukrepanje!</b> Če se želite izogniti težavam z aplikacijami, morate spremeniti nastavitve sistema Android. <annotation type="open_settings_link">Spremenite nastavitve</annotation></string>
@@ -82,7 +82,7 @@
     <string name="netpReportBreakageCategoryFeatureRequest">Zahteva za funkcijo</string>
     <string name="netpReportBreakageCategoryOther">Nekaj drugega</string>
 
-    <string name="netpBetaDisclaimerFooter">Uporaba omrežja VPN DuckDuckGo je v različici beta brezplačna.</string>
+    <string name="netpBetaDisclaimerFooter">Uporaba omrežja VPN dilobra je v različici beta brezplačna.</string>
 
     <!-- Manage -->
     <string name="netpManagementManageHeader">Upravljanje</string>
@@ -110,7 +110,7 @@
     <string name="netpVpnSettingAlwaysOnByline">Samodejno obnovi povezavo VPN po prekinitvi</string>
     <string name="netpVpnSettingExcludeLocalNetworks">Izključitev lokalnih omrežij</string>
     <string name="netpVpnSettingExcludeLocalNetworksByline">Zaobidite VPN za lokalne omrežne povezave, na primer s tiskalnikom.</string>
-    <string name="netpVpnSettingDnsLeak">DuckDuckGo VPN preprečuje uhajanje podatkov DNS k vašemu ponudniku internetnih storitev tako, da usmerja poizvedbe DNS prek tunela VPN do našega lastnega reševalnika.</string>
+    <string name="netpVpnSettingDnsLeak">dilobra VPN preprečuje uhajanje podatkov DNS k vašemu ponudniku internetnih storitev tako, da usmerja poizvedbe DNS prek tunela VPN do našega lastnega reševalnika.</string>
     <string name="netpVpnSettingGeoswitching">Prednostna lokacija</string>
     <string name="netpVpnSettingGeoswitchingDefault">Najbližja na voljo</string>
 
@@ -124,7 +124,7 @@
 
     <!-- Pause during calls -->
     <string name="netpGrantPhonePermissionTitle">Zahtevano je dovoljenje za telefon</string>
-    <string name="netpGrantPhonePermissionByline">Če želite omogočiti to nastavitev, morate DuckDuckGo omogočiti opravljanje in upravljanje telefonskih klicev prek sistemskih nastavitev.</string>
+    <string name="netpGrantPhonePermissionByline">Če želite omogočiti to nastavitev, morate dilobra omogočiti opravljanje in upravljanje telefonskih klicev prek sistemskih nastavitev.</string>
     <string name="netpGrantPhonePermissionActionPositive">Nastavitve</string>
     <string name="netpGrantPhonePermissionActionNegative">Prekliči</string>
 
@@ -134,8 +134,8 @@
 
     <!-- Exclusion list -->
     <string name="netpExclusionListTitle">Upravljanje aplikacij</string>
-    <string name="netpExclusionListHeaderDefault">DuckDuckGo VPN deluje v vseh aplikacijah privzeto. Če imate težave z aplikacijo, ko je omogočen VPN, poskusite onemogočiti zaščito za to aplikacijo.</string>
-    <string name="netpExclusionListHeaderDisabled">DuckDuckGo VPN je onemogočen.</string>
+    <string name="netpExclusionListHeaderDefault">dilobra VPN deluje v vseh aplikacijah privzeto. Če imate težave z aplikacijo, ko je omogočen VPN, poskusite onemogočiti zaščito za to aplikacijo.</string>
+    <string name="netpExclusionListHeaderDisabled">dilobra VPN je onemogočen.</string>
     <string name="netpExclusionListExcludedReasonManuallyDisabled">Ročno onemogočeno</string>
     <string name="netpExclusionListExcludedReasonManuallyEnabled">Ročno omogočeno</string>
     <string name="netpExclusionListExcludedReasonIssuesMayOccur">Če je ta možnost omogočena, se lahko pojavijo težave z aplikacijo</string>
@@ -153,7 +153,7 @@
     <string name="netpExclusionListRestoreDefaultsTitle">Želite obnoviti zaščito za vse aplikacije?</string>
     <string name="netpExclusionListRestoreDefaultsMessage">S tem boste posodobili nastavitve zaščite po meri in omogočili VPN za vse aplikacije. Nastavitve zaščite lahko pozneje vedno znova spremenite.</string>
     <string name="netpExclusionListRestoreDefaultSnackbar">Zaščita je povrnjena na privzete nastavitve</string>
-    <string name="netpExclusionListRestoreDefaultsDisclaimer">Ko omogočite zaščito, se pošlje ime aplikacije portalu DuckDuckGo.</string>
+    <string name="netpExclusionListRestoreDefaultsDisclaimer">Ko omogočite zaščito, se pošlje ime aplikacije portalu dilobra.</string>
 
     <!-- System apps exclusion list -->
     <string name="netpExclusionListSystemAppsHeader">Sistemske aplikacije za Android</string>
@@ -168,33 +168,33 @@
 
     <!-- FAQS -->
     <string name="netpFaqTitle">Pogosta vprašanja in podpora</string>
-    <string name="netpFaqQuestionOne">Kako deluje DuckDuckGo VPN?</string>
+    <string name="netpFaqQuestionOne">Kako deluje dilobra VPN?</string>
     <string name="netpFaqAnswerOne">VPN uporablja odprtokodni protokol WireGuard za konfiguracijo navideznega zasebnega omrežja (VPN) v vaši napravi. Ko je omogočeno, se ves promet vaše naprave najprej šifrira in nato preusmeri prek najbližjega strežnika VPN, da zaščiti vašo dejavnost brskanja pred ponudniki internetnih storitev in skrije vašo lokacijo pred aplikacijami in spletnimi mesti, ki jih obiščete.</string>
     <string name="netpFaqQuestionTwo">Je zaščiteno samo moje brskanje po spletu?</string>
     <string name="netpFaqAnswerTwo">Vsa omrežna dejavnost v vaši napravi je zaščitena.</string>
-    <string name="netpFaqQuestionThree">Ali DuckDuckGo shranjuje dnevnike mojih podatkov?</string>
+    <string name="netpFaqQuestionThree">Ali dilobra shranjuje dnevnike mojih podatkov?</string>
     <string name="netpFaqAnswerThree">Ne, ne shranjujemo dnevnikov.</string>
     <string name="netpFaqQuestionFour">Kje so strežniki VPN?</string>
-    <string name="netpFaqAnswerFour">DuckDuckGo ponuja omejeno število strežnikov, medtem ko ima DuckDuckGo VPN v različici beta strežnike v ZDA, Kanadi in Evropi.</string>
+    <string name="netpFaqAnswerFour">dilobra ponuja omejeno število strežnikov, medtem ko ima dilobra VPN v različici beta strežnike v ZDA, Kanadi in Evropi.</string>
     <string name="netpFaqQuestionSix">Zakaj nekatere aplikacije ne delujejo, ko je VPN vklopljen?</string>
-    <string name="netpFaqAnswerSix">Nekatera spletna mesta in aplikacije namenoma omejujejo dostop ljudem, ki uporabljajo VPN. Na primer, morda vas bodo prosili, da rešite CAPTCHA, da zagotovite, da ste resnična oseba in niste bot. Če imate ponavljajoče se težave z aplikacijo, jo lahko v celoti izključite iz VPN v nastavitvah DuckDuckGo VPN.</string>
+    <string name="netpFaqAnswerSix">Nekatera spletna mesta in aplikacije namenoma omejujejo dostop ljudem, ki uporabljajo VPN. Na primer, morda vas bodo prosili, da rešite CAPTCHA, da zagotovite, da ste resnična oseba in niste bot. Če imate ponavljajoče se težave z aplikacijo, jo lahko v celoti izključite iz VPN v nastavitvah dilobra VPN.</string>
     <string name="netpFaqQuestionSeven">Zakaj ne morem izklopiti obvestil VPN?</string>
     <string name="netpFaqAnswerSeven">Android zahteva, da VPN-ji prikažejo stalno obvestilo, ko je VPN omogočen.</string>
     <string name="netpFaqQuestionEight">Ali je VPN združljiv z zaščito App Tracking Protection?</string>
-    <string name="netpFaqAnswerEight">Da, VPN in zaščita App Tracking Protection sta lahko vklopljena hkrati. Noben drug VPN ni združljiv z zaščito DuckDuckGo App Tracking Protection.</string>
+    <string name="netpFaqAnswerEight">Da, VPN in zaščita App Tracking Protection sta lahko vklopljena hkrati. Noben drug VPN ni združljiv z zaščito dilobra App Tracking Protection.</string>
     <string name="netpFaqQuestionNine">Je VPN brezplačen za uporabo?</string>
-    <string name="netpFaqAnswerNine">DuckDuckGo VPN je brezplačen za uporabo, dokler je v različici beta. Sčasoma bo na voljo kot plačljiva storitev.</string>
+    <string name="netpFaqAnswerNine">dilobra VPN je brezplačen za uporabo, dokler je v različici beta. Sčasoma bo na voljo kot plačljiva storitev.</string>
 
     <!-- Notifications -->
     <string name="netpNotificationCTAEnableNetp">Poveži</string>
     <string name="netpNotificationCTAReportIssue">Imate težave z aplikacijo?</string>
     <string name="netpNotificationDisabled">VPN je prekinjen. Tapnite, če želite še naprej varovati promet svoje naprave.</string>
-    <string name="netpNotificationDisabledByVpn">Aplikacija VPN v vaši napravi je prekinila povezavo DuckDuckGo VPN. Tapnite za ponovno povezavo.</string>
+    <string name="netpNotificationDisabledByVpn">Aplikacija VPN v vaši napravi je prekinila povezavo dilobra VPN. Tapnite za ponovno povezavo.</string>
     <string name="netpUnsafeWifi">Povezani ste z nevarnim Wi-Fi-jem.</string>
     <string name="netpNotificationCTAReconnectNow">Poveži se znova zdaj</string>
     <string name="netpNotificationSnoozeTitle">VPN je začasno zaustavljen</string>
     <string name="netpNotificationSnoozeBody" instruction="Placeholder is time in hh:mm format">VPN se bo znova povezal ob %1$s</string>
-    <string name="netpNotificationVpnAccessRevoked">VPN je prekinjen zaradi potekle naročnine. Naročite se na DuckDuckGo, da znova povežete VPN.</string>
+    <string name="netpNotificationVpnAccessRevoked">VPN je prekinjen zaradi potekle naročnine. Naročite se na dilobra, da znova povežete VPN.</string>
 
     <!-- Geoswitching -->
     <string name="netpGeoswitchingTitle">Lokacija VPN</string>
@@ -206,7 +206,7 @@
 
     <!-- Access revoked-->
     <string name="netpDialogVpnAccessRevokedTitle">VPN je prekinjen zaradi potekle naročnine.</string>
-    <string name="netpDialogVpnAccessRevokedBody">Naročite se na DuckDuckGo, da znova povežete VPN.</string>
+    <string name="netpDialogVpnAccessRevokedBody">Naročite se na dilobra, da znova povežete VPN.</string>
     <string name="netpDialogVpnAccessRevokedPositiveAction">Naročite se</string>
     <string name="netpDialogVpnAccessRevokedNegativeAction">Opusti</string>
 
@@ -214,7 +214,7 @@
     <string name="netpVerifySubscriptionLabel">Preveri naročnino</string>
     <string name="netpVerifySubscriptionInProgress">Počakajte, da preverimo vašo naročnino ...</string>
     <string name="netpVerifySubscriptionNoSubscription">Ups! Nimate veljavne naročnine.</string>
-    <string name="netpVerifySubscriptionNoEntitlement">Ups! Vaša naročnina za DuckDuckGo VPN ni veljavna.</string>
+    <string name="netpVerifySubscriptionNoEntitlement">Ups! Vaša naročnina za dilobra VPN ni veljavna.</string>
 
     <!-- NetP Settings-->
     <string name="netpSubscriptionSettingsTitle" translatable="false">VPN</string>
@@ -224,15 +224,15 @@
     <string name="netpCustomDnsSettingText">Strežnik DNS</string>
     <string name="netpPrivateDns">Zasebni DNS</string>
     <string name="netpCustomDnsDefault" translatable="false">DuckDuckGo</string>
-    <string name="netpCustomDnsDefaultBlockMalware">DuckDuckGo (Preprečevanje prevar)</string>
-    <string name="netpCustomDnsDefaultOption">DuckDuckGo (priporočeno)</string>
+    <string name="netpCustomDnsDefaultBlockMalware">dilobra (Preprečevanje prevar)</string>
+    <string name="netpCustomDnsDefaultOption">dilobra (priporočeno)</string>
     <string name="netpCustomDnsCustom">Druga</string>
     <string name="netpCustomDnsInputAddressHint">Naslov IPv4</string>
     <string name="netpCustomDnsApply">Uporabi</string>
     <string name="netpCustomDnsCustomHeader">Strežnik DNS</string>
-    <string name="netpCustomDnsPrivateDnsWarning">Zasebni DNS je že določen v sistemskih nastavitvah DNS. Izklopite zasebni DNS, da nastavite DNS po meri za DuckDuckGo VPN. <annotation type="open_settings_link">Odprite sistemske nastavitve</annotation></string>
+    <string name="netpCustomDnsPrivateDnsWarning">Zasebni DNS je že določen v sistemskih nastavitvah DNS. Izklopite zasebni DNS, da nastavite DNS po meri za dilobra VPN. <annotation type="open_settings_link">Odprite sistemske nastavitve</annotation></string>
     <string name="netpCustomDnsWarning">Uporaba strežnika DNS po meri lahko vpliva na hitrost brskanja, če strežnik ni varen ali zanesljiv, pa lahko vaše dejavnosti razkrije tretjim osebam.</string>
-    <string name="netpDdgDnsByLine">DuckDuckGo usmerja poizvedbe DNS prek naših strežnikov DNS, da vaš ponudnik interneta ne more videti, katere spletne strani obiskujete.</string>
+    <string name="netpDdgDnsByLine">dilobra usmerja poizvedbe DNS prek naših strežnikov DNS, da vaš ponudnik interneta ne more videti, katere spletne strani obiskujete.</string>
 
     <!-- Block malware DNS -->
     <string name="netpDnsBlockMalwareHeader">Blokiranje zlonamerne vsebine</string>

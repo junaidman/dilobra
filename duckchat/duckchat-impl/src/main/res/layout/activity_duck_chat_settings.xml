@@ -38,11 +38,12 @@
             android:paddingBottom="@dimen/keyline_5">
 
             <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="128dp"
+                android:layout_height="128dp"
                 android:id="@+id/duckChatSettingsIcon"
                 android:layout_marginTop="24dp"
-                android:src="@drawable/ai_128"
+                android:scaleType="fitCenter"
+                android:src="@drawable/dilobra_chat"
                 android:importantForAccessibility="no"
                 android:layout_gravity="center"/>
 
@@ -52,26 +53,9 @@
                 android:id="@+id/duckChatSettingsTitle"
                 android:layout_marginHorizontal="@dimen/keyline_5"
                 android:layout_marginTop="@dimen/keyline_2"
-                android:text="@string/duck_chat_ai_features_title"
+                android:text="@string/duck_chat_title"
                 android:gravity="center"
                 app:typography="h2"/>
-
-            <com.duckduckgo.common.ui.view.text.DaxTextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/duckChatSettingsText"
-                android:layout_marginHorizontal="@dimen/keyline_5"
-                android:layout_marginTop="@dimen/keyline_2"
-                android:layout_marginBottom="@dimen/keyline_6"
-                android:text="@string/duck_chat_settings_activity_description"
-                android:gravity="center"
-                app:textType="secondary"
-                app:typography="body2"/>
-
-            <com.duckduckgo.common.ui.view.divider.HorizontalDivider
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/divider"/>
 
             <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
                 android:id="@+id/userEnabledDuckChatToggle"
@@ -79,62 +63,21 @@
                 android:layout_height="wrap_content"
                 app:leadingIcon="@drawable/ic_ai_chat_24"
                 app:leadingIconBackground="circular"
-                app:primaryText="@string/duck_chat_enable_duck_ai_setting"
-                app:secondaryText="@string/duck_chat_enable_duck_ai_setting_description"
+                android:layout_marginTop="@dimen/keyline_3"
+                app:primaryText="@string/dilobraEnableAi"
                 app:showSwitch="true" />
 
-            <com.duckduckgo.common.ui.view.listitem.OneLineListItem
-                android:id="@+id/duckAiWebSettingsItem"
+            <com.duckduckgo.common.ui.view.text.DaxTextView
+                android:id="@+id/duckChatSettingsText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
-                app:trailingIcon="@drawable/ic_open_in_24_small"
-                app:primaryText="@string/duckAiSettingsTitle" />
-
-            <include
-                android:id="@+id/inputScreenSettings"
-                layout="@layout/include_duck_ai_input_screen_settings" />
-
-            <com.duckduckgo.common.ui.view.listitem.SectionHeaderListItem
-                android:id="@+id/searchSettingsSectionHeader"
-                android:visibility="gone"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:primaryText="@string/duckAiSearchSettingsSectionHeader" />
-
-            <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
-                android:id="@+id/showDuckChatSearchSettingsLink"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:primaryText="@string/duck_chat_assist_settings_title"
-                app:secondaryText="@string/duck_chat_assist_settings_description"
-                app:leadingIcon="@drawable/ic_assist_24"
-                app:leadingIconBackground="circular"
-                app:showSwitch="false"/>
-
-            <Space
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/keyline_2"/>
-
-            <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
-                android:id="@+id/duckAiHideAiGeneratedImagesLink"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                app:leadingIcon="@drawable/ic_image_ai_hide_24"
-                app:leadingIconBackground="circular"
-                app:primaryText="@string/duckAiHideAiGeneratedImagesTitle"
-                app:secondaryText="@string/duckAiHideAiGeneratedImagesDescription"
-                app:showSwitch="false" />
-
-            <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
-                android:id="@+id/duckAINoAiItem"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                app:primaryText="@string/duckAiUseWithoutAiTitle"
-                app:secondaryText="@string/duckAiUseWithoutAiDescription" />
-
+                android:minHeight="48dp"
+                android:gravity="center"
+                android:text="@string/duck_ai_paid_settings_learn_more_title"
+                android:background="?attr/selectableItemBackground"
+                android:focusable="true"
+                android:clickable="true"
+                app:typography="body1" />
         </LinearLayout>
     </ScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

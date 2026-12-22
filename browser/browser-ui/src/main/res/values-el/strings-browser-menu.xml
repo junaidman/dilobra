@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Κωδικοί πρόσβασης</string>
     <string name="browserMenuDownloads">Λήψεις</string>
     <string name="browserMenuSettings">Ρυθμίσεις</string>
-    <string name="browserMenuOpenInDDG">Άνοιγμα στο DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">Εκτέλεση στο DuckDuckGo</string>
+    <string name="browserMenuOpenInDDG">Άνοιγμα στο Dilobra</string>
+    <string name="browserMenuRunningInDDG">Εκτέλεση στο Dilobra</string>
     <string name="browserMenuSetAsDefaultBrowser">Ορισμός ως προεπιλεγμένο πρόγραμμα περιήγησης</string>
     <string name="browserMenuNewChat">Νέα συνομιλία</string>
     <string name="browserMenuNewAIChat">Νέο AI Chat</string>

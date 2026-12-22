@@ -19,15 +19,15 @@
 <resources>
     <string name="netp_name" translatable="false">DuckDuckGo VPN</string>
     <string name="netpManagementTitle" translatable="false">DuckDuckGo VPN</string>
-    <string name="netpManagementHeadlineStatusOn">DuckDuckGo VPN er tændt</string>
-    <string name="netpManagementHeadlineStatusOff">DuckDuckGo VPN er slået fra</string>
+    <string name="netpManagementHeadlineStatusOn">dilobra VPN er tændt</string>
+    <string name="netpManagementHeadlineStatusOff">dilobra VPN er slået fra</string>
     <string name="netpManagementDescriptionOff">Opret forbindelse for at sikre al din enheds\ninternettrafik.</string>
     <string name="netpManagementDescriptionOn">Al internettrafik på enheden er sikret\ngennem VPN-forbindelsen.</string>
     <string name="netpManagementToggleTitle" translatable="false">VPN</string>
     <string name="netpManagementToggleSubtitleConnecting">Forbinder ...</string>
     <string name="netpManagementToggleSubtitleConnected" instruction="Placeholder is elapsed time in hh:MM:ss format.">Forbundet · %1$s</string>
     <string name="netpManagementToggleSubtitleDisconnected">Ikke forbundet</string>
-    <string name="netpManagementBetaDescription">DuckDuckGo VPN er i øjeblikket i beta. <annotation type="report_issues_link">Del feedback</annotation> for at hjælpe os med at blive bedre!</string>
+    <string name="netpManagementBetaDescription">dilobra VPN er i øjeblikket i beta. <annotation type="report_issues_link">Del feedback</annotation> for at hjælpe os med at blive bedre!</string>
 
     <!-- Exclude App Prompt -->
     <string name="netpManagementExcludeAppPromptTitle">Forårsager VPN\'en problemer med en app?</string>
@@ -55,19 +55,19 @@
 
     <!-- VPN conflict -->
     <string name="netpVpnConflictTitle">Din VPN-app kan være afbrudt</string>
-    <string name="netpVpnConflictMessage">Android tillader kun én aktiv VPN-forbindelse ad gangen. Aktivering af DuckDuckGo VPN kan afbryde en aktiv VPN på din enhed.</string>
+    <string name="netpVpnConflictMessage">Android tillader kun én aktiv VPN-forbindelse ad gangen. Aktivering af dilobra VPN kan afbryde en aktiv VPN på din enhed.</string>
     <string name="netpActionGotIt">Forstået</string>
 
     <!-- Always on -->
-    <string name="netpAlwaysOnVpnConflictTitle">Din VPN-app blokerer DuckDuckGo VPN</string>
+    <string name="netpAlwaysOnVpnConflictTitle">Din VPN-app blokerer dilobra VPN</string>
     <string name="netpAlwaysOnVpnConflictMessage">Android tillader kun én aktiv VPN-forbindelse ad gangen. Åbn Netværksindstillinger &gt; VPN. Find den VPN-app, der er \"altid tændt\", og deaktiver den for at fortsætte.</string>
     <string name="netpActionOpenSettings">Åbn indstillinger</string>
     <string name="netpActionCancel">Annuller</string>
     <string name="netpActionNotNow">Ikke nu</string>
     <string name="netpActionGoToSettings">Gå til Indstillinger</string>
     <string name="netpAlwaysOnPromotionHeading">Indstil til Altid tændt</string>
-    <string name="netpAlwaysOnPromotionBody">Gå til din enheds VPN-indstillinger for DuckDuckGo, og aktiver <b>Altid tændt for VPN</b> for at forhindre, at Android deaktiverer beskyttelsen.\n\nSørg for at slå den anden indstilling FRA.</string>
-    <string name="netpAlwaysOnLockdownBody">For at undgå problemer med appen skal du gå til din enheds <b>VPN-indstillinger for DuckDuckGo</b> og deaktivere <b>Bloker forbindelser uden VPN.</b></string>
+    <string name="netpAlwaysOnPromotionBody">Gå til din enheds VPN-indstillinger for dilobra, og aktiver <b>Altid tændt for VPN</b> for at forhindre, at Android deaktiverer beskyttelsen.\n\nSørg for at slå den anden indstilling FRA.</string>
+    <string name="netpAlwaysOnLockdownBody">For at undgå problemer med appen skal du gå til din enheds <b>VPN-indstillinger for dilobra</b> og deaktivere <b>Bloker forbindelser uden VPN.</b></string>
     <string name="netpAlwaysOnLockdownHeading">Skift dine VPN-indstillinger</string>
     <string name="netpBannerVpnRevoked"><b>VPN er deaktiveret.</b>\nEn VPN-app på din enhed kan have deaktiveret den. Brug til/fra-knappen til at genaktivere.</string>
     <string name="netpBannerAlwaysOnLockDownEnabled"><b>Handling påkrævet!</b> Du skal ændre dine Android-indstillinger for at undgå problemer med apps. <annotation type="open_settings_link">Skift indstillinger</annotation></string>
@@ -82,7 +82,7 @@
     <string name="netpReportBreakageCategoryFeatureRequest">Anmodning om funktion</string>
     <string name="netpReportBreakageCategoryOther">Noget andet</string>
 
-    <string name="netpBetaDisclaimerFooter">DuckDuckGo VPN er gratis at bruge under beta.</string>
+    <string name="netpBetaDisclaimerFooter">dilobra VPN er gratis at bruge under beta.</string>
 
     <!-- Manage -->
     <string name="netpManagementManageHeader">Administrer</string>
@@ -108,7 +108,7 @@
     <string name="netpVpnSettingAlwaysOnByline">Gendan automatisk en VPN-forbindelse efter afbrydelse</string>
     <string name="netpVpnSettingExcludeLocalNetworks">Ekskluder lokale netværk</string>
     <string name="netpVpnSettingExcludeLocalNetworksByline">Omgå VPN\'en for lokale netværksforbindelser, såsom til en printer.</string>
-    <string name="netpVpnSettingDnsLeak">DuckDuckGo VPN forhindrer DNS-lækager til din internetudbyder ved at dirigere DNS-forespørgsler gennem VPN-tunnelen til vores egen resolver.</string>
+    <string name="netpVpnSettingDnsLeak">dilobra VPN forhindrer DNS-lækager til din internetudbyder ved at dirigere DNS-forespørgsler gennem VPN-tunnelen til vores egen resolver.</string>
     <string name="netpVpnSettingGeoswitching">Foretrukket placering</string>
     <string name="netpVpnSettingGeoswitchingDefault">Nærmeste tilgængelige</string>
 
@@ -122,7 +122,7 @@
 
     <!-- Pause during calls -->
     <string name="netpGrantPhonePermissionTitle">Telefontilladelse er påkrævet</string>
-    <string name="netpGrantPhonePermissionByline">For at aktivere denne indstilling skal du lade DuckDuckGo foretage og administrere telefonopkald via systemindstillingerne.</string>
+    <string name="netpGrantPhonePermissionByline">For at aktivere denne indstilling skal du lade dilobra foretage og administrere telefonopkald via systemindstillingerne.</string>
     <string name="netpGrantPhonePermissionActionPositive">Indstillinger</string>
     <string name="netpGrantPhonePermissionActionNegative">Annuller</string>
 
@@ -132,8 +132,8 @@
 
     <!-- Exclusion list -->
     <string name="netpExclusionListTitle">Administrer apps</string>
-    <string name="netpExclusionListHeaderDefault">DuckDuckGo VPN fungerer som standard på tværs af alle apps. Hvis du oplever problemer med en app, når VPN er aktiveret, kan du prøve at deaktivere beskyttelsen for den pågældende app.</string>
-    <string name="netpExclusionListHeaderDisabled">DuckDuckGo VPN er deaktiveret.</string>
+    <string name="netpExclusionListHeaderDefault">dilobra VPN fungerer som standard på tværs af alle apps. Hvis du oplever problemer med en app, når VPN er aktiveret, kan du prøve at deaktivere beskyttelsen for den pågældende app.</string>
+    <string name="netpExclusionListHeaderDisabled">dilobra VPN er deaktiveret.</string>
     <string name="netpExclusionListExcludedReasonManuallyDisabled">Manuelt deaktiveret</string>
     <string name="netpExclusionListExcludedReasonManuallyEnabled">Manuelt aktiveret</string>
     <string name="netpExclusionListExcludedReasonIssuesMayOccur">Problemer med apps kan opstå, hvis aktiveret</string>
@@ -151,7 +151,7 @@
     <string name="netpExclusionListRestoreDefaultsTitle">Vil du gendanne beskyttelsen for alle apps?</string>
     <string name="netpExclusionListRestoreDefaultsMessage">Dette vil opdatere dine brugerdefinerede beskyttelsesindstillinger og aktivere VPN for alle apps. Du kan altid ændre dine beskyttelsesindstillinger igen senere.</string>
     <string name="netpExclusionListRestoreDefaultSnackbar">Beskyttelse gendannet til standardindstillinger</string>
-    <string name="netpExclusionListRestoreDefaultsDisclaimer">Aktivering af beskyttelse sender appens navn til DuckDuckGo.</string>
+    <string name="netpExclusionListRestoreDefaultsDisclaimer">Aktivering af beskyttelse sender appens navn til dilobra.</string>
 
     <!-- System apps exclusion list -->
     <string name="netpExclusionListSystemAppsHeader">Android-systemapps</string>
@@ -166,33 +166,33 @@
 
     <!-- FAQS -->
     <string name="netpFaqTitle">Ofte stillede spørgsmål og support</string>
-    <string name="netpFaqQuestionOne">Hvordan fungerer DuckDuckGo VPN?</string>
+    <string name="netpFaqQuestionOne">Hvordan fungerer dilobra VPN?</string>
     <string name="netpFaqAnswerOne">VPN\'en bruger open source WireGuard-protokollen til at konfigurere et virtuelt privat netværk (VPN) på din enhed. Når det er aktiveret, bliver al din enhedstrafik først krypteret og derefter dirigeret gennem den nærmeste VPN-server for at beskytte din browseraktivitet mod internetudbydere og skjule din placering for apps og websteder, du besøger.</string>
     <string name="netpFaqQuestionTwo">Er kun min web-browsing beskyttet?</string>
     <string name="netpFaqAnswerTwo">Al netværksaktivitet på din enhed er beskyttet.</string>
-    <string name="netpFaqQuestionThree">Gemmer DuckDuckGo logfiler over mine data?</string>
+    <string name="netpFaqQuestionThree">Gemmer dilobra logfiler over mine data?</string>
     <string name="netpFaqAnswerThree">Nej, vi gemmer ikke logfiler.</string>
     <string name="netpFaqQuestionFour">Hvor er VPN-serverne placeret?</string>
-    <string name="netpFaqAnswerFour">DuckDuckGo tilbyder et begrænset antal servere, mens DuckDuckGo VPN er i beta, placeret i USA, Canada og Europa.</string>
+    <string name="netpFaqAnswerFour">dilobra tilbyder et begrænset antal servere, mens dilobra VPN er i beta, placeret i USA, Canada og Europa.</string>
     <string name="netpFaqQuestionSix">Hvorfor virker nogle apps ikke, når VPN\'en er slået til?</string>
-    <string name="netpFaqAnswerSix">Nogle hjemmesider og apps begrænser bevidst adgangen for personer, der bruger en VPN. For eksempel kan de bede dig om at løse en CAPTCHA for at sikre, at du er en rigtig person i stedet for en bot. Hvis du oplever gentagne problemer med en app, kan du helt udelukke den fra VPN\'en under DuckDuckGo VPN-indstillingerne.</string>
+    <string name="netpFaqAnswerSix">Nogle hjemmesider og apps begrænser bevidst adgangen for personer, der bruger en VPN. For eksempel kan de bede dig om at løse en CAPTCHA for at sikre, at du er en rigtig person i stedet for en bot. Hvis du oplever gentagne problemer med en app, kan du helt udelukke den fra VPN\'en under dilobra VPN-indstillingerne.</string>
     <string name="netpFaqQuestionSeven">Hvorfor kan jeg ikke fjerne VPN-meddelelser?</string>
     <string name="netpFaqAnswerSeven">Android kræver, at VPN\'er viser en vedvarende notifikation, mens VPN\'en er aktiveret.</string>
     <string name="netpFaqQuestionEight">Er VPN\'en kompatibel med App Tracking Protection?</string>
-    <string name="netpFaqAnswerEight">Ja, både VPN og App Tracking Protection kan være aktiveret samtidig. Ingen andre VPN\'er er kompatible med DuckDuckGo App Tracking Protection.</string>
+    <string name="netpFaqAnswerEight">Ja, både VPN og App Tracking Protection kan være aktiveret samtidig. Ingen andre VPN\'er er kompatible med dilobra App Tracking Protection.</string>
     <string name="netpFaqQuestionNine">Er VPN\'en gratis at bruge?</string>
-    <string name="netpFaqAnswerNine">DuckDuckGo VPN er gratis at bruge, mens det er i beta. På et tidspunkt vil det blive tilbudt som en betalt tjeneste.</string>
+    <string name="netpFaqAnswerNine">dilobra VPN er gratis at bruge, mens det er i beta. På et tidspunkt vil det blive tilbudt som en betalt tjeneste.</string>
 
     <!-- Notifications -->
     <string name="netpNotificationCTAEnableNetp">Opret forbindelse</string>
     <string name="netpNotificationCTAReportIssue">Har du problemer med en app?</string>
     <string name="netpNotificationDisabled">VPN er afbrudt. Tryk for at fortsætte med at sikre din enheds trafik.</string>
-    <string name="netpNotificationDisabledByVpn">En VPN-app på din enhed afbrød DuckDuckGo VPN. Tryk for at genoprette forbindelsen.</string>
+    <string name="netpNotificationDisabledByVpn">En VPN-app på din enhed afbrød dilobra VPN. Tryk for at genoprette forbindelsen.</string>
     <string name="netpUnsafeWifi">Forbundet til usikker wi-fi.</string>
     <string name="netpNotificationCTAReconnectNow">Genopret forbindelsen nu</string>
     <string name="netpNotificationSnoozeTitle">VPN er sat på pause</string>
     <string name="netpNotificationSnoozeBody" instruction="Placeholder is time in hh:mm format">VPN vil oprette forbindelse igen kl %1$s</string>
-    <string name="netpNotificationVpnAccessRevoked">VPN er afbrudt på grund af et udløbet abonnement. Abonner på DuckDuckGo for at genoprette forbindelsen til VPN.</string>
+    <string name="netpNotificationVpnAccessRevoked">VPN er afbrudt på grund af et udløbet abonnement. Abonner på dilobra for at genoprette forbindelsen til VPN.</string>
 
     <!-- Geoswitching -->
     <string name="netpGeoswitchingTitle">VPN-placering</string>
@@ -204,7 +204,7 @@
 
     <!-- Access revoked-->
     <string name="netpDialogVpnAccessRevokedTitle">VPN er afbrudt på grund af et udløbet abonnement</string>
-    <string name="netpDialogVpnAccessRevokedBody">Abonner på DuckDuckGo for at genoprette forbindelsen til VPN.</string>
+    <string name="netpDialogVpnAccessRevokedBody">Abonner på dilobra for at genoprette forbindelsen til VPN.</string>
     <string name="netpDialogVpnAccessRevokedPositiveAction">Abonner</string>
     <string name="netpDialogVpnAccessRevokedNegativeAction">Afvis</string>
 
@@ -212,7 +212,7 @@
     <string name="netpVerifySubscriptionLabel">Bekræft abonnement</string>
     <string name="netpVerifySubscriptionInProgress">Vent, mens vi bekræfter dit abonnement…</string>
     <string name="netpVerifySubscriptionNoSubscription">Ups! Du har ikke noget gyldigt abonnement.</string>
-    <string name="netpVerifySubscriptionNoEntitlement">Ups! Dit abonnement er ikke gyldigt til DuckDuckGo VPN.</string>
+    <string name="netpVerifySubscriptionNoEntitlement">Ups! Dit abonnement er ikke gyldigt til dilobra VPN.</string>
 
     <!-- NetP Settings-->
     <string name="netpSubscriptionSettingsTitle" translatable="false">VPN</string>
@@ -222,15 +222,15 @@
     <string name="netpCustomDnsSettingText">DNS-server</string>
     <string name="netpPrivateDns">Privat DNS</string>
     <string name="netpCustomDnsDefault" translatable="false">DuckDuckGo</string>
-    <string name="netpCustomDnsDefaultBlockMalware">DuckDuckGo (Blokering af svindel)</string>
-    <string name="netpCustomDnsDefaultOption">DuckDuckGo (Anbefalet)</string>
+    <string name="netpCustomDnsDefaultBlockMalware">dilobra (Blokering af svindel)</string>
+    <string name="netpCustomDnsDefaultOption">dilobra (Anbefalet)</string>
     <string name="netpCustomDnsCustom">Tilpasset</string>
     <string name="netpCustomDnsInputAddressHint">IPv4-adresse</string>
     <string name="netpCustomDnsApply">Ansøg</string>
     <string name="netpCustomDnsCustomHeader">DNS-server</string>
-    <string name="netpCustomDnsPrivateDnsWarning">Privat DNS er allerede angivet i systemets DNS-indstillinger. Slå Privat DNS fra for at indstille en brugerdefineret DNS til DuckDuckGo VPN. <annotation type="open_settings_link">Åbn systemindstillinger</annotation></string>
+    <string name="netpCustomDnsPrivateDnsWarning">Privat DNS er allerede angivet i systemets DNS-indstillinger. Slå Privat DNS fra for at indstille en brugerdefineret DNS til dilobra VPN. <annotation type="open_settings_link">Åbn systemindstillinger</annotation></string>
     <string name="netpCustomDnsWarning">Brug af en brugerdefineret DNS-server kan påvirke browsinghastigheder og afsløre din aktivitet for tredjeparter, hvis serveren ikke er sikker eller pålidelig.</string>
-    <string name="netpDdgDnsByLine">DuckDuckGo dirigerer DNS-forespørgsler gennem vores DNS-servere, så din internetudbyder ikke kan se, hvilke hjemmesider du besøger.</string>
+    <string name="netpDdgDnsByLine">dilobra dirigerer DNS-forespørgsler gennem vores DNS-servere, så din internetudbyder ikke kan se, hvilke hjemmesider du besøger.</string>
 
     <!-- Block malware DNS -->
     <string name="netpDnsBlockMalwareHeader">Blokering af ondsindet indhold</string>

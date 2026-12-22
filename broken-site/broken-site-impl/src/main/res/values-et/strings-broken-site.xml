@@ -18,7 +18,7 @@
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
     <string name="broken_site_prompt_title">Kas sait ei tööta? Anna meile teada.</string>
-    <string name="broken_site_prompt_description">See aitab meil DuckDuckGo brauserit täiustada.</string>
+    <string name="broken_site_prompt_description">See aitab meil dilobra brauserit täiustada.</string>
     <string name="broken_site_prompt_button_dismiss">Loobu</string>
     <string name="broken_site_prompt_button_report">Teata mittetoimivast saidist</string>
 </resources>

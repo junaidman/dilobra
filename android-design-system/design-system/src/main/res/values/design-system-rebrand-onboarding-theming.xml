@@ -198,14 +198,14 @@
         <item name="android:textColor">?attr/onboardingTextPrimary</item>
         <item name="android:lineHeight">44sp</item>
         <item name="android:lineSpacingExtra">0sp</item>
-        <item name="android:fontFamily">@font/ducksansdisplay_medium</item>
+        <item name="android:fontFamily">@font/playfair_display_medium</item>
     </style>
 
     <style name="Typography.DuckDuckGo.Onboarding.Title">
         <item name="android:textSize">24sp</item>
         <item name="android:lineSpacingExtra">-1sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:fontFamily">@font/ducksansdisplay_bold</item>
+        <item name="android:fontFamily">@font/playfair_display_bold</item>
     </style>
 
     <style name="Typography.DuckDuckGo.Onboarding.Title.InContext">
@@ -216,14 +216,14 @@
     <style name="Typography.DuckDuckGo.Onboarding.Body">
         <item name="android:textSize">18sp</item>
         <item name="android:lineSpacingExtra">0sp</item>
-        <item name="android:fontFamily">@font/ducksansproduct_regular</item>
+        <item name="android:fontFamily">@font/comfortaa_regular</item>
     </style>
 
     <style name="Typography.DuckDuckGo.Onboarding.SmallText">
         <item name="android:textSize">14sp</item>
         <item name="android:lineHeight">16sp</item>
         <item name="android:lineSpacingExtra">0sp</item>
-        <item name="android:fontFamily">@font/ducksansproduct_regular</item>
+        <item name="android:fontFamily">@font/comfortaa_regular</item>
     </style>
 
     <style name="Typography.DuckDuckGo.Onboarding.Body.InContext">
@@ -234,26 +234,26 @@
         <item name="android:textSize">14sp</item>
         <item name="typography">body1</item>
         <item name="android:lineSpacingExtra">-1sp</item>
-        <item name="android:fontFamily">@font/ducksansproduct_regular</item>
+        <item name="android:fontFamily">@font/comfortaa_regular</item>
     </style>
 
     <style name="Typography.DuckDuckGo.Onboarding.PreferencePrimary">
         <item name="android:textSize">16sp</item>
         <item name="android:lineHeight">16sp</item>
-        <item name="android:fontFamily">@font/ducksansproduct_regular</item>
+        <item name="android:fontFamily">@font/comfortaa_regular</item>
     </style>
 
     <style name="Typography.DuckDuckGo.Onboarding.PreferenceSecondary">
         <item name="android:textSize">14sp</item>
         <item name="android:lineHeight">18sp</item>
-        <item name="android:fontFamily">@font/ducksansproduct_regular</item>
+        <item name="android:fontFamily">@font/comfortaa_regular</item>
     </style>
 
     <style name="Typography.DuckDuckGo.Onboarding.Label">
         <item name="android:textSize">12sp</item>
         <item name="android:lineSpacingExtra">-3sp</item>
         <item name="android:includeFontPadding">false</item>
-        <item name="android:fontFamily">@font/ducksansdisplay_regular</item>
+        <item name="android:fontFamily">@font/playfair_display_regular</item>
     </style>
 
     <style name="Widget.DuckDuckGo.DaxButton.OutlinedButton.Onboarding" parent="Widget.MaterialComponents.Button.OutlinedButton">
@@ -271,7 +271,7 @@
         <item name="iconTint">?attr/onboardingAccentTextPrimary</item>
         <item name="rippleColor">?attr/onboardingAccentAltGlowPrimary</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:fontFamily">@font/ducksansproduct_regular</item>
+        <item name="android:fontFamily">@font/comfortaa_regular</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 

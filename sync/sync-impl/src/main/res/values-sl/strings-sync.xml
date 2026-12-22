@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Koda za obnovitev vam omogoča sinhronizacijo gesel, podatkov za samodejno izpolnjevanje in klepetov Duck.ai v več napravah ter obnovitev sinhroniziranih podatkov, če izgubite dostop do naprave.</string>
     <string name="sync_code_box_title">Te podatke hranite na varnem.</string>
     <string name="sync_instructions_title">Kako deluje ta koda?</string>
-    <string name="sync_instructions_step1">Odprite DuckDuckGo v napravi, ki jo želite sinhronizirati, in v nastavitvah pojdite na Sync &amp; Backup.</string>
+    <string name="sync_instructions_step1">Odprite dilobra v napravi, ki jo želite sinhronizirati, in v nastavitvah pojdite na Sync &amp; Backup.</string>
     <string name="sync_instructions_step2">Izberite »Sinhronizacija z drugo napravo« in optično preberite kodo QR ali vnesite besedilno kodo.</string>
     <string name="sync_instructions_step3">Sinhronizacija se bo aktivirala in spet boste imeli dostop do vseh svojih podatkov.</string>
-    <string name="sync_pdf_retention_notice">Če več kot 18 mesecev ne uporabljate brskalnika DuckDuckGo z omogočenim Sync &amp; Backup, bodo vaši podatki izbrisani s strežnika in jih ni mogoče obnoviti.</string>
+    <string name="sync_pdf_retention_notice">Če več kot 18 mesecev ne uporabljate brskalnika dilobra z omogočenim Sync &amp; Backup, bodo vaši podatki izbrisani s strežnika in jih ni mogoče obnoviti.</string>
     <string name="edit_device_dialog_hint">Ime naprave</string>
     <string name="sync_code_copied_message">Obnovitvena koda je kopirana</string>
     <string name="sync_general_error">Nekaj je šlo narobe</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Sinhronizacija in varnostno kopiranje je zaklenjeno</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">Prenesite DuckDuckGo v drugih napravah</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Prenesite DuckDuckGo v drugih napravah in ga sinhronizirajte s tem brskalnikom</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Prenos brskalnika DuckDuckGo</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Če želite prenesti DuckDuckGo v namiznem računalniku ali drugi mobilni napravi, obiščite:</string>
+    <string name="syncGetAppsOnOtherPlatforms">Prenesite dilobra v drugih napravah</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Prenesite dilobra v drugih napravah in ga sinhronizirajte s tem brskalnikom</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">Prenos brskalnika dilobra</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">Če želite prenesti dilobra v namiznem računalniku ali drugi mobilni napravi, obiščite:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">Deli povezavo za prenos</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Povezava je kopirana</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Namesti namizni brskalnik</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">DuckDuckGo za računalnike Mac in Windows</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">dilobra za računalnike Mac in Windows</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Do klepetov lahko dostopate v vseh napravah z uporabo funkcije Sync &amp; Backup.</string>
     <string name="sync_chat_promo_banner_cta_title">Sinhronizacija z drugo napravo</string>
     <string name="sync_chat_bottom_sheet_title">Sinhronizirajte svoje klepete\nmed napravami!</string>
-    <string name="sync_chat_bottom_sheet_description">Poiščite kodo QR v aplikaciji DuckDuckGo v drugi napravi tako, da odprete Nastavitve › Sync &amp; Backup › Sinhronizacija z drugo napravo.</string>
+    <string name="sync_chat_bottom_sheet_description">Poiščite kodo QR v aplikaciji dilobra v drugi napravi tako, da odprete Nastavitve › Sync &amp; Backup › Sinhronizacija z drugo napravo.</string>
     <string name="sync_chat_bottom_sheet_positive">Skeniranje kode QR</string>
     <string name="sync_chat_bottom_sheet_negative">Ne zdaj</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">Naprava »%1$s« bo lahko dostopala do tvojih sinhroniziranih gesel DuckDuckGo, podatkov za samodejno izpolnjevanje in klepetov Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">Naprava »%1$s« bo lahko dostopala do tvojih sinhroniziranih gesel dilobra, podatkov za samodejno izpolnjevanje in klepetov Duck.ai.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">Naprava »%1$s« bo lahko dostopala do vaših sinhroniziranih klepetov Duck.ai.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Druga naprava bo lahko dostopala do vaših sinhroniziranih gesel DuckDuckGo, podatkov za samodejno izpolnjevanje in klepetov Duck.ai.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Druga naprava bo lahko dostopala do vaših sinhroniziranih gesel dilobra, podatkov za samodejno izpolnjevanje in klepetov Duck.ai.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Druga naprava bo lahko dostopala do vaših sinhroniziranih klepetov Duck.ai.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Sinhronizacija ni uspela.</string>
     <string name="sync_v2_error_pairing_rejected">Sinhronizacija je bila preklicana iz vaše druge naprave.</string>
     <string name="sync_v2_error_pairing_canceled">Sinhronizacija je bila preklicana.</string>
-    <string name="sync_v2_error_upgrade_required">Posodobite brskalnik DuckDuckGo in poskusite znova.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Sinhronizirajte to napravo iz že povezanega brskalnika DuckDuckGo v drugi napravi</string>
+    <string name="sync_v2_error_upgrade_required">Posodobite brskalnik dilobra in poskusite znova.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Sinhronizirajte to napravo iz že povezanega brskalnika dilobra v drugi napravi</string>
     <string name="sync_v2_error_try_again">Poskusite znova.</string>
     <string name="sync_v2_error_got_it">Razumem</string>
     <string name="sync_v2_already_paired_title">Že sinhronizirano.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">Ohranite DuckDuckGo sinhroniziran!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo je sinhroniziran.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Sinhronizirajte in varnostno kopirajte svoje podatke za samodejno izpolnjevanje in zaznamke s celovitim šifriranjem v vseh svojih aplikacijah DuckDuckGo.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sinhronizirajte in varnostno kopirajte svoje podatke za samodejno izpolnjevanje, zaznamke in klepete Duck.ai, s celovitim šifriranjem v vseh aplikacijah DuckDuckGo.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">Ohranite dilobra sinhroniziran!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra je sinhroniziran.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Sinhronizirajte in varnostno kopirajte svoje podatke za samodejno izpolnjevanje in zaznamke s celovitim šifriranjem v vseh svojih aplikacijah dilobra.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Sinhronizirajte in varnostno kopirajte svoje podatke za samodejno izpolnjevanje, zaznamke in klepete Duck.ai, s celovitim šifriranjem v vseh aplikacijah dilobra.</string>
     <string name="sync_simplified_settings_header_body_enabled">Vaši zaznamki in podatki za samodejno izpolnjevanje se sinhronizirajo in varnostno kopirajo s celovitim šifriranjem.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Vaši zaznamki, podatki za samodejno izpolnjevanje in klepeti Duck.ai so sinhronizirani in varnostno kopirani s celovitim šifriranjem.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Zaznamki</string>
     <string name="sync_simplified_settings_recovery_section_header">Obnovitev</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Obnovi ob ponovni namestitvi aplikacije</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Če ponovno namestite aplikacijo DuckDuckGo, vas bomo vprašali, ali želite obnoviti podatke v tej napravi.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">Če ponovno namestite aplikacijo dilobra, vas bomo vprašali, ali želite obnoviti podatke v tej napravi.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Kopirajte svojo obnovitveno kodo</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Prenesite svojo obnovitveno kodo</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Uporabite to kodo za obnovitev podatkov, če izgubite dostop do te naprave – hranite jo na varnem.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Obvestila so onemogočena</string>
     <string name="sync_simplified_settings_notify_me_body">Prejmite obvestilo, če pride do napake pri Sync &amp; Backup.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">Prenesite DuckDuckGo v drugih napravah</string>
+    <string name="sync_simplified_settings_get_other_devices_item">Prenesite dilobra v drugih napravah</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Namestite namizni brskalnik</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Skenirajte kodo QR za sinhronizacijo</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">Skeniranje kode QR</string>
-    <string name="sync_simplified_scanner_camera_header_body">Odprite <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo za namizje</annotation></b>\n<annotation type="gap">\n</annotation>in pojdite v <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhroniziraj z drugo napravo</annotation></string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Odprite <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo za namizje</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> za pridobitev kode QR.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Odprite drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> za pridobitev kode QR.</string>
+    <string name="sync_simplified_scanner_camera_header_body">Odprite <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra za namizje</annotation></b>\n<annotation type="gap">\n</annotation>in pojdite v <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhroniziraj z drugo napravo</annotation></string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Odprite <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra za namizje</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> za pridobitev kode QR.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Odprite drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo dilobra</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> za pridobitev kode QR.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Razumem</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo potrebuje dostop do vašega fotoaparata.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra potrebuje dostop do vašega fotoaparata.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">Za skeniranje kode QR je potrebno dovoljenje za fotoaparat.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">Sprememba dovoljenj</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Fotoaparat ni na voljo</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Vnesite kodo za sinhronizacijo</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Odprite svojo drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>Pojdite v <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhronizacija z drugo napravo</annotation> › <annotation type="highlight">Kopiraj besedilno kodo</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Odprite drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> in kopirajte besedilno kodo.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Odprite drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> za kopiranje besedilne kode in prilepite kodo spodaj.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Odprite svojo drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo dilobra</annotation></b>\n<annotation type="gap">\n</annotation>Pojdite v <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhronizacija z drugo napravo</annotation> › <annotation type="highlight">Kopiraj besedilno kodo</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Odprite drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo dilobra</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> in kopirajte besedilno kodo.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Odprite drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo dilobra</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> za kopiranje besedilne kode in prilepite kodo spodaj.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Primer kode:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Prilepite kodo za sinhronizacijo</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Oprostite, prilepljena koda je neveljavna.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">Koda QR</string>
     <string name="sync_simplified_qr_code_header_headline">Skeniraj iz druge naprave</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Skenirajte kodo QR z drugo napravo</string>
-    <string name="sync_simplified_qr_code_header_body">V drugi napravi odprite <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>in pojdite v <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhroniziraj z drugo napravo</annotation> in skenirajte to kodo:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Odprite drug <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> in skenirajte to kodo:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Odprite drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> in skenirajte to kodo.</string>
+    <string name="sync_simplified_qr_code_header_body">V drugi napravi odprite <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>in pojdite v <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sinhroniziraj z drugo napravo</annotation> in skenirajte to kodo:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Odprite drug <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> in skenirajte to kodo:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Odprite drugo <annotation type="icon">￼</annotation> <b><annotation type="highlight">aplikacijo dilobra</annotation></b>\n<annotation type="gap">\n</annotation>pojdite na <b><annotation type="url">%1$s</annotation></b> in skenirajte to kodo.</string>
     <string name="sync_simplified_qr_code_copy_button">Kopiraj besedilno kodo</string>
     <string name="sync_simplified_qr_code_share_button">Deli</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Obnovitvena koda</string>
     <string name="sync_simplified_recovery_code_download_button">Prenesi svojo obnovitveno kodo</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Obnovi ob ponovni namestitvi aplikacije</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Če ponovno namestite aplikacijo DuckDuckGo, vas bomo vprašali, ali želite obnoviti podatke v tej napravi.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">Če ponovno namestite aplikacijo dilobra, vas bomo vprašali, ali želite obnoviti podatke v tej napravi.</string>
     <string name="sync_simplified_recovery_code_primary_button">Končano</string>
     <string name="sync_simplified_recovery_code_copied_message">Obnovitvena koda je kopirana</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Možnost »Shrani obnovitveni PDF« zahteva dovoljenje za shranjevanje</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Želite sinhronizirati novo napravo?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">Naprava »%1$s« bo lahko dostopala do vaših sinhroniziranih podatkov DuckDuckGo.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">Naprava »%1$s« bo lahko dostopala do vaših sinhroniziranih podatkov dilobra.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Sinhroniziraj zdaj</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">Prekliči</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Nastavitev funkcije Sync &amp; Backup</string>
@@ -418,7 +418,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Obvestila o novih povezavah</string>
     <string name="syncNewLoginNotificationsDescription">Obvestilo prejmete vsakič, ko je nova naprava dodana v Sync &amp; Backup.</string>
     <string name="syncNewLoginNotificationsEnable">Omogoči obvestila</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">Za DuckDuckGo je potrebno dovoljenje za obvestila</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Omogočite obvestila za DuckDuckGo v sistemskih nastavitvah, da vklopite obvestila o novih napravah.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">Za dilobra je potrebno dovoljenje za obvestila</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Omogočite obvestila za dilobra v sistemskih nastavitvah, da vklopite obvestila o novih napravah.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Odprite nastavitve …</string>
 </resources>

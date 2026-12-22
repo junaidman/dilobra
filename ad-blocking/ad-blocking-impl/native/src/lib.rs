@@ -190,9 +190,56 @@ mod tests {
         assert!(load(b"invalid rules").is_none());
     }
 
+    fn compiled_rules() -> Vec<u8> {
+        if let Ok(dir) = std::env::var("DILOBRA_ADBLOCK_ASSETS_OUT") {
+            if let Ok(bytes) = std::fs::read(format!("{dir}/dilobra-easylist.dat")) {
+                return bytes;
+            }
+        }
+        if let Ok(bytes) = std::fs::read("../src/main/assets/dilobra-easylist.dat") {
+            return bytes;
+        }
+        let sources: Vec<serde_json::Value> = serde_json::from_str(filters::MANIFEST).unwrap();
+        let texts = sources
+            .iter()
+            .map(|s| std::fs::read_to_string(s["file"].as_str().unwrap()).unwrap())
+            .collect::<Vec<_>>();
+        let lists = texts.iter().map(String::as_str).collect::<Vec<_>>();
+        filters::compile(&lists, true).unwrap().serialize()
+    }
+
+    #[test]
+    fn filter_tracker_probes_but_allow_media_and_first_party_content() {
+        let rules = compiled_rules();
+        let engine = load(&rules).unwrap();
+        let page = "https://news.example/";
+        assert!(matches(
+            &engine,
+            "https://www.google-analytics.com/analytics.js",
+            page,
+            "xmlhttprequest",
+            "HEAD"
+        ));
+        for stream in [
+            "https://media.example/album.mp3",
+            "https://video.example/v.m3u8",
+            "https://r1---sn-abc.googlevideo.com/videoplayback?itag=251",
+        ] {
+            assert!(!matches(&engine, stream, page, "media", "GET"));
+            assert!(!matches(&engine, stream, page, "xmlhttprequest", "GET"));
+        }
+        assert!(!matches(
+            &engine,
+            "https://news.example/logo.svg",
+            page,
+            "image",
+            "GET"
+        ));
+    }
+
     #[test]
     fn bundled_rules_block_ads_and_allow_page_resources() {
-        let rules = std::fs::read("../src/main/assets/dilobra-easylist.dat").unwrap();
+        let rules = compiled_rules();
         let engine = load(&rules).unwrap();
         let page = "https://news.example/";
         assert!(matches(

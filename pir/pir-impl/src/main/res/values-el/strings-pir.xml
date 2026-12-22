@@ -17,6 +17,6 @@
 <!-- smartling.entity_escaping = false -->
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
-    <string name="pirTitle">Ενεργοποιήστε τη συνδρομή DuckDuckGo στον υπολογιστή για να ρυθμίσετε το Personal Information Removal</string>
-    <string name="pirDescription">Στο πρόγραμμα περιήγησης DuckDuckGo για υπολογιστές, μεταβείτε στις επιλογές <b>Ρυθμίσεις &gt; Εγγραφή στο DuckDuckGo</b> και κάντε κλικ στην επιλογή <b>Έχω συνδρομή</b> για να ξεκινήσετε.</string>
+    <string name="pirTitle">Ενεργοποιήστε τη συνδρομή dilobra στον υπολογιστή για να ρυθμίσετε το Personal Information Removal</string>
+    <string name="pirDescription">Στο πρόγραμμα περιήγησης dilobra για υπολογιστές, μεταβείτε στις επιλογές <b>Ρυθμίσεις &gt; Εγγραφή στο dilobra</b> και κάντε κλικ στην επιλογή <b>Έχω συνδρομή</b> για να ξεκινήσετε.</string>
 </resources>

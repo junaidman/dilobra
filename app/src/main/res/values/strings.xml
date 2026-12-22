@@ -287,7 +287,7 @@
     <string name="aboutActivityTitle">About dilobra</string>
     <string name="aboutActivityTitleNew">About</string>
     <string name="aboutHeaderNewTagLine">Protection. Privacy. Peace of mind.</string>
-    <string name="aboutDescriptionBrandUpdate2025">Welcome to the Duck Side!\n\ndilobra is the independent online protection company for anyone who wants to take back control of their personal information.\n\nWe believe the best way to protect your personal information from hackers, scammers, and privacy-invasive companies is to stop it from being collected at all. That\'s why millions of people <annotation type="chart_comparison">choose dilobra over Chrome and other browsers</annotation> to search and browse online. Our built-in search engine is like Google but never tracks your searches. And our browsing protections, such as ad tracker blocking and cookie blocking, help stop other companies from collecting your data. Oh, and our browser is free — we make money from <annotation type="privacy_respecting_ads">privacy-respecting search ads</annotation>, not by exploiting your data.\n\nIn addition, we also offer <annotation type="ppro_help_page">dilobra subscription</annotation> integrated into our browser. Subscribers get even more privacy protection with a fast and simple <annotation type="vpn_help_page">VPN</annotation> that helps secure your online activity, access to advanced AI models in our private AI chat service Duck.ai, a service that finds and removes your personal information from people-finder sites, and a service that restores your identity should it be stolen.\n\nTake back control of your personal information with the browser designed for data protection, not data collection.</string>
+    <string name="aboutDescriptionBrandUpdate2025">Welcome to dilobra!\n\ndilobra is the independent online protection company for anyone who wants to take back control of their personal information.\n\nWe believe the best way to protect your personal information from hackers, scammers, and privacy-invasive companies is to stop it from being collected at all. That\'s why millions of people <annotation type="chart_comparison">choose dilobra over Chrome and other browsers</annotation> to search and browse online. Our built-in search engine is like Google but never tracks your searches. And our browsing protections, such as ad tracker blocking and cookie blocking, help stop other companies from collecting your data. Oh, and our browser is free — we make money from <annotation type="privacy_respecting_ads">privacy-respecting search ads</annotation>, not by exploiting your data.\n\nIn addition, we also offer <annotation type="ppro_help_page">dilobra subscription</annotation> integrated into our browser. Subscribers get even more privacy protection with a fast and simple <annotation type="vpn_help_page">VPN</annotation> that helps secure your online activity, access to advanced AI models in our private AI chat service Duck.ai, a service that finds and removes your personal information from people-finder sites, and a service that restores your identity should it be stolen.\n\nTake back control of your personal information with the browser designed for data protection, not data collection.</string>
     <string name="no_suggestions">No Suggestions</string>
 
     <!-- Broken Site Activity -->
@@ -738,13 +738,13 @@
     <string name="highlightsPreOnboardingAddressBarOption2Description">Easy to reach</string>
     <string name="onboardingSearchDaxDialogTitle">Try a search!</string>
     <string name="onboardingSearchDaxDialogDescription">Your dilobra searches are always private.</string>
-    <string name="onboardingSearchQueryOption1">how to say duck in english</string>
-    <string name="onboardingSearchQueryOption1English">how to say duck in spanish</string>
+    <string name="onboardingSearchQueryOption1">how to say privacy in english</string>
+    <string name="onboardingSearchQueryOption1English">how to say privacy in spanish</string>
     <string name="onboardingSearchDaxDialogOption2">cast of avatar</string>
-    <string name="onboardingSearchDaxDialogOption2US">mighty ducks cast</string>
+    <string name="onboardingSearchDaxDialogOption2US">best space documentaries</string>
     <string name="onboardingSearchDaxDialogOption3">local weather</string>
     <string name="onboardingSearchDaxDialogOption4">Surprise me!</string>
-    <string name="onboardingSearchQueryOption4">baby ducklings</string>
+    <string name="onboardingSearchQueryOption4">mountain wildlife facts</string>
     <string name="onboardingSitesDaxDialogTitle">Try visiting a site!</string>
     <string name="onboardingSitesDaxDialogDescription">I\'ll block trackers so they can\'t spy on you.</string>
     <string name="onboardingSitesDaxDialogOption1">espn.com</string>
@@ -908,8 +908,8 @@
     <string name="preOnboardingWelcomeDialogBody2">AI is always optional, and privacy protection is always on.</string>
 
     <string name="onboardingStepIndicatorText" instruction="a counter above our instructions in onboarding that tells a user what step they are on, for example, 1 of 5">%1$d of %2$d</string>
-    <string name="onboardingSearchDaxDialogOption1Quoted" instruction="translate 'duck' too.">how to say \"duck\" in english</string>
-    <string name="onboardingSearchDaxDialogOption1EnglishQuoted" instruction="translate 'duck' too. Don't add question mark">how to say \"duck\" in spanish</string>
+    <string name="onboardingSearchDaxDialogOption1Quoted" instruction="translate 'duck' too.">how to say \"privacy\" in english</string>
+    <string name="onboardingSearchDaxDialogOption1EnglishQuoted" instruction="translate 'duck' too. Don't add question mark">how to say \"privacy\" in spanish</string>
 
     <string name="onboardingDuckAiFireButtonDaxDialogTitle">That\'s Duck.ai!</string>
     <string name="onboardingDuckAiFireButtonDaxDialogDescription"><![CDATA[Private AI chats you can delete anytime with the <b>Fire Button</b>. Give it a try! 🔥]]></string>

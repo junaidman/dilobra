@@ -36,10 +36,10 @@
     <string name="sync_pdf_description">Kurtarma kodu, parolalarınızı, otomatik doldurma verilerinizi ve Duck.ai sohbetlerinizi birden fazla cihaz arasında senkronize etmenize ve bir cihaza erişiminizi kaybettiğinizde senkronize edilmiş verilerinizi kurtarmanıza olanak tanır.</string>
     <string name="sync_code_box_title">Bu bilgileri güvende tutun.</string>
     <string name="sync_instructions_title">Bu kod nasıl çalışıyor?</string>
-    <string name="sync_instructions_step1">Senkronize etmek istediğiniz cihazda DuckDuckGo uygulamasını açın ve Ayarlar\'da Sync &amp; Backup bölümüne gidin.</string>
+    <string name="sync_instructions_step1">Senkronize etmek istediğiniz cihazda dilobra uygulamasını açın ve Ayarlar\'da Sync &amp; Backup bölümüne gidin.</string>
     <string name="sync_instructions_step2">\'Başka Bir Cihazla Senkronize Et\'i seçin ve QR kodunu tarayın veya metin kodunu girin.</string>
     <string name="sync_instructions_step3">Senkronizasyon etkinleştirilecek ve tüm verilerinize tekrar erişebileceksiniz.</string>
-    <string name="sync_pdf_retention_notice">Sync &amp; Backup etkinleştirilmiş bir DuckDuckGo tarayıcısını 18 aydan uzun süre kullanmazsanız verileriniz sunucudan silinir ve geri yüklenemez.</string>
+    <string name="sync_pdf_retention_notice">Sync &amp; Backup etkinleştirilmiş bir dilobra tarayıcısını 18 aydan uzun süre kullanmazsanız verileriniz sunucudan silinir ve geri yüklenemez.</string>
     <string name="edit_device_dialog_hint">Cihaz Adı</string>
     <string name="sync_code_copied_message">Kurtarma Kodu Kopyalandı</string>
     <string name="sync_general_error">Bir hata oluştu</string>
@@ -65,10 +65,10 @@
     <string name="sync_biometric_prompt_title">Sync &amp; Backup Kilitli</string>
 
     <!-- Sync get apps on other platforms -->
-    <string name="syncGetAppsOnOtherPlatforms">DuckDuckGo\'yu Diğer Cihazlarda Edinin</string>
-    <string name="syncGetAppsOnOtherPlatformsTitle">Bu cihazla senkronize etmek için DuckDuckGo\'yu diğer cihazlara yükleyin</string>
-    <string name="syncGetAppsOnOtherPlatformsActivityTitle">DuckDuckGo\'yu edinin</string>
-    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">DuckDuckGo\'yu masaüstüne veya başka bir mobil cihaza indirmek için şu adresi ziyaret edin:</string>
+    <string name="syncGetAppsOnOtherPlatforms">dilobra\'yu Diğer Cihazlarda Edinin</string>
+    <string name="syncGetAppsOnOtherPlatformsTitle">Bu cihazla senkronize etmek için dilobra\'yu diğer cihazlara yükleyin</string>
+    <string name="syncGetAppsOnOtherPlatformsActivityTitle">dilobra\'yu edinin</string>
+    <string name="syncGetAppsOnOtherPlatformInstruction" instruction="A URL will be shown after this string">dilobra\'yu masaüstüne veya başka bir mobil cihaza indirmek için şu adresi ziyaret edin:</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrl" translatable="false">duckduckgo.com/app</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlDownloadButton">İndirme Bağlantısını Paylaş</string>
     <string name="syncGetAppsOnOtherPlatformInstructionUrlLinkCopied" instruction="This is shown after the user taps on the link, to confirm it was copied to their device clipboard">Bağlantı kopyalandı</string>
@@ -81,28 +81,28 @@
 
     <!-- Get Desktop Browser -->
     <string name="getDesktopBrowserSettingItemTitle">Masaüstü Tarayıcısını Edinin</string>
-    <string name="getDesktopBrowserSettingItemSubtitleTitle">Mac ve Windows için DuckDuckGo</string>
+    <string name="getDesktopBrowserSettingItemSubtitleTitle">Mac ve Windows için dilobra</string>
 
     <!-- Chat sync promo -->
     <string name="sync_chat_promo_banner_title">Sync &amp; Backup özelliğini kullanarak sohbetlerinize tüm cihazlarınızdan erişin.</string>
     <string name="sync_chat_promo_banner_cta_title">Başka Bir Cihazla Senkronize Et</string>
     <string name="sync_chat_bottom_sheet_title">Sohbetlerinizi cihazlarınız arasında senkronize edelim!</string>
-    <string name="sync_chat_bottom_sheet_description">Diğer cihazınızdaki DuckDuckGo uygulamasında Ayarlar › Sync &amp; Backup › Başka Bir Cihazla Senkronize Et seçeneğine giderek QR kodunu bulun.</string>
+    <string name="sync_chat_bottom_sheet_description">Diğer cihazınızdaki dilobra uygulamasında Ayarlar › Sync &amp; Backup › Başka Bir Cihazla Senkronize Et seçeneğine giderek QR kodunu bulun.</string>
     <string name="sync_chat_bottom_sheet_positive">QR kodunu tara</string>
     <string name="sync_chat_bottom_sheet_negative">Şimdi Değil</string>
 
     <!-- v2 consent-dialog data-access copy (kind-specific; shared by joiner & host) -->
-    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\", senkronize edilmiş DuckDuckGo şifrelerinize, otomatik doldurma verilerinize ve Duck.ai sohbetlerinize erişebilecek.</string>
+    <string name="sync_v2_confirmation_message_ddg" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\", senkronize edilmiş dilobra şifrelerinize, otomatik doldurma verilerinize ve Duck.ai sohbetlerinize erişebilecek.</string>
     <string name="sync_v2_confirmation_message_3p" instruction="Placeholder is a peer device name, e.g. Samsung S23.">\"%1$s\", senkronize edilmiş Duck.ai sohbetlerinize erişebilecek.</string>
-    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Diğer cihaz, senkronize edilmiş DuckDuckGo şifrelerinize, otomatik doldurma verilerinize ve Duck.ai sohbetlerinize erişebilecek.</string>
+    <string name="sync_v2_confirmation_message_unknown_peer_ddg">Diğer cihaz, senkronize edilmiş dilobra şifrelerinize, otomatik doldurma verilerinize ve Duck.ai sohbetlerinize erişebilecek.</string>
     <string name="sync_v2_confirmation_message_unknown_peer_3p">Diğer cihaz, senkronize edilmiş Duck.ai sohbetlerinize erişebilecek.</string>
 
     <!-- v2 pairing terminal-outcome copy (interim, English-only). Spec 2026-06-17 (title-primary). -->
     <string name="sync_v2_error_pairing_failed">Senkronizasyon başarısız oldu.</string>
     <string name="sync_v2_error_pairing_rejected">Diğer cihazınızdan senkronizasyon iptal edildi.</string>
     <string name="sync_v2_error_pairing_canceled">Senkronizasyon iptal edildi.</string>
-    <string name="sync_v2_error_upgrade_required">DuckDuckGo tarayıcısını güncelleyin ve tekrar deneyin.</string>
-    <string name="sync_v2_error_third_party_already_upgraded">Lütfen bu cihazı, başka bir cihazda zaten bağlı olan bir DuckDuckGo tarayıcısından senkronize edin</string>
+    <string name="sync_v2_error_upgrade_required">dilobra tarayıcısını güncelleyin ve tekrar deneyin.</string>
+    <string name="sync_v2_error_third_party_already_upgraded">Lütfen bu cihazı, başka bir cihazda zaten bağlı olan bir dilobra tarayıcısından senkronize edin</string>
     <string name="sync_v2_error_try_again">Lütfen tekrar deneyin.</string>
     <string name="sync_v2_error_got_it">Anladım</string>
     <string name="sync_v2_already_paired_title">Zaten senkronize edildi.</string>
@@ -111,10 +111,10 @@
     <!-- Simplified Sync -->
 
     <!-- Sync settings screen: header -->
-    <string name="sync_simplified_settings_header_headline_disabled">DuckDuckGo\'yu senkronize tutun!</string>
-    <string name="sync_simplified_settings_header_headline_enabled">DuckDuckGo senkronize durumda.</string>
-    <string name="sync_simplified_settings_header_body_disabled">Otomatik doldurma verilerinizi ve yer işaretlerinizi DuckDuckGo uygulamalarınız arasında uçtan uca şifreli olarak senkronize edin ve yedekleyin.</string>
-    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Otomatik doldurma verilerinizi, yer işaretlerinizi ve Duck.ai sohbetlerinizi DuckDuckGo uygulamalarınız arasında uçtan uca şifreli olarak senkronize edin ve yedekleyin.</string>
+    <string name="sync_simplified_settings_header_headline_disabled">dilobra\'yu senkronize tutun!</string>
+    <string name="sync_simplified_settings_header_headline_enabled">dilobra senkronize durumda.</string>
+    <string name="sync_simplified_settings_header_body_disabled">Otomatik doldurma verilerinizi ve yer işaretlerinizi dilobra uygulamalarınız arasında uçtan uca şifreli olarak senkronize edin ve yedekleyin.</string>
+    <string name="sync_simplified_settings_header_body_disabled_with_duck_ai">Otomatik doldurma verilerinizi, yer işaretlerinizi ve Duck.ai sohbetlerinizi dilobra uygulamalarınız arasında uçtan uca şifreli olarak senkronize edin ve yedekleyin.</string>
     <string name="sync_simplified_settings_header_body_enabled">Yer işaretleriniz ve otomatik doldurma verileriniz uçtan uca şifreleme ile senkronize ediliyor ve yedekleniyor.</string>
     <string name="sync_simplified_settings_header_body_enabled_with_duck_ai">Yer işaretleriniz, otomatik doldurma verileriniz ve Duck.ai sohbetleriniz uçtan uca şifreleme ile senkronize ediliyor ve yedekleniyor.</string>
 
@@ -132,7 +132,7 @@
     <string name="sync_simplified_settings_bookmarks_section_header">Yer İmleri</string>
     <string name="sync_simplified_settings_recovery_section_header">Kurtarma</string>
     <string name="sync_simplified_settings_restore_on_reinstall_item">Uygulama Yeniden Yüklendiğinde Geri Yükle</string>
-    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">DuckDuckGo uygulamasını yeniden yüklerseniz, verilerinizi bu cihazda geri yüklemek isteyip istemediğinizi sorarız.</string>
+    <string name="sync_simplified_settings_restore_on_reinstall_item_hint">dilobra uygulamasını yeniden yüklerseniz, verilerinizi bu cihazda geri yüklemek isteyip istemediğinizi sorarız.</string>
     <string name="sync_simplified_settings_copy_recovery_code_item">Kurtarma Kodunuzu Kopyalayın</string>
     <string name="sync_simplified_settings_download_recovery_code_item">Kurtarma Kodunuzu İndirin</string>
     <string name="sync_simplified_settings_download_recovery_code_item_hint">Bu kodu kaydedin ve güvenli bir yerde tutun. Böylece bu cihaza erişiminizi kaybederseniz verilerinizi kurtarabilirsiniz.</string>
@@ -144,7 +144,7 @@
     <!-- Sync settings screen: both states -->
     <string name="sync_simplified_settings_notify_me_title">Bildirimler devre dışı bırakıldı</string>
     <string name="sync_simplified_settings_notify_me_body">Sync &amp; Backup bir hatayla karşılaştığında bildirim alın.</string>
-    <string name="sync_simplified_settings_get_other_devices_item">DuckDuckGo\'yu Diğer Cihazlarda Edinin</string>
+    <string name="sync_simplified_settings_get_other_devices_item">dilobra\'yu Diğer Cihazlarda Edinin</string>
     <string name="sync_simplified_settings_get_desktop_browser_item">Masaüstü Tarayıcısını Edinin</string>
 
     <!-- Sync settings screen: delete server data dialog -->
@@ -206,20 +206,20 @@
     <!-- Scanner screen: camera tab -->
     <string name="sync_simplified_scanner_camera_header_headline">Senkronize etmek için QR kodunu tara</string>
     <string name="sync_simplified_scanner_camera_header_headline_v2">QR kodunu tara</string>
-    <string name="sync_simplified_scanner_camera_header_body"><annotation type="icon">￼</annotation> <b><annotation type="highlight">Masaüstü için DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>uygulamasını açın ve <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Başka Bir Cihazla Senkronize Et</annotation>bölümüne gidin</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair"><annotation type="icon">￼</annotation> <b><annotation type="highlight">Masaüstü için DuckDuckGo</annotation></b> uygulamasını aç,\n<annotation type="gap">\n</annotation> <b><annotation type="url">%1$s</annotation></b> adresine git ve QR kodunu al.</string>
-    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo Uygulamasını</annotation></b> aç,\n<annotation type="gap">\n</annotation> <b><annotation type="url">%1$s</annotation></b> adresine git ve QR kodunu al.</string>
+    <string name="sync_simplified_scanner_camera_header_body"><annotation type="icon">￼</annotation> <b><annotation type="highlight">Masaüstü için dilobra</annotation></b>\n<annotation type="gap">\n</annotation>uygulamasını açın ve <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Başka Bir Cihazla Senkronize Et</annotation>bölümüne gidin</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair"><annotation type="icon">￼</annotation> <b><annotation type="highlight">Masaüstü için dilobra</annotation></b> uygulamasını aç,\n<annotation type="gap">\n</annotation> <b><annotation type="url">%1$s</annotation></b> adresine git ve QR kodunu al.</string>
+    <string name="sync_simplified_scanner_camera_header_body_pairing_url_v3" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra Uygulamasını</annotation></b> aç,\n<annotation type="gap">\n</annotation> <b><annotation type="url">%1$s</annotation></b> adresine git ve QR kodunu al.</string>
     <string name="sync_simplified_scanner_camera_primary_button_v2">Anladım</string>
-    <string name="sync_simplified_scanner_no_permission_headline_v2">DuckDuckGo\'nun kamerana erişmesi gerekiyor.</string>
+    <string name="sync_simplified_scanner_no_permission_headline_v2">dilobra\'nun kamerana erişmesi gerekiyor.</string>
     <string name="sync_simplified_scanner_no_permission_body_v2">QR kodunu taramak için kamera izinleri gerekiyor.</string>
     <string name="sync_simplified_scanner_no_permission_primary_button_v2">İzinleri Değiştir</string>
     <string name="sync_simplified_scanner_no_hardware_headline">Kamera Kullanılamıyor</string>
 
     <!-- Scanner screen: manual entry tab -->
     <string name="sync_simplified_scanner_manual_entry_header_headline">Senkronizasyon kodunu girin</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body">Diğer <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo Uygulamanızı</annotation></b> açın <annotation type="gap">\n</annotation>Şu sırayı takip edin: <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Başka Bir Cihazla Senkronize Et</annotation> › <annotation type="highlight">Metin Kodunu Kopyala</annotation></string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo Uygulamasını</annotation></b> aç,\n<annotation type="gap">\n</annotation><b><annotation type="url">%1$s</annotation></b> adresine git ve Metin Kodunu Kopyala.</string>
-    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo Uygulamasını</annotation></b> aç,\n<annotation type="gap">\n</annotation> <b><annotation type="url">%1$s</annotation></b> adresine git, Metin Kodunu kopyala ve kodu aşağıya yapıştır.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body">Diğer <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra Uygulamanızı</annotation></b> açın <annotation type="gap">\n</annotation>Şu sırayı takip edin: <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Başka Bir Cihazla Senkronize Et</annotation> › <annotation type="highlight">Metin Kodunu Kopyala</annotation></string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra Uygulamasını</annotation></b> aç,\n<annotation type="gap">\n</annotation><b><annotation type="url">%1$s</annotation></b> adresine git ve Metin Kodunu Kopyala.</string>
+    <string name="sync_simplified_scanner_manual_entry_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra Uygulamasını</annotation></b> aç,\n<annotation type="gap">\n</annotation> <b><annotation type="url">%1$s</annotation></b> adresine git, Metin Kodunu kopyala ve kodu aşağıya yapıştır.</string>
     <string name="sync_simplified_scanner_manual_entry_example_code_label">Örnek Kod:</string>
     <string name="sync_simplified_scanner_manual_entry_primary_button">Senkronizasyon Kodunu Yapıştır</string>
     <string name="sync_simplified_scanner_manual_entry_invalid_code_message">Üzgünüz, yapıştırılan kod geçersiz.</string>
@@ -228,9 +228,9 @@
     <string name="sync_simplified_qr_code_screen_title">QR Kodu</string>
     <string name="sync_simplified_qr_code_header_headline">Başka bir cihazdan tarayın</string>
     <string name="sync_simplified_qr_code_header_headline_v2">Başka bir cihazla QR kodunu tara</string>
-    <string name="sync_simplified_qr_code_header_body">Başka bir cihazda <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b>\n<annotation type="gap">\n</annotation>uygulamasını açın ve <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sync With Another Device</annotation> bölümüne gidip bu kodu tarayın:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo</annotation></b> uygulamasını aç,\n<annotation type="gap">\n</annotation><b><annotation type="url">%1$s</annotation></b> adresine git ve bu kodu tara:</string>
-    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">DuckDuckGo Uygulamasını</annotation></b> aç,\n<annotation type="gap">\n</annotation> <b><annotation type="url">%1$s</annotation></b> adresine git ve bu kodu tara.</string>
+    <string name="sync_simplified_qr_code_header_body">Başka bir cihazda <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b>\n<annotation type="gap">\n</annotation>uygulamasını açın ve <annotation type="highlight">Sync &amp; Backup</annotation> › <annotation type="highlight">Sync With Another Device</annotation> bölümüne gidip bu kodu tarayın:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra</annotation></b> uygulamasını aç,\n<annotation type="gap">\n</annotation><b><annotation type="url">%1$s</annotation></b> adresine git ve bu kodu tara:</string>
+    <string name="sync_simplified_qr_code_header_body_pairing_url_v2" instruction="Placeholder is a short web address like duck.com/pair">Başka bir <annotation type="icon">￼</annotation> <b><annotation type="highlight">dilobra Uygulamasını</annotation></b> aç,\n<annotation type="gap">\n</annotation> <b><annotation type="url">%1$s</annotation></b> adresine git ve bu kodu tara.</string>
     <string name="sync_simplified_qr_code_copy_button">Metin Kodunu Kopyala</string>
     <string name="sync_simplified_qr_code_share_button">Paylaş</string>
     <!-- smartling.character_limit = 16 -->
@@ -264,7 +264,7 @@
     <string name="sync_simplified_recovery_code_label">Kurtarma Kodu</string>
     <string name="sync_simplified_recovery_code_download_button">Kurtarma Kodunuzu İndirin</string>
     <string name="sync_simplified_recovery_code_restore_on_reinstall_item">Uygulama Yeniden Yüklendiğinde Geri Yükle</string>
-    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">DuckDuckGo uygulamasını yeniden yüklerseniz, verilerinizi bu cihazda geri yüklemek isteyip istemediğinizi sorarız.</string>
+    <string name="sync_simplified_recovery_code_restore_on_reinstall_item_hint">dilobra uygulamasını yeniden yüklerseniz, verilerinizi bu cihazda geri yüklemek isteyip istemediğinizi sorarız.</string>
     <string name="sync_simplified_recovery_code_primary_button">Bitti</string>
     <string name="sync_simplified_recovery_code_copied_message">Kurtarma Kodu Kopyalandı</string>
     <string name="sync_simplified_recovery_code_storage_permission_message">Kurtarma PDF\'ini kaydetmek için depolama izni gereklidir</string>
@@ -300,7 +300,7 @@
 
     <!-- Deep link setup: confirmation dialog and device-auth prompt, shown on the settings screen when an inbound sync pairing link is opened -->
     <string name="sync_simplified_deep_link_confirmation_dialog_title">Yeni Cihaz Senkronize Edilsin mi?</string>
-    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s” senkronize edilmiş DuckDuckGo verilerinize erişebilecek.</string>
+    <string name="sync_simplified_deep_link_confirmation_dialog_body" instruction="Placeholder is a device name. e.g., Samsung S23">“%1$s” senkronize edilmiş dilobra verilerinize erişebilecek.</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_primary_button">Şimdi Senkronize Et</string>
     <string name="sync_simplified_deep_link_confirmation_dialog_secondary_button">İptal</string>
     <string name="sync_simplified_deep_link_auth_prompt_title">Sync &amp; Backup\'ı ayarlayın</string>
@@ -404,7 +404,7 @@
     <string name="syncNewLoginNotificationsTitle" instruction="Label of a switch in Sync settings. When it is on, the app shows a notification when a new device syncs with this account">Yeni Bağlantılarda Bildirim</string>
     <string name="syncNewLoginNotificationsDescription">Sync &amp; Backup\'a yeni bir cihaz eklendiğinde bildirim al.</string>
     <string name="syncNewLoginNotificationsEnable">Bildirimleri Etkinleştir</string>
-    <string name="syncNewLoginNotificationsSettingsDialogTitle">DuckDuckGo için bildirim izni gerekir</string>
-    <string name="syncNewLoginNotificationsSettingsDialogMessage">Yeni Cihaz Bildirimleri\'ni açmak için sistem Ayarları\'ndan DuckDuckGo bildirimlerini etkinleştir.</string>
+    <string name="syncNewLoginNotificationsSettingsDialogTitle">dilobra için bildirim izni gerekir</string>
+    <string name="syncNewLoginNotificationsSettingsDialogMessage">Yeni Cihaz Bildirimleri\'ni açmak için sistem Ayarları\'ndan dilobra bildirimlerini etkinleştir.</string>
     <string name="syncNewLoginNotificationsSettingsDialogConfirm">Ayarlar\'a git…</string>
 </resources>

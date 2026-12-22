@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-22. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2026 DuckDuckGo
  *
@@ -24,9 +25,9 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.di.scopes.FragmentScope
 import com.google.android.material.card.MaterialCardView
@@ -144,9 +145,23 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
         // Morph only — a concurrent nav-bar slide (open/close) must keep running.
         cancelMorphAnimation()
 
-        val startWidth = (widgetCard.layoutParams as ViewGroup.MarginLayoutParams).width
-        val startHeight = (widgetCard.layoutParams as ViewGroup.MarginLayoutParams).height
-        animationCleanup = { omnibarCard.alpha = 1f }
+        val params = widgetCard.layoutParams as ViewGroup.MarginLayoutParams
+        val startSurfaceWidth = (params.width - widgetCard.paddingLeft - widgetCard.paddingRight).coerceAtLeast(1)
+        val startSurfaceHeight = (params.height - widgetCard.paddingTop - widgetCard.paddingBottom).coerceAtLeast(1)
+        animationCleanup = {
+            omnibarCard.alpha = 1f
+            resetCardTransforms(widgetCard)
+            setHardwareLayer(widgetCard, false)
+            setHardwareLayer(omnibarCard, false)
+        }
+
+        // Apply final target layout and corners before the single pre-draw pass so the morph runs
+        // purely on GPU transforms with zero per-frame measure/layout passes.
+        animateCornerRadius(widgetCard, widgetCornerRadius)
+        if (!widgetUsesRelativeCornerSize) {
+            (widgetCard as? MaterialCardView)?.let { it.maxCardElevation = it.maxCardElevation }
+        }
+        restoreLayout(widgetCard, params, margins)
 
         waitForLayout(widgetCard) {
             val omnibarPosition = visibleSurfacePosition(omnibarCard)
@@ -157,9 +172,8 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
                 widgetCard,
                 omnibarCard,
                 widgetView,
-                margins,
-                startWidth,
-                startHeight,
+                startSurfaceWidth,
+                startSurfaceHeight,
                 omnibarPosition,
                 onUpdate,
                 onCancel,
@@ -179,17 +193,13 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
     ) {
         // Morph only — hideNativeInput may already be sliding the nav bar out in parallel.
         cancelMorphAnimation()
-        // Search-only sessions skip the enter morph, so init() never captured these — capture now so the exit doesn't morph from 0f.
+        // Search-only sessions skip the enter morph, so init() never captured these.
         captureCardProperties(widgetCard, omnibarCard)
         clearLayoutTransitions(widgetView)
         (widgetView as? ViewGroup)?.clipChildren = false
         (widgetView.parent as? ViewGroup)?.clipChildren = false
 
-        val snapshot = snapshotBeforeExit(widgetCard, omnibarCard, isBottom)
-
-        waitForLayout(widgetCard) {
-            performExitAnimation(widgetCard, omnibarCard, snapshot, isBottom, onUpdate, onCancel, onComplete)
-        }
+        performExitAnimation(widgetCard, omnibarCard, isBottom, onUpdate, onCancel, onComplete)
     }
 
     override fun animateNavBarVisibility(
@@ -238,9 +248,12 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
         }
         val startWidget = if (ridesWidget) widgetView.translationY else 0f
 
+        setHardwareLayer(navBarView, true)
+        if (ridesWidget) setHardwareLayer(widgetView, true)
+
         navBarAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = ANIMATION_DURATION_MS
-            interpolator = FastOutSlowInInterpolator()
+            interpolator = SMOOTH_DECELERATE_INTERPOLATOR
             addUpdateListener { anim ->
                 val f = anim.animatedFraction
                 val bar = lerpF(startBar, endBar, f)
@@ -252,9 +265,13 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
                 private var cancelled = false
                 override fun onAnimationCancel(animation: Animator) {
                     cancelled = true
+                    setHardwareLayer(navBarView, false)
+                    if (ridesWidget) setHardwareLayer(widgetView, false)
                 }
                 override fun onAnimationEnd(animation: Animator) {
                     navBarAnimator = null
+                    setHardwareLayer(navBarView, false)
+                    if (ridesWidget) setHardwareLayer(widgetView, false)
                     if (cancelled) return
                     navBarView.translationY = endBar
                     if (ridesWidget) widgetView.translationY = endWidget
@@ -267,73 +284,61 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
         }
     }
 
-    private fun snapshotBeforeExit(widgetCard: View, omnibarCard: View, isBottom: Boolean): ExitSnapshot {
-        val preSurface = visibleSurfacePosition(widgetCard)
-        val omnibarPosition = visibleSurfacePosition(omnibarCard)
-        val visibleBounds = stripCompatPadding(widgetCard, isBottom)
-
-        val params = widgetCard.layoutParams as ViewGroup.MarginLayoutParams
-
-        return ExitSnapshot(
-            preSurface = preSurface,
-            omnibarPosition = omnibarPosition,
-            visibleBounds = visibleBounds,
-            targetWidth = omnibarCard.width,
-            targetHeight = omnibarCard.height,
-            params = params,
-        )
-    }
-
     private fun performExitAnimation(
         widgetCard: View,
         omnibarCard: View,
-        snapshot: ExitSnapshot,
         isBottom: Boolean,
         onUpdate: (fraction: Float) -> Unit,
         onCancel: () -> Unit,
         onComplete: () -> Unit,
     ) {
-        val postPosition = windowPosition(widgetCard)
-        val holdTranslation = Offset(
-            x = (snapshot.preSurface.x - postPosition.x).toFloat(),
-            y = (snapshot.preSurface.y - postPosition.y).toFloat(),
-        )
-        widgetCard.translationX = holdTranslation.x
-        widgetCard.translationY = holdTranslation.y
+        val startSurface = visibleSurfacePosition(widgetCard)
+        val startSurfaceW = (widgetCard.width - widgetCard.paddingLeft - widgetCard.paddingRight).coerceAtLeast(1)
+        val startSurfaceH = (widgetCard.height - widgetCard.paddingTop - widgetCard.paddingBottom).coerceAtLeast(1)
+        val omnibarPosition = visibleSurfacePosition(omnibarCard)
+        val targetW = omnibarCard.width.coerceAtLeast(1)
+        val targetH = omnibarCard.height.coerceAtLeast(1)
 
-        // For bottom mode the snapshot's omnibarPosition is stale: the omnibar view is GONE
-        // during IME-up state and returns its last-known coords. stripCompatPadding preserves
-        // the card's bottomMargin in bottom mode, so widgetView's bottom-anchored wrap_content
-        // shrinks down to exactly the omnibar's eventual position — translationY=0 lands there.
-        val endTranslation = if (isBottom) {
-            Offset(x = (snapshot.omnibarPosition.x - postPosition.x).toFloat(), y = 0f)
+        val endScaleX = (targetW.toFloat() / startSurfaceW).coerceIn(0.1f, 2f)
+        val endScaleY = (targetH.toFloat() / startSurfaceH).coerceIn(0.1f, 2f)
+        val endTx = (omnibarPosition.x - startSurface.x).toFloat()
+        // In bottom mode omnibarCard may be GONE with stale Y; keep bottom edge pinned while scaling down.
+        val endTy = if (isBottom) {
+            (startSurfaceH - targetH).toFloat()
         } else {
-            Offset(
-                x = (snapshot.omnibarPosition.x - postPosition.x).toFloat(),
-                y = (snapshot.omnibarPosition.y - postPosition.y).toFloat(),
-            )
+            (omnibarPosition.y - startSurface.y).toFloat()
         }
+
+        widgetCard.pivotX = widgetCard.paddingLeft.toFloat()
+        widgetCard.pivotY = widgetCard.paddingTop.toFloat()
+        setHardwareLayer(widgetCard, true)
+        setHardwareLayer(omnibarCard, true)
 
         val widgetContent = widgetCard.findViewById<View?>(com.duckduckgo.duckchat.impl.R.id.inputModeWidget)
         omnibarCard.alpha = 0f
 
         runAnimator(
-            cleanup = { omnibarCard.alpha = 1f },
+            cleanup = {
+                omnibarCard.alpha = 1f
+                resetCardTransforms(widgetCard)
+                setHardwareLayer(widgetCard, false)
+                setHardwareLayer(omnibarCard, false)
+            },
             onUpdate = { fraction ->
-                snapshot.params.width = lerp(snapshot.visibleBounds.width, snapshot.targetWidth, fraction)
-                snapshot.params.height = lerp(snapshot.visibleBounds.height, snapshot.targetHeight, fraction)
-                widgetCard.layoutParams = snapshot.params
-
-                widgetCard.translationX = lerpF(holdTranslation.x, endTranslation.x, fraction)
-                widgetCard.translationY = lerpF(holdTranslation.y, endTranslation.y, fraction)
-                animateCornerRadius(widgetCard, lerpF(widgetCornerRadius, omnibarCornerRadius, fraction))
-                widgetContent?.alpha = 1 - fraction
+                widgetCard.translationX = lerpF(0f, endTx, fraction)
+                widgetCard.translationY = lerpF(0f, endTy, fraction)
+                widgetCard.scaleX = lerpF(1f, endScaleX, fraction)
+                widgetCard.scaleY = lerpF(1f, endScaleY, fraction)
+                widgetContent?.alpha = (1f - fraction * 1.4f).coerceIn(0f, 1f)
                 omnibarCard.alpha = fraction
                 onUpdate(fraction)
             },
             onCancel = onCancel,
             onEnd = {
                 omnibarCard.alpha = 1f
+                resetCardTransforms(widgetCard)
+                setHardwareLayer(widgetCard, false)
+                setHardwareLayer(omnibarCard, false)
                 onComplete()
             },
         )
@@ -416,59 +421,50 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
         card: View,
         omnibarCard: View,
         widgetView: View,
-        margins: Margins,
-        startWidth: Int,
-        startHeight: Int,
+        startSurfaceWidth: Int,
+        startSurfaceHeight: Int,
         omnibarPosition: Position,
         onUpdate: (fraction: Float) -> Unit,
         onCancel: () -> Unit,
         onComplete: () -> Unit,
     ) {
-        val offsetToOmnibar = positionCardOverOmnibar(card, omnibarPosition)
+        val restingSurface = visibleSurfacePosition(card)
+        val targetSurfaceW = (card.width - card.paddingLeft - card.paddingRight).coerceAtLeast(1)
+        val targetSurfaceH = (card.height - card.paddingTop - card.paddingBottom).coerceAtLeast(1)
+
+        val startScaleX = (startSurfaceWidth.toFloat() / targetSurfaceW).coerceIn(0.1f, 2f)
+        val startScaleY = (startSurfaceHeight.toFloat() / targetSurfaceH).coerceIn(0.1f, 2f)
+        val startTx = (omnibarPosition.x - restingSurface.x).toFloat()
+        val startTy = (omnibarPosition.y - restingSurface.y).toFloat()
+
+        card.pivotX = card.paddingLeft.toFloat()
+        card.pivotY = card.paddingTop.toFloat()
+        card.translationX = startTx
+        card.translationY = startTy
+        card.scaleX = startScaleX
+        card.scaleY = startScaleY
+        card.visibility = View.VISIBLE
+
         val widgetContent = card.findViewById<View?>(com.duckduckgo.duckchat.impl.R.id.inputModeWidget)
         widgetContent?.alpha = 0f
 
-        val params = card.layoutParams as ViewGroup.MarginLayoutParams
-        // Subtract the parent's horizontal padding as well as the card's margins: in bottom mode
-        // #8730 moved the keyline_2 inset from the card's margins onto the LinearLayout's padding,
-        // so omitting it would land the card 2×keyline_2 too wide. Top-mode parent has no padding.
-        val parent = card.parent as View
-        val fullWidth = parent.width - parent.paddingLeft - parent.paddingRight - params.leftMargin - params.rightMargin
-        // MaterialCardView compat padding scales with corner radius, but setRadius doesn't
-        // trigger updatePadding — only setMaxCardElevation does. Measure with the final radius
-        // (re-set maxCardElevation to force the padding update); otherwise fullHeight is short
-        // by the padding delta and lands as a bottom step after restoreLayout's wrap_content.
-        val materialCard = card as? MaterialCardView
-        val savedRadius = materialCard?.radius ?: 0f
-        val savedMaxElevation = materialCard?.maxCardElevation ?: 0f
-        if (!widgetUsesRelativeCornerSize) {
-            materialCard?.apply {
-                radius = widgetCornerRadius
-                maxCardElevation = savedMaxElevation
-            }
-        }
-        val fullHeight = measureUnconstrainedHeight(card, fullWidth)
-        if (!widgetUsesRelativeCornerSize) {
-            materialCard?.apply {
-                radius = savedRadius
-                maxCardElevation = savedMaxElevation
-            }
-        }
+        setHardwareLayer(card, true)
+        setHardwareLayer(omnibarCard, true)
 
         runAnimator(
-            cleanup = { omnibarCard.alpha = 1f },
+            cleanup = {
+                omnibarCard.alpha = 1f
+                resetCardTransforms(card)
+                setHardwareLayer(card, false)
+                setHardwareLayer(omnibarCard, false)
+            },
             onUpdate = { fraction ->
-                params.width = lerp(startWidth, fullWidth, fraction)
-                params.height = lerp(startHeight, fullHeight, fraction)
-                params.topMargin = lerp(0, margins.top, fraction)
-                params.bottomMargin = lerp(0, margins.bottom, fraction)
-                card.layoutParams = params
-
-                card.translationX = offsetToOmnibar.x * (1 - fraction)
-                card.translationY = offsetToOmnibar.y * (1 - fraction)
-                animateCornerRadius(card, lerpF(omnibarCornerRadius, widgetCornerRadius, fraction))
-                widgetContent?.alpha = fraction
-                omnibarCard.alpha = 1 - fraction
+                card.translationX = lerpF(startTx, 0f, fraction)
+                card.translationY = lerpF(startTy, 0f, fraction)
+                card.scaleX = lerpF(startScaleX, 1f, fraction)
+                card.scaleY = lerpF(startScaleY, 1f, fraction)
+                widgetContent?.alpha = ((fraction - 0.15f) / 0.85f).coerceIn(0f, 1f)
+                omnibarCard.alpha = (1f - fraction * 1.4f).coerceIn(0f, 1f)
                 onUpdate(fraction)
             },
             onCancel = onCancel,
@@ -476,52 +472,27 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
                 widgetContent?.alpha = 1f
                 // Leave omnibarCard at 0 — [onComplete] hides the omnibar. Restoring alpha here
                 // flashes the card for a frame before hide().
-                animateCornerRadius(card, widgetCornerRadius)
-                restoreLayout(card, params, margins)
+                resetCardTransforms(card)
+                setHardwareLayer(card, false)
+                setHardwareLayer(omnibarCard, false)
                 card.post { applyLayoutTransitions(widgetView) }
                 onComplete()
             },
         )
     }
 
-    private fun positionCardOverOmnibar(card: View, omnibarPosition: Position): Offset {
-        val cardPosition = visibleSurfacePosition(card)
-        val offset = Offset(
-            x = (omnibarPosition.x - cardPosition.x).toFloat(),
-            y = (omnibarPosition.y - cardPosition.y).toFloat(),
-        )
-        card.translationX = offset.x
-        card.translationY = offset.y
-        card.visibility = View.VISIBLE
-        return offset
-    }
-
-    private fun stripCompatPadding(card: View, isBottom: Boolean): Bounds {
-        val visibleWidth = card.width - card.paddingLeft - card.paddingRight
-        val visibleHeight = card.height - card.paddingTop - card.paddingBottom
-
-        val materialCard = card as? MaterialCardView
-        materialCard?.useCompatPadding = false
-        materialCard?.cardElevation = widgetCardElevation
-
-        val params = card.layoutParams as ViewGroup.MarginLayoutParams
-        detachWeightForMorph(params)
-        params.width = visibleWidth
-        params.height = visibleHeight
-        params.topMargin = 0
-        // For bottom mode keep the card's bottomMargin (keyline_2) so that widgetView
-        // (wrap_content, bottom-anchored) ends at activityContentBottom - bottomMargin —
-        // the same place the omnibar sits when it reappears post-IME-hide.
-        if (!isBottom) {
-            params.bottomMargin = 0
-        }
-        params.marginEnd = 0
-        card.layoutParams = params
-
+    private fun resetCardTransforms(card: View) {
+        card.scaleX = 1f
+        card.scaleY = 1f
         card.translationX = 0f
         card.translationY = 0f
+    }
 
-        return Bounds(visibleWidth, visibleHeight)
+    private fun setHardwareLayer(view: View, enabled: Boolean) {
+        val targetType = if (enabled) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE
+        if (view.layerType != targetType) {
+            view.setLayerType(targetType, null)
+        }
     }
 
     private fun animateCornerRadius(card: View, topRadius: Float) {
@@ -573,22 +544,6 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
         return Position(loc[0] + view.paddingLeft, loc[1] + view.paddingTop)
     }
 
-    private fun windowPosition(view: View): Position {
-        val loc = IntArray(2).also { view.getLocationInWindow(it) }
-        return Position(loc[0], loc[1])
-    }
-
-    private fun measureUnconstrainedHeight(view: View, width: Int): Int {
-        view.measure(
-            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-        )
-        return view.measuredHeight
-    }
-
-    private fun lerp(from: Int, to: Int, fraction: Float): Int =
-        from + ((to - from) * fraction).toInt()
-
     private fun lerpF(from: Float, to: Float, fraction: Float): Float =
         from + (to - from) * fraction
 
@@ -602,7 +557,7 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
         animationCleanup = cleanup
         transitionAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = ANIMATION_DURATION_MS
-            interpolator = FastOutSlowInInterpolator()
+            interpolator = SMOOTH_DECELERATE_INTERPOLATOR
             addUpdateListener { onUpdate(it.animatedFraction) }
             addListener(object : AnimatorListenerAdapter() {
                 private var cancelled = false
@@ -621,19 +576,9 @@ class RealNativeInputAnimator @Inject constructor() : NativeInputAnimator {
     }
 
     private data class Position(val x: Int, val y: Int)
-    private data class Offset(val x: Float, val y: Float)
-    private data class Bounds(val width: Int, val height: Int)
-
-    private data class ExitSnapshot(
-        val preSurface: Position,
-        val omnibarPosition: Position,
-        val visibleBounds: Bounds,
-        val targetWidth: Int,
-        val targetHeight: Int,
-        val params: ViewGroup.MarginLayoutParams,
-    )
 
     companion object {
-        const val ANIMATION_DURATION_MS = 200L
+        const val ANIMATION_DURATION_MS = 220L
+        private val SMOOTH_DECELERATE_INTERPOLATOR = PathInterpolator(0.2f, 0f, 0f, 1f)
     }
 }

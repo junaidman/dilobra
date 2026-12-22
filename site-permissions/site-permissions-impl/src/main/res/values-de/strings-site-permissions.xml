@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Zulassen</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Abbrechen</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Mikrofonberechtigung für Sprachfunktionen erforderlich</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo benötigt Zugriff auf dein Mikrofon.</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra benötigt Zugriff auf dein Mikrofon.</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Mikrofonberechtigungen werden benötigt, wenn du den Sprachchat in Duck.ai nutzen möchtest.</string>
 
     <string name="sitePermissionsSettingsLocation">Standort</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Berechtigungen ändern</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo muss auf deinen Standort zugreifen</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra muss auf deinen Standort zugreifen</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Standortberechtigungen werden benötigt, wenn du Standortfunktionen auf dieser Website nutzen möchtest.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo muss auf deine Kamera zugreifen</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra muss auf deine Kamera zugreifen</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Kameraberechtigungen werden benötigt, wenn du Kamerafunktionen auf dieser Website nutzen möchtest.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo muss auf dein Mikrofon zugreifen</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra muss auf dein Mikrofon zugreifen</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Mikrofonberechtigungen werden benötigt, wenn du Mikrofonfunktionen auf dieser Website nutzen möchtest.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo muss auf deine Kamera und dein Mikrofon zugreifen</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra muss auf deine Kamera und dein Mikrofon zugreifen</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Kamera- und Mikrofonberechtigungen werden benötigt, wenn du Kamera- und Mikrofonfunktionen auf dieser Website nutzen möchtest.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo konnte den Standort nicht mit dieser Website teilen</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo konnte dieser Website keinen Zugriff auf die Kamera gewähren</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo konnte dieser Website keinen Zugriff auf das Mikrofon gewähren</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo konnte dieser Website keinen Zugriff auf Kamera und Mikrofon gewähren</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra konnte den Standort nicht mit dieser Website teilen</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra konnte dieser Website keinen Zugriff auf die Kamera gewähren</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra konnte dieser Website keinen Zugriff auf das Mikrofon gewähren</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra konnte dieser Website keinen Zugriff auf Kamera und Mikrofon gewähren</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Immer erlauben</string>

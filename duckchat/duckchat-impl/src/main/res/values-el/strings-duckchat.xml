@@ -26,19 +26,19 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Μεταφορτώστε μια εικόνα</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Επιλέξτε αρχείο</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Τραβήξτε φωτογραφία</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Επιτρέψτε στο DuckDuckGo να αιτηθεί πρόσβαση στην κάμερα της συσκευής αυτής</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">Οι ιστότοποι μπορούν να χρησιμοποιούν την κάμερά σας μόνο εάν επιτρέψετε στο DuckDuckGo να αιτηθεί πρόσβαση.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Επιτρέψτε στο dilobra να αιτηθεί πρόσβαση στην κάμερα της συσκευής αυτής</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">Οι ιστότοποι μπορούν να χρησιμοποιούν την κάμερά σας μόνο εάν επιτρέψετε στο dilobra να αιτηθεί πρόσβαση.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Άνοιγμα ρυθμίσεων</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Ακύρωση</string>
 
     <!-- Content capture for upload -->
     <string name="audioCaptureSoundRecorderUnavailable">Δεν ήταν δυνατή η πρόσβαση στην εγγραφή ήχου</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Επιτρέψτε στο DuckDuckGo να αιτηθεί πρόσβαση στην εγγραφή ήχου της συσκευής αυτής</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Οι ιστότοποι μπορούν να χρησιμοποιούν την εγγραφή ήχου μόνο εάν επιτρέψετε στο DuckDuckGo να αιτηθεί πρόσβαση.</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Επιτρέψτε στο dilobra να αιτηθεί πρόσβαση στην εγγραφή ήχου της συσκευής αυτής</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Οι ιστότοποι μπορούν να χρησιμοποιούν την εγγραφή ήχου μόνο εάν επιτρέψετε στο dilobra να αιτηθεί πρόσβαση.</string>
 
     <!-- Settings -->
     <string name="duck_chat_ai_features_title">Λειτουργίες τεχνητής νοημοσύνης</string>
-    <string name="duck_chat_settings_activity_description">Οι λειτουργίες τεχνητής νοημοσύνης του DuckDuckGo είναι ιδιωτικές και προαιρετικές.Τα δεδομένα σας δεν χρησιμοποιούνται για εκπαίδευση της τεχνητής νοημοσύνης.\n<annotation type="learn_more_link">Μάθετε περισσότερα</annotation></string>
+    <string name="duck_chat_settings_activity_description">Οι λειτουργίες τεχνητής νοημοσύνης του dilobra είναι ιδιωτικές και προαιρετικές.Τα δεδομένα σας δεν χρησιμοποιούνται για εκπαίδευση της τεχνητής νοημοσύνης.\n<annotation type="learn_more_link">Μάθετε περισσότερα</annotation></string>
     <string name="duck_chat_enable_duck_ai_setting">Duck.ai</string>
     <string name="duck_chat_enable_duck_ai_setting_description">Συνομίλησε ιδιωτικά με δημοφιλή μοντέλα τεχνητής νοημοσύνης τρίτων</string>
     <string name="duck_chat_visibility_setting">Μενού προγράμματος περιήγησης</string>
@@ -99,7 +99,7 @@
     <string name="duckAiSearchAssistVisibilityOften">Συχνά</string>
 
     <!-- Duck AI Use Without AI Settings Option -->
-    <string name="duckAiUseWithoutAiTitle">Χρησιμοποιήστε το DuckDuckGo χωρίς AI</string>
+    <string name="duckAiUseWithoutAiTitle">Χρησιμοποιήστε το dilobra χωρίς AI</string>
     <string name="duckAiUseWithoutAiDescription">Απενεργοποιεί το Duck.ai, αποκρύπτει από την αναζήτηση απαντήσεις που υποβοηθούνται από τεχνητή νοημοσύνη και φιλτράρει γνωστούς ιστότοπους με απατηλό περιεχόμενο τεχνητής νοημοσύνης στα αποτελέσματα αναζήτησης εικόνων.</string>
     <string name="duckAiUseWithoutAiDisabledDescription">Η τεχνητή νοημοσύνη είναι προς το παρόν απενεργοποιημένη στο πρόγραμμα περιήγησης, επομένως δεν θα βλέπεις πλέον απαντήσεις που υποβοηθούνται από τεχνητή νοημοσύνη και θα βλέπεις λιγότερες εικόνες που δημιουργούνται από τεχνητή νοημοσύνη στα αποτελέσματα αναζήτησης εικόνων.</string>
 
@@ -268,7 +268,7 @@
     <string name="duck_ai_chat_history_download_error">Δεν ήταν δυνατή η εξαγωγή της συνομιλίας</string>
     <string name="duck_ai_chat_history_bulk_download_error">Δεν ήταν δυνατή η εξαγωγή των συνομιλιών</string>
 
-    <string name="duckAiChatSearchDuckDuckGo">Αναζήτηση DuckDuckGo</string>
+    <string name="duckAiChatSearchDuckDuckGo">Αναζήτηση dilobra</string>
     <string name="native_input_chat_hint">Ρώτα οτιδήποτε ιδιωτικά…</string>
     <string name="native_input_chat_duck_mode_hint">Απάντηση…</string>
 
@@ -398,7 +398,7 @@
     <!-- Duck.ai ToS consent submit button -->
     <string name="duckChatSubmitAskLabel" instruction="Label of the submit button while the Duck.ai terms are not yet accepted. Required wording from legal, tapping it is how the user accepts.">Αιτηθείτε</string>
     <!-- Duck.ai ToS consent footer -->
-    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">Το DuckDuckGo ανωνυμοποιεί τις συνομιλίες σας. Κάνοντας κλικ στο «^1», συμφωνείτε με την <annotation type="privacy_link">Πολιτική απορρήτου</annotation> και τους <annotation type="terms_link">Όρους χρήσης</annotation> μας.</string>
+    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">Το dilobra ανωνυμοποιεί τις συνομιλίες σας. Κάνοντας κλικ στο «^1», συμφωνείτε με την <annotation type="privacy_link">Πολιτική απορρήτου</annotation> και τους <annotation type="terms_link">Όρους χρήσης</annotation> μας.</string>
     <!-- Duck.ai tab switcher card -->
     <string name="duckAiTabCardChatTypeLabel" instruction="Label on a tab switcher card marking the Duck.ai tab as a text or image chat, as opposed to a voice chat.">Συνομιλία</string>
     <string name="duckAiTabCardThinkingTitle" instruction="Header on a tab switcher card for a Duck.ai chat whose question has been sent but whose reply has not started yet. The chat title, if any, is shown below it.">Σκέφτομαι…</string>

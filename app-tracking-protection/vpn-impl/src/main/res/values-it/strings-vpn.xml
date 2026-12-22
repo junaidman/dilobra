@@ -133,14 +133,14 @@
     <!-- Exclusion List -->
     <string name="atp_ExclusionListActivityTitle">Tutte le app</string>
     <string name="atp_ExcludedAppsFeature">App Tracking Protection rileva e blocca i sistemi di tracciamento di app di altre aziende, ad esempio quando Facebook tenta di rintracciarti in un\'app per la salute. Le aziende possono comunque tracciarti nelle app di loro proprietà.\n\nSe un\'applicazione non funziona come previsto, prova a disabilitare la protezione per quell\'applicazione.</string>
-    <string name="atp_ExcludedAppsEnabledLabel">DuckDuckGo potrebbe disattivare la protezione di alcune app per risolvere i problemi di caricamento dei contenuti noti. Le impostazioni personalizzate non saranno modificate a meno che non si ripristinino le impostazioni predefinite.</string>
+    <string name="atp_ExcludedAppsEnabledLabel">dilobra potrebbe disattivare la protezione di alcune app per risolvere i problemi di caricamento dei contenuti noti. Le impostazioni personalizzate non saranno modificate a meno che non si ripristinino le impostazioni predefinite.</string>
     <string name="atp_ExcludedAppsDisabledLabel"><b>App Tracking Protection è disattivata</b>App Tracking Protection ha causato un problema con le tue app? <annotation type="report_issues_link">Segnala problemi</annotation></string>
     <string name="atp_ExcludedAppsReport">Segnala un problema con un\'altra app</string>
     <string name="atp_ExcludedReasonManuallyDisabled">Disattivata manualmente</string>
     <string name="atp_ExcludedReasonManuallyEnabled">Attivata manualmente</string>
     <string name="atp_ExcludeAppsManuallyCTACancel">Annulla</string>
     <string name="atp_ExcludeAppsManuallyCTARestore">Ripristina</string>
-    <string name="atp_ExcludeAppsManuallyEnableFooter">L\'attivazione della protezione invia il nome dell\'app a DuckDuckGo.</string>
+    <string name="atp_ExcludeAppsManuallyEnableFooter">L\'attivazione della protezione invia il nome dell\'app a dilobra.</string>
     <string name="atp_ExcludeAppsManuallyDisableAnswerOne">Ha smesso di funzionare come previsto</string>
     <string name="atp_ExcludeAppsManuallyDisableAnswerTwo">Acconsento al tracciamento in questa app</string>
     <string name="atp_ExcludeAppsManuallyDisableAnswerThree">Per un altro motivo</string>
@@ -149,7 +149,7 @@
     <string name="atp_ExcludeAppsRestoreDefaultsTitle">Ripristinare la protezione predefinita?</string>
     <string name="atp_ExcludeAppsRestoreDefaultsMessage">Le impostazioni di protezione personalizzate saranno aggiornate alle nostre ultime protezioni predefinite. È sempre possibile modificare nuovamente le impostazioni di protezione in un secondo momento.</string>
     <string name="atp_ExcludeAppsRestoreDefaultSnackbar">Protezione ripristinata nelle impostazioni predefinite</string>
-    <string name="atp_ExcludeAppsRestoreDefaultsDisclaimer">L\'attivazione della protezione invia il nome dell\'app a DuckDuckGo.</string>
+    <string name="atp_ExcludeAppsRestoreDefaultsDisclaimer">L\'attivazione della protezione invia il nome dell\'app a dilobra.</string>
 
     <!--  Breakage report app list  -->
     <string name="atp_ReportBreakageAppListActivityTitle">Segnala un problema</string>
@@ -159,10 +159,10 @@
     <string name="atp_ReportBreakageAppNextCta">Successivo</string>
     <string name="atp_ReportBreakageFormWhatHappenedText">Descrivi cosa sta succedendo, cosa pensavi sarebbe successo e i passaggi che hanno causato il problema.</string>
     <string name="atp_ReportBreakageFormInputHint">Spiegaci meglio il tipo di problema che stai riscontrando</string>
-    <string name="atp_ReportBreakageFormCheckboxText">Facendo clic su \"Invia\" accetto che DuckDuckGo possa utilizzare le informazioni contenute in questo rapporto per migliorare le funzioni dell\'app.
+    <string name="atp_ReportBreakageFormCheckboxText">Facendo clic su \"Invia\" accetto che dilobra possa utilizzare le informazioni contenute in questo rapporto per migliorare le funzioni dell\'app.
     </string>
     <string name="atp_ReportBreakageFormDisclaimerText">
-        <![CDATA[Oltre ai dettagli inseriti in questo modulo, il rapporto sui problemi dell\'app conterrà:<br/>• Il nome del pacchetto dell\'app<br/>• Un elenco dei sistemi di tracciamento bloccati nell\'app<br/>• Se specifiche funzioni DuckDuckGo sono abilitate<br/>• Diagnostica aggregata dell\'app DuckDuckGo<br/>]]>
+        <![CDATA[Oltre ai dettagli inseriti in questo modulo, il rapporto sui problemi dell\'app conterrà:<br/>• Il nome del pacchetto dell\'app<br/>• Un elenco dei sistemi di tracciamento bloccati nell\'app<br/>• Se specifiche funzioni dilobra sono abilitate<br/>• Diagnostica aggregata dell\'app dilobra<br/>]]>
     </string>
     <string name="atp_ReportBreakageSent">Segnalazione inviata, grazie. La tua opinione ci aiuta a migliorare App Tracking Protection per tutti.</string>
     <string name="atp_ThanksForTheFeedback">Grazie per il tuo feedback!</string>
@@ -181,7 +181,7 @@
     <!--  Tracker Profiling Info -->
     <string name="atp_ProfilingActivityTitle">Informazioni sui sistemi di tracciamento delle app</string>
     <string name="atp_ProfilingInfoTitle">Cosa sono i sistemi di tracciamento delle app?</string>
-    <string name="atp_ProfilingInfoFirstParagraph" formatted="false">Probabilmente hai sentito parlare di aziende come Google e Facebook che ti seguono dietro le quinte su siti web di terze parti. Ma lo sapevi che tengono traccia delle tue informazioni personali anche tramite app sul tuo dispositivo?\n\n<b>Oltre il 96\\% delle 100 popolari app Android gratuite</b> che abbiamo testato contenevano sistemi di tracciamento di terze parti nascosti. Di questi, l\'87\\% ha inviato dati a Google e il 68\\% ha inviato dati a Facebook. Ciò accade anche quando non utilizzi il tuo dispositivo.\n\n<b>I sistemi di tracciamento nelle app potrebbero avere accesso a molte più informazioni</b> rispetto ai loro cugini sistemi di tracciamento di siti web, come la tua posizione, persino a quale piano di un edificio ti trovi, la frequenza con cui giochi mentre sei al lavoro e quando e quanto tempo dormi ogni giorno. <b>Anche se non hai un account Google o Facebook, ad esempio, possono comunque raccogliere dati su di te dalle tue app.</b>\n\nLe reti di tracciamento come Facebook e Google utilizzano queste informazioni <b>per creare un profilo digitale su di te.</b> In questo modo, le reti di tracciamento possono manipolare ciò che vedi online e consentire agli inserzionisti di arrivare a te in base ai tuoi dati.\n\nI sistemi di tracciamento nelle app sono un ENORME problema per la privacy. <b>Ma DuckDuckGo ha una soluzione che può essere di aiuto.</b>\n\nQuando è attivata nell\'app DuckDuckGo Privacy Browser, App Tracking Protection blocca molti sistemi di tracciamento in altre app sul tuo dispositivo, mentre l\'app DuckDuckGo blocca i sistemi di tracciamento che troviamo sui siti web durante la navigazione. <b>Questi doppi livelli di protezione riducono ciò che le aziende di tracciamento sanno di te in generale</b>, così puoi utilizzare le tue app con maggiore tranquillità, sapendo che disponi di maggiore protezione.</string>
+    <string name="atp_ProfilingInfoFirstParagraph" formatted="false">Probabilmente hai sentito parlare di aziende come Google e Facebook che ti seguono dietro le quinte su siti web di terze parti. Ma lo sapevi che tengono traccia delle tue informazioni personali anche tramite app sul tuo dispositivo?\n\n<b>Oltre il 96\\% delle 100 popolari app Android gratuite</b> che abbiamo testato contenevano sistemi di tracciamento di terze parti nascosti. Di questi, l\'87\\% ha inviato dati a Google e il 68\\% ha inviato dati a Facebook. Ciò accade anche quando non utilizzi il tuo dispositivo.\n\n<b>I sistemi di tracciamento nelle app potrebbero avere accesso a molte più informazioni</b> rispetto ai loro cugini sistemi di tracciamento di siti web, come la tua posizione, persino a quale piano di un edificio ti trovi, la frequenza con cui giochi mentre sei al lavoro e quando e quanto tempo dormi ogni giorno. <b>Anche se non hai un account Google o Facebook, ad esempio, possono comunque raccogliere dati su di te dalle tue app.</b>\n\nLe reti di tracciamento come Facebook e Google utilizzano queste informazioni <b>per creare un profilo digitale su di te.</b> In questo modo, le reti di tracciamento possono manipolare ciò che vedi online e consentire agli inserzionisti di arrivare a te in base ai tuoi dati.\n\nI sistemi di tracciamento nelle app sono un ENORME problema per la privacy. <b>Ma dilobra ha una soluzione che può essere di aiuto.</b>\n\nQuando è attivata nell\'app dilobra Privacy Browser, App Tracking Protection blocca molti sistemi di tracciamento in altre app sul tuo dispositivo, mentre l\'app dilobra blocca i sistemi di tracciamento che troviamo sui siti web durante la navigazione. <b>Questi doppi livelli di protezione riducono ciò che le aziende di tracciamento sanno di te in generale</b>, così puoi utilizzare le tue app con maggiore tranquillità, sapendo che disponi di maggiore protezione.</string>
 
     <!--  App Tracking Protection Activity -->
     <string name="atp_ActivityPastWeek">Ultimi 7 giorni</string>
@@ -225,10 +225,10 @@
     <string name="atp_ActivityAbout">Informazioni</string>
     <string name="atp_ActivityManage">Gestisci</string>
     <string name="atp_ActivityRemoveFeature">Disattiva ed elimina dati</string>
-    <string name="atp_ActivityBlockingTrackersEnabledDescription">DuckDuckGo sta bloccando i sistemi di tracciamento nascosti nelle tue app.</string>
+    <string name="atp_ActivityBlockingTrackersEnabledDescription">dilobra sta bloccando i sistemi di tracciamento nascosti nelle tue app.</string>
     <string name="atp_ActivityBlockingTrackersDisabledDescription">Riattiva App Tracking Protection per continuare a bloccare i sistemi di tracciamento nelle tue app.</string>
-    <string name="atp_ActivityBlockedByHeaderText" instruction="Placeholder %1$s is a text containing either Today or Yesterday. Example: Blocked by DuckDuckGo Today">Bloccato da DuckDuckGo %1$s</string>
-    <string name="atp_ActivityBlockedByOnDateHeaderText" instruction="Placeholder %1$s is a text containing a formatted date like Feb 05. Example: Blocked by DuckDuckGo on Feb 05">Bloccato da DuckDuckGo il %1$s</string>
+    <string name="atp_ActivityBlockedByHeaderText" instruction="Placeholder %1$s is a text containing either Today or Yesterday. Example: Blocked by DuckDuckGo Today">Bloccato da dilobra %1$s</string>
+    <string name="atp_ActivityBlockedByOnDateHeaderText" instruction="Placeholder %1$s is a text containing a formatted date like Feb 05. Example: Blocked by DuckDuckGo on Feb 05">Bloccato da dilobra il %1$s</string>
 
     <!--  App Tracking Protection FAQ -->
     <string name="atp_FAQActivityTitle">Domande frequenti</string>
@@ -243,7 +243,7 @@
     <string name="atp_FAQFifthHeader">In che modo App Tracking Protection è diversa da una VPN?</string>
     <string name="atp_FAQFifthText">Una VPN invia i tuoi dati dal dispositivo al proprio server, dove protegge e rende anonimi i tuoi dati da occhi indiscreti. Tuttavia, ciò consente all\'azienda VPN di vedere il traffico di rete.\n\n<b>App Tracking Protection è diversa.</b> Invece di inviare i tuoi dati a un server VPN, <b>App Tracking Protection funziona localmente sul tuo dispositivo</b>, posizionandosi tra le tue app e i server con cui comunicano.\n\nOgni volta che App Tracking Protection riconosce un sistema di tracciamento noto, <b>impedisce al sistemi di tracciamento di inviare informazioni personali (come indirizzo IP, attività e dettagli del dispositivo) dal tuo dispositivo.</b> Tutto il resto del traffico raggiunge la sua destinazione, quindi le tue app funzionano normalmente.</string>
     <string name="atp_FAQSixthHeader">I miei dati sono privati?</string>
-    <string name="atp_FAQSixthText">App Tracking Protection funziona sul tuo dispositivo e non invia i tuoi dati personali dal tuo dispositivo a DuckDuckGo.</string>
+    <string name="atp_FAQSixthText">App Tracking Protection funziona sul tuo dispositivo e non invia i tuoi dati personali dal tuo dispositivo a dilobra.</string>
 
     <!--  App Tracking Protection Waitlist -->
     <string name="atp_WaitlistNotificationTitle">Il tuo invito App Tracking Protection è arrivato.</string>
@@ -273,8 +273,8 @@
         <item quantity="other" instruction="Placeholder is a number">%1$d tentativi. Di solito raccoglie:</item>
     </plurals>
     <plurals name="atp_CompanyDetailsTrackingAttemptsTitle">
-        <item quantity="one" instruction="Placeholder is a number">DuckDuckGo ha bloccato %1$d tentativo di tracciamento</item>
-        <item quantity="other" instruction="Placeholder is a number">DuckDuckGo ha bloccato %1$d tentativi di tracciamento</item>
+        <item quantity="one" instruction="Placeholder is a number">dilobra ha bloccato %1$d tentativo di tracciamento</item>
+        <item quantity="other" instruction="Placeholder is a number">dilobra ha bloccato %1$d tentativi di tracciamento</item>
     </plurals>
     <string name="atp_CompanyDetailsTrackingMenuReport">Segnala un problema con questa app</string>
     <string name="atp_CompanyDetailsTrackingShowMore" instruction="Placeholder is a number">Mostra altri %1$d</string>
@@ -376,8 +376,8 @@
     <!--  App Tracking Protection Promote Always On -->
     <string name="atp_PromoteAlwaysOnDialogSettings">Vai a Impostazioni</string>
     <string name="atp_PromoteAlwaysOnDialogNotNow">Non adesso</string>
-    <string name="atp_AlwaysOnModalBody"><![CDATA[Accedi alle impostazioni VPN del tuo dispositivo per DuckDuckGo e seleziona VPN <b>Sempre attiva</b> per evitare che Android disattivi la protezione.\n\nAssicurati di lasciare l\'altra impostazione su OFF.]]></string>
-    <string name="atp_AlwaysOnLockdownModalBody"><![CDATA[Per evitare problemi con l\'app, accedi a <b>Impostazioni VPN per DuckDuckGo</b> sul tuo dispositivo e disattiva <b>Blocca connessioni senza VPN</b>]]></string>
+    <string name="atp_AlwaysOnModalBody"><![CDATA[Accedi alle impostazioni VPN del tuo dispositivo per dilobra e seleziona VPN <b>Sempre attiva</b> per evitare che Android disattivi la protezione.\n\nAssicurati di lasciare l\'altra impostazione su OFF.]]></string>
+    <string name="atp_AlwaysOnLockdownModalBody"><![CDATA[Per evitare problemi con l\'app, accedi a <b>Impostazioni VPN per dilobra</b> sul tuo dispositivo e disattiva <b>Blocca connessioni senza VPN</b>]]></string>
     <string name="atp_AlwaysOnModalHeading">Imposta su \"Sempre attiva\"</string>
     <string name="atp_AlwaysOnLockdownModalHeading">Modifica le impostazioni della VPN</string>
     <string name="atp_AlwaysOnLockDownEnabled"><b>Azione necessaria.</b> Per evitare problemi con l\'app, è necessario modificare le impostazioni di Android. <annotation type="open_settings_link">Modifica impostazioni</annotation></string>
@@ -422,14 +422,14 @@
     <string name="appTrackingProtectionNotifyMeSubtitle">Ricevi aggiornamenti sui tentativi di tracciamento bloccati nel cassetto delle notifiche.</string>
 
     <!-- Privacy pro upsell -->
-    <string name="apptp_PproUpsellInfoDisabled">Non riesci a usare App Tracking Protection a causa della tua VPN? Passa a DuckDuckGo VPN, l\'unica VPN compatibile. <annotation type="ppro_upsell_link">Ulteriori informazioni</annotation>.</string>
-    <string name="apptp_PproUpsellInfoDisabled_freeTrial">Non riesci a usare App Tracking Protection a causa della tua VPN? Passa a DuckDuckGo VPN, l\'unica VPN compatibile. <annotation type="ppro_upsell_link">Prova gratuitamente!</annotation>.</string>
-    <string name="apptp_PproUpsellInfoRevoked"><b>App Tracking Protection disattivata</b>\nLa tua VPN ha disattivato App Tracking Protection? Usa l\'opzione in alto per riattivarla.\n\nOttieni DuckDuckGo VPN, l\'unica VPN che funziona con App Tracking Protection. <annotation type="ppro_upsell_link">Ulteriori informazioni</annotation>.</string>
-    <string name="apptp_PproUpsellInfoRevoked_freeTrial"><b>App Tracking Protection disattivata</b>\nLa tua VPN ha disattivato App Tracking Protection? Usa l\'opzione in alto per riattivarla.\n\nPassa a DuckDuckGo VPN, l\'unica VPN che funziona con App Tracking Protection. <annotation type="ppro_upsell_link">Prova gratuitamente!</annotation>.</string>
+    <string name="apptp_PproUpsellInfoDisabled">Non riesci a usare App Tracking Protection a causa della tua VPN? Passa a dilobra VPN, l\'unica VPN compatibile. <annotation type="ppro_upsell_link">Ulteriori informazioni</annotation>.</string>
+    <string name="apptp_PproUpsellInfoDisabled_freeTrial">Non riesci a usare App Tracking Protection a causa della tua VPN? Passa a dilobra VPN, l\'unica VPN compatibile. <annotation type="ppro_upsell_link">Prova gratuitamente!</annotation>.</string>
+    <string name="apptp_PproUpsellInfoRevoked"><b>App Tracking Protection disattivata</b>\nLa tua VPN ha disattivato App Tracking Protection? Usa l\'opzione in alto per riattivarla.\n\nOttieni dilobra VPN, l\'unica VPN che funziona con App Tracking Protection. <annotation type="ppro_upsell_link">Ulteriori informazioni</annotation>.</string>
+    <string name="apptp_PproUpsellInfoRevoked_freeTrial"><b>App Tracking Protection disattivata</b>\nLa tua VPN ha disattivato App Tracking Protection? Usa l\'opzione in alto per riattivarla.\n\nPassa a dilobra VPN, l\'unica VPN che funziona con App Tracking Protection. <annotation type="ppro_upsell_link">Prova gratuitamente!</annotation>.</string>
     <string name="apptp_PproUpsellBannerTitle">Aumenta il livello di privacy</string>
-    <string name="apptp_PproUpsellBannerMessage">DuckDuckGo ha l\'unica VPN compatibile con App Tracking Protection. Attiva con un abbonamento a pagamento a Privacy Pro.</string>
+    <string name="apptp_PproUpsellBannerMessage">dilobra ha l\'unica VPN compatibile con App Tracking Protection. Attiva con un abbonamento a pagamento a Privacy Pro.</string>
     <string name="apptp_PproUpsellBannerAction">Ulteriori informazioni</string>
-    <string name="apptp_PproUpsellBannerMessage_freeTrial">Abbonati a DuckDuckGo e ottieni l\'unica VPN compatibile con App Tracking Protection.</string>
+    <string name="apptp_PproUpsellBannerMessage_freeTrial">Abbonati a dilobra e ottieni l\'unica VPN compatibile con App Tracking Protection.</string>
     <string name="apptp_PproUpsellBannerAction_freeTrial">Prova gratuitamente!</string>
 
     <!-- Content Descriptions -->

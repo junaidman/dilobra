@@ -1,7 +1,6 @@
 # Third-party notices
 
-License notices for third-party components bundled with the DuckDuckGo Android
-app.
+License notices for third-party components bundled with Dilobra for Android.
 
 ## translate-kit 0.4.0
 
@@ -213,3 +212,10 @@ The names "Mozilla", "Firefox", "Bergamot", and "Google" are trademarks of their
 respective owners and are used here only to describe the provenance of the
 components above. `translate-kit` is not a product of, and is not endorsed by,
 Mozilla or Google. See [`NOTICE`](https://github.com/duckduckgo/translate-kit/blob/v0.4.0/NOTICE).
+
+## Interface fonts
+
+The browser bundles unmodified static files in Regular, Medium and Bold for both families. Their copyright notices and SIL Open Font License texts are included in the Android assets.
+
+- [Comfortaa](android-design-system/fonts/src/main/assets/licenses/comfortaa-OFL.txt)
+- [Playfair Display](android-design-system/fonts/src/main/assets/licenses/playfair_display-OFL.txt)

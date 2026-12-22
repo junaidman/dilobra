@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Etwas ist schiefgelaufen. Bitte versuche es zu einem späteren Zeitpunkt erneut.</string>
     <string name="voiceSearchIconContentDescription">Sprachsuche</string>
     <string name="voiceSearchListening">Sprich jetzt</string>
-    <string name="voiceSearchListeningFooter">Audio wird auf dem Gerät verarbeitet. Es wird weder gespeichert noch an Dritte weitergegeben, auch nicht an DuckDuckGo.</string>
+    <string name="voiceSearchListeningFooter">Audio wird auf dem Gerät verarbeitet. Es wird weder gespeichert noch an Dritte weitergegeben, auch nicht an dilobra.</string>
     <string name="voiceSearchNegativeAction">Abbrechen</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">DuckDuckGo muss auf dein Mikrofon zugreifen</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">dilobra muss auf dein Mikrofon zugreifen</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Mikrofonberechtigungen werden benötigt, wenn du unsere private Sprachsuche nutzen möchtest.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Mikrofonberechtigungen werden benötigt, wenn du unsere privaten Sprachfunktionen nutzen möchtest.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Berechtigungen ändern</string>

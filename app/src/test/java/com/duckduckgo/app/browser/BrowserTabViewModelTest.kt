@@ -49,17 +49,10 @@ import app.cash.turbine.test
 import com.duckduckgo.adblocking.api.AdBlockingAnimation
 import com.duckduckgo.adblocking.api.AdBlockingOmnibarAnimationProvider
 import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.DuckPlayerOrigin.AUTO
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.DuckPlayerOrigin.OVERLAY
 import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.DuckPlayerState.ENABLED
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.OpenDuckPlayerInNewTab.Off
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.OpenDuckPlayerInNewTab.On
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.OpenDuckPlayerInNewTab.Unavailable
 import com.duckduckgo.adblocking.api.duckplayer.DuckPlayer.UserPreferences
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayerPageSettingsPlugin
 import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.AlwaysAsk
 import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.Disabled
-import com.duckduckgo.adblocking.api.duckplayer.PrivatePlayerMode.Enabled
 import com.duckduckgo.adclick.api.AdClickManager
 import com.duckduckgo.app.ValueCaptorObserver
 import com.duckduckgo.app.accessibility.data.AccessibilitySettingsDataStore
@@ -120,9 +113,6 @@ import com.duckduckgo.app.browser.commands.NavigationCommand.Navigate
 import com.duckduckgo.app.browser.customtabs.CustomTabPixelNames
 import com.duckduckgo.app.browser.customtabs.CustomTabsFeature
 import com.duckduckgo.app.browser.defaultbrowsing.prompts.AdditionalDefaultBrowserPrompts
-import com.duckduckgo.app.browser.duckplayer.DUCK_PLAYER_FEATURE_NAME
-import com.duckduckgo.app.browser.duckplayer.DUCK_PLAYER_PAGE_FEATURE_NAME
-import com.duckduckgo.app.browser.duckplayer.DuckPlayerJSHelper
 import com.duckduckgo.app.browser.errorpage.BadUrlErrorPageWideEvent
 import com.duckduckgo.app.browser.favicon.FaviconFetchingFixFeature
 import com.duckduckgo.app.browser.favicon.FaviconManager
@@ -240,9 +230,6 @@ import com.duckduckgo.app.onboarding.ui.page.OnboardingPixelSender
 import com.duckduckgo.app.onboarding.ui.page.extendedonboarding.ExtendedOnboardingFeatureToggles
 import com.duckduckgo.app.onboarding.ui.page.welcome.DownloadReasonSelection
 import com.duckduckgo.app.pixels.AppPixelName
-import com.duckduckgo.app.pixels.AppPixelName.DUCK_PLAYER_SETTING_ALWAYS_DUCK_PLAYER
-import com.duckduckgo.app.pixels.AppPixelName.DUCK_PLAYER_SETTING_ALWAYS_OVERLAY_YOUTUBE
-import com.duckduckgo.app.pixels.AppPixelName.DUCK_PLAYER_SETTING_NEVER_OVERLAY_YOUTUBE
 import com.duckduckgo.app.pixels.AppPixelName.ONBOARDING_DAX_CTA_DISMISS_BUTTON
 import com.duckduckgo.app.pixels.AppPixelName.ONBOARDING_SEARCH_CUSTOM
 import com.duckduckgo.app.pixels.AppPixelName.ONBOARDING_VISIT_SITE_CUSTOM
@@ -606,7 +593,6 @@ class BrowserTabViewModelTest {
 
     private val mockDuckDuckGoUrlDetector: DuckDuckGoUrlDetector = mock()
 
-    private val mockPagesSettingPlugin: PluginPoint<DuckPlayerPageSettingsPlugin> = mock()
 
     private val mockShowOnAppLaunchHandler: ShowOnAppLaunchOptionHandler = mock()
 
@@ -1098,14 +1084,6 @@ class BrowserTabViewModelTest {
                 syncUrlIdentifier = mockSyncUrlIdentifier,
                 duckAiFeatureState = mockDuckAiFeatureState,
                 duckChatInputModeState = mockDuckChatInputModeState,
-                duckPlayerJSHelper =
-                DuckPlayerJSHelper(
-                    mockDuckPlayer,
-                    mockAppBuildConfig,
-                    mockPixel,
-                    mockDuckDuckGoUrlDetector,
-                    mockPagesSettingPlugin,
-                ),
                 duckChatJSHelper = mockDuckChatJSHelper,
                 refreshPixelSender = refreshPixelSender,
                 privacyProtectionTogglePlugin = protectionTogglePluginPoint,
@@ -10559,284 +10537,6 @@ class BrowserTabViewModelTest {
                 { "someUrl" },
             )
             assertCommandNotIssued<Command.UiLockChanged>()
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageGetUserPreferencesFromOverlayThenSendCommand() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "getUserValues",
-                "id",
-                data = null,
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Command.SendResponseToJs>()
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageSetUserPreferencesDisabledFromDuckPlayerOverlayThenSendCommand() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "setUserValues",
-                "id",
-                JSONObject("""{ overlayInteracted: "true", privatePlayerMode: {disabled: {} }}"""),
-                false,
-                null,
-            ) { "someUrl" }
-            assertCommandIssued<Command.SendResponseToJs>()
-            verify(mockDuckPlayer).setUserPreferences(any(), any())
-            verify(mockPixel).fire(DUCK_PLAYER_SETTING_NEVER_OVERLAY_YOUTUBE)
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageSetUserPreferencesEnabledFromDuckPlayerOverlayThenSendCommand() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "setUserValues",
-                "id",
-                JSONObject("""{ overlayInteracted: "true", privatePlayerMode: {enabled: {} }}"""),
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Command.SendResponseToJs>()
-            verify(mockDuckPlayer).setUserPreferences(any(), any())
-            verify(mockPixel).fire(DUCK_PLAYER_SETTING_ALWAYS_OVERLAY_YOUTUBE)
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageSetUserPreferencesFromDuckPlayerPageThenSendCommand() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_PAGE_FEATURE_NAME,
-                "setUserValues",
-                "id",
-                JSONObject("""{ overlayInteracted: "true", privatePlayerMode: {enabled: {} }}"""),
-                false,
-                null,
-            ) { "someUrl" }
-            assertCommandIssued<Command.SendResponseToDuckPlayer>()
-            verify(mockDuckPlayer).setUserPreferences(true, "enabled")
-            verify(mockPixel).fire(DUCK_PLAYER_SETTING_ALWAYS_DUCK_PLAYER)
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageSendDuckPlayerPixelThenSendPixel() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "sendDuckPlayerPixel",
-                "id",
-                JSONObject("""{ pixelName: "pixel", params: {}}"""),
-                false,
-                null,
-            ) { "someUrl" }
-            verify(mockDuckPlayer).sendDuckPlayerPixel("pixel", mapOf())
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageOpenDuckPlayerWithUrlAndOpenInNewTabOffThenNavigate() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            whenever(mockDuckPlayer.shouldOpenDuckPlayerInNewTab()).thenReturn(Off)
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "openDuckPlayer",
-                "id",
-                JSONObject("""{ href: "duck://player/1234" }"""),
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Navigate>()
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageOpenDuckPlayerWithUrlAndOpenInNewTabThenSetOrigin() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            whenever(mockDuckPlayer.shouldOpenDuckPlayerInNewTab()).thenReturn(Off)
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "openDuckPlayer",
-                "id",
-                JSONObject("""{ href: "duck://player/1234" }"""),
-                false,
-                null,
-                { "someUrl" },
-            )
-            verify(mockDuckPlayer).setDuckPlayerOrigin(OVERLAY)
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageOpenDuckPlayerWithDuckPlayerAlwaysEnabledUrlAndOpenInNewTabThenSetOrigin() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = Enabled))
-            whenever(mockDuckPlayer.shouldOpenDuckPlayerInNewTab()).thenReturn(Off)
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "openDuckPlayer",
-                "id",
-                JSONObject("""{ href: "duck://player/1234" }"""),
-                false,
-                null,
-                { "someUrl" },
-            )
-            verify(mockDuckPlayer).setDuckPlayerOrigin(AUTO)
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageOpenDuckPlayerWithUrlAndOpenInNewTabUnavailableThenNavigate() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            whenever(mockDuckPlayer.shouldOpenDuckPlayerInNewTab()).thenReturn(Unavailable)
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "openDuckPlayer",
-                "id",
-                JSONObject("""{ href: "duck://player/1234" }"""),
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Navigate>()
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageOpenDuckPlayerWithUrlAndOpenInNewTabOnThenOpenInNewTab() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            whenever(mockDuckPlayer.shouldOpenDuckPlayerInNewTab()).thenReturn(On)
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "openDuckPlayer",
-                "id",
-                JSONObject("""{ href: "duck://player/1234" }"""),
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Command.OpenInNewTab>()
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageOpenDuckPlayerWithUrlAndOpenInNewTabOnWithCustomTabThenNavigate() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            whenever(mockDuckPlayer.shouldOpenDuckPlayerInNewTab()).thenReturn(On)
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "openDuckPlayer",
-                "id",
-                JSONObject("""{ href: "duck://player/1234" }"""),
-                true,
-            ) { "someUrl" }
-            assertCommandIssued<Navigate>()
-        }
-
-    @Test
-    fun whenProcessJsCallbackMessageOpenDuckPlayerWithoutUrlThenDoNotNavigate() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.shouldOpenDuckPlayerInNewTab()).thenReturn(On)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "openDuckPlayer",
-                "id",
-                null,
-                false,
-            ) { "someUrl" }
-            assertCommandNotIssued<Navigate>()
-        }
-
-    @Test
-    fun whenJsCallbackMessageInitialSetupFromOverlayThenSendResponseToJs() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_FEATURE_NAME,
-                "initialSetup",
-                "id",
-                null,
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Command.SendResponseToJs>()
-        }
-
-    @Test
-    fun whenJsCallbackMessageInitialSetupFromDuckPlayerPageThenSendResponseToDuckPlayer() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getUserPreferences()).thenReturn(UserPreferences(overlayInteracted = true, privatePlayerMode = AlwaysAsk))
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_PAGE_FEATURE_NAME,
-                "initialSetup",
-                "id",
-                null,
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Command.SendResponseToDuckPlayer>()
-        }
-
-    @Test
-    fun whenJsCallbackMessageOpenSettingsThenOpenSettings() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_PAGE_FEATURE_NAME,
-                "openSettings",
-                "id",
-                null,
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Command.OpenDuckPlayerSettings>()
-        }
-
-    @Test
-    fun whenJsCallbackMessageOpenInfoThenOpenInfo() =
-        runTest {
-            whenever(mockEnabledToggle.isEnabled()).thenReturn(true)
-            whenever(mockDuckPlayer.getDuckPlayerState()).thenReturn(ENABLED)
-
-            testee.processJsCallbackMessage(
-                DUCK_PLAYER_PAGE_FEATURE_NAME,
-                "openInfo",
-                "id",
-                null,
-                false,
-                null,
-                { "someUrl" },
-            )
-            assertCommandIssued<Command.OpenDuckPlayerPageInfo>()
         }
 
     @Test

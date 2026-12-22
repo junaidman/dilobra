@@ -16,8 +16,8 @@
     <string name="websiteNotLoadingTitleLong">Potíže při načítání webu</string>
     <string name="websiteNotLoadingTitleShort">Potíže při načítání webu</string>
     <string name="websiteNotLoadingSubtitle">Které webové stránky jsou poškozené?</string>
-    <string name="searchNotGoodEnoughTitleLong">Vyhledávání DuckDuckGo není dostatečně dobré</string>
-    <string name="searchNotGoodEnoughTitleShort">Potíže s vyhledáváním DuckDuckGo</string>
+    <string name="searchNotGoodEnoughTitleLong">Vyhledávání dilobra není dostatečně dobré</string>
+    <string name="searchNotGoodEnoughTitleShort">Potíže s vyhledáváním dilobra</string>
     <string name="searchNotGoodEnoughSubtitle">Kterou funkci vyhledávání můžeme přidat nebo vylepšit?</string>
     <string name="searchNotGoodEnoughSubReasonTechnicalSearches">Programování/technické vyhledávání</string>
     <string name="searchNotGoodEnoughSubReasonGoogleLayout">Rozložení by mělo být více podobné Googlu.</string>

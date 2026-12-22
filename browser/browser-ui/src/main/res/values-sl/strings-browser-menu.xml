@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Gesla</string>
     <string name="browserMenuDownloads">Prenosi</string>
     <string name="browserMenuSettings">Nastavitve</string>
-    <string name="browserMenuOpenInDDG">Odpri v DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">Izvaja se v DuckDuckGo</string>
+    <string name="browserMenuOpenInDDG">Odpri v Dilobra</string>
+    <string name="browserMenuRunningInDDG">Izvaja se v Dilobra</string>
     <string name="browserMenuSetAsDefaultBrowser">Nastavite za privzeti brskalnik</string>
     <string name="browserMenuNewChat">Nov klepet</string>
     <string name="browserMenuNewAIChat">Novi klepet z umetno inteligenco</string>

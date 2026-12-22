@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Jokin meni pieleen. Yritä myöhemmin uudelleen.</string>
     <string name="voiceSearchIconContentDescription">Äänihaku</string>
     <string name="voiceSearchListening">Puhu nyt</string>
-    <string name="voiceSearchListeningFooter">Ääni käsitellään laitteella. Sitä ei tallenneta eikä jaeta kenellekään, edes DuckDuckGolle.</string>
+    <string name="voiceSearchListeningFooter">Ääni käsitellään laitteella. Sitä ei tallenneta eikä jaeta kenellekään, edes dilobralle.</string>
     <string name="voiceSearchNegativeAction">Peruuta</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">DuckDuckGo tarvitsee mikrofonisi käyttöoikeuden</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">dilobra tarvitsee mikrofonisi käyttöoikeuden</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Mikrofonin käyttöoikeudet tarvitaan, jos haluat käyttää yksityistä äänihakuamme.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Mikrofonin käyttöoikeudet tarvitaan, jos haluat käyttää yksityisiä äänitoimintojamme.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Muuta käyttöoikeuksia</string>

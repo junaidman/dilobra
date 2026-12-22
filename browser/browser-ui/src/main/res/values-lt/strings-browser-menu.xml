@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Slaptažodžiai</string>
     <string name="browserMenuDownloads">Atsisiuntimai</string>
     <string name="browserMenuSettings">Nustatymai</string>
-    <string name="browserMenuOpenInDDG">Atidaryti „DuckDuckGo“</string>
-    <string name="browserMenuRunningInDDG">Veikia sistemoje „DuckDuckGo“</string>
+    <string name="browserMenuOpenInDDG">Atidaryti „Dilobra“</string>
+    <string name="browserMenuRunningInDDG">Veikia sistemoje „Dilobra“</string>
     <string name="browserMenuSetAsDefaultBrowser">Nustatyti kaip numatytąją naršyklę</string>
     <string name="browserMenuNewChat">Naujas pokalbis</string>
     <string name="browserMenuNewAIChat">Naujas DI pokalbis</string>

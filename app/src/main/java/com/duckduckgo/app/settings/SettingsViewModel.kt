@@ -80,7 +80,6 @@ import com.duckduckgo.codegen.annotations.ContributesViewModel
 import com.duckduckgo.common.utils.ConflatedJob
 import com.duckduckgo.common.utils.DispatcherProvider
 import com.duckduckgo.di.scopes.ActivityScope
-import com.duckduckgo.duckchat.api.DuckAiFeatureState
 import com.duckduckgo.duckchat.api.DuckChat
 import com.duckduckgo.mobile.android.app.tracking.AppTrackingProtection
 import com.duckduckgo.remote.messaging.api.Content
@@ -97,8 +96,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -120,7 +117,6 @@ class SettingsViewModel @Inject constructor(
     private val autoconsent: Autoconsent,
     private val subscriptions: Subscriptions,
     private val duckChat: DuckChat,
-    private val duckAiFeatureState: DuckAiFeatureState,
     private val voiceSearchAvailability: VoiceSearchAvailability,
     private val modalSurfaceStore: ModalSurfaceStore,
     private val subscriptionUnifiedFeedback: SubscriptionUnifiedFeedback,
@@ -143,7 +139,6 @@ class SettingsViewModel @Inject constructor(
         val isAutoconsentEnabled: Boolean = false,
         val isSubscriptionEnabled: Boolean = false,
         val isNewThreatProtectionSettingsEnabled: Boolean = false,
-        val isDuckChatEnabled: Boolean = false,
         val isVoiceSearchVisible: Boolean = false,
         val isAddWidgetInProtectionsVisible: Boolean = false,
         val widgetsInstalled: Boolean = false,
@@ -199,10 +194,6 @@ class SettingsViewModel @Inject constructor(
         pixel.fire(PRODUCT_TELEMETRY_SURFACE_SETTINGS_OPENED)
         pixel.fire(PRODUCT_TELEMETRY_SURFACE_SETTINGS_OPENED_DAILY, type = Pixel.PixelType.Daily())
         settingsPixelDispatcher.fireSettingsOpenedWithSubscriptionPurchaseAvailable()
-
-        duckAiFeatureState.showSettings.onEach { showDuckAiSettings ->
-            viewState.update { it.copy(isDuckChatEnabled = showDuckAiSettings) }
-        }.launchIn(viewModelScope)
     }
 
     override fun onStart(owner: LifecycleOwner) {

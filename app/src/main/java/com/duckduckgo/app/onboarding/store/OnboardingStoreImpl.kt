@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-22. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2018 DuckDuckGo
  *
@@ -53,7 +54,7 @@ class OnboardingStoreImpl @Inject constructor(
                     context.getString(R.string.onboardingSearchDaxDialogOption1Quoted)
                 },
                 iconRes = drawable.ic_find_search_16,
-                link = if (language == "en") "how to say duck in spanish" else context.getString(R.string.onboardingSearchQueryOption1),
+                link = if (language == "en") "how to say privacy in spanish" else context.getString(R.string.onboardingSearchQueryOption1),
             ),
             DaxDialogIntroOption(
                 optionText = if (country == "US") {

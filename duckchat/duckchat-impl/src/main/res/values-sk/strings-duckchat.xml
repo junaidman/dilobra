@@ -26,19 +26,19 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Nahrať obrázok</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Vyberte si súbor</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Urobiť fotografiu</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Povoliť aplikácii DuckDuckGo žiadať o prístup k fotoaparátu v tomto zariadení</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">Lokality môžu používať váš fotoaparát len vtedy, ak povolíte aplikácii DuckDuckGo žiadať o prístup.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Povoliť aplikácii dilobra žiadať o prístup k fotoaparátu v tomto zariadení</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">Lokality môžu používať váš fotoaparát len vtedy, ak povolíte aplikácii dilobra žiadať o prístup.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Otvoriť nastavenia</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Zrušiť</string>
 
     <!-- Content capture for upload -->
     <string name="audioCaptureSoundRecorderUnavailable">Nepodarilo sa získať prístup k zvukovému záznamníku</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Povoliť aplikácii DuckDuckGo žiadať o prístup k záznamníku zvuku v tomto zariadení</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Lokality môžu používať záznamník zvuku len vtedy, ak povolíš aplikácii DuckDuckGo žiadať o prístup.</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Povoliť aplikácii dilobra žiadať o prístup k záznamníku zvuku v tomto zariadení</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Lokality môžu používať záznamník zvuku len vtedy, ak povolíš aplikácii dilobra žiadať o prístup.</string>
 
     <!-- Settings -->
     <string name="duck_chat_ai_features_title">Funkcie AI</string>
-    <string name="duck_chat_settings_activity_description">Funkcie DuckDuckGo AI sú súkromné a voliteľné.\nTvoje údaje sa nepoužívajú na trénovanie umelej inteligencie.\n<annotation type="learn_more_link">Viac informácií</annotation></string>
+    <string name="duck_chat_settings_activity_description">Funkcie dilobra AI sú súkromné a voliteľné.\nTvoje údaje sa nepoužívajú na trénovanie umelej inteligencie.\n<annotation type="learn_more_link">Viac informácií</annotation></string>
     <string name="duck_chat_enable_duck_ai_setting">Duck.ai</string>
     <string name="duck_chat_enable_duck_ai_setting_description">Chatuj súkromne s populárnymi AI modelmi tretích strán</string>
     <string name="duck_chat_visibility_setting">Ponuka prehliadača</string>
@@ -99,7 +99,7 @@
     <string name="duckAiSearchAssistVisibilityOften">Často</string>
 
     <!-- Duck AI Use Without AI Settings Option -->
-    <string name="duckAiUseWithoutAiTitle">Používaj DuckDuckGo bez AI</string>
+    <string name="duckAiUseWithoutAiTitle">Používaj dilobra bez AI</string>
     <string name="duckAiUseWithoutAiDescription">Zakáže Duck.ai, skryje odpovede s podporou umelej inteligencie vo vyhľadávaní a filtruje známe spamové stránky s umelou inteligenciou vo výsledkoch vyhľadávania obrázkov.</string>
     <string name="duckAiUseWithoutAiDisabledDescription">Umelá inteligencia je momentálne v prehliadači vypnutá, takže sa ti už nebudú zobrazovať odpovede s pomocou umelej inteligencie a vo výsledkoch vyhľadávania obrázkov sa bude zobrazovať menej obrázkov vygenerovaných umelou inteligenciou.</string>
 
@@ -270,7 +270,7 @@
     <string name="duck_ai_chat_history_download_error">Nepodarilo sa exportovať chat</string>
     <string name="duck_ai_chat_history_bulk_download_error">Nepodarilo sa exportovať čety</string>
 
-    <string name="duckAiChatSearchDuckDuckGo">Vyhľadať v DuckDuckGo</string>
+    <string name="duckAiChatSearchDuckDuckGo">Vyhľadať v dilobra</string>
     <string name="native_input_chat_hint">Spýtaj sa na čokoľvek súkromne…</string>
     <string name="native_input_chat_duck_mode_hint">Odpovedať…</string>
 
@@ -406,7 +406,7 @@
     <!-- Duck.ai ToS consent submit button -->
     <string name="duckChatSubmitAskLabel" instruction="Label of the submit button while the Duck.ai terms are not yet accepted. Required wording from legal, tapping it is how the user accepts.">Opýtať sa</string>
     <!-- Duck.ai ToS consent footer -->
-    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">DuckDuckGo anonymizuje tvoje chaty. Kliknutím na tlačidlo „^1“ súhlasíš s našimi <annotation type="privacy_link">Zásadami ochrany osobných údajov</annotation> a <annotation type="terms_link">Podmienkami používania služby</annotation>.</string>
+    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">dilobra anonymizuje tvoje chaty. Kliknutím na tlačidlo „^1“ súhlasíš s našimi <annotation type="privacy_link">Zásadami ochrany osobných údajov</annotation> a <annotation type="terms_link">Podmienkami používania služby</annotation>.</string>
     <!-- Duck.ai tab switcher card -->
     <string name="duckAiTabCardChatTypeLabel" instruction="Label on a tab switcher card marking the Duck.ai tab as a text or image chat, as opposed to a voice chat.">Rozhovor</string>
     <string name="duckAiTabCardThinkingTitle" instruction="Header on a tab switcher card for a Duck.ai chat whose question has been sent but whose reply has not started yet. The chat title, if any, is shown below it.">Premýšľam…</string>

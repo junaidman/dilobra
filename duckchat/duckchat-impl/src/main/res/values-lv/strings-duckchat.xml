@@ -26,19 +26,19 @@
     <string name="imageCaptureCameraGalleryDisambiguationTitle">Augšupielādēt attēlu</string>
     <string name="imageCaptureCameraGalleryDisambiguationGalleryOption">Izvēlēties failu</string>
     <string name="imageCaptureCameraGalleryDisambiguationCameraOption">Uzņemt foto</string>
-    <string name="imageCaptureCameraPermissionDeniedTitle">Atļaut DuckDuckGo pieprasīt piekļuvi kamerai šajā ierīcē</string>
-    <string name="imageCaptureCameraPermissionDeniedMessage">Vietnes var izmantot tavu kameru tikai tad, ja tu atļauj DuckDuckGo prasīt piekļuvi.</string>
+    <string name="imageCaptureCameraPermissionDeniedTitle">Atļaut dilobra pieprasīt piekļuvi kamerai šajā ierīcē</string>
+    <string name="imageCaptureCameraPermissionDeniedMessage">Vietnes var izmantot tavu kameru tikai tad, ja tu atļauj dilobra prasīt piekļuvi.</string>
     <string name="imageCaptureCameraPermissionDeniedPositiveButton">Atvērt iestatījumus</string>
     <string name="imageCaptureCameraPermissionDeniedNegativeButton">Atcelt</string>
 
     <!-- Content capture for upload -->
     <string name="audioCaptureSoundRecorderUnavailable">Nevar piekļūt skaņas ierakstītājam</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Atļaut DuckDuckGo pieprasīt piekļuvi skaņas ierakstītājam šajā ierīcē</string>
-    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Vietnes var izmantot skaņas ierakstītāju tikai tad, ja tu atļauj DuckDuckGo prasīt piekļuvi.</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedTitle">Atļaut dilobra pieprasīt piekļuvi skaņas ierakstītājam šajā ierīcē</string>
+    <string name="audioCaptureSoundRecorderPermissionDeniedMessage">Vietnes var izmantot skaņas ierakstītāju tikai tad, ja tu atļauj dilobra prasīt piekļuvi.</string>
 
     <!-- Settings -->
     <string name="duck_chat_ai_features_title">Mākslīgā intelekta funkcijas</string>
-    <string name="duck_chat_settings_activity_description">DuckDuckGo MI funkcijas ir privātas un nav obligātas.Tavi dati netiek izmantoti mākslīgā intelekta apmācībai.\n<annotation type="learn_more_link">Uzzini vairāk</annotation></string>
+    <string name="duck_chat_settings_activity_description">dilobra MI funkcijas ir privātas un nav obligātas.Tavi dati netiek izmantoti mākslīgā intelekta apmācībai.\n<annotation type="learn_more_link">Uzzini vairāk</annotation></string>
     <string name="duck_chat_enable_duck_ai_setting">Duck.ai</string>
     <string name="duck_chat_enable_duck_ai_setting_description">Privāti tērzē ar populāriem trešo personu mākslīgā intelekta modeļiem</string>
     <string name="duck_chat_visibility_setting">Pārlūka izvēlne</string>
@@ -99,7 +99,7 @@
     <string name="duckAiSearchAssistVisibilityOften">Bieži</string>
 
     <!-- Duck AI Use Without AI Settings Option -->
-    <string name="duckAiUseWithoutAiTitle">Lieto DuckDuckGo bez MI</string>
+    <string name="duckAiUseWithoutAiTitle">Lieto dilobra bez MI</string>
     <string name="duckAiUseWithoutAiDescription">Atspējo Duck.ai, paslēpj mākslīgā intelekta atbildes meklēšanā un filtrē zināmas MI spama vietnes attēlu meklēšanas rezultātos.</string>
     <string name="duckAiUseWithoutAiDisabledDescription">Mākslīgais intelekts (MI) pašlaik pārlūkā ir atspējots, tāpēc vairs neredzēsi MI atbildes un attēlu meklēšanas rezultātos redzēsi mazāk ar MI ģenerētu attēlu.</string>
 
@@ -269,7 +269,7 @@
     <string name="duck_ai_chat_history_download_error">Nevarēja eksportēt tērzēšanu</string>
     <string name="duck_ai_chat_history_bulk_download_error">Neizdevās eksportēt tērzēšanas</string>
 
-    <string name="duckAiChatSearchDuckDuckGo">Meklēt DuckDuckGo</string>
+    <string name="duckAiChatSearchDuckDuckGo">Meklēt dilobra</string>
     <string name="native_input_chat_hint">Jautā jebko privāti…</string>
     <string name="native_input_chat_duck_mode_hint">Atbildēt…</string>
 
@@ -402,7 +402,7 @@
     <!-- Duck.ai ToS consent submit button -->
     <string name="duckChatSubmitAskLabel" instruction="Label of the submit button while the Duck.ai terms are not yet accepted. Required wording from legal, tapping it is how the user accepts.">Jautāt</string>
     <!-- Duck.ai ToS consent footer -->
-    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">DuckDuckGo anonimizē tavas sarunas. Noklikšķinot uz \'^1\', tu piekrīti mūsu <annotation type="privacy_link">privātuma politikai</annotation> un <annotation type="terms_link">pakalpojumu sniegšanas noteikumiem</annotation>.</string>
+    <string name="duckChatTermsFooterMessage" instruction="Disclaimer under the Duck.ai input. ^1 is the label of the submit button, so the sentence always names the button the user taps. The two annotated phrases are tappable links to the Privacy Policy and the Terms of Service.">dilobra anonimizē tavas sarunas. Noklikšķinot uz \'^1\', tu piekrīti mūsu <annotation type="privacy_link">privātuma politikai</annotation> un <annotation type="terms_link">pakalpojumu sniegšanas noteikumiem</annotation>.</string>
     <!-- Duck.ai tab switcher card -->
     <string name="duckAiTabCardChatTypeLabel" instruction="Label on a tab switcher card marking the Duck.ai tab as a text or image chat, as opposed to a voice chat.">Tērzēšana</string>
     <string name="duckAiTabCardThinkingTitle" instruction="Header on a tab switcher card for a Duck.ai chat whose question has been sent but whose reply has not started yet. The chat title, if any, is shown below it.">Domā...</string>

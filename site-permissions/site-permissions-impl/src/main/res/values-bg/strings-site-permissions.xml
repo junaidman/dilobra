@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">Разрешавам</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">Отмени</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">За гласовите функции е необходимо разрешение за достъп до микрофона</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo има нужда от достъп до микрофона</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra има нужда от достъп до микрофона</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Ако искате да използвате гласов чат в Duck.ai, трябва да разрешите достъп до микрофона.</string>
 
     <string name="sitePermissionsSettingsLocation">Местоположение</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">Промяна на разрешенията</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo има нужда от достъп до местоположението ти</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra има нужда от достъп до местоположението ти</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Необходими са разрешения за местоположение, ако искаш да използваш функциите за местоположение на този сайт.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo има нужда от достъп до камерата</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra има нужда от достъп до камерата</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Ако искаш да използваш функциите за камерата на този сайт, са необходими разрешения за камерата.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo има нужда от достъп до микрофона</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra има нужда от достъп до микрофона</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Ако искаш да използваш функциите за микрофон на този сайт, трябва да разрешиш достъп до микрофона.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo има нужда от достъп до камерата и микрофона</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra има нужда от достъп до камерата и микрофона</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Ако искаш да използваш функциите за камера и микрофон на този сайт, трябва да разрешиш достъп до камерата и микрофона.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo не успя да сподели местоположението с този сайт</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo не можа да предостави достъп до камерата на този сайт</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo не можа да даде достъп до микрофона на този сайт</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo не можа да предостави достъп до камерата и микрофона на този сайт</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra не успя да сподели местоположението с този сайт</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra не можа да предостави достъп до камерата на този сайт</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra не можа да даде достъп до микрофона на този сайт</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra не можа да предостави достъп до камерата и микрофона на този сайт</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Винаги разрешено</string>

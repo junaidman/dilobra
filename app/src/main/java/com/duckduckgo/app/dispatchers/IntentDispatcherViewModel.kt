@@ -22,15 +22,12 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.duckduckgo.adblocking.api.duckplayer.DuckPlayerSettingsNoParams
 import com.duckduckgo.app.browser.DuckDuckGoUrlDetector
 import com.duckduckgo.app.browser.customtabs.CustomTabLaunchMode
 import com.duckduckgo.app.browser.customtabs.CustomTabsFeature
 import com.duckduckgo.app.browser.pdf.InlinePdfHandler
 import com.duckduckgo.app.browser.pdf.LocalPdfResult
 import com.duckduckgo.app.global.intentText
-import com.duckduckgo.appbuildconfig.api.AppBuildConfig
-import com.duckduckgo.appbuildconfig.api.isInternalBuild
 import com.duckduckgo.autofill.api.emailprotection.EmailProtectionLinkVerifier
 import com.duckduckgo.browser.feature.toggles.AndroidBrowserConfigFeature
 import com.duckduckgo.codegen.annotations.ContributesViewModel
@@ -55,7 +52,6 @@ class IntentDispatcherViewModel @Inject constructor(
     private val duckDuckGoUrlDetector: DuckDuckGoUrlDetector,
     private val syncUrlIdentifier: SyncUrlIdentifier,
     private val duckChat: DuckChat,
-    private val appBuildConfig: AppBuildConfig,
     private val inlinePdfHandler: InlinePdfHandler,
     private val pdfViewer: PdfViewer,
     private val androidBrowserConfigFeature: AndroidBrowserConfigFeature,
@@ -105,16 +101,6 @@ class IntentDispatcherViewModel @Inject constructor(
 
                 val hasSession = intent?.hasExtra(CustomTabsIntent.EXTRA_SESSION) == true
                 val intentText = intent?.intentText
-                val activityParams = if (appBuildConfig.isInternalBuild()) {
-                    if (intent?.data?.toString() == "duck://settings.player") {
-                        DuckPlayerSettingsNoParams
-                    } else {
-                        null
-                    }
-                } else {
-                    null
-                }
-
                 val toolbarColor = if (intent?.hasExtra(CustomTabsIntent.EXTRA_TOOLBAR_COLOR) == true) {
                     intent.getIntExtra(CustomTabsIntent.EXTRA_TOOLBAR_COLOR, 0)
                 } else {
@@ -147,7 +133,6 @@ class IntentDispatcherViewModel @Inject constructor(
                         resolved = true,
                         customTabRequested = customTabRequested,
                         intentText = if (customTabRequested) intentText?.sanitize() else intentText,
-                        activityParams = activityParams,
                         toolbarColor = toolbarColor,
                         isExternal = isExternal,
                         customTabLaunchMode = customTabLaunchMode,

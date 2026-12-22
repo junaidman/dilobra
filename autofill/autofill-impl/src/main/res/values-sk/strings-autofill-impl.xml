@@ -38,7 +38,7 @@
     <string name="updateLoginDialogButtonUpdateUsername">Aktualizovať používateľské meno</string>
 
     <string name="updateLoginDialogTitleLine" instruction="Placeholder is the user&apos;s username for this site">Aktualizovať heslo pre \n%1$s?</string>
-    <string name="updateLoginUpdatePasswordExplanation">DuckDuckGo aktualizuje toto uložené heslo vo vašom zariadení.</string>
+    <string name="updateLoginUpdatePasswordExplanation">dilobra aktualizuje toto uložené heslo vo vašom zariadení.</string>
 
     <string name="autofillDialogCloseButtonContentDescription">Zavrieť dialógové okno automatického vypĺňania</string>
 
@@ -72,7 +72,7 @@
     <string name="autofillManagementUsernameCopied">Meno používateľa bolo skopírované</string>
     <string name="autofillManagementPasswordCopied">Heslo bolo skopírované</string>
 
-    <string name="autofill_password_generation_offer_title">Používate silné heslo od DuckDuckGo?</string>
+    <string name="autofill_password_generation_offer_title">Používate silné heslo od dilobra?</string>
     <string name="autofill_password_generation_offer_accept">Používanie silného hesla</string>
     <string name="autofill_password_generation_offer_decline">Vytvoriť vlastné</string>
 
@@ -125,7 +125,7 @@
     <string name="credentialManagementAutofillToggleLabel">Ukladať a automaticky dopĺňať heslá</string>
     <string name="credentialManagementAutofillSubtitle">Heslá sú zašifrované. Nikto okrem vás ich nemôže vidieť, dokonca ani my. <annotation type="learn_more_link">Zistiť viac</annotation></string>
     <string name="credentialManagementAutofillHelpPageTitle">Zabezpečenie správcu hesiel</string>
-    <string name="saveLoginDialogSubtitle">Heslo bezpečne uložte do zariadenia pomocou aplikácie DuckDuckGo Passwords &amp; Autofill.</string>
+    <string name="saveLoginDialogSubtitle">Heslo bezpečne uložte do zariadenia pomocou aplikácie dilobra Passwords &amp; Autofill.</string>
     <string name="autofillManagementAddLogin">Pridať heslo</string>
     <string name="credentialManagementEditLoginTitleHint">Názov</string>
     <string name="autofillManagementDeletedConfirmation">Heslo bolo odstránené</string>
@@ -206,34 +206,34 @@
         <item quantity="other">Zabezpečte si prístup k svojim účtom.</item>
     </plurals>
 
-    <string name="credentialManagementNoLoginsSavedSubtitle">Uložené heslá môžete importovať z iného prehliadača do DuckDuckGo.</string>
+    <string name="credentialManagementNoLoginsSavedSubtitle">Uložené heslá môžete importovať z iného prehliadača do dilobra.</string>
 
     <string name="autofillManagementImportPasswords">Importovať heslá</string>
     <string name="autofillManagementHowToSyncDesktopPasswords">Synchronizuj heslá pracovnej plochy</string>
     <string name="autofillManagementImportPasswordsHowToTitle">Ako importovať heslá</string>
     <string name="autofillManagementHowToSyncDesktopPasswordsTitle">Ako synchronizovať heslá pracovnej plochy</string>
-    <string name="autofillManagementImportPasswordsHowToInstruction">Heslá môžete importovať do počítačovej verzie prehliadača DuckDuckGo a potom ich synchronizovať medzi zariadeniami.</string>
+    <string name="autofillManagementImportPasswordsHowToInstruction">Heslá môžete importovať do počítačovej verzie prehliadača dilobra a potom ich synchronizovať medzi zariadeniami.</string>
     <string name="autofillManagementImportPasswordsGetDesktopBrowserButtonText">Získajte prehliadač pre desktop PC</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Získajte prehliadač DuckDuckGo pre Mac alebo Windows</string>
-    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Vyhľadávajte súkromne a blokujte sledovacie zariadenia pomocou prehliadača DuckDuckGo pre počítače. Navštívte tento odkaz vo svojom počítači a stiahnite si ho ešte dnes.\n\n%1$s</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentTitle">Získajte prehliadač dilobra pre Mac alebo Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopBrowserIntentMessage" instruction="Placeholder is a URL">Vyhľadávajte súkromne a blokujte sledovacie zariadenia pomocou prehliadača dilobra pre počítače. Navštívte tento odkaz vo svojom počítači a stiahnite si ho ešte dnes.\n\n%1$s</string>
     <string name="autofillManagementImportPasswordsSyncWithDesktopButtonText">Synchronizácia s počítačom</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopTitle">Importovať z prehliadača na počítači:</string>
-    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Otvoriť DuckDuckGo na Macu alebo v systéme Windows</string>
+    <string name="autofillManagementImportPasswordsImportFromDesktopInstructionOne">Otvoriť dilobra na Macu alebo v systéme Windows</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionTwo">"<![CDATA[Prejdite do <b>časti Nastavenia</b> > <b>Heslá</b>]]>"</string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionThree"><![CDATA[Vyberte <b>Importovať heslá</b>... a pre importovanie postupujte podľa krokov]]></string>
     <string name="autofillManagementImportPasswordsImportFromDesktopInstructionFour">Po importovaní do počítača môžete nastaviť synchronizáciu na tomto zariadení</string>
 
     <string name="autofillManagementImportPasswordsGetDesktopAppTitle">Získajte aplikáciu pre počítače</string>
-    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Získajte DuckDuckGo pre Mac alebo Windows</string>
+    <string name="autofillManagementImportPasswordsGetDesktopAppSubtitle">Získajte dilobra pre Mac alebo Windows</string>
     <string name="autofillManagementImportPasswordsGetDesktopAppInstruction">V počítači prejdite na:</string>
 
     <string name="autofillManagementReportBreakagePromptTitle">Nahlásenie problému s funkciou Automatické dopĺňanie</string>
     <string name="autofillManagementReportBreakagePromptSubtitle">Anonymne nahláste, že automatické dopĺňanie na tejto stránke nefunguje. Heslá sa nikdy nezdieľajú.</string>
     <string name="autofillManagementReportBreakageDialogTitle" instruction="Placeholder is a website URL">Chcete nahlásiť, že nefunguje automatické dopĺňanie na %1$s?</string>
-    <string name="autofillManagementReportBreakageDialogMessage">Zostavy odoslané spoločnosti DuckDuckGo sú anonymné a neobsahujú vaše meno používateľa, heslo ani žiadne iné osobne identifikovateľné údaje.\n\nZostava obsahuje iba URL adresu webovej lokality a stav niektorých nastavení automatického vypĺňania.</string>
+    <string name="autofillManagementReportBreakageDialogMessage">Zostavy odoslané spoločnosti dilobra sú anonymné a neobsahujú vaše meno používateľa, heslo ani žiadne iné osobne identifikovateľné údaje.\n\nZostava obsahuje iba URL adresu webovej lokality a stav niektorých nastavení automatického vypĺňania.</string>
     <string name="autofillManagementReportBreakageDialogPositiveButton">Odoslať správu</string>
     <string name="autofillManagementReportBreakageDialogNegativeButton">Zrušiť</string>
-    <string name="autofillManagementReportBreakageSuccessMessage">Ďakujeme! Vaše hlásenie nám pomôže zlepšiť DuckDuckGo pre všetkých.</string>
+    <string name="autofillManagementReportBreakageSuccessMessage">Ďakujeme! Vaše hlásenie nám pomôže zlepšiť dilobra pre všetkých.</string>
 
     <!-- Save Dialog -->
     <string name="onboardingSaveDialogKeyFeatureTitle">Kľúčové vlastnosti</string>
@@ -266,7 +266,7 @@
     <string name="importPasswordsChooseMethodDialogCsvButton">Vyberte súbor CSV</string>
     <string name="importPasswordsChooseMethodDialogDesktopSyncButton">Importovať z prehliadača na počítači</string>
 
-    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Importovať do DuckDuckGo</string>
+    <string name="importPasswordsProcessingResultDialogTitleBeforeSuccess">Importovať do dilobra</string>
     <string name="importPasswordsProcessingResultDialogDoneButtonText">Mám to</string>
     <string name="importPasswordsProcessingResultDialogResultImportFailed">Import hesla zlyhal</string>
     <string name="importPasswordsProcessingResultDialogResultDuplicatesSkipped"><![CDATA[Preskočené (duplicitné alebo neplatné): <b>%1$d</b>]]></string>
@@ -290,12 +290,12 @@
     <string name="autofillSettingsImportFromDesktopSync">Synchronizuj heslá pracovnej plochy</string>
     <string name="autofillSettingsResetExcludedSitesTitle">Obnovenie vylúčených lokalít</string>
 
-    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Prenes si heslá z&lt;br /&gt;Google do DuckDuckGo</string>
-    <string name="passwords_import_promo_subtitle">Rýchlo a bezpečne importuj svoje heslá do DuckDuckGo. Google ťa môže požiadať o zadanie hesla.</string>
-    <string name="passwords_import_promo_subtitle_device_auth">Importuj svoje heslá rýchlo a bezpečne do DuckDuckGo. Tvoje zariadenie môže na potvrdenie požadovať zadanie tvojho kódu PIN, hesla alebo vzoru.</string>
+    <string name="passwords_import_promo_title" instruction="The &apos;br&apos; is a forced line break for English. It does not need to be included in translations.">Prenes si heslá z&lt;br /&gt;Google do dilobra</string>
+    <string name="passwords_import_promo_subtitle">Rýchlo a bezpečne importuj svoje heslá do dilobra. Google ťa môže požiadať o zadanie hesla.</string>
+    <string name="passwords_import_promo_subtitle_device_auth">Importuj svoje heslá rýchlo a bezpečne do dilobra. Tvoje zariadenie môže na potvrdenie požadovať zadanie tvojho kódu PIN, hesla alebo vzoru.</string>
     <string name="passwords_import_promo_action">Importovať z Google</string>
-    <string name="passwords_import_promo_in_browser_title">Prenes si heslá z Google do DuckDuckGo</string>
-    <string name="passwords_import_promo_in_browser_title_device_auth">Importuj heslá z Google do DuckDuckGo</string>
+    <string name="passwords_import_promo_in_browser_title">Prenes si heslá z Google do dilobra</string>
+    <string name="passwords_import_promo_in_browser_title_device_auth">Importuj heslá z Google do dilobra</string>
     <string name="passwords_import_promo_in_browser_secondary_action_button">Už sa nepýtaj znova</string>
     <string name="passwords_import_promo_in_settings_title">Importujte heslá z Google</string>
     <string name="passwords_import_promo_in_settings_dismiss_text">Skryť</string>
@@ -328,11 +328,11 @@
     <string name="importBookmarksRedesignSuccessImportedRow" instruction="Placeholder is the number of bookmarks that were imported"><![CDATA[Importované záložky: <b>%1$d</b>]]></string>
 
     <!-- Passwords import promo on the bookmarks import result screen -->
-    <string name="passwords_import_promo_in_bookmarks_import_title">Prenes si heslá z Google do DuckDuckGo.</string>
+    <string name="passwords_import_promo_in_bookmarks_import_title">Prenes si heslá z Google do dilobra.</string>
     <string name="passwords_import_promo_in_bookmarks_import_button">Importuj heslá z Google</string>
 
     <!-- Bookmarks import promo on the passwords import result screen -->
-    <string name="bookmarks_import_promo_in_passwords_import_title">Prenes si záložky z Google do DuckDuckGo.</string>
+    <string name="bookmarks_import_promo_in_passwords_import_title">Prenes si záložky z Google do dilobra.</string>
     <string name="bookmarks_import_promo_in_passwords_import_button">Importuj záložky z Google</string>
 
 </resources>

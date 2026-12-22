@@ -5,8 +5,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaMetadata
 import android.media.session.MediaSession
@@ -29,14 +27,14 @@ import javax.inject.Inject
 
 /**
  * Coordinates background audio playback across the active regular WebView tab,
- * system [MediaSession], [AudioManager] focus, headphone unplug events, and [MediaPlaybackService].
+ * system [MediaSession], headphone unplug events, and [MediaPlaybackService].
+ * WebView owns audio focus. A second focus request here can interrupt the very player we are observing.
  */
 @SingleIn(AppScope::class)
 class MediaPlaybackController @Inject constructor(
     private val context: Context,
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val audioManager by lazy { context.getSystemService(AudioManager::class.java) }
 
     // Per-process secret embedded into explicit notification action PendingIntents.
     internal val actionToken: String = ByteArray(16).let { bytes ->
@@ -49,55 +47,12 @@ class MediaPlaybackController @Inject constructor(
     private var activeReplyProxy: JavaScriptReplyProxy? = null
     private var activeInfo: MediaPlaybackInfo? = null
     private var lastUpdateMs: Long = 0L
-    private var pausedByFocusLoss: Boolean = false
-    private var hasAudioFocus: Boolean = false
     private var noisyReceiverRegistered: Boolean = false
     private var mediaSession: MediaSession? = null
-
-    private val audioAttributes: AudioAttributes by lazy {
-        AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_MEDIA)
-            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-            .build()
-    }
-
-    private val focusChangeListener = AudioManager.OnAudioFocusChangeListener { focusChange ->
-        mainHandler.post {
-            when (focusChange) {
-                AudioManager.AUDIOFOCUS_LOSS -> {
-                    pausedByFocusLoss = false
-                    hasAudioFocus = false
-                    dispatchCommand(MediaPlaybackCommand.PAUSE)
-                }
-                AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
-                    if (activeInfo?.isPlaying == true) {
-                        pausedByFocusLoss = true
-                        dispatchCommand(MediaPlaybackCommand.PAUSE)
-                    }
-                }
-                AudioManager.AUDIOFOCUS_GAIN -> {
-                    hasAudioFocus = true
-                    if (pausedByFocusLoss) {
-                        pausedByFocusLoss = false
-                        dispatchCommand(MediaPlaybackCommand.PLAY)
-                    }
-                }
-            }
-        }
-    }
-
-    private val audioFocusRequest: AudioFocusRequest by lazy {
-        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-            .setAudioAttributes(audioAttributes)
-            .setAcceptsDelayedFocusGain(false)
-            .setOnAudioFocusChangeListener(focusChangeListener, mainHandler)
-            .build()
-    }
 
     private val noisyReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context?, intent: Intent?) {
             if (intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY && activeInfo?.isPlaying == true) {
-                pausedByFocusLoss = false
                 dispatchCommand(MediaPlaybackCommand.PAUSE)
             }
         }
@@ -105,12 +60,10 @@ class MediaPlaybackController @Inject constructor(
 
     private val sessionCallback = object : MediaSession.Callback() {
         override fun onPlay() {
-            pausedByFocusLoss = false
             dispatchCommand(MediaPlaybackCommand.PLAY)
         }
 
         override fun onPause() {
-            pausedByFocusLoss = false
             dispatchCommand(MediaPlaybackCommand.PAUSE)
         }
 
@@ -188,17 +141,9 @@ class MediaPlaybackController @Inject constructor(
             activeInfo = info
 
             if (info.isPlaying) {
-                pausedByFocusLoss = false
-                if (!requestAudioFocus()) {
-                    sendCommandToProxy(replyProxy, MediaPlaybackCommand.PAUSE)
-                    return@post
-                }
                 registerNoisyReceiver()
             } else {
                 unregisterNoisyReceiver()
-                if (!pausedByFocusLoss) {
-                    abandonAudioFocus()
-                }
             }
 
             val session = ensureMediaSession()
@@ -220,10 +165,7 @@ class MediaPlaybackController @Inject constructor(
         mainHandler.post {
             when (command) {
                 MediaPlaybackCommand.STOP -> stopAndClear()
-                else -> {
-                    if (command == MediaPlaybackCommand.PAUSE) pausedByFocusLoss = false
-                    dispatchCommand(command)
-                }
+                else -> dispatchCommand(command)
             }
         }
     }
@@ -246,9 +188,6 @@ class MediaPlaybackController @Inject constructor(
             clearActiveSession(sendStopToPage = false)
             return
         }
-        if (command == MediaPlaybackCommand.PLAY && !requestAudioFocus()) {
-            return
-        }
         sendCommandToProxy(proxy, command)
     }
 
@@ -266,13 +205,11 @@ class MediaPlaybackController @Inject constructor(
         if (sendStopToPage) {
             sendCommandToProxy(proxy, MediaPlaybackCommand.STOP)
         }
-        pausedByFocusLoss = false
         activeTabId = null
         activeWebViewRef = null
         activeReplyProxy = null
         activeInfo = null
         unregisterNoisyReceiver()
-        abandonAudioFocus()
         releaseMediaSession()
         stopService()
     }
@@ -321,20 +258,6 @@ class MediaPlaybackController @Inject constructor(
             }
         }
         mediaSession = null
-    }
-
-    private fun requestAudioFocus(): Boolean {
-        if (hasAudioFocus) return true
-        val manager = audioManager ?: return true
-        val result = manager.requestAudioFocus(audioFocusRequest)
-        hasAudioFocus = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-        return hasAudioFocus
-    }
-
-    private fun abandonAudioFocus() {
-        if (!hasAudioFocus) return
-        hasAudioFocus = false
-        audioManager?.abandonAudioFocusRequest(audioFocusRequest)
     }
 
     private fun registerNoisyReceiver() {

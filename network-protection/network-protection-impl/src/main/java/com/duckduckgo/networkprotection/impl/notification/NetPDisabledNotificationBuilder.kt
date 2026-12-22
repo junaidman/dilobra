@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-22. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2023 DuckDuckGo
  *
@@ -210,7 +211,7 @@ class RealNetPDisabledNotificationBuilder @Inject constructor(
     }
     companion object {
         const val NETP_ALERTS_CHANNEL_ID = "com.duckduckgo.networkprotection.impl.alerts"
-        const val NETP_ALERTS_CHANNEL_NAME = "DuckDuckgo VPN Alerts"
-        const val NETP_ALERTS_CHANNEL_DESCRIPTION = "Alerts from DuckDuckgo VPN"
+        const val NETP_ALERTS_CHANNEL_NAME = "dilobra VPN Alerts"
+        const val NETP_ALERTS_CHANNEL_DESCRIPTION = "Alerts from dilobra VPN"
     }
 }

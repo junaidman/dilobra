@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.duckduckgo.common.ui.compose.theme.DuckSansProduct
+import com.duckduckgo.common.ui.compose.theme.Comfortaa
 import com.duckduckgo.common.ui.compose.theme.LocalOnboardingColors
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -80,7 +80,7 @@ object DaxOnboardingDialogDefaults {
     internal val StepIndicatorEndPadding: Dp = 10.dp
     internal val StepIndicatorVerticalPadding: Dp = 6.dp
     internal val StepIndicatorLabelStyle = TextStyle(
-        fontFamily = DuckSansProduct,
+        fontFamily = Comfortaa,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         platformStyle = PlatformTextStyle(includeFontPadding = false),

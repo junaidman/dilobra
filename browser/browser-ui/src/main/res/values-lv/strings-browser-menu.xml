@@ -41,8 +41,8 @@
     <string name="browserMenuAutofill">Paroles</string>
     <string name="browserMenuDownloads">Lejupielādes</string>
     <string name="browserMenuSettings">Iestatījumi</string>
-    <string name="browserMenuOpenInDDG">Atvērt vietnē DuckDuckGo</string>
-    <string name="browserMenuRunningInDDG">Darbojas programmā DuckDuckGo</string>
+    <string name="browserMenuOpenInDDG">Atvērt vietnē Dilobra</string>
+    <string name="browserMenuRunningInDDG">Darbojas programmā Dilobra</string>
     <string name="browserMenuSetAsDefaultBrowser">Iestatīt kā noklusējuma pārlūku</string>
     <string name="browserMenuNewChat">Jauna tērzēšanas saruna</string>
     <string name="browserMenuNewAIChat">Jauns MI tērzēšanas rīks</string>

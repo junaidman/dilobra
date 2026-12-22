@@ -20,7 +20,7 @@
     <string name="cancel">Annullér</string>
     <string name="ok">Okay</string>
     <string name="privacyPro" translatable="false">Privacy Pro</string>
-    <string name="ddg_subscription">DuckDuckGo-abonnement</string>
+    <string name="ddg_subscription">dilobra-abonnement</string>
     <string name="manageEmail">Administrer e-mailadresse</string>
 
     <!--Restore Subscriptions Activity-->
@@ -55,7 +55,7 @@
     <string name="activateOnOtherDevices">Tilføj dit abonnement til andre enheder</string>
     <string name="addToDevicePrimaryText">Tilføj til enhed</string>
     <string name="addToDeviceSecondaryTextWithoutEmail">Tilføj dit abonnement til dine andre enheder via Google Play eller ved at tilknytte en e-mailadresse.</string>
-    <string name="addToDeviceSecondaryTextWithEmail">Brug e-mailen ovenfor til at tilføje dit abonnement på dine andre enheder i DuckDuckGo-appen. Gå til Indstillinger &gt; Abonnementsindstillinger &gt; Jeg har et abonnement.</string>
+    <string name="addToDeviceSecondaryTextWithEmail">Brug e-mailen ovenfor til at tilføje dit abonnement på dine andre enheder i dilobra-appen. Gå til Indstillinger &gt; Abonnementsindstillinger &gt; Jeg har et abonnement.</string>
     <string name="editEmailPrimaryText">Rediger e-mailadresse</string>
     <string name="learnMore">Mere info</string>
     <string name="privacyProFaq">Har du brug for hjælp til dit abonnement?</string>
@@ -74,10 +74,10 @@
     <string name="subscriptionSettingSubscribeSubtitle">Abonnenter får vores VPN, Personal Information Removal og Identity Theft Restoration.</string>
     <string name="subscriptionSettingSubscribeSubtitleRow">Abonnenter får vores VPN og Identity Theft Restoration.</string>
 
-    <string name="subscriptionSettingGet">Abonner på DuckDuckGo</string>
+    <string name="subscriptionSettingGet">Abonner på dilobra</string>
     <string name="subscriptionSettingTryFreeTrial">Prøv gratis</string>
     <string name="subscriptionSettingRestore">Jeg har et abonnement</string>
-    <string name="subscriptionSettingExpired">Dit DuckDuckGo-abonnement er udløbet</string>
+    <string name="subscriptionSettingExpired">Dit dilobra-abonnement er udløbet</string>
     <string name="subscriptionSettingExpiredViewPlans">Se abonnementer</string>
     <string name="subscriptionSettingSectionSubscription">Abonnement</string>
     <string name="subscriptionSettingRemoveFromDevice">Fjern fra denne enhed</string>
@@ -146,7 +146,7 @@
 
     <string name="feedbackSubmitVpnHeader">Har du fundet et problem, der ikke er dækket i vores <annotation type="faqs_link">hjælpecenter</annotation>? Vi vil helt sikkert gerne vide det.</string>
     <string name="feedbackSubmitVpnDescriptionHint">Fortæl os, hvad der foregår...</string>
-    <string name="feedbackSubmitVpnDisclaimer">"Ud over de oplysninger, der er angivet ovenfor, sender vi nogle anonymiserede oplysninger med din feedback:\n\n• Om nogle browserfunktioner er aktive\n• Samlet app-diagnostik (f.eks. fejlkoder)\n\nVed at klikke på Send accepterer du, at DuckDuckGo kan bruge de indsendte oplysninger til at forbedre appen."</string>
+    <string name="feedbackSubmitVpnDisclaimer">"Ud over de oplysninger, der er angivet ovenfor, sender vi nogle anonymiserede oplysninger med din feedback:\n\n• Om nogle browserfunktioner er aktive\n• Samlet app-diagnostik (f.eks. fejlkoder)\n\nVed at klikke på Send accepterer du, at dilobra kan bruge de indsendte oplysninger til at forbedre appen."</string>
     <string name="feedbackSubmitVpnSubmit">Indsend</string>
     <string name="feedbackSubmitCompletedMessage">Mange tak! Feedback sendt.</string>
 
@@ -168,7 +168,7 @@
     <string name="feedbackSubCategoryDuckAiLoginThirdPartyBrowser">Kan ikke få adgang til Duck.ai med mit abonnement i andre browsere</string>
     <string name="feedbackSubCategoryDuckAiOther">Anden Duck.ai-feedback</string>
 
-    <string name="subscriptionSettingSectionTitle">DuckDuckGo-abonnement</string>
+    <string name="subscriptionSettingSectionTitle">dilobra-abonnement</string>
     <string name="subscriptionSettingSubscribeSecure">Beskyt dit Wi-Fi, og chat privat med avancerede AI-modeller</string>
 
     <string name="feedbackGeneralSubscription">Abonnement</string>

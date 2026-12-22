@@ -29,7 +29,7 @@
     <string name="sitePermissionsDeniedSnackBarAction">İzin ver</string>
     <string name="systemPermissionsDeniedDialogNegativeButton">İptal</string>
     <string name="duckAiMicPermissionDeniedSnackBarMessage">Ses özellikleri için mikrofon izni gerekiyor</string>
-    <string name="duckAiMicPermissionDeniedDialogTitle">DuckDuckGo\'nun mikrofonunuza erişmesi gerekiyor</string>
+    <string name="duckAiMicPermissionDeniedDialogTitle">dilobra\'nun mikrofonunuza erişmesi gerekiyor</string>
     <string name="duckAiMicPermissionDeniedDialogContent">Duck.ai\'da Sesli Sohbet özelliğini kullanmak istiyorsanız mikrofon izinleri gereklidir</string>
 
     <string name="sitePermissionsSettingsLocation">Konum</string>
@@ -58,20 +58,20 @@
 
     <!-- Reminder dialog -->
     <string name="sitePermissionsDialogChangePermissionsButton" instruction="Button opening the DuckDuckGo permission settings in the Android system settings app">İzinleri Değiştir</string>
-    <string name="sitePermissionsTieredSystemDeniedLocationTitle">DuckDuckGo\'nun konumunuza erişmesi gerekiyor</string>
+    <string name="sitePermissionsTieredSystemDeniedLocationTitle">dilobra\'nun konumunuza erişmesi gerekiyor</string>
     <string name="sitePermissionsTieredSystemDeniedLocationContent">Bu sitedeki konum özelliklerini kullanmak istiyorsan konum izinleri gereklidir.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraTitle">DuckDuckGo\'nun kameranıza erişmesi gerekiyor</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraTitle">dilobra\'nun kameranıza erişmesi gerekiyor</string>
     <string name="sitePermissionsTieredSystemDeniedCameraContent">Bu sitedeki kamera özelliklerini kullanmak istiyorsan kamera izinleri gereklidir.</string>
-    <string name="sitePermissionsTieredSystemDeniedMicTitle">DuckDuckGo\'nun mikrofonunuza erişmesi gerekiyor</string>
+    <string name="sitePermissionsTieredSystemDeniedMicTitle">dilobra\'nun mikrofonunuza erişmesi gerekiyor</string>
     <string name="sitePermissionsTieredSystemDeniedMicContent">Bu sitedeki mikrofon özelliklerini kullanmak istiyorsan mikrofon izinleri gereklidir.</string>
-    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">DuckDuckGo\'nun kamera ve mikrofonunuza erişmesi gerekiyor</string>
+    <string name="sitePermissionsTieredSystemDeniedCameraAndMicTitle">dilobra\'nun kamera ve mikrofonunuza erişmesi gerekiyor</string>
     <string name="sitePermissionsTieredSystemDeniedCameraAndMicContent">Bu sitede kamera ve mikrofon özelliklerini kullanmak istiyorsan kamera ve mikrofon izinleri gereklidir.</string>
 
     <!-- Denial snackbar -->
-    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">DuckDuckGo bu siteyle konum paylaşamadı</string>
-    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">DuckDuckGo bu siteye kamera erişimi veremedi</string>
-    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">DuckDuckGo bu siteye mikrofon erişimi veremedi</string>
-    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">DuckDuckGo bu siteye kamera ve mikrofon erişimi veremedi</string>
+    <string name="sitePermissionsTieredLocationDeniedSnackBarMessage">dilobra bu siteyle konum paylaşamadı</string>
+    <string name="sitePermissionsTieredCameraDeniedSnackBarMessage">dilobra bu siteye kamera erişimi veremedi</string>
+    <string name="sitePermissionsTieredMicDeniedSnackBarMessage">dilobra bu siteye mikrofon erişimi veremedi</string>
+    <string name="sitePermissionsTieredCameraAndMicDeniedSnackBarMessage">dilobra bu siteye kamera ve mikrofon erişimi veremedi</string>
 
     <!-- Permission settings redesign -->
     <string name="permissionSettingsAlwaysAllow" instruction="Permission setting option: the site gets the permission without asking">Her Zaman İzin Ver</string>

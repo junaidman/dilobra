@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Något gick fel. Försök igen senare.</string>
     <string name="voiceSearchIconContentDescription">Röstsökning</string>
     <string name="voiceSearchListening">Tala nu</string>
-    <string name="voiceSearchListeningFooter">Ljudet bearbetas på enheten. Det lagras inte och delas inte med någon, inte ens DuckDuckGo.</string>
+    <string name="voiceSearchListeningFooter">Ljudet bearbetas på enheten. Det lagras inte och delas inte med någon, inte ens dilobra.</string>
     <string name="voiceSearchNegativeAction">Avbryt</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">DuckDuckGo behöver komma åt din mikrofon</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">dilobra behöver komma åt din mikrofon</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Mikrofonbehörighet behövs om du vill använda vår privata röstsökning.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Mikrofonbehörighet behövs om du vill använda våra privata röstfunktioner.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Ändra behörigheter</string>

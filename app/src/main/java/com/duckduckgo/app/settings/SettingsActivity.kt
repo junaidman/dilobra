@@ -360,7 +360,6 @@ class SettingsActivity : DuckDuckGoActivity() {
                     updateAutoconsent(it.isAutoconsentEnabled)
                     updateSubscription(it.isSubscriptionEnabled)
                     updateThreatProtection(it.isNewThreatProtectionSettingsEnabled)
-                    updateDuckChat(it.isDuckChatEnabled)
                     updateVoiceSearchVisibility(it.isVoiceSearchVisible)
                     updateAddWidgetInProtections(it.isAddWidgetInProtectionsVisible, it.widgetsInstalled)
                     updateWhatsNewVisibility(it.showWhatsNew)
@@ -390,14 +389,6 @@ class SettingsActivity : DuckDuckGoActivity() {
             viewsPrivacy.settingsSectionThreatProtection.show()
         } else {
             viewsPrivacy.settingsSectionThreatProtection.gone()
-        }
-    }
-
-    private fun updateDuckChat(isDuckChatEnabled: Boolean) {
-        if (isDuckChatEnabled) {
-            viewsMain.includeDuckChatSetting.duckChatSetting.show()
-        } else {
-            viewsMain.includeDuckChatSetting.duckChatSetting.gone()
         }
     }
 

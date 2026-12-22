@@ -1,5 +1,15 @@
 use dilobra_adblock::filters::{self, MANIFEST};
-use std::{fs, io, path::Path};
+use std::{env, fs, io, path::{Path, PathBuf}};
+
+fn write_if_changed(path: &Path, content: &str) -> io::Result<()> {
+    if fs::read_to_string(path).ok().as_deref() == Some(content) {
+        return Ok(());
+    }
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(path, content)
+}
 
 fn main() -> io::Result<()> {
     let sources: Vec<serde_json::Value> = serde_json::from_str(MANIFEST)?;
@@ -11,19 +21,20 @@ fn main() -> io::Result<()> {
     let data = filters::compile(&lists, true)
         .expect("invalid filter source")
         .serialize();
-    let assets = Path::new("../src/main/assets");
     let rules = filters::scriptlet_rules(&lists);
-    if fs::read_to_string("scriptlets/rules.txt").ok().as_ref() != Some(&rules) {
-        fs::write("scriptlets/rules.txt", rules)?;
-    }
-    fs::write(
-        assets.join("dilobra-fallback.txt"),
-        filters::fallback_hosts(&lists),
+    write_if_changed(Path::new("scriptlets/rules.txt"), &rules)?;
+    write_if_changed(
+        Path::new("../src/main/assets/dilobra-fallback.txt"),
+        &filters::fallback_hosts(&lists),
     )?;
+    let assets_out = env::var("DILOBRA_ADBLOCK_ASSETS_OUT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|_| PathBuf::from("../src/main/assets"));
+    fs::create_dir_all(&assets_out)?;
     println!(
         "Compiled {} filter lists into {} bytes",
         lists.len(),
         data.len()
     );
-    fs::write(assets.join("dilobra-easylist.dat"), data)
+    fs::write(assets_out.join("dilobra-easylist.dat"), data)
 }

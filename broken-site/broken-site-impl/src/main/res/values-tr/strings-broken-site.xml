@@ -18,7 +18,7 @@
 <!-- smartling.instruction_attributes = instruction -->
 <resources>
     <string name="broken_site_prompt_title">Site çalışmıyor mu? Bize bildirin.</string>
-    <string name="broken_site_prompt_description">Bu, DuckDuckGo tarayıcısını geliştirmemize yardımcı olur.</string>
+    <string name="broken_site_prompt_description">Bu, dilobra tarayıcısını geliştirmemize yardımcı olur.</string>
     <string name="broken_site_prompt_button_dismiss">Reddet</string>
     <string name="broken_site_prompt_button_report">Hatalı Siteyi Bildirin</string>
 </resources>

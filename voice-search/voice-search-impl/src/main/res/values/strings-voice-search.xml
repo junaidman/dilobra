@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Something went wrong. Please try again later.</string>
     <string name="voiceSearchIconContentDescription">Voice search</string>
     <string name="voiceSearchListening">Speak Now</string>
-    <string name="voiceSearchListeningFooter">Audio is processed on-device. It\'s not stored or shared with anyone, including DuckDuckGo.</string>
+    <string name="voiceSearchListeningFooter">Audio is processed on-device. It\'s not stored or shared with anyone, including dilobra.</string>
     <string name="voiceSearchNegativeAction">Cancel</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">DuckDuckGo needs to access your microphone</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">dilobra needs to access your microphone</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Microphone permissions are needed if you want to use our Private Voice Search.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Microphone permissions are needed if you want to use our private voice features.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Change Permissions</string>

@@ -22,7 +22,7 @@
     <!-- Inactivity timeout -->
     <string name="afterInactivityOptionTitle">Hareketsizlik Sonrası</string>
     <string name="afterInactivityTimeoutTitle">Hareketsizlik Zamanlayıcısı</string>
-    <string name="afterInactivityScreenDescription">Hareketsizlikten sonra DuckDuckGo\'ya döndüğünde ne göreceğini seç</string>
+    <string name="afterInactivityScreenDescription">Hareketsizlikten sonra dilobra\'ya döndüğünde ne göreceğini seç</string>
     <string name="afterInactivityOptionMessage" instruction="&apos;%1$s&apos; is a placeholder and will be replaced with the number of minutes, e.g. &apos;after 5 minutes of inactivity&apos;">%1$s dakika hareketsiz kaldıktan sonra geri döndüğünüzde ne göreceğinizi seçin</string>
     <string name="afterInactivityTimeoutAlways">Her zaman</string>
     <string name="afterInactivityTimeout1Minute">1 dakika</string>

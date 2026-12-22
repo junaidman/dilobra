@@ -17,6 +17,7 @@
 package com.duckduckgo.app.browser.nativeinput
 
 import android.content.Context
+import android.os.Looper
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
@@ -33,6 +34,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows
+import java.time.Duration
 import org.mockito.kotlin.any
 import org.mockito.kotlin.doAnswer
 import org.mockito.kotlin.doReturn
@@ -293,5 +296,63 @@ class RealNativeInputAnimatorTest {
         assertEquals(View.GONE, navBar.visibility)
         assertEquals(-56f, navBar.translationY, 0f)
         assertEquals(99f, widget.translationY, 0f)
+    }
+
+    @Test
+    fun whenAnimateEnterInTopModeThenCompletesWithCleanTransforms() {
+        val widgetView = FrameLayout(context)
+        val card = FrameLayout(context)
+        widgetView.addView(card, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        val omnibarCard = FrameLayout(context)
+        widgetView.layout(0, 0, 1000, 200)
+        card.layout(0, 0, 1000, 200)
+        omnibarCard.layout(0, 0, 900, 100)
+
+        val margins = testee.init(card, omnibarCard, omnibarCard.width, omnibarCard.height, isBottom = false)!!
+        var started = false
+        var completed = false
+
+        testee.animateEnter(
+            widgetCard = card,
+            omnibarCard = omnibarCard,
+            widgetView = widgetView,
+            margins = margins,
+            onStart = { started = true },
+            onComplete = { completed = true },
+        )
+        card.viewTreeObserver.dispatchOnPreDraw()
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
+
+        assertTrue(started)
+        assertTrue(completed)
+        assertEquals(MATCH_PARENT, card.layoutParams.width)
+        assertEquals(1f, card.scaleX, 0f)
+        assertEquals(1f, card.scaleY, 0f)
+        assertEquals(0f, card.translationX, 0f)
+        assertEquals(0f, card.translationY, 0f)
+        assertEquals(View.LAYER_TYPE_NONE, card.layerType)
+    }
+
+    @Test
+    fun whenAnimateEnterInBottomModeThenRestoresWeightAndCleanTransforms() {
+        val (widgetView, card, omnibarCard) = bottomHierarchy()
+        val margins = testee.init(card, omnibarCard, omnibarCard.width, omnibarCard.height, isBottom = true)!!
+        var completed = false
+
+        testee.animateEnter(
+            widgetCard = card,
+            omnibarCard = omnibarCard,
+            widgetView = widgetView,
+            margins = margins,
+            onComplete = { completed = true },
+        )
+        card.viewTreeObserver.dispatchOnPreDraw()
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
+
+        assertTrue(completed)
+        assertEquals(1f, (card.layoutParams as LinearLayout.LayoutParams).weight, 0f)
+        assertEquals(1f, card.scaleX, 0f)
+        assertEquals(1f, card.scaleY, 0f)
+        assertEquals(View.LAYER_TYPE_NONE, card.layerType)
     }
 }

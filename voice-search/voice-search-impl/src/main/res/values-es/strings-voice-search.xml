@@ -20,9 +20,9 @@
     <string name="voiceSearchError">Se ha producido un error. Inténtalo de nuevo más tarde.</string>
     <string name="voiceSearchIconContentDescription">Búsqueda por voz</string>
     <string name="voiceSearchListening">Habla ahora</string>
-    <string name="voiceSearchListeningFooter">El audio se procesa en el dispositivo. No se almacena ni comparte con nadie, incluyendo DuckDuckGo.</string>
+    <string name="voiceSearchListeningFooter">El audio se procesa en el dispositivo. No se almacena ni comparte con nadie, incluyendo dilobra.</string>
     <string name="voiceSearchNegativeAction">Cancelar</string>
-    <string name="voiceSearchMicAccessDeniedDialogTitle">DuckDuckGo necesita acceder a tu micrófono</string>
+    <string name="voiceSearchMicAccessDeniedDialogTitle">dilobra necesita acceder a tu micrófono</string>
     <string name="voiceSearchMicAccessDeniedDialogMessage">Se necesitan permisos de micrófono si quieres usar nuestra búsqueda por voz privada.</string>
     <string name="voiceSearchMicAccessDeniedDialogMessageDuckAi">Se necesitan permisos de micrófono si quieres usar nuestra búsqueda por voz privada.</string>
     <string name="voiceSearchMicAccessDeniedDialogChangePermissions">Cambiar permisos</string>
