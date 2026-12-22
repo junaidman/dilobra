@@ -62,9 +62,11 @@ jobs:
       - name: Build local AI engine (libdilobra_llama.so arm64-v8a)
         if: ${{ github.event_name == 'push' || inputs.build_llama }}
         env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/30.0.16248370
           ABIS: arm64-v8a
         run: |
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export ANDROID_NDK_HOME="$SDK_DIR/ndk/30.0.16248370"
+          echo "Using ANDROID_NDK_HOME=$ANDROID_NDK_HOME"
           chmod +x app/src/main/cpp/build-llama.sh
           sh app/src/main/cpp/build-llama.sh
 
