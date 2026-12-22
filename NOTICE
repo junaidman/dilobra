@@ -1,0 +1,26 @@
+Copyright 2018-2026 DuckDuckGo
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+Duck Sans is a proprietary typeface created by Fontwerk and licensed to DuckDuckGo under commercial terms. Duck Sans font files are not licensed under the Apache License, Version 2.0, or covered by any open-source license applicable to this repository. You may not extract, copy, distribute, modify, or use Duck Sans font files for any purpose outside of running this software as distributed by DuckDuckGo. If you are building this software from source and do not have a valid Duck Sans license, the build system will substitute a placeholder font. Redistributions of compiled builds that include Duck Sans must retain this notice. All rights in and to Duck Sans are reserved by Fontwerk (fontwerk.com).
+
+Dilobra for Android
+Modified by junaidman, 22 December 2026.
+
+Dilobra is an independent fork of DuckDuckGo for Android. It is not an
+official product of DuckDuckGo or Brave. The original Apache License 2.0
+and attribution notices continue to apply to the upstream material.
+See licenses/Apache-2.0.txt and THIRD_PARTY_NOTICES.md.
+
+Dilobra's original code and the combined browser are distributed under
+the GNU General Public License, version 3 only (GPL-3.0-only). See LICENSE.
+Third-party works retain their own licenses. MODIFICATIONS.md identifies
+changes to upstream code and resources, including binary artwork.
+
+The ad blocker uses Brave's adblock-rust (MPL-2.0) and compiled EasyList
+rules (CC BY-SA 3.0). See the notices and license texts in
+ad-blocking/ad-blocking-impl/src/main/assets/dilobra-adblock-notices.txt.

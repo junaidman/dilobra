@@ -1,0 +1,363 @@
+{
+  "name": "PeopleFinders",
+  "url": "peoplefinders.com",
+  "version": "0.18.3",
+  "addedDatetime": 1677132000000,
+  "optOutUrl": "https://www.peoplefinders.com/opt-out",
+  "mirrorSites": [
+    {
+      "name": "PrivateEye",
+      "url": "privateeye.com",
+      "addedAt": 1791244800000,
+      "removedAt": null,
+      "optOutUrl": "https://www.peoplefinders.com/opt-out"
+    },
+    {
+      "name": "PublicRecordsNow",
+      "url": "publicrecordsnow.com",
+      "addedAt": 1791417600000,
+      "removedAt": null,
+      "optOutUrl": "https://www.peoplefinders.com/opt-out"
+    },
+    {
+      "name": "FindMugshots",
+      "url": "findmugshots.com",
+      "addedAt": 1794960000000,
+      "removedAt": null,
+      "optOutUrl": "https://www.peoplefinders.com/opt-out"
+    }
+  ],
+  "steps": [
+    {
+      "stepType": "scan",
+      "scanType": "templatedUrl",
+      "actions": [
+        {
+          "actionType": "navigate",
+          "id": "12c69911-415b-4904-8162-d7993d44e348",
+          "url": "https://www.peoplefinders.com/people/${firstName}-${lastName}/${state}/${city}?landing=all"
+        },
+        {
+          "_comment": "Turnstile auto-completes. This one should disappear after clicking, so we'll use a negative selector to ensure it's not present.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//body[not(.//input[@name='cf-turnstile-response'])]"
+            }
+          ],
+          "id": "cft-9a7d5035-a78e-4fda-93d4-01cbfb46cf74"
+        },
+        {
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": ".body-content"
+            }
+          ],
+          "id": "e9baf855-5a5a-41e4-93cb-4ab6215c18b1"
+        },
+        {
+          "actionType": "extract",
+          "id": "f35cbfda-053f-444c-93b7-36e9bed2612b",
+          "selector": ".record",
+          "noResultsSelector": ".no-results",
+          "profile": {
+            "name": {
+              "selector": ".//h4[@class='record__title']"
+            },
+            "alternativeNamesList": {
+              "selector": "(.//ul[@class='clean-list mb-0 mt-2'])[1]//li//li[@class='text-dark']",
+              "findElements": true
+            },
+            "age": {
+              "selector": ".col-lg-1 > .text-dark"
+            },
+            "addressCityStateList": {
+              "selector": ".//div[@class='col-lg-2 col-xl-3']//li[@class='text-dark']",
+              "findElements": true
+            },
+            "relativesList": {
+              "selector": ".//div[@class='col-lg-3 col-md-2']//li//li[@class='text-dark']",
+              "findElements": true
+            },
+            "profileUrl": {
+              "selector": "a",
+              "identifierType": "param",
+              "identifier": "id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "stepType": "optOut",
+      "optOutType": "formOptOut",
+      "actions": [
+        {
+          "actionType": "navigate",
+          "id": "da658a1f-254b-42c6-b78a-f93655048db8",
+          "url": "https://www.peoplefinders.com/opt-out"
+        },
+        {
+          "_comment": "Wait for CF challenge interstitial to complete",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": ".v-opt-out-wrapper"
+            }
+          ],
+          "id": "623b0022-8c67-4cef-8a11-4481c34229b7"
+        },
+        {
+          "actionType": "click",
+          "id": "c15a2587-ff08-4ec6-b7c0-0744273d57a9",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "//button[@class='btn btn-success opt-out-button']"
+            }
+          ]
+        },
+        {
+          "actionType": "fillForm",
+          "id": "5685d436-32d5-4de0-a2b8-d5bbb4fa778d",
+          "selector": ".v-out-out-form",
+          "dataSource": "userProfile",
+          "elements": [
+            {
+              "type": "firstName",
+              "selector": ".//input[@placeholder='First Name']"
+            },
+            {
+              "type": "lastName",
+              "selector": ".//input[@placeholder='Last Name']"
+            }
+          ]
+        },
+        {
+          "actionType": "fillForm",
+          "selector": ".v-out-out-form",
+          "elements": [
+            {
+              "type": "email",
+              "selector": ".//input[@type='email']"
+            }
+          ],
+          "id": "45b04749-beb1-4567-a95f-649c2966b810"
+        },
+        {
+          "actionType": "click",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "//div[@class='terms-wrapper']/input[@type='checkbox']"
+            }
+          ],
+          "id": "5ec1e28f-c179-424d-a50c-8808040668c3"
+        },
+        {
+          "actionType": "executeScript",
+          "_comment": "If Turnstile gives no token within 3s (most Android opt-outs on the VPN), arm it for the solve below. On Android it also makes turnstile.getResponse fall back to the hidden input's token, which the form's validate() otherwise finds empty on some attempts and then never submits.",
+          "script": "// Arms peoplefinders.com's Turnstile widget for getCaptchaInfo and solveCaptcha\n// when it gives no token by itself, which is most Android opt-outs on the VPN.\n// On desktop it first waits up to WAIT_MS for the widget's own token, and where\n// that arrives nothing changes and the condition that follows does not solve.\n// On Android it checks once and does not wait, since timers can stall in its\n// background WebView. iOS is left alone, as on kidslivesafe.com.\n//\n// The site renders Turnstile explicitly from a Vue component (.v-turnstile), so\n// the container has neither the data-sitekey nor the data-callback solveCaptcha\n// needs, and the form reads the token only from the component's own callback\n// (setKey), never from the hidden input. Before submitting, the form's validate()\n// re-reads the token with turnstile.getResponse(widget), which is empty when the\n// widget itself never completed, and would clear the solved one. Arming finds\n// that component through the page's Vue apps, copies its site key onto the\n// container, routes turnstile.getResponse to the solved token, and points\n// data-callback at a function that hands the token to setKey and writes it into\n// the input's value attribute, which the Turnstile check reads. Both run\n// from a script element because executeScript runs in an isolated world on\n// macOS and iOS, where the page's Vue apps are not reachable.\n// iPadOS reports a Mac user agent, so a Mac with a touchscreen is an iPad.\nconst IOS =\n  /iPhone|iPad/.test(navigator.userAgent) ||\n  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);\nconst ANDROID = /Android/.test(navigator.userAgent);\nconst WAIT_MS = ANDROID ? 0 : 3000;\n\n// On Android, turnstile.getResponse() can return nothing at the Submit click while\n// the hidden input holds the widget's unexpired token, and validate() then stops the\n// submit without an error. Falling back to the input's token lets the form submit.\n// It runs on every Android attempt, before the arming below, so the solved token\n// still takes precedence when the widget is armed.\nfunction installInputFallback() {\n  const script = root.createElement(\"script\");\n  script.textContent = `(() => {\n    const t = window.turnstile;\n    if (!t || t.__pirInputFallback || typeof t.getResponse !== \"function\") return;\n    const getResponse = t.getResponse;\n    t.getResponse = function () {\n      const token = getResponse.apply(this, arguments);\n      if (token) return token;\n      const el = document.querySelector(\".v-turnstile input[name='cf-turnstile-response']\");\n      return (el && el.value) || token;\n    };\n    t.__pirInputFallback = true;\n  })();`;\n  (root.head || root.documentElement).appendChild(script);\n  script.remove();\n}\n\nreturn (async () => {\n  if (IOS) return;\n  const container = root.querySelector(\".v-turnstile\");\n  const input =\n    container && container.querySelector(\"input[name='cf-turnstile-response']\");\n  if (!input) return;\n  if (ANDROID) installInputFallback();\n  for (let waited = 0; !input.value && waited < WAIT_MS; waited += 500) {\n    await new Promise((resolve) => setTimeout(resolve, 500));\n  }\n  if (input.value) return;\n\n  const script = root.createElement(\"script\");\n  script.textContent = `(() => {\n    const find = () => {\n      const seen = new Set();\n      let hit = null;\n      const walk = (vn) => {\n        if (!vn || hit || seen.has(vn)) return;\n        seen.add(vn);\n        const c = vn.component;\n        if (c) {\n          if (c.proxy && typeof c.proxy.setKey === \"function\" && c.proxy.$refs && c.proxy.$refs.turnstile) { hit = c.proxy; return; }\n          walk(c.subTree);\n        }\n        if (vn.suspense) walk(vn.suspense.activeBranch);\n        if (Array.isArray(vn.children)) vn.children.forEach((x) => x && typeof x === \"object\" && walk(x));\n        if (vn.dynamicChildren) vn.dynamicChildren.forEach(walk);\n      };\n      document.querySelectorAll(\"*\").forEach((e) => { if (e._vnode) walk(e._vnode); });\n      return hit;\n    };\n    const widget = find();\n    if (!widget || !widget.apiKeys || !widget.apiKeys.cloudflareTurnstileSiteKey) return;\n    const t = window.turnstile;\n    if (t && !t.__pirPatched) {\n      const getResponse = t.getResponse;\n      t.getResponse = function () { return window.__pirTurnstileToken || getResponse.apply(this, arguments); };\n      const reset = t.reset;\n      t.reset = function () { window.__pirTurnstileToken = null; return reset.apply(this, arguments); };\n      t.__pirPatched = true;\n    }\n    window.pirPeopleFindersTurnstile = (token) => {\n      window.__pirTurnstileToken = token;\n      const w = find() || widget;\n      w.setKey(token);\n      const el = document.querySelector(\".v-turnstile input[name='cf-turnstile-response']\");\n      if (el) el.setAttribute(\"value\", token);\n    };\n    const box = widget.$refs.turnstile;\n    box.setAttribute(\"data-sitekey\", widget.apiKeys.cloudflareTurnstileSiteKey);\n    box.setAttribute(\"data-callback\", \"pirPeopleFindersTurnstile\");\n  })();`;\n  (root.head || root.documentElement).appendChild(script);\n  script.remove();\n})();\n",
+          "id": "177dc9cc-bd3b-41ed-abe4-6c4fe8c7cfc5"
+        },
+        {
+          "actionType": "condition",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//div[contains(@class, 'v-turnstile') and @data-callback]",
+              "failSilently": true
+            }
+          ],
+          "actions": [
+            {
+              "actionType": "getCaptchaInfo",
+              "captchaType": "cloudFlareTurnstile",
+              "selector": "//div[contains(@class, 'v-turnstile') and @data-callback]",
+              "id": "28ab3014-dc15-4ca8-a05c-4fe4a92843ad"
+            },
+            {
+              "actionType": "solveCaptcha",
+              "captchaType": "cloudFlareTurnstile",
+              "selector": "//div[contains(@class, 'v-turnstile') and @data-callback]",
+              "id": "0f73dc0d-9da6-4d12-81ab-4c92f4a031b6"
+            }
+          ],
+          "id": "ec71ca75-31f8-42f7-80ab-c7665d654b01"
+        },
+        {
+          "_comment": "PeopleFinders swapped reCAPTCHA for an explicitly rendered Cloudflare Turnstile on 2026-10-14. It has no data-sitekey for solveCaptcha and completes on its own, so wait for its token inside v-out-out-form.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//*[contains(@class,'v-out-out-form')]//input[@name='cf-turnstile-response' and @value and @value != '']"
+            }
+          ],
+          "id": "cft-fcf4b0cf-9bb4-42e6-a2a9-68e4f2a25a2c"
+        },
+        {
+          "actionType": "click",
+          "id": "4ac6a176-ddaf-437f-8d8f-2dde0fe6b0ed",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "//button[@class='btn btn-primary']"
+            }
+          ]
+        },
+        {
+          "_comment": "A text-only expectation is not retried, so it reads once, right after the submit click. The body entry asserts nothing; it is what switches the action onto C-S-S's 30 x 1000ms retry.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "text",
+              "selector": "body",
+              "expect": "Email Sent"
+            },
+            {
+              "type": "element",
+              "selector": "body"
+            }
+          ],
+          "id": "31e2af63-840f-4040-8f35-35d8d0156201"
+        },
+        {
+          "actionType": "emailConfirmation",
+          "id": "6f43425f-a49d-4eac-bec2-794c5f6bd687",
+          "pollingTime": 30
+        },
+        {
+          "_comment": "Same one-read problem, here on the document the confirmation link opens. Waiting for the record-removal form enables the retry and asserts more than the text, which is on the landing view too.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "text",
+              "selector": "body",
+              "expect": "Record Suppression Form"
+            },
+            {
+              "type": "element",
+              "selector": ".v-out-out-record-removal-form"
+            }
+          ],
+          "id": "c39dbadc-e398-4068-93cb-bb3c1a2b047e"
+        },
+        {
+          "actionType": "fillForm",
+          "selector": ".v-out-out-record-removal-form",
+          "dataSource": "userProfile",
+          "elements": [
+            {
+              "type": "birthYear",
+              "selector": ".//input[@name='year']"
+            },
+            {
+              "type": "$generated_street_address$",
+              "selector": ".//input[@placeholder='Street Address']"
+            },
+            {
+              "type": "city",
+              "selector": ".//input[@placeholder='City']"
+            },
+            {
+              "type": "state",
+              "selector": ".//select[option[1][text()='State']]"
+            }
+          ],
+          "id": "6ba153e8-676c-4b81-8a4b-5b6689fd978c",
+          "_comment": "Phone and DOB month/day are optional on the site. Leave them empty: PeopleFinders matches on the submitted details, and the site sends dob as null unless month, day and year are all set, so fabricated values only prevent a match."
+        },
+        {
+          "actionType": "click",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "//div[contains(@class, 'opt-out-card')]//input[@type='checkbox']"
+            }
+          ],
+          "id": "3a6a98ff-0ad6-4d0e-9537-a0844ced4598"
+        },
+        {
+          "actionType": "executeScript",
+          "_comment": "If Turnstile gives no token within 3s (most Android opt-outs on the VPN), arm it for the solve below. On Android it also makes turnstile.getResponse fall back to the hidden input's token, which the form's validate() otherwise finds empty on some attempts and then never submits.",
+          "script": "// Arms peoplefinders.com's Turnstile widget for getCaptchaInfo and solveCaptcha\n// when it gives no token by itself, which is most Android opt-outs on the VPN.\n// On desktop it first waits up to WAIT_MS for the widget's own token, and where\n// that arrives nothing changes and the condition that follows does not solve.\n// On Android it checks once and does not wait, since timers can stall in its\n// background WebView. iOS is left alone, as on kidslivesafe.com.\n//\n// The site renders Turnstile explicitly from a Vue component (.v-turnstile), so\n// the container has neither the data-sitekey nor the data-callback solveCaptcha\n// needs, and the form reads the token only from the component's own callback\n// (setKey), never from the hidden input. Before submitting, the form's validate()\n// re-reads the token with turnstile.getResponse(widget), which is empty when the\n// widget itself never completed, and would clear the solved one. Arming finds\n// that component through the page's Vue apps, copies its site key onto the\n// container, routes turnstile.getResponse to the solved token, and points\n// data-callback at a function that hands the token to setKey and writes it into\n// the input's value attribute, which the Turnstile check reads. Both run\n// from a script element because executeScript runs in an isolated world on\n// macOS and iOS, where the page's Vue apps are not reachable.\n// iPadOS reports a Mac user agent, so a Mac with a touchscreen is an iPad.\nconst IOS =\n  /iPhone|iPad/.test(navigator.userAgent) ||\n  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);\nconst ANDROID = /Android/.test(navigator.userAgent);\nconst WAIT_MS = ANDROID ? 0 : 3000;\n\n// On Android, turnstile.getResponse() can return nothing at the Submit click while\n// the hidden input holds the widget's unexpired token, and validate() then stops the\n// submit without an error. Falling back to the input's token lets the form submit.\n// It runs on every Android attempt, before the arming below, so the solved token\n// still takes precedence when the widget is armed.\nfunction installInputFallback() {\n  const script = root.createElement(\"script\");\n  script.textContent = `(() => {\n    const t = window.turnstile;\n    if (!t || t.__pirInputFallback || typeof t.getResponse !== \"function\") return;\n    const getResponse = t.getResponse;\n    t.getResponse = function () {\n      const token = getResponse.apply(this, arguments);\n      if (token) return token;\n      const el = document.querySelector(\".v-turnstile input[name='cf-turnstile-response']\");\n      return (el && el.value) || token;\n    };\n    t.__pirInputFallback = true;\n  })();`;\n  (root.head || root.documentElement).appendChild(script);\n  script.remove();\n}\n\nreturn (async () => {\n  if (IOS) return;\n  const container = root.querySelector(\".v-turnstile\");\n  const input =\n    container && container.querySelector(\"input[name='cf-turnstile-response']\");\n  if (!input) return;\n  if (ANDROID) installInputFallback();\n  for (let waited = 0; !input.value && waited < WAIT_MS; waited += 500) {\n    await new Promise((resolve) => setTimeout(resolve, 500));\n  }\n  if (input.value) return;\n\n  const script = root.createElement(\"script\");\n  script.textContent = `(() => {\n    const find = () => {\n      const seen = new Set();\n      let hit = null;\n      const walk = (vn) => {\n        if (!vn || hit || seen.has(vn)) return;\n        seen.add(vn);\n        const c = vn.component;\n        if (c) {\n          if (c.proxy && typeof c.proxy.setKey === \"function\" && c.proxy.$refs && c.proxy.$refs.turnstile) { hit = c.proxy; return; }\n          walk(c.subTree);\n        }\n        if (vn.suspense) walk(vn.suspense.activeBranch);\n        if (Array.isArray(vn.children)) vn.children.forEach((x) => x && typeof x === \"object\" && walk(x));\n        if (vn.dynamicChildren) vn.dynamicChildren.forEach(walk);\n      };\n      document.querySelectorAll(\"*\").forEach((e) => { if (e._vnode) walk(e._vnode); });\n      return hit;\n    };\n    const widget = find();\n    if (!widget || !widget.apiKeys || !widget.apiKeys.cloudflareTurnstileSiteKey) return;\n    const t = window.turnstile;\n    if (t && !t.__pirPatched) {\n      const getResponse = t.getResponse;\n      t.getResponse = function () { return window.__pirTurnstileToken || getResponse.apply(this, arguments); };\n      const reset = t.reset;\n      t.reset = function () { window.__pirTurnstileToken = null; return reset.apply(this, arguments); };\n      t.__pirPatched = true;\n    }\n    window.pirPeopleFindersTurnstile = (token) => {\n      window.__pirTurnstileToken = token;\n      const w = find() || widget;\n      w.setKey(token);\n      const el = document.querySelector(\".v-turnstile input[name='cf-turnstile-response']\");\n      if (el) el.setAttribute(\"value\", token);\n    };\n    const box = widget.$refs.turnstile;\n    box.setAttribute(\"data-sitekey\", widget.apiKeys.cloudflareTurnstileSiteKey);\n    box.setAttribute(\"data-callback\", \"pirPeopleFindersTurnstile\");\n  })();`;\n  (root.head || root.documentElement).appendChild(script);\n  script.remove();\n})();\n",
+          "id": "a9da4fe6-f211-4735-964b-3825cc5554e1"
+        },
+        {
+          "actionType": "condition",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//div[contains(@class, 'v-turnstile') and @data-callback]",
+              "failSilently": true
+            }
+          ],
+          "actions": [
+            {
+              "actionType": "getCaptchaInfo",
+              "captchaType": "cloudFlareTurnstile",
+              "selector": "//div[contains(@class, 'v-turnstile') and @data-callback]",
+              "id": "16348d01-4180-4c73-9afa-27b29c633f95"
+            },
+            {
+              "actionType": "solveCaptcha",
+              "captchaType": "cloudFlareTurnstile",
+              "selector": "//div[contains(@class, 'v-turnstile') and @data-callback]",
+              "id": "e0ae69ab-ddf9-4aa2-9c8d-0839b2d3ea23"
+            }
+          ],
+          "id": "305cf957-3249-4e53-ad0c-cb7345b69b07"
+        },
+        {
+          "_comment": "PeopleFinders swapped reCAPTCHA for an explicitly rendered Cloudflare Turnstile on 2026-10-14. It has no data-sitekey for solveCaptcha and completes on its own, so wait for its token inside v-out-out-record-removal-form.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//*[contains(@class,'v-out-out-record-removal-form')]//input[@name='cf-turnstile-response' and @value and @value != '']"
+            }
+          ],
+          "id": "cft-45f59ed0-3a36-4ab6-9c45-e906471fb3e4"
+        },
+        {
+          "actionType": "click",
+          "id": "cab0438c-1770-4dac-930d-041d44772172",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "//button[@class='btn btn-primary']"
+            }
+          ]
+        },
+        {
+          "_comment": "Same one-read problem after the second submit click. The body entry only enables the retry.",
+          "actionType": "expectation",
+          "id": "bc09540c-8aeb-4d9f-b515-0ebb6f4583a5",
+          "expectations": [
+            {
+              "type": "text",
+              "selector": "body",
+              "expect": "Opt-Out Request Confirmation"
+            },
+            {
+              "type": "element",
+              "selector": "body"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schedulingConfig": {
+    "retryError": 48,
+    "confirmOptOutScan": 72,
+    "maintenanceScan": 120,
+    "maxAttempts": -1
+  },
+  "removedAt": null
+}

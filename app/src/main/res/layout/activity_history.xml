@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/historyRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/daxColorBackground"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/daxColorToolbar"
+        app:elevation="0dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/daxColorToolbar"
+            android:theme="@style/Widget.DuckDuckGo.ToolbarTheme"
+            app:navigationIcon="@drawable/ic_arrow_left_24"
+            app:title="@string/historyActivityTitle"
+            app:titleTextColor="?attr/daxColorPrimaryText">
+
+            <ImageButton
+                android:id="@+id/clearHistoryButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="@dimen/keyline_1"
+                android:background="@drawable/selectable_item_rounded_corner_background"
+                android:contentDescription="@string/clearHistoryAction"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                app:srcCompat="@drawable/ic_trash_24"
+                app:tint="?attr/daxColorPrimaryIcon" />
+
+        </androidx.appcompat.widget.Toolbar>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginHorizontal="@dimen/keyline_4"
+            android:layout_marginTop="@dimen/keyline_1"
+            android:layout_marginBottom="@dimen/keyline_2"
+            app:cardBackgroundColor="?attr/daxColorSurface"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/daxColorLines"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/keyline_3">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_find_search_small_24"
+                    app:tint="?attr/daxColorSecondaryIcon" />
+
+                <EditText
+                    android:id="@+id/historySearchInput"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/keyline_2"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="@string/historySearchHint"
+                    android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions"
+                    android:maxLines="1"
+                    android:textColor="?attr/daxColorPrimaryText"
+                    android:textColorHint="?attr/daxColorSecondaryText"
+                    android:textSize="15sp" />
+
+                <ImageButton
+                    android:id="@+id/clearSearchButton"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/selectable_item_rounded_corner_background"
+                    android:contentDescription="@string/clearHistorySearch"
+                    android:padding="6dp"
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/ic_close_24"
+                    app:tint="?attr/daxColorSecondaryIcon"
+                    tools:visibility="visible" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.duckduckgo.common.ui.view.text.DaxTextView
+            android:id="@+id/historyEncryptionNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/keyline_4"
+            android:layout_marginBottom="@dimen/keyline_2"
+            android:text="@string/historyEncryptedNotice"
+            app:textType="secondary"
+            app:typography="caption" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <com.duckduckgo.common.ui.view.divider.HorizontalDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:defaultPadding="false"
+        app:fullWidth="true" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/historyRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/keyline_6" />
+
+        <LinearLayout
+            android:id="@+id/emptyStateContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/keyline_6"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="130dp"
+                android:layout_height="130dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/dilobra_history" />
+
+            <com.duckduckgo.common.ui.view.text.DaxTextView
+                android:id="@+id/emptyStateTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/keyline_3"
+                android:gravity="center"
+                android:text="@string/historyEmptyTitle"
+                app:typography="h3" />
+
+            <com.duckduckgo.common.ui.view.text.DaxTextView
+                android:id="@+id/emptyStateSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/keyline_1"
+                android:gravity="center"
+                android:text="@string/historyEmptySubtitle"
+                app:textType="secondary"
+                app:typography="body2" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

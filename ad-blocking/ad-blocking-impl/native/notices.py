@@ -1,0 +1,49 @@
+"""Collect the notices for the Android Rust dependency tree into an APK asset."""
+import json
+import subprocess
+from pathlib import Path
+
+metadata = subprocess.check_output([
+    "cargo", "metadata", "--locked", "--format-version", "1",
+    "--filter-platform", "aarch64-linux-android",
+])
+packages = json.loads(metadata)["packages"]
+texts = {}
+notices = [
+    "Dilobra ad blocking",
+    "Brave adblock-rust v0.13.10, Mozilla Public License 2.0",
+    "Source https://github.com/brave/adblock-rust/tree/v0.13.10",
+    "",
+    "EasyList network rules by The EasyList authors (https://easylist.to/)",
+    "The bundled rules are compiled from the EasyList subscription with cosmetic rules omitted.",
+    "The compiled rules are provided under CC BY-SA 3.0.",
+    "https://creativecommons.org/licenses/by-sa/3.0/",
+    "https://easylist.to/easylist/easylist.txt",
+    *Path("easylist.txt").read_text().splitlines()[1:6],
+    "",
+    "Rust dependencies",
+]
+apache = next(Path(p["manifest_path"]).parent / "LICENSE-APACHE" for p in packages
+              if (Path(p["manifest_path"]).parent / "LICENSE-APACHE").is_file())
+for package in packages:
+    if not package["source"]:
+        continue
+    name = package["name"]
+    location = Path(package["manifest_path"]).parent
+    files = sorted(f for f in location.iterdir() if f.is_file() and f.name.lower().startswith(
+        ("license", "licence", "copying", "notice")))
+    if name in {"cesu8", "flatbuffers", "jni-sys-macros"} and not files:
+        files = [apache]
+    licenses = [file.read_text().strip() for file in files]
+    if name == "seahash" and not licenses:
+        mit = next(Path(p["manifest_path"]).parent / "LICENSE" for p in packages if p["name"] == "psl")
+        licenses = ["MIT License\n\nSeaHash contributors, ticki and Tom Almeida\n\nPermission is hereby granted" +
+                    mit.read_text().split("Permission is hereby granted", 1)[1].strip("\n")]
+    if not licenses:
+        raise ValueError("Missing license for " + name)
+    ids = [str(texts.setdefault(content, len(texts) + 1)) for content in licenses]
+    notices.append(f'{name} {package["version"]} ({package["license"]})  [{", ".join(ids)}]')
+    notices.append("https://crates.io/crates/" + name + "/" + package["version"])
+for content, number in texts.items():
+    notices.extend(["", f"[{number}]", content, ""])
+Path("../src/main/assets/dilobra-adblock-notices.txt").write_text("\n".join(notices))

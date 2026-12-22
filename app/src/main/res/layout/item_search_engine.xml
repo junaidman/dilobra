@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="68dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/keyline_4"
+    android:paddingVertical="@dimen/keyline_2">
+
+    <ImageView
+        android:id="@+id/engineIcon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        tools:srcCompat="@drawable/ic_search_engine_brave" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/keyline_3"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.duckduckgo.common.ui.view.text.DaxTextView
+            android:id="@+id/engineName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:typography="body1"
+            tools:text="Brave" />
+
+        <com.duckduckgo.common.ui.view.text.DaxTextView
+            android:id="@+id/engineSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:textType="secondary"
+            app:typography="caption"
+            tools:text="search.brave.com" />
+
+    </LinearLayout>
+
+    <RadioButton
+        android:id="@+id/engineRadio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:buttonTint="#0AB8A3"
+        android:clickable="false"
+        android:focusable="false" />
+
+</LinearLayout>

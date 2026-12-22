@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.duckduckgo.common.ui.view.text.DaxTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dateHeaderText"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/keyline_4"
+    android:paddingTop="@dimen/keyline_4"
+    android:paddingBottom="@dimen/keyline_1"
+    app:textType="secondary"
+    app:typography="caption"
+    tools:text="Today" />

@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.library'
+    id 'dev.zacsweers.metro'
+    id 'com.google.devtools.ksp'
+}
+
+apply from: "$rootProject.projectDir/gradle/android-library.gradle"
+
+android {
+    namespace 'com.duckduckgo.attributed.metrics.internal'
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+}
+
+dependencies {
+    implementation project(':app-build-config-api')
+    implementation project(':attributed-metrics-impl')
+    implementation project(':codegen-annotations')
+    implementation project(':common-utils')
+    implementation project(':design-system')
+    implementation project(':di')
+    implementation project(':internal-features-api')
+    implementation project(':navigation-api')
+    implementation AndroidX.appCompat
+    implementation AndroidX.constraintLayout
+    implementation Google.android.material
+
+    testImplementation "org.mockito.kotlin:mockito-kotlin:_"
+    testImplementation Testing.junit4
+
+    ksp project(':codegen-ksp')
+}

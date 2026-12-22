@@ -1,0 +1,144 @@
+/*
+ * Copyright (c) 2021 DuckDuckGo
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+plugins {
+    id 'com.android.library'
+    id 'dev.zacsweers.metro'
+    id 'kotlin-parcelize'
+    id 'com.google.devtools.ksp'
+    id 'androidx.room'
+}
+
+apply from: "$rootProject.projectDir/gradle/android-library.gradle"
+
+ext {
+    autofillDisableAuthRequirementBuildFlag = "autofill-disable-auth-requirement"
+}
+
+dependencies {
+    implementation project(path: ':app-build-config-api')
+    implementation project(path: ':autofill-api')
+    implementation project(path: ':browser-api')
+    implementation project(path: ':browser-mode-api')
+    implementation project(':browser-mode-api')
+    implementation project(path: ':browser-ui')
+    implementation project(path: ':codegen-annotations')
+    implementation project(path: ':common-utils')
+    implementation project(path: ':content-scope-scripts-api')
+    implementation project(':cookies-api')
+    implementation project(path: ':credential-exchange-api')
+    implementation project(':data-store-api')
+    implementation project(path: ':design-system')
+    implementation project(path: ':desktop-app-promotion-api')
+    implementation project(path: ':di')
+    implementation project(':experiments-api')
+    implementation project(path: ':feature-toggles-api')
+    implementation project(':feature-toggles-internal-api')
+    implementation project(path: ':js-messaging-api')
+    implementation project(path: ':navigation-api')
+    implementation project(':new-tab-page-api')
+    implementation project(path: ':privacy-config-api')
+    implementation project(path: ':prompts-coordinator-api')
+    implementation project(':saved-sites-api')
+    implementation(project(path: ':settings-api')) {
+        because 'temporary until we release new settings'
+    }
+    implementation project(':sqlcipher-loader-api')
+    implementation project(path: ':statistics-api')
+    implementation project(path: ':sync-api')
+    implementation project(':user-agent-api')
+    implementation "androidx.autofill:autofill:_"
+    implementation "androidx.datastore:datastore-preferences:_"
+    implementation "androidx.webkit:webkit:_"
+    implementation "com.airbnb.android:lottie:_"
+    implementation "com.facebook.shimmer:shimmer:_"
+    implementation "com.squareup.logcat:logcat:_"
+    implementation "com.squareup.moshi:moshi-adapters:_"
+    implementation "com.squareup.moshi:moshi-kotlin:_"
+    implementation "de.siegmar:fastcsv:_"
+    implementation "net.zetetic:sqlcipher-android:_"
+    implementation AndroidX.appCompat
+    implementation AndroidX.biometric
+    implementation AndroidX.constraintLayout
+    implementation AndroidX.core.ktx
+    implementation AndroidX.fragment.ktx
+    implementation AndroidX.room.runtime
+    implementation AndroidX.security.crypto
+    implementation AndroidX.work.runtimeKtx
+    implementation Google.android.material
+    implementation KotlinX.coroutines.core
+    implementation Square.okio
+    implementation Square.retrofit2.converter.moshi
+
+    testImplementation project(path: ':autofill-test')
+    testImplementation project(':common-test')
+    testImplementation project(path: ':common-test')
+    testImplementation project(':feature-toggles-test')
+    testImplementation "androidx.test:runner:_"
+    testImplementation "org.jetbrains.kotlin:kotlin-reflect:_"
+    testImplementation "org.mockito.kotlin:mockito-kotlin:_"
+    testImplementation AndroidX.core
+    testImplementation AndroidX.test.ext.junit
+    testImplementation CashApp.turbine
+    testImplementation (KotlinX.coroutines.test) {
+        // We exclude kotlinx-coroutines-debug because it bundles ByteBuddy, which conflicts with Mockito.
+        // https://github.com/Kotlin/kotlinx.coroutines/issues/2023
+        exclude group: "org.jetbrains.kotlinx", module: "kotlinx-coroutines-debug"
+    }
+    testImplementation Testing.junit4
+    testImplementation Testing.robolectric
+
+    ksp project(':codegen-ksp')
+    ksp AndroidX.room.compiler
+}
+
+android {
+    lint {
+        baseline file("lint-baseline.xml")
+        abortOnError = !project.hasProperty("abortOnError") || project.property("abortOnError") != "false"
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+    namespace 'com.duckduckgo.autofill.impl'
+    buildFeatures {
+        buildConfig = true
+    }
+    defaultConfig {
+        if (project.hasProperty("$autofillDisableAuthRequirementBuildFlag")) {
+            buildConfigField "boolean", "AUTH_REQUIRED", "false"
+        } else {
+            buildConfigField "boolean", "AUTH_REQUIRED", "true"
+        }
+    }
+    sourceSets {
+        test.assets.srcDirs += files("$projectDir/schemas")
+    }
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
+}
+
+tasks.register('installForAutofillTesting', Exec) {
+    commandLine "$rootDir/gradlew", ':app:installInternalRelease', "-Pforce-default-variant", "-P$autofillDisableAuthRequirementBuildFlag"
+}
+
+tasks.register('autofillTestLocal', Exec) {
+    commandLine 'maestro', 'test', '--include-tags', 'autofillNoAuthTests,autofillPasswordGeneration,autofillBackfillingUsername', "$rootDir/.maestro"
+    dependsOn 'installForAutofillTesting'
+}

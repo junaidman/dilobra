@@ -1,0 +1,44 @@
+appId: com.duckduckgo.mobile.android
+name: "Onboarding: Custom AI flow triggered by a referrer parameter (full path)"
+tags:
+  - onboardingInternalTest
+---
+- retry:
+    maxRetries: 3
+    commands:
+      - launchApp:
+          clearState: true
+          arguments:
+            isMaestro: "true"
+            referrer: "onboarding=ai"
+      - assertVisible: "Ready to chat privately with ChatGPT, Claude, and other AIs.*"
+      - tapOn: "Let's get started!"
+      - assertVisible: "You're in the right place!.*"
+      - assertVisible: "All chats are anonymized"
+      - runFlow: steps/default_browser_prompt.yaml
+      - runFlow:
+          file: steps/pick_model.yaml
+          env:
+            INDEX: 0
+      - tapOn: "Open tabs with AI chat"
+      - runFlow: steps/widget_not_now.yaml
+      - runFlow: steps/skip_password_import.yaml
+      - runFlow:
+          file: steps/address_bar.yaml
+          env:
+            POSITION: top
+      - tapOn:
+          id: "suggestion1"
+      - extendedWaitUntil:
+          visible: ".*${output.modelMatcher}.*"
+          timeout: 30000
+      - runFlow: steps/finish_duck_ai_demo.yaml
+      - runFlow:
+          file: steps/assert_address_bar_position.yaml
+          env:
+            POSITION: top
+      - runFlow:
+          file: steps/assert_duck_ai_settings.yaml
+          env:
+            ENABLED: true
+            TOGGLE_POSITION: "Duck.ai"

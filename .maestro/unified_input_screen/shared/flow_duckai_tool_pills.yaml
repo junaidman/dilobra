@@ -1,0 +1,55 @@
+appId: com.duckduckgo.mobile.android
+---
+# wait for the unified input widget to settle after onboarding skip
+- extendedWaitUntil:
+    visible:
+      id: "inputModeWidget"
+    timeout: 15000
+
+# switch to Duck.ai mode — "Duck.ai" only shows as the tab title here, so
+# a text tap is unambiguous
+- tapOn: "Duck.ai"
+
+# wait for the Duck.ai bottom row to settle — the Add button is the marker
+- extendedWaitUntil:
+    visible:
+      id: "attachButtonContainer"
+    timeout: 10000
+
+# open the Add menu (tools live there) and pick Web Search
+- tapOn:
+    id: "attachButtonContainer"
+- assertVisible:
+    text: "Web Search"
+- assertVisible:
+    text: "Create Image"
+- tapOn:
+    text: "Web Search"
+
+# the Web Search pill appears in the bottom row — a11y maps to text matcher
+- assertVisible:
+    text: "Remove Web Search"
+
+# tapping the pill removes the tool
+- tapOn:
+    text: "Remove Web Search"
+- assertNotVisible:
+    text: "Remove Web Search"
+
+# open the Add menu and pick Create Image
+- tapOn:
+    id: "attachButtonContainer"
+- assertVisible:
+    text: "Create Image"
+- tapOn:
+    text: "Create Image"
+
+# the Create Image pill appears
+- assertVisible:
+    text: "Remove Create Image"
+
+# tapping the pill removes the tool
+- tapOn:
+    text: "Remove Create Image"
+- assertNotVisible:
+    text: "Remove Create Image"

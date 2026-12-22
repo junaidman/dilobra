@@ -1,0 +1,317 @@
+{
+  "name": "InfoTracer",
+  "url": "infotracer.com",
+  "version": "0.9.0",
+  "userAgent": {
+    "iOS": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"
+  },
+  "addedDatetime": 1770227618445,
+  "optOutUrl": "https://members.infotracer.com/removeMyData",
+  "steps": [
+    {
+      "stepType": "scan",
+      "scanType": "templatedUrl",
+      "actions": [
+        {
+          "actionType": "navigate",
+          "url": "https://members.infotracer.com/removeMyData",
+          "id": "634cac07-2dfa-4807-a4c2-5e411881be2f"
+        },
+        {
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "#optoutform"
+            }
+          ],
+          "id": "2a85e50f-375f-4b0d-8b1e-ec1b7dc143f5"
+        },
+        {
+          "actionType": "fillForm",
+          "dataSource": "userProfile",
+          "selector": "#optoutform",
+          "elements": [
+            {
+              "type": "firstName",
+              "selector": "#DataRemovalServiceModel_fname"
+            },
+            {
+              "type": "lastName",
+              "selector": "#DataRemovalServiceModel_lname"
+            },
+            {
+              "type": "state",
+              "selector": "#DataRemovalServiceModel_state"
+            },
+            {
+              "type": "city",
+              "selector": "#DataRemovalServiceModel_city"
+            }
+          ],
+          "id": "1f01900c-df0f-4129-a45e-0ff5e3d657db"
+        },
+        {
+          "_comment": "Turnstile auto-completes. Wait for the hidden token before submitting.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//form[@id='optoutform']//input[@name='cf-turnstile-response' and @value and @value != '']"
+            }
+          ],
+          "id": "cft-1bc68f49-38b0-464b-8bf1-505c22852b12"
+        },
+        {
+          "actionType": "click",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "#optoutform button.form-submit-btn"
+            }
+          ],
+          "id": "000c3181-9789-41dc-a40b-6a46b5f5bff0"
+        },
+        {
+          "_comment": "The site submits 2s after the click and the reply takes 15-20s.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//form[@id='rmdTableForm']|//div[contains(., 'No data was found')]"
+            }
+          ],
+          "id": "dc94a6f0-699d-4bbf-9ecd-ee91cad52877"
+        },
+        {
+          "actionType": "extract",
+          "selector": "//form[@id='rmdTableForm']//tr[td]",
+          "noResultsSelector": "//div[contains(@class,'alert') and contains(., 'No data was found')]",
+          "profile": {
+            "name": {
+              "selector": ".//td[3]"
+            },
+            "age": {
+              "selector": ".//td[4]"
+            },
+            "addressCityStateList": {
+              "selector": ".//td[5]",
+              "findElements": true
+            },
+            "profileUrl": {
+              "identifierType": "hash"
+            }
+          },
+          "id": "0cc6a4b7-695a-4f0f-af25-80b95e83f01b"
+        }
+      ]
+    },
+    {
+      "stepType": "optOut",
+      "optOutType": "formOptOut",
+      "actions": [
+        {
+          "actionType": "navigate",
+          "url": "https://members.infotracer.com/removeMyData",
+          "id": "1448c826-d7d8-4fad-afa5-0e036babbc07"
+        },
+        {
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "#optoutform"
+            }
+          ],
+          "id": "020dab3b-a713-4c65-9500-858692060820"
+        },
+        {
+          "actionType": "fillForm",
+          "dataSource": "userProfile",
+          "selector": "#optoutform",
+          "elements": [
+            {
+              "type": "firstName",
+              "selector": "#DataRemovalServiceModel_fname"
+            },
+            {
+              "type": "lastName",
+              "selector": "#DataRemovalServiceModel_lname"
+            },
+            {
+              "type": "state",
+              "selector": "#DataRemovalServiceModel_state"
+            },
+            {
+              "type": "city",
+              "selector": "#DataRemovalServiceModel_city"
+            }
+          ],
+          "id": "6e847761-66c5-47f6-ab36-1f6593d43e67"
+        },
+        {
+          "_comment": "Turnstile auto-completes. Wait for the hidden token before submitting.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//form[@id='optoutform']//input[@name='cf-turnstile-response' and @value and @value != '']"
+            }
+          ],
+          "id": "cft-175bf9f0-637e-4cd9-8f33-1ffaaed89930"
+        },
+        {
+          "actionType": "click",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "#optoutform button.form-submit-btn"
+            }
+          ],
+          "id": "f4835bf2-2d0c-472f-98b8-34bb7357431f"
+        },
+        {
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "#rmdTableForm"
+            }
+          ],
+          "id": "36ce7318-c5eb-4c77-95ed-fe7f20c629a6"
+        },
+        {
+          "_comment": "The results table carries its own Turnstile; Remove stays disabled until it passes.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//form[@id='rmdTableForm']//input[@name='cf-turnstile-response' and @value and @value != '']"
+            }
+          ],
+          "id": "cft-8e281e54-3e2f-4c70-b5a0-b6790bf7149d"
+        },
+        {
+          "actionType": "click",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "input.toBeOptOut",
+              "parent": {
+                "profileMatch": {
+                  "selector": "//form[@id='rmdTableForm']//tr[td]",
+                  "profile": {
+                    "name": {
+                      "selector": ".//td[3]"
+                    },
+                    "age": {
+                      "selector": ".//td[4]"
+                    },
+                    "addressCityStateList": {
+                      "selector": ".//td[5]",
+                      "findElements": true
+                    },
+                    "profileUrl": {
+                      "identifierType": "hash"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "id": "2d57a54a-6cb0-44ca-bbc9-549225c608a0"
+        },
+        {
+          "actionType": "click",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "button.btn-optout-process",
+              "parent": {
+                "profileMatch": {
+                  "selector": "//form[@id='rmdTableForm']//tr[td]",
+                  "profile": {
+                    "name": {
+                      "selector": ".//td[3]"
+                    },
+                    "age": {
+                      "selector": ".//td[4]"
+                    },
+                    "addressCityStateList": {
+                      "selector": ".//td[5]",
+                      "findElements": true
+                    },
+                    "profileUrl": {
+                      "identifierType": "hash"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "id": "167aed57-856e-4812-a9bd-416d0d8ccd5a"
+        },
+        {
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "#DataRemovalFormModel_email"
+            }
+          ],
+          "id": "ce4356c4-2084-4c7a-b3b8-c526c5e02077"
+        },
+        {
+          "actionType": "fillForm",
+          "selector": "#optoutform",
+          "elements": [
+            {
+              "type": "email",
+              "selector": "#DataRemovalFormModel_email"
+            }
+          ],
+          "id": "ee93116b-332a-4c79-962e-626c424912b8"
+        },
+        {
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "element",
+              "selector": "//form[@id='optoutform']//input[@name='cf-turnstile-response' and @value and @value != '']"
+            }
+          ],
+          "id": "cft-5737ee31-414d-4d31-84c3-9ba0d3c7d5ff"
+        },
+        {
+          "actionType": "click",
+          "elements": [
+            {
+              "type": "button",
+              "selector": "#optoutform button.form-submit-btn"
+            }
+          ],
+          "id": "a60c240d-2f77-4b2f-8df9-6aaf266f2eae"
+        },
+        {
+          "_comment": "No confirmation link any more: the site states removal within 24-48 hours and emails once it is done.",
+          "actionType": "expectation",
+          "expectations": [
+            {
+              "type": "text",
+              "selector": "body",
+              "expect": "Your request has been received and will be processed"
+            }
+          ],
+          "id": "3814357f-c116-42f4-af76-a1cb57a95589"
+        }
+      ]
+    }
+  ],
+  "schedulingConfig": {
+    "retryError": 48,
+    "confirmOptOutScan": 72,
+    "maintenanceScan": 240,
+    "maxAttempts": -1
+  },
+  "removedAt": null
+}

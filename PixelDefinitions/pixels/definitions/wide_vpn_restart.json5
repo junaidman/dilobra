@@ -1,0 +1,192 @@
+// Wide event pixel for VPN service restart monitoring (in-place vs legacy restart)
+{
+    "wide_vpn-restart": {
+        "description": "TrackerBlockingVpnService restarts its tunnel while the service keeps running, e.g. after a reconfiguration, a network change or a VPN feature being toggled. Sampled at 10% of restarts.",
+        "owners": ["aitorvs"],
+        "triggers": ["feature_lifecycle"],
+        "suffixes": ["daily_count_short", "form_factor"],
+        "parameters": [
+            "widePixelPlatform",
+            "widePixelType",
+            "widePixelSampleRate",
+            "widePixelFeatureStatus",
+            "widePixelAppVersion",
+            "widePixelAppName",
+            "widePixelFormFactor",
+            "widePixelDevMode",
+            "widePixelMetaType",
+            "widePixelMetaVersion",
+            "widePixelIsFirstDailyOccurrence",
+            {
+                "key": "feature.name",
+                "description": "Feature identifier for this wide pixel",
+                "enum": ["vpn-restart"]
+            },
+            {
+                "key": "feature.data.ext.restart_mode",
+                "description": "in_place when the running tunnel is swapped under the live service (restartInPlace toggle on), legacy when the service tears the network stack down and rebuilds it behind a null-route tunnel",
+                "enum": ["in_place", "legacy"]
+            },
+            {
+                "key": "feature.data.ext.network_stack",
+                "description": "Network stack the restart brings up: the running one, or the new one when a VPN feature was toggled on or off",
+                "enum": ["apptp", "netp", "other"]
+            },
+            {
+                "key": "feature.data.ext.coalesced_requests",
+                "description": "How many later restart requests were merged into this restart while it was queued behind another VPN operation, bucketed",
+                "enum": ["0", "1", "2-4", "5+"]
+            },
+            {
+                "key": "feature.data.ext.trigger",
+                "description": "Why the restart was requested: the reason given by the first request that queued it",
+                "enum": [
+                    "user_action",
+                    "new_app",
+                    "config_change",
+                    "dns_change",
+                    "connectivity_loss",
+                    "failure_recovery",
+                    "server_migration",
+                    "rekey",
+                    "timezone_change",
+                    "feature_registered",
+                    "feature_unregistered",
+                    "internal",
+                    "unknown"
+                ]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.user_action",
+                "description": "Parameter present if a restart request with trigger user_action was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.new_app",
+                "description": "Parameter present if a restart request with trigger new_app was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.config_change",
+                "description": "Parameter present if a restart request with trigger config_change was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.dns_change",
+                "description": "Parameter present if a restart request with trigger dns_change was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.connectivity_loss",
+                "description": "Parameter present if a restart request with trigger connectivity_loss was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.failure_recovery",
+                "description": "Parameter present if a restart request with trigger failure_recovery was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.server_migration",
+                "description": "Parameter present if a restart request with trigger server_migration was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.rekey",
+                "description": "Parameter present if a restart request with trigger rekey was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.timezone_change",
+                "description": "Parameter present if a restart request with trigger timezone_change was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.feature_registered",
+                "description": "Parameter present if a restart request with trigger feature_registered was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.feature_unregistered",
+                "description": "Parameter present if a restart request with trigger feature_unregistered was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.internal",
+                "description": "Parameter present if a restart request with trigger internal was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.merged_trigger.unknown",
+                "description": "Parameter present if a restart request with trigger unknown was merged into this restart while it was queued",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.failure_reason",
+                "description": "Phase that failed. Only present on FAILURE events.",
+                "enum": [
+                    "null_tunnel_failed",
+                    "network_stack_prepare_failed",
+                    "tunnel_establish_failed",
+                    "network_stack_start_failed",
+                    "network_stack_stop_failed"
+                ]
+            },
+            {
+                "key": "feature.data.ext.restart_duration_ms_bucketed",
+                "description": "Duration of the whole restart, from the restart request until the network stack is running on the new tunnel, in milliseconds, bucketed using the lower bucket boundary",
+                "enum": ["-1", "0", "100", "250", "500", "1000", "2000", "5000", "10000", "30000"]
+            },
+            {
+                "key": "feature.data.ext.network_stack_create_duration_ms_bucketed",
+                "description": "Duration of creating the network stack the restart switches to, in milliseconds, bucketed using the lower bucket boundary. Only present on in_place restarts that switch to a different network stack",
+                "enum": ["-1", "0", "100", "250", "500", "1000", "2000", "5000", "10000", "30000"]
+            },
+            {
+                "key": "feature.data.ext.network_stack_prepare_duration_ms_bucketed",
+                "description": "Duration of preparing the network stack configuration (for NetP this includes registration and port probing), in milliseconds, bucketed using the lower bucket boundary",
+                "enum": ["-1", "0", "100", "250", "500", "1000", "2000", "5000", "10000", "30000"]
+            },
+            {
+                "key": "feature.data.ext.tunnel_establish_duration_ms_bucketed",
+                "description": "Duration of establishing the new TUN interface and waiting for it to come up, in milliseconds, bucketed using the lower bucket boundary",
+                "enum": ["-1", "0", "100", "250", "500", "1000", "2000", "5000", "10000", "30000"]
+            },
+            {
+                "key": "feature.data.ext.network_stack_switch_duration_ms_bucketed",
+                "description": "Duration of stopping and destroying the running network stack, and creating it again when the restart keeps the same stack (on the legacy path also when it switches stacks), in milliseconds, bucketed using the lower bucket boundary",
+                "enum": ["-1", "0", "100", "250", "500", "1000", "2000", "5000", "10000", "30000"]
+            },
+            {
+                "key": "feature.data.ext.network_stack_start_duration_ms_bucketed",
+                "description": "Duration of starting the network stack on the new tunnel, in milliseconds, bucketed using the lower bucket boundary",
+                "enum": ["-1", "0", "100", "250", "500", "1000", "2000", "5000", "10000", "30000"]
+            },
+            {
+                "key": "feature.data.ext.step.network_stack_create",
+                "description": "Parameter present if the network stack the restart switches to was created. Only present on in_place restarts that switch to a different network stack",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.step.network_stack_prepare",
+                "description": "Parameter present if the network stack configuration was prepared successfully",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.step.tunnel_establish",
+                "description": "Parameter present if the new TUN interface was established successfully",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.step.network_stack_switch",
+                "description": "Parameter present if the running network stack was stopped (and replaced) successfully",
+                "enum": ["true"]
+            },
+            {
+                "key": "feature.data.ext.step.network_stack_start",
+                "description": "Parameter present if the network stack started on the new tunnel successfully",
+                "enum": ["true"]
+            }
+        ]
+    }
+}

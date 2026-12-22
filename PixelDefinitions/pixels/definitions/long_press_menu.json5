@@ -1,0 +1,30 @@
+{
+    "m_long_press_copy_link_text": {
+        "description": "Fires when the user selects 'Copy Link Text' from the long-press context menu on a link",
+        "owners": ["0nko"],
+        "triggers": ["other"],
+        "suffixes": ["form_factor"],
+        "parameters": ["appVersion"]
+    },
+    "m_long_press_new_fire_tab": {
+        "description": "Fires when the user selects 'Open in Fire Tab' from the long-press context menu on a link",
+        "owners": ["0nko"],
+        "triggers": ["other"],
+        "suffixes": ["form_factor"],
+        "parameters": ["appVersion", "browserMode"]
+    },
+    "m_long_press_ask_duck_ai_shown": {
+        "description": "Fires when the long-press menu on a web page opens with the 'Ask Duck.ai' row. The row is only offered on images, and only while Duck.ai can take an image.",
+        "owners": ["YoussefKeyrouz"],
+        "triggers": ["impression"],
+        "suffixes": ["form_factor"],
+        "parameters": ["appVersion", "longPressAskDuckAiTarget"]
+    },
+    "m_long_press_ask_duck_ai_clicked": {
+        "description": "Fires when the user selects 'Ask Duck.ai' from the long-press menu on an image",
+        "owners": ["YoussefKeyrouz"],
+        "triggers": ["user_interaction"],
+        "suffixes": ["form_factor"],
+        "parameters": ["appVersion", "longPressAskDuckAiTarget"]
+    }
+}

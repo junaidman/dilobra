@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_columnWeight="1"
+    android:layout_margin="@dimen/keyline_1"
+    android:background="@drawable/dilobra_engine_tile"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/keyline_3"
+    android:paddingVertical="@dimen/keyline_2">
+
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="@dimen/keyline_5"
+        android:layout_height="@dimen/keyline_5"
+        android:importantForAccessibility="no" />
+
+    <com.duckduckgo.common.ui.view.text.DaxTextView
+        android:id="@+id/label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/keyline_2"
+        android:layout_weight="1"
+        android:textColor="#102F3C"
+        app:typography="body2_bold" />
+
+    <ImageView
+        android:id="@+id/check"
+        android:layout_width="@dimen/keyline_4"
+        android:layout_height="@dimen/keyline_4"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_check_24"
+        app:tint="#006A60" />
+</LinearLayout>

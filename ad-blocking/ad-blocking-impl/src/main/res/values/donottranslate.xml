@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dilobra_brave_description" translatable="false">Dilobra uses Brave’s ad blocking engine and EasyList to block ad requests on your device. <annotation type="learn_more_link">Learn more</annotation></string>
+    <string name="dilobra_brave_engine" translatable="false">Brave ad blocking</string>
+    <string name="dilobra_block_ads" translatable="false">Block ads on websites</string>
+</resources>

@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="?attr/daxColorPrimaryIcon"
+        android:pathData="M12,3.172L3.586,10.534C3.214,10.859 3,11.33 3,11.825V19C3,20.105 3.895,21 5,21H9C9.552,21 10,20.552 10,20V15C10,14.448 10.448,14 11,14H13C13.552,14 14,14.448 14,15V20C14,20.552 14.448,21 15,21H19C20.105,21 21,20.105 21,19V11.825C21,11.33 20.786,10.859 20.414,10.534L12,3.172ZM12,5.828L19,11.953V19H16V15C16,13.343 14.657,12 13,12H11C9.343,12 8,13.343 8,15V19H5V11.953L12,5.828Z" />
+</vector>
