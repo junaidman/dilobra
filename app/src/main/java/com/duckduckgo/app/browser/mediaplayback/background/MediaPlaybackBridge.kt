@@ -6,6 +6,7 @@ import android.webkit.WebView
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebMessageCompat
 import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import com.duckduckgo.app.browser.api.WebViewCapabilityChecker
 import com.duckduckgo.app.browser.api.WebViewCapabilityChecker.WebViewCapability
 import com.duckduckgo.browser.api.webviewcompat.WebViewCompatWrapper
@@ -90,7 +91,7 @@ class MediaPlaybackBridge @Inject constructor(
         controller.onTabDetached(tabId, webView)
         try {
             if (webView.isAttachedToWindow &&
-                webViewCapabilityChecker.isSupported(WebViewCapability.WebMessageListener)
+                WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)
             ) {
                 WebViewCompat.removeWebMessageListener(webView, JS_OBJECT_NAME)
             }
