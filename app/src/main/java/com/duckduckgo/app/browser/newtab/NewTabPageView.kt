@@ -33,8 +33,11 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.findViewTreeViewModelStoreOwner
 import androidx.lifecycle.lifecycleScope
+import com.duckduckgo.app.browser.BrowserActivity
 import com.duckduckgo.app.browser.databinding.ViewNewTabBinding
 import com.duckduckgo.app.browser.favicon.FaviconManager
+import com.duckduckgo.app.browser.localai.LocalAiDialogFragment
+import com.duckduckgo.browsermode.api.BrowserMode
 import com.duckduckgo.app.browser.newtab.NewTabPageViewModel.Command
 import com.duckduckgo.app.browser.newtab.NewTabPageViewModel.Command.DismissMessage
 import com.duckduckgo.app.browser.newtab.NewTabPageViewModel.Command.LaunchAddWidget
@@ -167,6 +170,15 @@ class NewTabPageView @JvmOverloads constructor(
             .onEach { processCommands(it) }
             .launchIn(findViewTreeLifecycleOwner()?.lifecycleScope!!)
 
+        binding.dilobraAiPill.setOnClickListener {
+            val activity = context as? BrowserActivity ?: return@setOnClickListener
+            LocalAiDialogFragment.showFullScreen(activity.supportFragmentManager)
+        }
+        binding.dilobraFirePill.setOnClickListener {
+            val activity = context as? BrowserActivity ?: return@setOnClickListener
+            activity.launchNewTab(browserMode = BrowserMode.FIRE, animated = true)
+        }
+
         disableViewStateSaving()
     }
 
@@ -222,6 +234,7 @@ class NewTabPageView @JvmOverloads constructor(
 
         if (viewState.showFireTabEmptyState) {
             binding.fireTabEmptyState.root.show()
+            binding.dilobraHomePills.gone()
             binding.indonesiaNewTabSectionView.gone()
             binding.appTrackingProtectionStateView.gone()
             binding.messageCta.gone()
@@ -230,6 +243,7 @@ class NewTabPageView @JvmOverloads constructor(
             return
         }
         binding.fireTabEmptyState.root.gone()
+        binding.dilobraHomePills.show()
         binding.indonesiaNewTabSectionView.show()
         binding.appTrackingProtectionStateView.show()
 

@@ -26,7 +26,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
-        android:scaleType="fitCenter" />
+        android:scaleType="centerCrop" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/focusedScrollView"

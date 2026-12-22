@@ -218,6 +218,8 @@ import com.duckduckgo.app.browser.viewstate.SavedSiteChangedViewState
 import com.duckduckgo.app.browser.webauthn.WebViewPasskeyInitializer
 import com.duckduckgo.app.browser.webshare.WebShareChooser
 import com.duckduckgo.app.browser.webshare.WebViewCompatWebShareChooser
+import com.duckduckgo.app.browser.localai.LocalAiDialogFragment
+import com.duckduckgo.app.browser.mediaplayback.background.MediaPlaybackBridge
 import com.duckduckgo.app.browser.webview.ClipboardImageInjector
 import com.duckduckgo.app.browser.webview.MaliciousSiteBlockedWarningLayout
 import com.duckduckgo.app.browser.webview.OfflineGameView
@@ -547,6 +549,9 @@ class BrowserTabFragment :
 
     @Inject
     lateinit var clipboardImageInjector: ClipboardImageInjector
+
+    @Inject
+    lateinit var mediaPlaybackBridge: MediaPlaybackBridge
 
     @Inject
     lateinit var bookmarkAddedConfirmationDialogFactory: BookmarkAddedConfirmationDialogFactory
@@ -1762,6 +1767,52 @@ class BrowserTabFragment :
         contentScopeScripts.sendSubscriptionEvent(createBreakageReportingEventData())
         intent?.let { activityResultPrivacyDashboard.launch(intent) }
         pixel.fire(CustomTabPixelNames.CUSTOM_TABS_PRIVACY_DASHBOARD_OPENED)
+    }
+
+    private fun onDilobraAiPressed() {
+        val currentWebView = webView
+        val currentUrl = currentWebView?.url
+        val isPrivateTab = browserMode == BrowserMode.FIRE
+        if (currentWebView == null || currentUrl.isNullOrBlank() ||
+            (!currentUrl.startsWith("https://") && !currentUrl.startsWith("http://"))
+        ) {
+            LocalAiDialogFragment.showFullScreen(parentFragmentManager)
+            return
+        }
+        val title = currentWebView.title.orEmpty().ifBlank { currentUrl }
+        val extractJs = """
+            (() => {
+                const clone = document.body ? document.body.cloneNode(true) : null;
+                if (!clone) return '';
+                for (const el of clone.querySelectorAll('script,style,noscript,nav,footer,iframe')) {
+                    el.remove();
+                }
+                return (clone.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 8000);
+            })()
+        """.trimIndent()
+        currentWebView.evaluateJavascript(extractJs) { result ->
+            if (!isAdded) return@evaluateJavascript
+            val decoded = try {
+                if (result.isNullOrBlank() || result == "null") {
+                    ""
+                } else {
+                    org.json.JSONArray("[$result]").optString(0, "")
+                }
+            } catch (_: Exception) {
+                ""
+            }
+            if (decoded.isBlank()) {
+                LocalAiDialogFragment.showFullScreen(parentFragmentManager)
+            } else {
+                LocalAiDialogFragment.showForPage(
+                    fragmentManager = parentFragmentManager,
+                    pageTitle = title,
+                    pageUrl = currentUrl,
+                    pageText = decoded,
+                    isPrivate = isPrivateTab,
+                )
+            }
+        }
     }
 
     private fun onFireButtonPressed() {
@@ -4347,6 +4398,10 @@ class BrowserTabFragment :
                     this@BrowserTabFragment.onFireButtonPressed()
                 }
 
+                override fun onDilobraAiPressed() {
+                    this@BrowserTabFragment.onDilobraAiPressed()
+                }
+
                 override fun onPlusButtonPressed(anchor: View) {
                     val activity = activity ?: return
                     val plusMenuUpdateEnabled = tabManagerFeatureFlags.duckAiPlusMenuUpdate().isEnabled()
@@ -4698,6 +4753,7 @@ class BrowserTabFragment :
             webViewListenerRegistration.track(
                 configureWebViewForBlobDownload(it),
                 configureWebViewForClipboard(it),
+                configureWebViewForBackgroundMedia(it),
                 lifecycleScope.launch {
                     webViewCompatTestHelper.configureWebViewForWebViewCompatTest(
                         it,
@@ -4938,6 +4994,12 @@ class BrowserTabFragment :
     private fun configureWebViewForClipboard(webView: DuckDuckGoWebView): Job {
         return lifecycleScope.launch(dispatchers.main()) {
             clipboardImageInjector.configureWebViewForClipboard(webView)
+        }
+    }
+
+    private fun configureWebViewForBackgroundMedia(webView: DuckDuckGoWebView): Job {
+        return lifecycleScope.launch(dispatchers.main()) {
+            mediaPlaybackBridge.attach(webView, tabId, browserMode)
         }
     }
 
@@ -5622,7 +5684,9 @@ class BrowserTabFragment :
         viewModel.onViewHidden()
         webViewClient.onTabBackgrounded()
         downloadMessagesJob.cancel()
-        webView?.onPause()
+        if (!mediaPlaybackBridge.isTabActivelyPlaying(tabId)) {
+            webView?.onPause()
+        }
     }
 
     private fun onTabVisible() {
@@ -5721,6 +5785,7 @@ class BrowserTabFragment :
         if (::webViewContainer.isInitialized) webViewContainer.removeAllViews()
         webView?.let {
             pageTranslation.detach(it)
+            mediaPlaybackBridge.detach(tabId, it)
             it.removeSystemAutofillCallback()
             it.destroy()
         }

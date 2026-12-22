@@ -71,6 +71,8 @@ class Omnibar(
 
         fun onFireButtonPressed()
 
+        fun onDilobraAiPressed() {}
+
         fun onPlusButtonPressed(anchor: View)
 
         fun onBrowserMenuPressed()
@@ -193,7 +195,10 @@ class Omnibar(
      */
     private fun adjustCoordinatorLayoutBehaviorForBottomOmnibar() {
         removeAppBarBehavior(binding.autoCompleteSuggestionsList)
-        removeAppBarBehavior(binding.focusedView)
+
+        binding.focusedView.updateLayoutParams<CoordinatorLayout.LayoutParams> {
+            behavior = BottomOmnibarBrowserContainerLayoutBehavior()
+        }
 
         binding.browserLayout.updateLayoutParams<CoordinatorLayout.LayoutParams> {
             behavior = BottomOmnibarBrowserContainerLayoutBehavior()

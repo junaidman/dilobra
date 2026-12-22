@@ -8,4 +8,8 @@ import androidx.annotation.WorkerThread
 fun interface AdRequestBlocker {
     @WorkerThread
     suspend fun shouldBlock(request: WebResourceRequest, page: Uri): Boolean
+
+    /** Page cleanup for this document only. Tokens are an in-memory sample of class and ID names. */
+    @WorkerThread
+    suspend fun pageScript(page: Uri, tokens: String): String? = null
 }

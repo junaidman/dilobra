@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(dilobra_llama LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(dilobra_llama SHARED llama_jni.cpp)
+
+if(DEFINED LLAMA_CPP_DIR AND EXISTS "${LLAMA_CPP_DIR}/CMakeLists.txt")
+    set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+    set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+    set(LLAMA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+    set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+    add_subdirectory("${LLAMA_CPP_DIR}" "${CMAKE_BINARY_DIR}/llama.cpp")
+    target_compile_definitions(dilobra_llama PRIVATE DILOBRA_HAS_LLAMA_CPP=1)
+    target_link_libraries(dilobra_llama PRIVATE llama android log)
+else()
+    target_link_libraries(dilobra_llama PRIVATE android log)
+endif()

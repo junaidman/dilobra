@@ -99,6 +99,13 @@
                 tools:visibility="visible" />
 
             <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
+                android:id="@+id/testAdBlocking"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:primaryText="@string/dilobra_test_ads"
+                app:secondaryText="@string/dilobra_test_site" />
+
+            <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
                 android:id="@+id/segmentSkipModeEntry"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

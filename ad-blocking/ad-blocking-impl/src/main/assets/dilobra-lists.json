@@ -1,0 +1,152 @@
+[
+  {
+    "file": "easylist.txt",
+    "url": "https://easylist-downloads.adblockplus.org/easylist.txt",
+    "header": "! Title: EasyList",
+    "bytes": 2202906
+  },
+  {
+    "file": "filters/brave-android-specific.txt",
+    "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-android-specific.txt",
+    "header": "! Title: Brave Android-Specific Rules",
+    "bytes": 195
+  },
+  {
+    "file": "filters/brave-firstparty-cname.txt",
+    "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty-cname.txt",
+    "header": "! Filters removed https://github.com/AdguardTeam/AdguardFilters/commit/fac8deb7d66f575d5395859c3583a604a4358eb2",
+    "bytes": 428475
+  },
+  {
+    "file": "filters/brave-firstparty-regional.txt",
+    "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty-regional.txt",
+    "header": "! Regional sites",
+    "bytes": 51376
+  },
+  {
+    "file": "filters/brave-firstparty.txt",
+    "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty.txt",
+    "header": "! Title: Brave Firstparty specific filters",
+    "bytes": 221444
+  },
+  {
+    "file": "filters/brave-social.txt",
+    "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-social.txt",
+    "header": "! Title: Brave Social",
+    "bytes": 1272
+  },
+  {
+    "file": "filters/brave-specific.txt",
+    "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-specific.txt",
+    "header": "! Title: Brave Specific",
+    "bytes": 10937
+  },
+  {
+    "file": "filters/brave-unbreak.txt",
+    "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-unbreak.txt",
+    "header": "! Title: Brave Unbreak",
+    "bytes": 122552
+  },
+  {
+    "file": "filters/easyprivacy.txt",
+    "url": "https://easylist-downloads.adblockplus.org/easyprivacy.txt",
+    "header": "! Title: EasyPrivacy",
+    "bytes": 1458265
+  },
+  {
+    "file": "filters/ubo-badware.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt",
+    "header": "! Title: uBlock₀ filters – Badware risks",
+    "bytes": 267935
+  },
+  {
+    "file": "filters/ubo-filters-2020.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2020.txt",
+    "header": "! Title: uBlock filters (2020)",
+    "bytes": 130241
+  },
+  {
+    "file": "filters/ubo-filters-2021.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2021.txt",
+    "header": "! Title: uBlock filters (2021)",
+    "bytes": 159569
+  },
+  {
+    "file": "filters/ubo-filters-2022.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2022.txt",
+    "header": "! Title: uBlock filters (2022)",
+    "bytes": 156715
+  },
+  {
+    "file": "filters/ubo-filters-2023.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2023.txt",
+    "header": "! Title: uBlock filters (2023)",
+    "bytes": 215166
+  },
+  {
+    "file": "filters/ubo-filters-2024.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2024.txt",
+    "header": "! Title: uBlock filters (2024)",
+    "bytes": 230196
+  },
+  {
+    "file": "filters/ubo-filters-2025.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2025.txt",
+    "header": "! Title: uBlock filters (2025)",
+    "bytes": 170782
+  },
+  {
+    "file": "filters/ubo-filters-2026.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2026.txt",
+    "header": "! Title: uBlock filters (2026)",
+    "bytes": 125868
+  },
+  {
+    "file": "filters/ubo-filters-general.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt",
+    "header": "! SECTION: Popular revolving adservers",
+    "bytes": 711062
+  },
+  {
+    "file": "filters/ubo-filters-mobile.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-mobile.txt",
+    "header": "! Title: uBlock filters – Mobile",
+    "bytes": 20903
+  },
+  {
+    "file": "filters/ubo-filters.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt",
+    "header": "! Title: uBlock filters",
+    "bytes": 455117
+  },
+  {
+    "file": "filters/ubo-privacy.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt",
+    "header": "! Title: uBlock filters – Privacy",
+    "bytes": 186366
+  },
+  {
+    "file": "filters/ubo-quick-fixes.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/quick-fixes.txt",
+    "header": "! Title: uBlock₀ filters – Quick fixes",
+    "bytes": 106016
+  },
+  {
+    "file": "filters/ubo-resource-abuse.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/resource-abuse.txt",
+    "header": "! Title: uBlock filters – Resource abuse",
+    "bytes": 9256
+  },
+  {
+    "file": "filters/ubo-ubo-link-shorteners.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/ubo-link-shorteners.txt",
+    "header": "! Title: uBlock filters – Link shorteners",
+    "bytes": 125609
+  },
+  {
+    "file": "filters/ubo-unbreak.txt",
+    "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/unbreak.txt",
+    "header": "! Title: uBlock filters – Unbreak",
+    "bytes": 282275
+  }
+]

@@ -5,10 +5,12 @@ Dilobra is an independent fork of [DuckDuckGo for Android](https://github.com/du
 ## Browser features
 
 - Choose a search provider and set up protection during the five-screen introduction.
-- Block network requests with [Brave’s Rust engine](https://github.com/brave/adblock-rust) and bundled EasyList rules.
+- Block ads and trackers with [Brave’s Rust engine](https://github.com/brave/adblock-rust), bundled EasyList, EasyPrivacy, uBlock Origin and Brave filter lists, cosmetic ad hiding, selected uBlock Origin scriptlets, daily unmetered list updates and a **Super AdBlock Test** link in Ad Blocking settings.
 - Open a private tab on devices that support isolated WebView profiles. Leaving the app in private mode closes the private session.
 - Use the 4×2 home screen widget to revisit recent pages. Adding this widget makes browsing history visible on your launcher.
 - Play Dilobra Roll while offline and retry the page when you reconnect.
+- Continue regular-tab audio in the background with system media controls and a privacy-safe notification (excluded from Fire/private tabs and stopped when the app is cleared).
+- Ask **Dilobra AI** from the Home AI pill or any website’s top-bar sparkle icon (page summaries, local chat history, streaming Markdown/tables, live dated web search with source pills). Targets `LiquidAI/LFM2.5-350M-GGUF` (`LFM2.5-350M-Q4_K_M.gguf`, 219 MB, SHA-256 verified) downloaded on demand from Hugging Face; run `app/src/main/cpp/build-llama.sh` with the Android NDK to bundle `libdilobra_llama.so`.
 
 ## Source and build
 

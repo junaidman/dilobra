@@ -76,6 +76,9 @@ interface RequestInterceptor {
 
     fun onPageStarted(url: String)
 
+    @WorkerThread
+    suspend fun adPageScript(page: Uri, tokens: String): String? = null
+
     fun shouldOverrideUrlLoading(
         webViewClientListener: WebViewClientListener?,
         url: Uri,
@@ -118,6 +121,11 @@ class WebViewRequestInterceptor(
         appCoroutineScope.launch(dispatchers.io()) {
             checkMaliciousAfterHttpsUpgrade = androidBrowserConfigFeature.checkMaliciousAfterHttpsUpgrade().isEnabled()
         }
+    }
+
+    override suspend fun adPageScript(page: Uri, tokens: String): String? {
+        if (requestExemptions.isTrusted(page)) return null
+        return adRequestBlocker.pageScript(page, tokens)
     }
 
     override fun onPageStarted(url: String) {
@@ -339,7 +347,18 @@ class WebViewRequestInterceptor(
         webViewClientListener: WebViewClientListener?,
     ): WebResourceResponse? {
         if (adRequestBlocker.shouldBlock(request, documentUrl)) {
-            return WebResourceResponse("text/plain", "UTF-8", 204, "No Content", mapOf("Cache-Control" to "no-store"), null)
+            return WebResourceResponse(
+                "text/plain",
+                "UTF-8",
+                403,
+                "Blocked by Dilobra",
+                mapOf(
+                    "Cache-Control" to "no-store",
+                    "Cross-Origin-Resource-Policy" to "same-origin",
+                    "X-Content-Type-Options" to "nosniff",
+                ),
+                byteArrayOf().inputStream(),
+            )
         }
 
         val trackingEvent = trackingEvent(request, documentUrl, webViewClientListener)

@@ -309,6 +309,7 @@ class OmnibarLayout @JvmOverloads constructor(
     }
     override val omnibarTextInput: KeyboardAwareEditText by lazy { findViewById(R.id.omnibarTextInput) }
     internal val tabsMenu: TabSwitcherButton by lazy { findViewById(R.id.tabsMenu) }
+    internal val dilobraAiIconMenu: FrameLayout by lazy { findViewById(R.id.dilobraAiIconMenu) }
     internal val fireIconMenu: FrameLayout by lazy { findViewById(R.id.fireIconMenu) }
     internal val plusIconMenu: FrameLayout by lazy { findViewById(R.id.plusIconMenu) }
     internal val aiChatMenu: View? by lazy { findViewById(R.id.aiChatIconMenu) }
@@ -358,6 +359,7 @@ class OmnibarLayout @JvmOverloads constructor(
                 Fade().apply {
                     duration = omnibarAnimationManager.getFadeDuration()
                     addTarget(voiceSearchButton)
+                    addTarget(dilobraAiIconMenu)
                     addTarget(fireIconMenu)
                     addTarget(plusIconMenu)
                     addTarget(tabsMenu)
@@ -509,6 +511,9 @@ class OmnibarLayout @JvmOverloads constructor(
         tabsMenu.setOnLongClickListener {
             val longPressHandled = omnibarItemPressedListener?.onTabsButtonLongPressed() ?: false
             return@setOnLongClickListener longPressHandled
+        }
+        dilobraAiIconMenu.setOnClickListener {
+            omnibarItemPressedListener?.onDilobraAiPressed()
         }
         fireIconMenu.setOnClickListener {
             if (isAttachedToWindow) {
@@ -797,6 +802,7 @@ class OmnibarLayout @JvmOverloads constructor(
         }
 
         voiceSearchButton.isVisible = viewState.showVoiceSearch
+        dilobraAiIconMenu.isVisible = viewState.viewMode is ViewMode.Browser && !viewState.showFindInPage
         tabsMenu.isVisible = newTransitionState.showTabsMenu
         // The fire/+ slot is shared: in a Duck.ai chat the + icon takes over from fire as the
         // leading action, but only when the native chat input is enabled. Users with the

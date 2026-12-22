@@ -618,6 +618,7 @@ class BrowserWebViewClient @Inject constructor(
         url: String,
     ) {
         logcat(VERBOSE) { "onPageCommitVisible webViewUrl: ${webView.url} URL: $url progress: ${webView.progress}" }
+        applyAdFilters(webView, url)
         pageLoadTimeoutWatchdog.onFirstContentVisible(url)
         pageCommitVisibleFired = true
         // Show only when the commit matches the tab state
@@ -652,6 +653,49 @@ class BrowserWebViewClient @Inject constructor(
         headers: Map<String, String>,
     ) {
         webView.loadUrl(url, headers)
+    }
+
+    @UiThread
+    private fun applyAdFilters(webView: WebView, url: String, scanElements: Boolean = false) {
+        val page = url.toUri()
+        if ((page.scheme != "https" && page.scheme != "http") || webView.url != url) return
+        val scope = webView.findViewTreeLifecycleOwner()?.lifecycleScope ?: return
+        // WebView returns only a bounded set of selector names. No page text, native bridge or persistent cache.
+        val selectorSample = """
+            (() => {
+                const classes = new Set(), ids = new Set();
+                const nodes = document.getElementsByTagName('*');
+                for (let i = 0; i < Math.min(nodes.length, 4000) && classes.size + ids.size < 1400; i++) {
+                    const node = nodes[i];
+                    if (node.id && node.id.length <= 64) ids.add(node.id);
+                    const names = node.classList;
+                    if (!names) continue;
+                    for (let k = 0; k < Math.min(names.length, 16); k++) {
+                        if (names[k].length <= 64) classes.add(names[k]);
+                    }
+                }
+                return [Array.from(classes), Array.from(ids)];
+            })()
+        """.trimIndent()
+        fun inject(tokens: String, collect: Boolean) {
+            scope.launch {
+                val script = withContext(dispatcherProvider.io()) {
+                    requestInterceptor.adPageScript(page, tokens)
+                } ?: return@launch
+                if (webView.url != url) return@launch
+                if (!collect) {
+                    webView.evaluateJavascript(script, null)
+                    return@launch
+                }
+                // Run the selector scan only after checking protection and the site's exceptions.
+                webView.evaluateJavascript("$script\n$selectorSample") { sample ->
+                    if (webView.url == url && sample != null && sample.length <= 98304 && sample.startsWith("[[")) {
+                        inject(sample, collect = false)
+                    }
+                }
+            }
+        }
+        inject("[]", collect = scanElements)
     }
 
     @UiThread
@@ -693,6 +737,7 @@ class BrowserWebViewClient @Inject constructor(
             }
 
             handleMediaPlayback(webView, it)
+            applyAdFilters(webView, it)
             autoconsent.injectAutoconsent(webView, url)
             adClickManager.detectAdDomain(url)
 
@@ -835,6 +880,7 @@ class BrowserWebViewClient @Inject constructor(
     ) {
         logcat(VERBOSE) { "onPageFinished webViewUrl: ${webView.url} URL: $url progress: ${webView.progress}" }
         url?.let { pageLoadTimeoutWatchdog.onFinished(it) }
+        if (url != null && webView.progress == 100) applyAdFilters(webView, url, scanElements = true)
         if (gesturedPost?.responseStarted == true) gesturedPost = null
 
         // WebView reports the outgoing page's progress for a never-committing (204) navigation, so this can't wait for the progress check below.

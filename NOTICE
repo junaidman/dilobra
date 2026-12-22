@@ -21,6 +21,8 @@ the GNU General Public License, version 3 only (GPL-3.0-only). See LICENSE.
 Third-party works retain their own licenses. MODIFICATIONS.md identifies
 changes to upstream code and resources, including binary artwork.
 
-The ad blocker uses Brave's adblock-rust (MPL-2.0) and compiled EasyList
-rules (CC BY-SA 3.0). See the notices and license texts in
+The ad blocker uses Brave's adblock-rust (MPL-2.0), compiled EasyList and
+EasyPrivacy rules (CC BY-SA 3.0), uBlock Origin lists and selected scriptlets
+(GPL-3.0 / GPL-3.0-or-later) and Brave custom lists (MPL-2.0). See the notices
+and license texts in
 ad-blocking/ad-blocking-impl/src/main/assets/dilobra-adblock-notices.txt.

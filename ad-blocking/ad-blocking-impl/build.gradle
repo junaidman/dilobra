@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-22. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2026 DuckDuckGo
  *
@@ -64,6 +65,7 @@ dependencies {
     implementation Google.android.material
     implementation KotlinX.coroutines.android
     implementation KotlinX.coroutines.core
+    implementation Square.okHttp3.okHttp
     implementation Square.retrofit2.retrofit
 
     testImplementation project(':common-test')

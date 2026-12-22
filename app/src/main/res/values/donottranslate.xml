@@ -139,4 +139,41 @@
     <string name="dilobraOffline" translatable="false">You’re offline</string>
     <string name="dilobraRetry" translatable="false">Try again</string>
     <string name="dilobraFireTabsExplainer" translatable="false">Fire tabs keep browsing separate from your regular tabs. Leaving Dilobra while a Fire tab is active closes all Fire tabs and clears their site data.</string>
+    <string name="dilobraMediaChannelName" translatable="false">Media playback</string>
+    <string name="dilobraMediaChannelDescription" translatable="false">Controls for audio and video playing in regular tabs</string>
+    <string name="dilobraMediaDefaultTitle" translatable="false">Media playing</string>
+    <string name="dilobraMediaPublicText" translatable="false">Audio playing in Dilobra</string>
+    <string name="dilobraMediaPlay" translatable="false">Play</string>
+    <string name="dilobraMediaPause" translatable="false">Pause</string>
+    <string name="dilobraMediaPrevious" translatable="false">Previous</string>
+    <string name="dilobraMediaNext" translatable="false">Next</string>
+    <string name="dilobraMediaStop" translatable="false">Stop</string>
+    <string name="dilobraAiTitle" translatable="false">Dilobra AI</string>
+    <string name="dilobraAiPillLabel" translatable="false">AI</string>
+    <string name="dilobraFirePillLabel" translatable="false">Fire tab</string>
+    <string name="dilobraAiHint" translatable="false">Ask anything…</string>
+    <string name="dilobraAiHistory" translatable="false">Chat history</string>
+    <string name="dilobraAiNewChat" translatable="false">New chat</string>
+    <string name="dilobraAiClose" translatable="false">Close</string>
+    <string name="dilobraAiCopy" translatable="false">Copy</string>
+    <string name="dilobraAiCopied" translatable="false">Copied</string>
+    <string name="dilobraAiRegenerate" translatable="false">Regenerate</string>
+    <string name="dilobraAiWebSearch" translatable="false">Web search</string>
+    <string name="dilobraAiSources" translatable="false">Sources</string>
+    <string name="dilobraAiClearHistory" translatable="false">Clear history</string>
+    <string name="dilobraAiNoHistory" translatable="false">No saved chats yet</string>
+    <string name="dilobraAiDownloadTitle" translatable="false">Local AI model (LFM2.5-350M)</string>
+    <string name="dilobraAiDownloadAction" translatable="false">Install</string>
+    <string name="dilobraAiDownloadCancel" translatable="false">Cancel</string>
+    <string name="dilobraAiSetupTitle" translatable="false">Download AI model</string>
+    <string name="dilobraAiSetupBody" translatable="false">You need to download the AI model to chat privately and locally on your device. (219 MB)</string>
+    <string name="dilobraAiDownloading" translatable="false">Downloading AI model…</string>
+    <string name="dilobraAiDoneTitle" translatable="false">Done!</string>
+    <string name="dilobraAiDoneBody" translatable="false">Your local AI model is ready for private chat.</string>
+    <string name="dilobraAiStartChat" translatable="false">Start chatting</string>
+    <string name="dilobraAiRetry" translatable="false">Try again</string>
+    <string name="dilobraAiDeleteModel" translatable="false">Remove model</string>
+    <string name="dilobraAiSummarizePrompt" translatable="false">Summarize this page clearly with key bullet points.</string>
+    <string name="dilobraAiPrivateNotice" translatable="false">Private tab — this chat won’t be saved.</string>
+    <string name="dilobraAiEmptyState" translatable="false">Ask anything or summarize the open page. Runs locally with LiquidAI LFM2.5-350M-GGUF.</string>
 </resources>

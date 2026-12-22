@@ -1,18 +1,29 @@
-// Compile the offline list on the build host. The APK only needs the serialized network rules.
-use adblock::{
-    lists::{ParseOptions, RuleTypes},
-    Engine, FilterSet,
-};
-use std::{fs, io};
+use dilobra_adblock::filters::{self, MANIFEST};
+use std::{fs, io, path::Path};
 
 fn main() -> io::Result<()> {
-    let list = fs::read_to_string("easylist.txt")?;
-    assert!(list.starts_with("[Adblock Plus") && list.contains("! Title: EasyList"));
-    let mut set = FilterSet::new(false);
-    let mut options = ParseOptions::default();
-    options.rule_types = RuleTypes::NetworkOnly;
-    set.add_filter_list(list, options);
-    let data = Engine::new_with_filter_set(set).serialize();
-    fs::create_dir_all("../src/main/assets")?;
-    fs::write("../src/main/assets/dilobra-easylist.dat", data)
+    let sources: Vec<serde_json::Value> = serde_json::from_str(MANIFEST)?;
+    let texts = sources
+        .iter()
+        .map(|s| fs::read_to_string(s["file"].as_str().unwrap()))
+        .collect::<Result<Vec<_>, _>>()?;
+    let lists = texts.iter().map(String::as_str).collect::<Vec<_>>();
+    let data = filters::compile(&lists, true)
+        .expect("invalid filter source")
+        .serialize();
+    let assets = Path::new("../src/main/assets");
+    let rules = filters::scriptlet_rules(&lists);
+    if fs::read_to_string("scriptlets/rules.txt").ok().as_ref() != Some(&rules) {
+        fs::write("scriptlets/rules.txt", rules)?;
+    }
+    fs::write(
+        assets.join("dilobra-fallback.txt"),
+        filters::fallback_hosts(&lists),
+    )?;
+    println!(
+        "Compiled {} filter lists into {} bytes",
+        lists.len(),
+        data.len()
+    );
+    fs::write(assets.join("dilobra-easylist.dat"), data)
 }

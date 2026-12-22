@@ -1,18 +1,30 @@
-//! Dilobra's WebView bridge to Brave's adblock-rust. No URL storage or network access.
-use adblock::{request::Request, Engine};
+//! Offline request and cosmetic filtering. Only app-bundled resources can supply executable code.
+pub mod filters;
+
+use adblock::{request::Request, resources::Resource, Engine};
 use jni::{
     objects::{JByteArray, JObject, JString},
-    sys::jboolean,
+    sys::{jboolean, jbyteArray, jstring},
     JNIEnv,
 };
-use std::{panic::catch_unwind, sync::OnceLock};
+use std::{
+    panic::catch_unwind,
+    ptr,
+    sync::{Arc, RwLock},
+};
 
-// The single-thread feature is disabled. WebView can call this from multiple IO threads.
-static ENGINE: OnceLock<Engine> = OnceLock::new();
+static ENGINE: RwLock<Option<Arc<Engine>>> = RwLock::new(None);
+
+fn active() -> Option<Arc<Engine>> {
+    ENGINE.read().ok()?.clone()
+}
 
 fn load(data: &[u8]) -> Option<Engine> {
     let mut engine = Engine::default();
     engine.deserialize(data).ok()?;
+    let resources: Vec<Resource> =
+        serde_json::from_slice(include_bytes!(concat!(env!("OUT_DIR"), "/resources.json"))).ok()?;
+    engine.use_resources(resources);
     Some(engine)
 }
 
@@ -21,23 +33,23 @@ fn matches(engine: &Engine, url: &str, page: &str, kind: &str, method: &str) -> 
         .is_ok_and(|request| engine.check_network_request(&request).should_block())
 }
 
-// Only the built-in asset, generated with the same pinned library, can reach this method.
 #[no_mangle]
 pub extern "system" fn Java_com_duckduckgo_adblocking_impl_BraveNative_initialize(
     env: JNIEnv,
     _: JObject,
     data: JByteArray,
 ) -> jboolean {
-    if ENGINE.get().is_some() {
-        return 1;
-    }
     let Ok(bytes) = env.convert_byte_array(data) else {
         return 0;
     };
-    if let Ok(Some(engine)) = catch_unwind(|| load(&bytes)) {
-        let _ = ENGINE.set(engine);
-    }
-    ENGINE.get().is_some() as jboolean
+    let Ok(Some(engine)) = catch_unwind(|| load(&bytes)) else {
+        return 0;
+    };
+    let Ok(mut guard) = ENGINE.write() else {
+        return 0;
+    };
+    *guard = Some(Arc::new(engine));
+    1
 }
 
 #[no_mangle]
@@ -59,14 +71,90 @@ pub extern "system" fn Java_com_duckduckgo_adblocking_impl_BraveNative_shouldBlo
     };
     let (url, page, kind, method): (String, String, String, String) =
         (url.into(), page.into(), kind.into(), method.into());
-    catch_unwind(|| {
-        ENGINE
-            .get()
-            .is_some_and(|engine| matches(engine, &url, &page, &kind, &method))
-    })
-    .unwrap_or(false) as jboolean
+    catch_unwind(|| active().is_some_and(|engine| matches(&engine, &url, &page, &kind, &method)))
+        .unwrap_or(false) as jboolean
 }
 
+fn recompile(bytes: &[u8]) -> Option<Vec<u8>> {
+    if bytes.len() > 16 * 1024 * 1024 {
+        return None;
+    }
+    let inputs: Vec<&str> = std::str::from_utf8(bytes).ok()?.split('\0').collect();
+    let engine = filters::compile(&inputs, false)?;
+    if !matches(
+        &engine,
+        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+        "https://news.example/",
+        "script",
+        "GET",
+    ) || matches(
+        &engine,
+        "https://news.example/main.js",
+        "https://news.example/",
+        "script",
+        "GET",
+    ) {
+        return None;
+    }
+    Some(engine.serialize())
+}
+
+// Remote updates enter as bounded UTF-8 lists. Never deserialize downloaded engine snapshots.
+#[no_mangle]
+pub extern "system" fn Java_com_duckduckgo_adblocking_impl_BraveNative_compileLists(
+    env: JNIEnv,
+    _: JObject,
+    input: JByteArray,
+) -> jbyteArray {
+    let Ok(data) = env.convert_byte_array(input) else {
+        return ptr::null_mut();
+    };
+    let Ok(Some(out)) = catch_unwind(|| recompile(&data)) else {
+        return ptr::null_mut();
+    };
+    env.byte_array_from_slice(&out)
+        .map(|a| a.into_raw())
+        .unwrap_or(ptr::null_mut())
+}
+
+fn page_script(engine: &Engine, page: &str, tokens: &str) -> Option<String> {
+    let resources = engine.url_cosmetic_resources(page);
+    let mut selectors = resources.hide_selectors;
+    if !resources.generichide && tokens.len() <= 96 * 1024 {
+        if let Ok((classes, ids)) = serde_json::from_str::<(Vec<String>, Vec<String>)>(tokens) {
+            selectors.extend(engine.hidden_class_id_selectors(classes, ids, &resources.exceptions));
+        }
+    }
+    selectors.retain(|css| css.len() <= 2048 && !css.contains(['{', '}', '@', ';', '\0']));
+    let css = serde_json::to_string(&selectors).ok()?;
+    let scriptlets = resources.injected_script;
+    let url = serde_json::to_string(page.split('#').next()?).ok()?;
+    Some(
+        include_str!("page.js")
+            .replace("/*SCRIPTLETS*/", &scriptlets)
+            .replacen("/*SELECTORS*/", &css, 1)
+            .replacen("/*PAGE*/", &url, 1),
+    )
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_duckduckgo_adblocking_impl_BraveNative_pageScript(
+    mut env: JNIEnv,
+    _: JObject,
+    page: JString,
+    tokens: JString,
+) -> jstring {
+    let (Ok(page), Ok(tokens)) = (env.get_string(&page), env.get_string(&tokens)) else {
+        return ptr::null_mut();
+    };
+    let (page, tokens): (String, String) = (page.into(), tokens.into());
+    let Ok(Some(script)) = catch_unwind(|| page_script(active()?.as_ref(), &page, &tokens)) else {
+        return ptr::null_mut();
+    };
+    env.new_string(script)
+        .map(|s| s.into_raw())
+        .unwrap_or(ptr::null_mut())
+}
 #[cfg(test)]
 mod tests {
     use super::*;

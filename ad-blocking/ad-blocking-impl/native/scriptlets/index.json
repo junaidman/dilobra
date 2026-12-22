@@ -1,0 +1,480 @@
+[
+  {
+    "name": "abort-current-script.js",
+    "aliases": [
+      "abort-current-inline-script.js",
+      "acis.js",
+      "acs.js"
+    ],
+    "dependencies": [
+      "abort-current-script.fn",
+      "run-at-html-element.fn"
+    ],
+    "origin": "abort-current-script.js"
+  },
+  {
+    "name": "abort-current-script.fn",
+    "aliases": [],
+    "dependencies": [
+      "get-exception-token.fn",
+      "safe-self.fn",
+      "trap-property-access.fn"
+    ],
+    "origin": "abort-current-script.js"
+  },
+  {
+    "name": "get-exception-token.fn",
+    "aliases": [],
+    "dependencies": [
+      "get-random-token.fn"
+    ],
+    "origin": "utils.js"
+  },
+  {
+    "name": "get-random-token.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "utils.js"
+  },
+  {
+    "name": "safe-self.fn",
+    "aliases": [],
+    "dependencies": [],
+    "origin": "safe-self.js"
+  },
+  {
+    "name": "trap-property-access.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "utils.js"
+  },
+  {
+    "name": "run-at-html-element.fn",
+    "aliases": [],
+    "dependencies": [],
+    "origin": "run-at.js"
+  },
+  {
+    "name": "abort-on-property-read.js",
+    "aliases": [
+      "aopr.js"
+    ],
+    "dependencies": [
+      "get-exception-token.fn",
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "abort-on-property-write.js",
+    "aliases": [
+      "aopw.js"
+    ],
+    "dependencies": [
+      "get-exception-token.fn",
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "abort-on-stack-trace.js",
+    "aliases": [
+      "aost.js"
+    ],
+    "dependencies": [
+      "get-exception-token.fn",
+      "matches-stack-trace.fn",
+      "safe-self.fn"
+    ],
+    "origin": "stack-trace.js"
+  },
+  {
+    "name": "matches-stack-trace.fn",
+    "aliases": [],
+    "dependencies": [
+      "get-exception-token.fn",
+      "safe-self.fn"
+    ],
+    "origin": "stack-trace.js"
+  },
+  {
+    "name": "set-constant.js",
+    "aliases": [
+      "set.js"
+    ],
+    "dependencies": [
+      "set-constant.fn"
+    ],
+    "origin": "set-constant.js"
+  },
+  {
+    "name": "set-constant.fn",
+    "aliases": [],
+    "dependencies": [
+      "run-at.fn",
+      "safe-self.fn",
+      "validate-constant.fn"
+    ],
+    "origin": "set-constant.js"
+  },
+  {
+    "name": "run-at.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "run-at.js"
+  },
+  {
+    "name": "validate-constant.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "set-constant.js"
+  },
+  {
+    "name": "remove-node-text.js",
+    "aliases": [
+      "rmnt.js"
+    ],
+    "dependencies": [
+      "replace-node-text.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "replace-node-text.fn",
+    "aliases": [],
+    "dependencies": [
+      "get-random-token.fn",
+      "run-at.fn",
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "remove-class.js",
+    "aliases": [
+      "rc.js"
+    ],
+    "dependencies": [
+      "on-idle.fn",
+      "run-at.fn",
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "on-idle.fn",
+    "aliases": [],
+    "dependencies": [],
+    "origin": "utils.js"
+  },
+  {
+    "name": "remove-attr.js",
+    "aliases": [
+      "ra.js"
+    ],
+    "dependencies": [
+      "off-idle.fn",
+      "on-idle.fn",
+      "run-at.fn",
+      "safe-self.fn"
+    ],
+    "origin": "attribute.js"
+  },
+  {
+    "name": "off-idle.fn",
+    "aliases": [],
+    "dependencies": [],
+    "origin": "utils.js"
+  },
+  {
+    "name": "prevent-fetch.js",
+    "aliases": [
+      "no-fetch-if.js"
+    ],
+    "dependencies": [
+      "prevent-fetch.fn"
+    ],
+    "origin": "prevent-fetch.js"
+  },
+  {
+    "name": "prevent-fetch.fn",
+    "aliases": [],
+    "dependencies": [
+      "collate-fetch-arguments.fn",
+      "generate-content.fn",
+      "match-object-properties.fn",
+      "parse-properties-to-match.fn",
+      "proxy-apply.fn",
+      "safe-self.fn"
+    ],
+    "origin": "prevent-fetch.js"
+  },
+  {
+    "name": "collate-fetch-arguments.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "utils.js"
+  },
+  {
+    "name": "generate-content.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "utils.js"
+  },
+  {
+    "name": "match-object-properties.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "utils.js"
+  },
+  {
+    "name": "parse-properties-to-match.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "utils.js"
+  },
+  {
+    "name": "proxy-apply.fn",
+    "aliases": [],
+    "dependencies": [],
+    "origin": "proxy-apply.js"
+  },
+  {
+    "name": "prevent-xhr.js",
+    "aliases": [
+      "no-xhr-if.js"
+    ],
+    "dependencies": [
+      "prevent-xhr.fn"
+    ],
+    "origin": "prevent-xhr.js"
+  },
+  {
+    "name": "prevent-xhr.fn",
+    "aliases": [],
+    "dependencies": [
+      "generate-content.fn",
+      "match-object-properties.fn",
+      "parse-properties-to-match.fn",
+      "proxy-apply.fn",
+      "safe-self.fn"
+    ],
+    "origin": "prevent-xhr.js"
+  },
+  {
+    "name": "prevent-window-open.js",
+    "aliases": [
+      "nowoif.js",
+      "no-window-open-if.js",
+      "window.open-defuser.js"
+    ],
+    "dependencies": [
+      "proxy-apply.fn",
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "prevent-setTimeout.js",
+    "aliases": [
+      "no-setTimeout-if.js",
+      "nostif.js",
+      "setTimeout-defuser.js"
+    ],
+    "dependencies": [
+      "proxy-apply.fn",
+      "range-parser.fn",
+      "safe-self.fn"
+    ],
+    "origin": "prevent-settimeout.js"
+  },
+  {
+    "name": "range-parser.fn",
+    "aliases": [],
+    "dependencies": [],
+    "origin": "prevent-settimeout.js"
+  },
+  {
+    "name": "prevent-setInterval.js",
+    "aliases": [
+      "no-setInterval-if.js",
+      "nosiif.js",
+      "setInterval-defuser.js"
+    ],
+    "dependencies": [
+      "proxy-apply.fn",
+      "range-parser.fn",
+      "safe-self.fn"
+    ],
+    "origin": "prevent-settimeout.js"
+  },
+  {
+    "name": "prevent-addEventListener.js",
+    "aliases": [
+      "addEventListener-defuser.js",
+      "aeld.js"
+    ],
+    "dependencies": [
+      "proxy-apply.fn",
+      "run-at.fn",
+      "safe-self.fn"
+    ],
+    "origin": "prevent-addeventlistener.js"
+  },
+  {
+    "name": "prevent-requestAnimationFrame.js",
+    "aliases": [
+      "no-requestAnimationFrame-if.js",
+      "norafif.js"
+    ],
+    "dependencies": [
+      "proxy-apply.fn",
+      "safe-self.fn"
+    ],
+    "origin": "prevent-settimeout.js"
+  },
+  {
+    "name": "json-prune.js",
+    "aliases": [],
+    "dependencies": [
+      "object-prune.fn",
+      "proxy-apply.fn",
+      "safe-self.fn"
+    ],
+    "origin": "json-prune.js"
+  },
+  {
+    "name": "object-prune.fn",
+    "aliases": [],
+    "dependencies": [
+      "matches-stack-trace.fn",
+      "object-find-owner.fn",
+      "safe-self.fn"
+    ],
+    "origin": "object-prune.js"
+  },
+  {
+    "name": "object-find-owner.fn",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "object-prune.js"
+  },
+  {
+    "name": "json-prune-fetch-response.js",
+    "aliases": [],
+    "dependencies": [
+      "collate-fetch-arguments.fn",
+      "match-object-properties.fn",
+      "object-prune.fn",
+      "parse-properties-to-match.fn",
+      "safe-self.fn"
+    ],
+    "origin": "json-prune.js"
+  },
+  {
+    "name": "json-prune-xhr-response.js",
+    "aliases": [],
+    "dependencies": [
+      "match-object-properties.fn",
+      "object-prune.fn",
+      "parse-properties-to-match.fn",
+      "safe-self.fn"
+    ],
+    "origin": "json-prune.js"
+  },
+  {
+    "name": "noeval-if.js",
+    "aliases": [
+      "prevent-eval-if.js"
+    ],
+    "dependencies": [
+      "proxy-apply.fn",
+      "safe-self.fn"
+    ],
+    "origin": "noeval.js"
+  },
+  {
+    "name": "adjust-setTimeout.js",
+    "aliases": [
+      "nano-setTimeout-booster.js",
+      "nano-stb.js"
+    ],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "adjust-setInterval.js",
+    "aliases": [
+      "nano-setInterval-booster.js",
+      "nano-sib.js"
+    ],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "prevent-refresh.js",
+    "aliases": [
+      "refresh-defuser.js"
+    ],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "prevent-bab.js",
+    "aliases": [
+      "bab-defuser.js",
+      "nobab.js"
+    ],
+    "dependencies": [
+      "proxy-apply.fn",
+      "safe-self.fn"
+    ],
+    "origin": "prevent-bab.js"
+  },
+  {
+    "name": "overlay-buster.js",
+    "aliases": [],
+    "dependencies": [],
+    "origin": "scriptlets.js"
+  },
+  {
+    "name": "spoof-css.js",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "spoof-css.js"
+  },
+  {
+    "name": "call-nothrow.js",
+    "aliases": [],
+    "dependencies": [
+      "safe-self.fn"
+    ],
+    "origin": "scriptlets.js"
+  }
+]

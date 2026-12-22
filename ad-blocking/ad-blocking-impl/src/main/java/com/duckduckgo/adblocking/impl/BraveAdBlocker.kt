@@ -2,6 +2,7 @@ package com.duckduckgo.adblocking.impl
 
 import android.content.Context
 import android.net.Uri
+import android.util.AtomicFile
 import android.webkit.WebResourceRequest
 import androidx.annotation.Keep
 import com.duckduckgo.adblocking.api.AdRequestBlocker
@@ -15,6 +16,7 @@ import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.first
 import logcat.LogPriority.WARN
 import logcat.logcat
+import java.io.File
 import java.io.IOException
 import javax.inject.Inject
 
@@ -32,16 +34,25 @@ class BraveAdBlocker @Inject constructor(
         val resource = request.url ?: return false
         if (!resource.isWebPage()) return false
 
-        // Wait for the stored setting on a cold start, including the first page opened by an intent.
+        if (!enabledFor(page)) return false
+
+        val kind = resourceType(request.requestHeaders.orEmpty(), resource.lastPathSegment.orEmpty())
+        return engine.shouldBlock(resource.toString(), page.toString(), kind, request.method ?: "GET")
+    }
+
+    override suspend fun pageScript(page: Uri, tokens: String): String? {
+        if (!page.isWebPage() || !enabledFor(page)) return null
+        return engine.pageScript(page.toString(), tokens)
+    }
+
+    private suspend fun enabledFor(page: Uri): Boolean {
         val state = when (val snapshot = status.currentState()) {
             AdBlockingState.Uninitialized -> status.observeState().first()
             else -> snapshot
         }
-        if (state !is AdBlockingState.Enabled) return false
-        if (allowList.isUriInUserAllowList(page) || temporaryExceptions.isAnException(page.toString())) return false
-
-        val kind = resourceType(request.requestHeaders.orEmpty(), resource.lastPathSegment.orEmpty())
-        return engine.shouldBlock(resource.toString(), page.toString(), kind, request.method ?: "GET")
+        return state is AdBlockingState.Enabled &&
+            !allowList.isUriInUserAllowList(page) &&
+            !temporaryExceptions.isAnException(page.toString())
     }
 
     private fun Uri.isWebPage(): Boolean =
@@ -81,26 +92,73 @@ internal fun resourceType(headers: Map<String, String>, file: String): String {
 }
 
 @SingleIn(AppScope::class)
-class BraveEngine @Inject constructor(context: Context) {
-    // Lazy initialization runs once on a WebView IO thread, never during activity creation.
+class BraveEngine @Inject constructor(private val context: Context) {
+    private val snapshot by lazy { AtomicFile(File(context.noBackupFilesDir, "dilobra-filter-v2.dat")) }
+
     private val ready by lazy {
         try {
             System.loadLibrary("dilobra_adblock")
-            val data = context.assets.open("dilobra-easylist.dat").use { it.readBytes() }
-            BraveNative.initialize(data)
+            val cached = try {
+                snapshot.baseFile.length() in 1..MAX_ENGINE_SIZE && BraveNative.initialize(snapshot.readFully())
+            } catch (_: IOException) {
+                false
+            }
+            cached || BraveNative.initialize(context.assets.open("dilobra-easylist.dat").use { it.readBytes() })
         } catch (_: LinkageError) {
             false
         } catch (_: IOException) {
             false
-        }.also { if (!it) logcat(WARN) { "Brave ad blocking could not initialize" } }
+        }.also { if (!it) logcat(WARN) { "Native ad blocker unavailable, using the bundled domain list" } }
     }
 
-    fun shouldBlock(url: String, page: String, type: String, method: String): Boolean =
-        ready && BraveNative.shouldBlock(url, page, type, method)
+    private val fallback by lazy {
+        try {
+            context.assets.open("dilobra-fallback.txt").bufferedReader().useLines { it.toHashSet() }
+        } catch (_: IOException) {
+            logcat(WARN) { "Ad blocker fallback list unavailable" }
+            emptySet<String>()
+        }
+    }
+
+    fun shouldBlock(url: String, page: String, type: String, method: String): Boolean {
+        if (ready) return BraveNative.shouldBlock(url, page, type, method)
+        var host = Uri.parse(url).host?.lowercase()?.trimEnd('.') ?: return false
+        if (host.equals(Uri.parse(page).host, ignoreCase = true)) return false
+        while ('.' in host) {
+            if (host in fallback) return true
+            host = host.substringAfter('.')
+        }
+        return false
+    }
+
+    fun pageScript(page: String, tokens: String): String? =
+        if (ready) BraveNative.pageScript(page, tokens) else null
+
+    @Throws(IOException::class)
+    fun installLists(text: ByteArray) {
+        if (!ready) throw IOException("Native filter compiler unavailable")
+        val data = BraveNative.compileLists(text) ?: throw IOException("Filter validation failed")
+        if (data.size.toLong() !in 1..MAX_ENGINE_SIZE) throw IOException("Unexpected engine size")
+        val output = snapshot.startWrite()
+        try {
+            output.write(data)
+            if (!BraveNative.initialize(data)) throw IOException("Cannot install filters")
+            snapshot.finishWrite(output)
+        } catch (e: IOException) {
+            snapshot.failWrite(output)
+            throw e
+        }
+    }
+
+    private companion object {
+        const val MAX_ENGINE_SIZE = 32L * 1024 * 1024
+    }
 }
 
 @Keep
 internal object BraveNative {
     external fun initialize(data: ByteArray): Boolean
     external fun shouldBlock(url: String, page: String, type: String, method: String): Boolean
+    external fun compileLists(text: ByteArray): ByteArray?
+    external fun pageScript(page: String, tokens: String): String?
 }

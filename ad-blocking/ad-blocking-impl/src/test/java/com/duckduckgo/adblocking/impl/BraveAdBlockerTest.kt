@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -53,13 +54,23 @@ class BraveAdBlockerTest {
     }
 
     @Test
+    fun cosmeticRulesUseTheCurrentPageAndSelectorNames() = runTest {
+        whenever(status.currentState()).thenReturn(AdBlockingState.Enabled.Default)
+        val tokens = """[["adslot"],[]]"""
+        whenever(engine.pageScript(page.toString(), tokens)).thenReturn("hideAd()")
+        assertEquals("hideAd()", blocker.pageScript(page, tokens))
+    }
+
+    @Test
     fun respectsUserAndTemporaryExceptions() = runTest {
         whenever(status.currentState()).thenReturn(AdBlockingState.Enabled.Default)
         whenever(allowList.isUriInUserAllowList(page)).thenReturn(true)
         assertFalse(blocker.shouldBlock(request, page))
+        assertNull(blocker.pageScript(page, "[]"))
         whenever(allowList.isUriInUserAllowList(page)).thenReturn(false)
         whenever(exceptions.isAnException(page.toString())).thenReturn(true)
         assertFalse(blocker.shouldBlock(request, page))
+        assertNull(blocker.pageScript(page, "[]"))
         verifyNoInteractions(engine)
     }
 
@@ -67,8 +78,10 @@ class BraveAdBlockerTest {
     fun disabledAndPausedStatesSkipTheEngine() = runTest {
         whenever(status.currentState()).thenReturn(AdBlockingState.Disabled.Permanent)
         assertFalse(blocker.shouldBlock(request, page))
+        assertNull(blocker.pageScript(page, "[]"))
         whenever(status.currentState()).thenReturn(AdBlockingState.Disabled.UntilRelaunch)
         assertFalse(blocker.shouldBlock(request, page))
+        assertNull(blocker.pageScript(page, "[]"))
         verifyNoInteractions(engine)
     }
 

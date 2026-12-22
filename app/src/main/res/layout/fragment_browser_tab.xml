@@ -50,8 +50,7 @@
         android:background="?attr/daxColorBrowserOverlay"
         android:elevation="2dp"
         android:outlineProvider="none"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior"
-        app:layout_scrollFlags="noScroll" />
+        app:layout_behavior="com.duckduckgo.app.browser.webview.TopOmnibarBrowserContainerLayoutBehavior" />
 
     <include
         android:id="@+id/includeNewBrowserTab"

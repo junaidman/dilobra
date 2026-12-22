@@ -158,7 +158,7 @@ class WebViewRequestInterceptorTest {
     }
 
     @Test
-    fun blockedAdResourcesReturnNoContentForWebViewsAndServiceWorkers() = runTest {
+    fun blockedAdResourcesReturnForbiddenForWebViewsAndServiceWorkers() = runTest {
         blockAdRequests = true
         val page = "https://news.example/article".toUri()
         whenever(mockRequest.url).thenReturn("https://ads.example/banner.js".toUri())
@@ -168,9 +168,10 @@ class WebViewRequestInterceptorTest {
         val webResponse = testee.shouldIntercept(mockRequest, webView, page, null)
         val workerResponse = testee.shouldInterceptFromServiceWorker(mockRequest, page)
 
-        assertEquals(204, webResponse?.statusCode)
-        assertEquals(204, workerResponse?.statusCode)
+        assertEquals(403, webResponse?.statusCode)
+        assertEquals(403, workerResponse?.statusCode)
         assertEquals("no-store", webResponse?.responseHeaders?.get("Cache-Control"))
+        assertEquals("same-origin", workerResponse?.responseHeaders?.get("Cross-Origin-Resource-Policy"))
     }
 
     @Test
