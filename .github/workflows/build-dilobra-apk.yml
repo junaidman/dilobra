@@ -59,8 +59,16 @@ jobs:
       - name: Install Ninja
         run: sudo apt-get update && sudo apt-get install -y ninja-build
 
-      - name: Build local AI engine (libdilobra_llama.so arm64-v8a)
+      - name: Cache local AI native library
+        id: cache-llama
         if: ${{ github.event_name == 'push' || inputs.build_llama }}
+        uses: actions/cache@v4
+        with:
+          path: app/src/main/jniLibs/arm64-v8a/libdilobra_llama.so
+          key: llama-arm64-${{ hashFiles('app/src/main/cpp/llama_jni.cpp', 'app/src/main/cpp/CMakeLists.txt', 'app/src/main/cpp/build-llama.sh') }}
+
+      - name: Build local AI engine (libdilobra_llama.so arm64-v8a)
+        if: ${{ (github.event_name == 'push' || inputs.build_llama) && steps.cache-llama.outputs.cache-hit != 'true' }}
         env:
           ABIS: arm64-v8a
         run: |
@@ -83,7 +91,33 @@ jobs:
           else
             TASK=":app:assemblePlayDebug"
           fi
-          ./gradlew "$TASK" -PuseProprietaryFont=false --no-daemon --stacktrace
+          cat > /tmp/dilobra-mirror.init.gradle << 'EOF'
+          beforeSettings { settings ->
+              settings.pluginManagement {
+                  repositories {
+                      maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
+                  }
+              }
+          }
+          allprojects {
+              buildscript {
+                  repositories {
+                      maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
+                  }
+              }
+              repositories {
+                  maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
+              }
+          }
+          EOF
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt $attempt ($TASK)..."
+            if ./gradlew "$TASK" -PuseProprietaryFont=false -I /tmp/dilobra-mirror.init.gradle --max-workers=2 --no-daemon --stacktrace; then
+              exit 0
+            fi
+            sleep $((attempt * 15))
+          done
+          exit 1
 
       - name: Locate APK
         id: apk
