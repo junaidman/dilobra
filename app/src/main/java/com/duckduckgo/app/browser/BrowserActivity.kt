@@ -1588,12 +1588,19 @@ open class BrowserActivity : DuckDuckGoActivity() {
             this,
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    if (currentTab?.onBackPressed() != true) {
+                    val tab = currentTab ?: return
+                    if (!tab.isAdded) return
+                    if (!tab.onBackPressed()) {
                         // signal user press back button to exit the app so that BrowserApplicationStateInfo
                         // can call the right callback
                         destroyedByBackPress = true
                         isEnabled = false
-                        this@BrowserActivity.onBackPressedDispatcher.onBackPressed()
+                        try {
+                            this@BrowserActivity.onBackPressedDispatcher.onBackPressed()
+                        } finally {
+                            // Android may background and later reuse the same launcher activity.
+                            isEnabled = true
+                        }
                     }
                 }
             },

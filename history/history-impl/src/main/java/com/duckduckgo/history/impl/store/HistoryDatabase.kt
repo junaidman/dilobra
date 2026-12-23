@@ -23,10 +23,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     exportSchema = true,
-    version = 2,
+    version = 3,
     entities = [
         HistoryEntryEntity::class,
         VisitEntity::class,
+        HistoryIconEntity::class,
     ],
 )
 abstract class HistoryDatabase : RoomDatabase() {
@@ -53,4 +54,14 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
     }
 }
 
-val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2)
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS history_icons (" +
+                "entryId INTEGER NOT NULL PRIMARY KEY, png BLOB NOT NULL, " +
+                "FOREIGN KEY(entryId) REFERENCES history_entries(id) ON DELETE CASCADE)",
+        )
+    }
+}
+
+val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3)

@@ -2,12 +2,14 @@ package com.duckduckgo.app.history.ui
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.duckduckgo.app.browser.databinding.ItemHistoryDateHeaderBinding
 import com.duckduckgo.app.browser.databinding.ItemHistoryEntryBinding
 import com.duckduckgo.history.api.HistoryEntry
+import kotlinx.coroutines.Job
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -23,6 +25,7 @@ sealed class HistoryListItem {
 }
 
 class HistoryAdapter(
+    private val bindIcon: (HistoryEntry, ImageView) -> Job,
     private val onEntryClicked: (String) -> Unit,
     private val onDeleteClicked: (HistoryEntry) -> Unit,
 ) : ListAdapter<HistoryListItem, RecyclerView.ViewHolder>(DIFF_CALLBACK) {
@@ -47,6 +50,11 @@ class HistoryAdapter(
         }
     }
 
+    override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
+        if (holder is EntryViewHolder) holder.recycle()
+        super.onViewRecycled(holder)
+    }
+
     private class HeaderViewHolder(
         private val binding: ItemHistoryDateHeaderBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
@@ -58,7 +66,17 @@ class HistoryAdapter(
     private inner class EntryViewHolder(
         private val binding: ItemHistoryEntryBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
+        private var iconJob: Job? = null
+
+        fun recycle() {
+            iconJob?.cancel()
+            iconJob = null
+            binding.siteIcon.setImageDrawable(null)
+        }
+
         fun bind(item: HistoryListItem.EntryItem) {
+            iconJob?.cancel()
+            iconJob = bindIcon(item.entry, binding.siteIcon)
             binding.entryTitle.text = item.displayTitle
             binding.entryUrl.text = item.urlString
             binding.entryTime.text = item.timeLabel

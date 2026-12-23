@@ -4596,9 +4596,9 @@ class BrowserTabViewModelTest {
     }
 
     @Test
-    fun whenBrowserShowingAndCannotGoBackAndSkipHomeThenBackButtonInactive() {
+    fun whenDirectLaunchHasNoPreviousPageThenBackCanReachHome() {
         setupNavigation(skipHome = true, isBrowsing = true, canGoBack = false)
-        assertFalse(browserViewState().canGoBack)
+        assertTrue(browserViewState().canGoBack)
     }
 
     @Test
@@ -4722,7 +4722,7 @@ class BrowserTabViewModelTest {
     }
 
     @Test
-    fun whenUserBrowsingPressesBackAndBrowserCannotGoBackAndHomeIsSkippedThenHandledFalse() {
+    fun whenAlreadyHomeAfterDirectLaunchThenBackIsDelegated() {
         setupNavigation(skipHome = true, isBrowsing = false, canGoBack = false)
         assertFalse(testee.onUserPressedBack())
     }
@@ -5826,10 +5826,19 @@ class BrowserTabViewModelTest {
     }
 
     @Test
-    fun whenUserPressesBackAndSkippingHomeThenWebViewPreviewGenerated() {
+    fun whenUserPressesBackAfterDirectLaunchThenOnlySecondPressExits() {
         setupNavigation(isBrowsing = true, canGoBack = false, skipHome = true)
-        testee.onUserPressedBack()
-        assertCommandIssued<Command.GenerateWebViewPreviewImage>()
+        assertTrue(testee.onUserPressedBack())
+        assertFalse(browserViewState().browserShowing)
+        assertFalse(testee.onUserPressedBack())
+    }
+
+    @Test
+    fun whenFirstNavigationIsPendingThenBackReturnsHome() {
+        testee.onHomeButtonPressed()
+        setBrowserShowing(true)
+        assertTrue(testee.onUserPressedBack())
+        assertFalse(browserViewState().browserShowing)
     }
 
     @Test

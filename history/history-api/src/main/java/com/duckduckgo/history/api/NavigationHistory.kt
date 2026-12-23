@@ -28,6 +28,12 @@ interface NavigationHistory {
      */
     suspend fun saveToHistory(url: String, title: String?, tabId: String)
 
+    /** Attach a small PNG only if the corresponding visit still exists. */
+    suspend fun saveHistoryIcon(url: String, png: ByteArray)
+
+    /** Look up a locally stored icon without making a network request. */
+    suspend fun historyIcon(url: String): ByteArray?
+
     /**
      * Retrieves all [HistoryEntry].
      * @return [Flow] of all [HistoryEntry].

@@ -36,6 +36,13 @@ interface HistoryDao {
     @Query("SELECT * FROM history_entries")
     fun getHistoryEntriesWithVisitsFlow(): Flow<List<HistoryEntryWithVisits>>
 
+    // INSERT ... SELECT makes a late favicon callback a no-op after a history deletion.
+    @Query("INSERT OR REPLACE INTO history_icons (entryId, png) SELECT id, :png FROM history_entries WHERE url = :url")
+    suspend fun saveHistoryIcon(url: String, png: ByteArray)
+
+    @Query("SELECT png FROM history_icons WHERE entryId = (SELECT id FROM history_entries WHERE url = :url)")
+    suspend fun historyIcon(url: String): ByteArray?
+
     @Query("UPDATE history_entries SET title = :title WHERE id = :id")
     suspend fun updateTitle(id: Long, title: String)
 

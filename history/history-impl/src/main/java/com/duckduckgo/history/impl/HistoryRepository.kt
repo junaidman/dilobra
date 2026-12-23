@@ -28,6 +28,8 @@ import java.time.LocalDateTime
 
 interface HistoryRepository {
     fun getHistory(): Flow<List<HistoryEntry>>
+    suspend fun saveHistoryIcon(url: String, png: ByteArray)
+    suspend fun historyIcon(url: String): ByteArray?
 
     suspend fun saveToHistory(
         url: String,
@@ -59,6 +61,10 @@ class RealHistoryRepository(
     private val dispatcherProvider: DispatcherProvider,
     private val historyDataStore: HistoryDataStore,
 ) : HistoryRepository {
+
+    override suspend fun saveHistoryIcon(url: String, png: ByteArray) = historyDao.saveHistoryIcon(url, png)
+
+    override suspend fun historyIcon(url: String): ByteArray? = historyDao.historyIcon(url)
 
     override fun getHistory(): Flow<List<HistoryEntry>> =
         historyDao.getHistoryEntriesWithVisitsFlow()

@@ -2,6 +2,7 @@ package com.duckduckgo.app.history.ui
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -13,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.app.browser.databinding.ActivityHistoryBinding
+import com.duckduckgo.app.browser.favicon.FaviconManager
 import com.duckduckgo.codegen.annotations.InjectWith
 import com.duckduckgo.common.ui.DuckDuckGoActivity
 import com.duckduckgo.common.ui.viewbinding.viewBinding
@@ -23,6 +25,7 @@ import com.duckduckgo.history.api.NavigationHistory
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -37,12 +40,27 @@ class HistoryActivity : DuckDuckGoActivity() {
     @Inject
     lateinit var dispatchers: DispatcherProvider
 
+    @Inject
+    lateinit var faviconManager: FaviconManager
+
     private val binding: ActivityHistoryBinding by viewBinding()
 
     private var allEntries: List<HistoryEntry> = emptyList()
     private var currentQuery: String = ""
 
     private val adapter = HistoryAdapter(
+        bindIcon = { entry, image ->
+            val domain = entry.url.host.orEmpty()
+            image.setImageDrawable(faviconManager.generateDefaultFavicon(null, domain.ifBlank { "?" }))
+            lifecycleScope.launch {
+                val url = entry.url.toString()
+                val bitmap = withContext(dispatchers.io()) {
+                    navigationHistory.historyIcon(url)?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+                        ?: faviconManager.loadFromDisk(null, url)
+                }
+                if (bitmap != null) image.setImageBitmap(bitmap)
+            }
+        },
         onEntryClicked = { url ->
             setResult(RESULT_OK, Intent().putExtra(EXTRA_HISTORY_URL, url))
             finish()

@@ -20,6 +20,7 @@ package com.duckduckgo.app.browser
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Bitmap.CompressFormat
 import android.net.Uri
 import android.net.http.SslCertificate
 import android.os.Message
@@ -1285,6 +1286,7 @@ class BrowserTabViewModel @Inject constructor(
                     }
                 } else {
                     history.saveToHistory(url, title, tabId)
+                    saveHistoryIcon(url)
                 }
             }
 
@@ -1893,6 +1895,22 @@ class BrowserTabViewModel @Inject constructor(
         }
     }
 
+    // Either callback can arrive first. A later icon can update a saved visit, and a
+    // later visit can pick up an icon that WebView has already put in the tab cache.
+    private suspend fun saveHistoryIcon(url: String) {
+        if (browserMode == BrowserMode.FIRE || !history.isHistoryUserEnabled()) return
+        withContext(dispatchers.io()) {
+            val icon = faviconManager.loadFromDisk(tabId, url) ?: return@withContext
+            val size = minOf(48, maxOf(icon.width, icon.height))
+            if (size <= 0) return@withContext
+            val thumbnail = Bitmap.createScaledBitmap(icon, size, size, true)
+            val output = java.io.ByteArrayOutputStream()
+            if (thumbnail.compress(CompressFormat.PNG, 100, output)) {
+                history.saveHistoryIcon(url, output.toByteArray())
+            }
+        }
+    }
+
     override fun prefetchFavicon(url: String) {
         if (faviconFetchingFixFeature.self().isEnabled()) {
             val domain = url.toUri().baseHost ?: return
@@ -1905,6 +1923,7 @@ class BrowserTabViewModel @Inject constructor(
                 val faviconFile = faviconManager.tryFetchFaviconForUrl(tabId = tabId, url = url)
                 if (faviconFile != null) {
                     tabRepository.updateTabFavicon(tabId, faviconFile.name)
+                    saveHistoryIcon(url)
                 }
             }
     }
@@ -1927,6 +1946,7 @@ class BrowserTabViewModel @Inject constructor(
             val faviconFile = faviconManager.storeFavicon(currentTab.tabId, ImageFavicon(icon, url))
             faviconFile?.let {
                 tabRepository.updateTabFavicon(tabId, faviconFile.name)
+                saveHistoryIcon(url)
             }
         }
     }
@@ -1945,6 +1965,7 @@ class BrowserTabViewModel @Inject constructor(
             val faviconFile = faviconManager.storeFavicon(currentTab.tabId, UrlFavicon(iconUrl, visitedUrl))
             faviconFile?.let {
                 tabRepository.updateTabFavicon(tabId, faviconFile.name)
+                saveHistoryIcon(visitedUrl)
             }
         }
     }
@@ -2127,10 +2148,8 @@ class BrowserTabViewModel @Inject constructor(
             return true
         }
 
-        val navigation = webNavigationState ?: run {
-            recordPendingDuckAiBackExit()
-            return false
-        }
+        // The first back press may arrive before WebView publishes its navigation state.
+        val navigation = webNavigationState
 
         if (currentFindInPageViewState().visible) {
             dismissFindInView()
@@ -2143,7 +2162,7 @@ class BrowserTabViewModel @Inject constructor(
         }
 
         if (currentBrowserViewState().maliciousSiteBlocked) {
-            command.value = HideWarningMaliciousSite(navigation.canGoBack)
+            command.value = HideWarningMaliciousSite(navigation?.canGoBack == true)
             return true
         }
 
@@ -2152,7 +2171,7 @@ class BrowserTabViewModel @Inject constructor(
             return false
         }
 
-        if (navigation.canGoBack) {
+        if (navigation?.canGoBack == true) {
             badUrlErrorPageWideEvent.onBadUrlErrorPageExited(tabId)
             recordPendingDuckAiBackExit()
             command.value = NavigationCommand.NavigateBack(navigation.stepsToPreviousPage)
@@ -2163,18 +2182,12 @@ class BrowserTabViewModel @Inject constructor(
                 removeCurrentTabFromRepository()
             }
             return true
-        } else if (!skipHome && !isCustomTab) {
-            recordPendingDuckAiBackExit()
-            navigateHome()
-            return true
         }
 
-        if (!isCustomTab) {
-            logcat { "User pressed back and tab is set to skip home; need to generate WebView preview now" }
-            command.value = GenerateWebViewPreviewImage
-        }
         recordPendingDuckAiBackExit()
-        return false
+        if (isCustomTab) return false
+        navigateHome()
+        return true
     }
 
     private fun recordPendingDuckAiBackExit() {
@@ -2218,6 +2231,7 @@ class BrowserTabViewModel @Inject constructor(
         returnedHomeAfterSiteLoaded = true
         val browserState =
             browserStateModifier.copyForHomeShowing(currentBrowserViewState()).copy(
+                isOmnibarLockedForOnboarding = false,
                 canGoForward = currentGlobalLayoutState() !is Invalidated,
                 currentPdfCachedUri = null,
                 currentPdfFileName = null,
@@ -2275,7 +2289,7 @@ class BrowserTabViewModel @Inject constructor(
 
         browserViewState.value =
             currentBrowserViewState().copy(
-                canGoBack = newWebNavigationState.canGoBack || !skipHome,
+                canGoBack = newWebNavigationState.canGoBack || customTab == null,
                 canGoForward = newWebNavigationState.canGoForward,
             )
 

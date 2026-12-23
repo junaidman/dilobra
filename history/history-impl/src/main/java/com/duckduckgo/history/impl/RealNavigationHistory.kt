@@ -57,6 +57,14 @@ class RealNavigationHistory @Inject constructor(
         historyRepository.saveToHistory(url, title, query, query != null, tabId)
     }
 
+    override suspend fun saveHistoryIcon(url: String, png: ByteArray) {
+        if (historyFeature.shouldStoreHistory && isHistoryUserEnabled()) {
+            historyRepository.saveHistoryIcon(url, png)
+        }
+    }
+
+    override suspend fun historyIcon(url: String): ByteArray? = historyRepository.historyIcon(url)
+
     override fun getHistory(): Flow<List<HistoryEntry>> {
         val isHistoryUserEnabled = runBlocking(dispatcherProvider.io()) { isHistoryUserEnabled() }
         return if (isHistoryFeatureAvailable() && isHistoryUserEnabled) historyRepository.getHistory() else flowOf(emptyList())

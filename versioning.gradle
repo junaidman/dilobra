@@ -6,6 +6,12 @@ ext {
 
     buildVersionCode = {
         def versionCode = buildNumberCode()
+        // Preserve the Android upgrade sequence across the switch from upstream 5.308.0.
+        def release = new Properties()
+        file("$rootDir/app/version/version.properties").withInputStream { release.load(it) }
+        if (release.getProperty("VERSION_CODE")) {
+            return release.getProperty("VERSION_CODE").toInteger() + versionCode
+        }
         def versionName = getVersionName()
         def (major, minor, patch) = versionName.toLowerCase().tokenize('.')
         (major, minor, patch) = [major, minor, patch].collect { it.toInteger() }

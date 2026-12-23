@@ -47,6 +47,19 @@ class HistoryDaoTest {
     }
 
     @Test
+    fun historyIconsFollowDeletionAndLateCallbacksCannotRecreateThem() = runTest {
+        val url = "https://example.org/"
+        val bytes = byteArrayOf(1, 2, 3)
+        historyDao.updateOrInsertVisit(url, "Example", null, false, LocalDateTime.now(), "tab")
+        historyDao.saveHistoryIcon(url, bytes)
+        Assert.assertArrayEquals(bytes, historyDao.historyIcon(url))
+        historyDao.deleteEntriesByUrl(url)
+        Assert.assertNull(historyDao.historyIcon(url))
+        historyDao.saveHistoryIcon(url, bytes)
+        Assert.assertNull(historyDao.historyIcon(url))
+    }
+
+    @Test
     fun testGetHistoryEntryByUrl() {
         runTest {
             val historyEntry = HistoryEntryEntity(url = "url", title = "title", query = "query", isSerp = false)

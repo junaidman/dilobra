@@ -74,3 +74,20 @@ data class HistoryEntryWithVisits(
     )
     val visits: List<VisitEntity>,
 )
+
+/** Kept outside the list query so scrolling does not load the entire icon collection. */
+@Entity(
+    tableName = "history_icons",
+    foreignKeys = [
+        ForeignKey(
+            entity = HistoryEntryEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["entryId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+class HistoryIconEntity(
+    @PrimaryKey val entryId: Long,
+    val png: ByteArray,
+)
