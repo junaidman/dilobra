@@ -37,7 +37,7 @@ jobs:
             .event == "workflow_dispatch" and .head_branch == "main" and
             .conclusion == "success"' <<<"$run" >/dev/null
           source_sha="$(jq -r .head_sha <<<"$run")"
-          [[ "$source_sha" == 'aec0498785e30373acfa2db38ab5a561bc67baad' ]]
+          [[ "$source_sha" == "$GITHUB_SHA" ]]
           echo "sha=$source_sha" >> "$GITHUB_OUTPUT"
       - name: Download the production build
         uses: actions/download-artifact@v4

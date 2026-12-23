@@ -190,7 +190,7 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
         binding.adBlockerLearn.setOnClickListener { openUrl("https://dilobra.mohammadjunaid.site/adblocker/") }
         lifecycleScope.launch {
             combine(adBlocker.status, viewModel.viewState().filterNotNull()) { status, view ->
-                status to view.protectionStatusViewState
+                status to view.protectionStatus
             }.flowWithLifecycle(lifecycle, STARTED).collectLatest { (status, protection) ->
                 val label = when {
                     !status.enabled -> R.string.shieldOff
