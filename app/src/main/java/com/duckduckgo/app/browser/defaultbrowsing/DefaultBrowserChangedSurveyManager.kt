@@ -1,9 +1,7 @@
 package com.duckduckgo.app.browser.defaultbrowsing
 
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.net.toUri
 import com.duckduckgo.app.global.install.AppInstallStore
-import com.duckduckgo.app.global.install.daysInstalled
 import com.duckduckgo.appbuildconfig.api.AppBuildConfig
 import com.duckduckgo.di.scopes.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -50,29 +48,5 @@ class RealDefaultBrowserChangedSurveyManager @Inject constructor(
         appInstallStore.defaultBrowserChangedSurveyDone = true
     }
 
-    override fun buildSurveyUrl(channel: String): String {
-        return SURVEY_URL.toUri()
-            .buildUpon()
-            .appendQueryParameter("osv", "${appBuildConfig.sdkInt}")
-            .appendQueryParameter("appVer", appBuildConfig.versionName)
-            .appendQueryParameter("installAgeBucket", installAgeBucket())
-            .appendQueryParameter("channel", channel)
-            .build()
-            .toString()
-    }
-
-    private fun installAgeBucket(): String {
-        val days = appInstallStore.daysInstalled()
-        return when {
-            days <= 1 -> "d1"
-            days <= 6 -> "d2_6"
-            days <= 28 -> "w2_4"
-            days <= 180 -> "m1_6"
-            else -> "m6p"
-        }
-    }
-
-    companion object {
-        private const val SURVEY_URL = "https://duckduckgo.com/android-unset-as-default-survey"
-    }
+    override fun buildSurveyUrl(channel: String): String = "https://dilobra.mohammadjunaid.site/feedback/"
 }

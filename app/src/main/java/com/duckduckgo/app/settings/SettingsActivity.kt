@@ -23,7 +23,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
-import androidx.activity.result.ActivityResultLauncher
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
@@ -91,7 +90,6 @@ import com.duckduckgo.common.utils.edgetoedge.EdgeToEdgeHandler
 import com.duckduckgo.common.utils.plugins.PluginPoint
 import com.duckduckgo.di.scopes.ActivityScope
 import com.duckduckgo.duckchat.api.DuckChatSettingsNoParams
-import com.duckduckgo.feedback.api.FeedbackLauncher
 import com.duckduckgo.internal.features.api.InternalFeaturePlugin
 import com.duckduckgo.mobile.android.app.tracking.ui.AppTrackingProtectionScreens.AppTrackerActivityWithEmptyParams
 import com.duckduckgo.mobile.android.app.tracking.ui.AppTrackingProtectionScreens.AppTrackerOnboardingActivityWithEmptyParamsParams
@@ -103,9 +101,7 @@ import com.duckduckgo.settings.api.OtherSettingsPlugin
 import com.duckduckgo.settings.api.ProSettingsPlugin
 import com.duckduckgo.settings.api.ProtectionsSettingsPlugin
 import com.duckduckgo.settings.api.ThreatProtectionSettingsPlugin
-import com.duckduckgo.subscriptions.api.SubscriptionFeedbackScreens.GeneralSubscriptionFeedbackScreenNoParams
 import com.duckduckgo.sync.api.SyncActivityWithEmptyParams
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -114,7 +110,6 @@ import logcat.logcat
 import javax.inject.Inject
 import com.duckduckgo.mobile.android.R as CommonR
 
-private const val OTHER_PLATFORMS_URL = "https://duckduckgo.com/app"
 
 @InjectWith(ActivityScope::class)
 @ContributeToActivityStarter(SettingsScreenNoParams::class, screenName = "settings")
@@ -140,11 +135,6 @@ class SettingsActivity : DuckDuckGoActivity() {
 
     @Inject
     lateinit var globalActivityStarter: GlobalActivityStarter
-
-    @Inject
-    lateinit var feedbackLauncher: FeedbackLauncher
-
-    private lateinit var feedbackFlow: ActivityResultLauncher<Void?>
 
     @Inject
     lateinit var _proSettingsPlugin: PluginPoint<ProSettingsPlugin>
@@ -199,16 +189,6 @@ class SettingsActivity : DuckDuckGoActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        feedbackFlow = registerForActivityResult(feedbackLauncher.feedbackContract()) { resultOk ->
-            if (resultOk) {
-                Snackbar.make(
-                    binding.root,
-                    R.string.thanksForTheFeedback,
-                    Snackbar.LENGTH_LONG,
-                ).show()
-            }
-        }
 
         enableTransparentEdgeToEdge()
 
@@ -292,6 +272,8 @@ class SettingsActivity : DuckDuckGoActivity() {
             whatsNewSetting.setOnClickListener {
                 viewModel.onWhatsNewClicked()
             }
+            dilobraTermsSetting.setOnClickListener { openDilobraPage("terms") }
+            dilobraPrivacySetting.setOnClickListener { openDilobraPage("privacy") }
             shareFeedbackSetting.setOnClickListener { viewModel.onShareFeedbackClicked() }
             ddgOnOtherPlatformsSetting.setTrailingIconSize(Small)
             ddgOnOtherPlatformsSetting.setOnClickListener { viewModel.onDdgOnOtherPlatformsClicked() }
@@ -363,7 +345,6 @@ class SettingsActivity : DuckDuckGoActivity() {
                     updateVoiceSearchVisibility(it.isVoiceSearchVisible)
                     updateAddWidgetInProtections(it.isAddWidgetInProtectionsVisible, it.widgetsInstalled)
                     updateWhatsNewVisibility(it.showWhatsNew)
-                    updateGetDesktopBrowserItemVisibility(it.showGetDesktopBrowser)
                     updateNextStepsSection(it)
                     sortSettingItemsAlphabetically()
                 }
@@ -459,11 +440,6 @@ class SettingsActivity : DuckDuckGoActivity() {
         viewsOther.whatsNewSetting.isVisible = isVisible
     }
 
-    private fun updateGetDesktopBrowserItemVisibility(isVisible: Boolean) {
-        viewsOther.getDesktopBrowserSetting.isVisible = isVisible
-        viewsOther.ddgOnOtherPlatformsSetting.isVisible = false
-    }
-
     private fun watchForCompleteSetupSettingsChanges() {
         with(viewsCompleteSetup) {
             settingsCompleteFeaturesContainer.viewTreeObserver.addOnGlobalLayoutListener {
@@ -534,12 +510,8 @@ class SettingsActivity : DuckDuckGoActivity() {
             is LaunchAppearanceScreen -> launchScreen(AppearanceScreen.Default)
             is LaunchAboutScreen -> launchScreen(AboutScreenNoParams)
             is LaunchGeneralSettingsScreen -> launchScreen(GeneralSettingsScreenNoParams)
-            is LaunchFeedback -> launchFeedback()
-            is LaunchSubscriptionUnifiedFeedback -> launchScreen(GeneralSubscriptionFeedbackScreenNoParams)
-            is LaunchOtherPlatforms -> launchActivityAndFinish(
-                BrowserActivity.intent(context = this, launchSource = InAppNavigation, queryExtra = OTHER_PLATFORMS_URL),
-            )
-            is Command.LaunchGetDesktopBrowser -> launchScreen(SettingsDesktopBrowserPromotionParams.forSettingsListItem())
+            is LaunchFeedback, is LaunchSubscriptionUnifiedFeedback -> openDilobraPage("feedback")
+            is LaunchOtherPlatforms, is Command.LaunchGetDesktopBrowser -> openDilobraPage("download")
             is Command.LaunchWhatsNew -> launchScreen(ModalSurfaceActivityFromMessageId(it.messageId, it.messageType, launchedFromSettings = true))
         }
     }
@@ -581,8 +553,9 @@ class SettingsActivity : DuckDuckGoActivity() {
         addWidgetLauncher.launchAddWidget(this)
     }
 
-    private fun launchFeedback() {
-        feedbackFlow.launch(null)
+    private fun openDilobraPage(page: String) {
+        val url = "https://dilobra.mohammadjunaid.site/$page/"
+        launchActivityAndFinish(BrowserActivity.intent(context = this, launchSource = InAppNavigation, queryExtra = url))
     }
 
     companion object {

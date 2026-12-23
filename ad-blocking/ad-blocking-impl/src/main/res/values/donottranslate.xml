@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dilobra_brave_description" translatable="false">Dilobra uses Brave’s engine to block ads and trackers and hide ad spaces. Dilobra checks for filter updates daily on unmetered networks. <annotation type="learn_more_link">Learn more</annotation></string>
-    <string name="dilobra_brave_engine" translatable="false">Brave ad blocking</string>
+    <string name="dilobra_brave_description" translatable="false">Dilobra blocks ads and trackers and hides empty ad spaces. Dilobra checks for filter updates daily on unmetered networks. <annotation type="learn_more_link">Learn more</annotation></string>
+    <string name="dilobra_brave_engine" translatable="false">Ad blocker</string>
     <string name="dilobra_block_ads" translatable="false">Block ads on websites</string>
     <string name="dilobra_test_ads" translatable="false">Super AdBlock Test</string>
     <string name="dilobra_test_site" translatable="false">Open superadblocktest.com in a new tab</string>

@@ -272,8 +272,8 @@ class DesktopAppPromotionViewModelTest {
 
     companion object {
         private const val HANDLER_ID = "test_handler"
-        private const val DOWNLOAD_URL = "https://duckduckgo.com/browser?origin=funnel_test"
-        private const val SHARE_BODY = "Get DuckDuckGo: https://duckduckgo.com/browser?origin=funnel_test"
+        private const val DOWNLOAD_URL = "https://dilobra.mohammadjunaid.site/download/"
+        private const val SHARE_BODY = "Get DuckDuckGo: https://dilobra.mohammadjunaid.site/download/"
         private const val SHARE_TITLE = "Share Download Link"
 
         private val content = DesktopAppPromotionContent(
@@ -281,7 +281,7 @@ class DesktopAppPromotionViewModelTest {
             title = "Protect your personal info on Mac and Windows too!",
             body = "To download DuckDuckGo on Mac or Windows, visit:",
             illustration = 1,
-            downloadUrlDisplay = "duckduckgo.com/browser",
+            downloadUrlDisplay = "dilobra.mohammadjunaid.site/download/",
             downloadUrl = DOWNLOAD_URL,
             shareButtonLabel = SHARE_TITLE,
             shareIntentTitle = SHARE_TITLE,

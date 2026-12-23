@@ -106,7 +106,7 @@ class AutoconsentSettingsViewModel @Inject constructor(
     }
 
     companion object {
-        const val LEARN_MORE_URL = "https://duckduckgo.com/duckduckgo-help-pages/privacy/web-tracking-protections#cookie-pop-up-protection"
+        const val LEARN_MORE_URL = "https://dilobra.mohammadjunaid.site/adblocker/#controls"
     }
 
     private fun buildViewState(): ViewState {

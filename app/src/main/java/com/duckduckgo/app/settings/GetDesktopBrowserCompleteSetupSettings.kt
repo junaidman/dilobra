@@ -25,7 +25,9 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import com.duckduckgo.app.browser.BrowserActivity
 import com.duckduckgo.app.browser.R
+import com.duckduckgo.app.browser.mode.InAppNavigation
 import com.duckduckgo.app.pixels.AppPixelName
 import com.duckduckgo.app.settings.db.SettingsDataStore
 import com.duckduckgo.app.statistics.pixels.Pixel
@@ -36,7 +38,6 @@ import com.duckduckgo.common.ui.view.listitem.TwoLineListItem
 import com.duckduckgo.common.ui.view.show
 import com.duckduckgo.common.utils.DispatcherProvider
 import com.duckduckgo.di.scopes.ActivityScope
-import com.duckduckgo.navigation.api.GlobalActivityStarter
 import com.duckduckgo.settings.api.CompleteSetupSettingsPlugin
 import com.duckduckgo.settings.api.SettingsPageFeature
 import dev.zacsweers.metro.ContributesIntoMap
@@ -51,7 +52,6 @@ class GetDesktopBrowserCompleteSetupSettings @Inject constructor(
     private val settingsPageFeature: SettingsPageFeature,
     private val settingsDataStore: SettingsDataStore,
     private val activity: AppCompatActivity,
-    private val globalActivityStarter: GlobalActivityStarter,
     private val dispatchers: DispatcherProvider,
     private val pixel: Pixel,
 ) : CompleteSetupSettingsPlugin {
@@ -96,10 +96,11 @@ class GetDesktopBrowserCompleteSetupSettings @Inject constructor(
                     },
                 )
 
-                val intent = globalActivityStarter.startIntent(
-                    activity,
-                    SettingsDesktopBrowserPromotionParams.forCompleteSetupCard(),
-                ) ?: return@launch
+                val intent = BrowserActivity.intent(
+                    context = activity,
+                    launchSource = InAppNavigation,
+                    queryExtra = "https://dilobra.mohammadjunaid.site/download/",
+                )
 
                 setOnClickListener {
                     pixel.fire(

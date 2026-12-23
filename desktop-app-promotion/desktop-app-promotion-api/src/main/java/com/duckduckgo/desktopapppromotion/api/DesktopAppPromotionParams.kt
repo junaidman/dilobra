@@ -66,12 +66,12 @@ data class DesktopAppPromotionParams(
 /** The download link shown on screen, and used for the share sheet and copy-to-clipboard action. */
 data class DownloadLinkConfig(
 
-    /** The human-readable URL shown on screen, e.g. `"duckduckgo.com/browser"`. */
+    /** The human-readable URL shown on screen, e.g. `"dilobra.mohammadjunaid.site/download/"`. */
     val downloadUrlDisplay: String? = null,
 
     /**
      * The full, attributed URL used for the share sheet and the copy-to-clipboard action,
-     * e.g. `"https://duckduckgo.com/browser?origin=funnel_appsettings_android"`.
+     * e.g. `"https://dilobra.mohammadjunaid.site/download/"`.
      * Callers own their own attribution origin — this module does not construct or validate it.
      */
     val downloadUrl: String? = null,

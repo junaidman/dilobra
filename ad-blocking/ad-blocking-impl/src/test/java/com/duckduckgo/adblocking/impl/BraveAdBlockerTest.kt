@@ -25,7 +25,8 @@ class BraveAdBlockerTest {
     private val allowList = mock<UserAllowListRepository>()
     private val exceptions = mock<UnprotectedTemporary>()
     private val engine = mock<BraveEngine>()
-    private val blocker = BraveAdBlocker(status, allowList, exceptions, engine)
+    private val counter = BlockedRequestCounter()
+    private val blocker = BraveAdBlocker(status, allowList, exceptions, engine, counter)
     private val page = Uri.parse("https://news.example/story")
     private val ad = Uri.parse("https://ads.example/loader")
     private val request = mock<WebResourceRequest>().apply {
@@ -40,6 +41,23 @@ class BraveAdBlockerTest {
         whenever(status.observeState()).thenReturn(flowOf(AdBlockingState.Enabled.Default))
         whenever(engine.shouldBlock(ad.toString(), page.toString(), "script", "GET")).thenReturn(true)
         assertTrue(blocker.shouldBlock(request, page))
+        assertEquals(1L, counter.totals.value.scripts)
+    }
+
+    @Test
+    fun ignoresAllowedRequestsAndGroupsOnlyPositiveDecisions() = runTest {
+        whenever(status.currentState()).thenReturn(AdBlockingState.Enabled.Default)
+        assertFalse(blocker.shouldBlock(request, page))
+        for (kind in listOf("image", "media", "font")) {
+            whenever(request.requestHeaders).thenReturn(mapOf("Sec-Fetch-Dest" to if (kind == "media") "audio" else kind))
+            whenever(engine.shouldBlock(ad.toString(), page.toString(), kind, "GET")).thenReturn(true)
+            assertTrue(blocker.shouldBlock(request, page))
+        }
+        val totals = counter.totals.value
+        assertEquals(0L, totals.scripts)
+        assertEquals(1L, totals.images)
+        assertEquals(1L, totals.media)
+        assertEquals(1L, totals.other)
     }
 
     @Test

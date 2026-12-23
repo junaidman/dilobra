@@ -238,13 +238,13 @@ class AboutDuckDuckGoActivity : DuckDuckGoActivity() {
     companion object {
         private const val PRIVACY_PROTECTION_ANNOTATION = "privacy_protection_link"
         private const val LEARN_MORE_ANNOTATION = "learn_more_link"
-        private const val PRIVACY_POLICY_WEB_LINK = "https://duckduckgo.com/privacy"
-        private const val PRIVACY_PROTECTIONS_WEB_LINK = "https://duckduckgo.com/duckduckgo-help-pages/privacy/web-tracking-protections/"
+        private const val PRIVACY_POLICY_WEB_LINK = "https://dilobra.mohammadjunaid.site/privacy/"
+        private const val PRIVACY_PROTECTIONS_WEB_LINK = "https://dilobra.mohammadjunaid.site/adblocker/"
         private const val COMPARISON_CHART_ANNOTATION = "chart_comparison"
-        private const val COMPARISON_CHART_URL = "https://duckduckgo.com/compare-privacy"
+        private const val COMPARISON_CHART_URL = "https://dilobra.mohammadjunaid.site/#browsers"
         private const val SUBSCRIPTION_ANNOTATION = "ppro_help_page"
-        private const val PPRO_URL = "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/"
+        private const val PPRO_URL = "https://dilobra.mohammadjunaid.site/help/#services"
         private const val VPN_ANNOTATION = "vpn_help_page"
-        private const val VPN_URL = "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/"
+        private const val VPN_URL = "https://dilobra.mohammadjunaid.site/help/#services"
     }
 }

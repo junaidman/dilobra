@@ -236,7 +236,7 @@ class AttachmentPrivacyFooterPluginTest {
 
         message.getSpans(0, message.length, ClickableSpan::class.java).single().onClick(footer.view)
 
-        verify(browserNav).openInNewTab(any(), eq("https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy"), anyOrNull(), anyOrNull())
+        verify(browserNav).openInNewTab(any(), eq("https://dilobra.mohammadjunaid.site/ai/"), anyOrNull(), anyOrNull())
         assertEquals("open-in-new-tab", shadowOf(activity).nextStartedActivity.action)
         verify(pixels).fireAttachmentPrivacyLearnMoreTapped(hasImages = true, surface = DuckChatPixelSurface.DUCK_AI)
     }

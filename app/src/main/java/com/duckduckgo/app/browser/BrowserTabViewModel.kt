@@ -6561,7 +6561,7 @@ class BrowserTabViewModel @Inject constructor(
 
         private const val ABOUT_BLANK = "about:blank"
 
-        private const val INTERNAL_FEEDBACK_URL = "https://internalapps.duckduckgo.com/internal-feedback/"
+        private const val INTERNAL_FEEDBACK_URL = "https://dilobra.mohammadjunaid.site/feedback/"
 
         // https://www.iso.org/iso-3166-country-codes.html
         private val PRINT_LETTER_FORMAT_COUNTRIES_ISO3166_2 =

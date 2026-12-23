@@ -92,14 +92,13 @@ class WindowsActivity : DuckDuckGoActivity() {
 
     private fun executeCommand(command: Command) {
         when (command) {
-            is ShareLink -> launchSharePageChooser(command.originEnabled)
+            is ShareLink -> launchSharePageChooser()
             is GoToMacClientSettings -> launchMacClientSettings()
         }
     }
 
-    private fun launchSharePageChooser(addOrigin: Boolean) {
-        var shareText = getString(R.string.windows_share_text)
-        if (!addOrigin) { shareText = shareText.replace(ORIGIN_URL_PATH, "") }
+    private fun launchSharePageChooser() {
+        val shareText = "https://dilobra.mohammadjunaid.site/download/"
         val share = Intent(Intent.ACTION_SEND).apply {
             type = "text/html"
             putExtra(Intent.EXTRA_TEXT, shareText)
@@ -124,7 +123,4 @@ class WindowsActivity : DuckDuckGoActivity() {
         finish()
     }
 
-    companion object {
-        const val ORIGIN_URL_PATH = "?origin=funnel_browser_android_settings"
-    }
 }

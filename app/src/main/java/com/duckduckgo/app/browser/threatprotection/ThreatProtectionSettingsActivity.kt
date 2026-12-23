@@ -212,7 +212,7 @@ class ThreatProtectionSettingsActivity : DuckDuckGoActivity() {
     }
 
     companion object {
-        private const val SMARTER_ENCRYPTION_LEARN_MORE = "https://duckduckgo.com/duckduckgo-help-pages/privacy/smarter-encryption"
-        private const val THREAT_PROTECTION_LEARN_MORE = "https://duckduckgo.com/duckduckgo-help-pages/threat-protection"
+        private const val SMARTER_ENCRYPTION_LEARN_MORE = "https://dilobra.mohammadjunaid.site/help/#https"
+        private const val THREAT_PROTECTION_LEARN_MORE = "https://dilobra.mohammadjunaid.site/help/#threats"
     }
 }

@@ -153,8 +153,8 @@ class AdBlockingSettingsViewModel @Inject constructor(
     }
 
     private companion object {
-        const val LEARN_MORE_URL = "https://github.com/brave/adblock-rust"
-        const val INTERFERENCE_LEARN_MORE_URL = "https://duckduckgo.com/duckduckgo-help-pages/privacy/detecting-ad-blocking-interference-anonymously"
+        const val LEARN_MORE_URL = "https://dilobra.mohammadjunaid.site/adblocker/"
+        const val INTERFERENCE_LEARN_MORE_URL = LEARN_MORE_URL
         const val SEGMENT_SKIP_LEARN_MORE_URL = "$INTERFERENCE_LEARN_MORE_URL#sponsored-content"
     }
 }

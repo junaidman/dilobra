@@ -337,6 +337,6 @@ class VpnOnboardingActivity : DuckDuckGoActivity() {
     companion object {
         private const val REQUEST_ASK_VPN_PERMISSION = 101
         private const val WIDE_LAYOUT_MIN_WIDTH_DP = 600
-        private const val FAQ_WEBSITE = "https://help.duckduckgo.com/duckduckgo-help-pages/p-app-tracking-protection/what-is-app-tracking-protection/"
+        private const val FAQ_WEBSITE = "https://dilobra.mohammadjunaid.site/app-tracking/"
     }
 }

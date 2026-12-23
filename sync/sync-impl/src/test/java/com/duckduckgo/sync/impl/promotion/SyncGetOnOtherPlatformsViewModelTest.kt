@@ -56,7 +56,7 @@ class SyncGetOnOtherPlatformsViewModelTest {
             testee.onShareClicked(null)
 
             val command = awaitItem() as ShareLink
-            assertEquals("https://duckduckgo.com/app?origin=funnel_browser_android_sync", command.link)
+            assertEquals("https://dilobra.mohammadjunaid.site/download/", command.link)
         }
     }
 
@@ -68,7 +68,7 @@ class SyncGetOnOtherPlatformsViewModelTest {
         testee.onLinkClicked(null)
 
         verify(clipboardInteractorMock).copyToClipboard(
-            eq("https://duckduckgo.com/app?origin=funnel_browser_android_sync"),
+            eq("https://dilobra.mohammadjunaid.site/download/"),
             eq(false),
         )
     }

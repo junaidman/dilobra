@@ -40,7 +40,7 @@ dependencies {
     implementation project(':experiments-api')
     implementation project(':feature-toggles-api')
     implementation project(':feature-toggles-internal-api')
-    implementation project(':feedback-api')
+    implementation project(':ad-blocking-api')
     implementation project(':navigation-api')
     implementation project(':privacy-config-api')
     implementation project(':privacy-dashboard-api')

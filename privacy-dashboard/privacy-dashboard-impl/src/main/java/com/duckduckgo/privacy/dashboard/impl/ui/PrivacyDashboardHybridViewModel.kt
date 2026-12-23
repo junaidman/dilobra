@@ -47,7 +47,6 @@ import com.duckduckgo.privacy.dashboard.impl.ui.AppPrivacyDashboardPayloadAdapte
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.FetchToggleData
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.GoBack
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.LaunchAppFeedback
-import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.LaunchToggleReport
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.OpenSettings
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.OpenURL
 import com.duckduckgo.privacy.dashboard.impl.ui.ScreenKind.BREAKAGE_FORM
@@ -101,7 +100,6 @@ class PrivacyDashboardHybridViewModel @Inject constructor(
     private val command = Channel<Command>(1, DROP_OLDEST)
 
     sealed class Command {
-        class LaunchToggleReport(val opener: DashboardOpener) : Command()
         class OpenURL(val url: String) : Command()
         class OpenSettings(val target: String) : Command()
         class FetchToggleData(val toggleData: String) : Command()
@@ -299,7 +297,7 @@ class PrivacyDashboardHybridViewModel @Inject constructor(
     private suspend fun createRemoteFeatureSettings(): RemoteFeatureSettingsViewState {
         return RemoteFeatureSettingsViewState(
             primaryScreen = PrimaryScreenSettings(layout = LayoutType.DEFAULT.value),
-            webBreakageForm = WebBrokenSiteFormSettings(state = WebBrokenSiteFormState.ENABLED.value),
+            webBreakageForm = WebBrokenSiteFormSettings(state = WebBrokenSiteFormState.DISABLED.value),
         )
     }
 
@@ -341,13 +339,6 @@ class PrivacyDashboardHybridViewModel @Inject constructor(
                     }
                 } else {
                     userAllowListRepository.addDomainToUserAllowList(domain)
-                    if (event.eventOrigin.screen == PRIMARY_SCREEN) {
-                        if (toggleReports.shouldPrompt()) {
-                            viewModelScope.launch(dispatcher.main()) {
-                                command.send(LaunchToggleReport(opener = DashboardOpener.DASHBOARD))
-                            }
-                        }
-                    }
                     if (dashboardOpenedFromCustomTab) {
                         pixel.fire(CUSTOM_TABS_PRIVACY_DASHBOARD_ALLOW_LIST_ADD)
                     } else {

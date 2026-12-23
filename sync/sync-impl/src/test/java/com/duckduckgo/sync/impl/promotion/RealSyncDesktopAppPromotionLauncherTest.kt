@@ -74,7 +74,7 @@ class RealSyncDesktopAppPromotionLauncherTest {
 
         testee.launch(contextMock, SOURCE_SYNC_ENABLED)
 
-        assertEquals("https://duckduckgo.com/browser?origin=funnel_browser_android_sync", capturedParams().link.downloadUrl)
+        assertEquals("https://dilobra.mohammadjunaid.site/download/", capturedParams().link.downloadUrl)
     }
 
     @Test

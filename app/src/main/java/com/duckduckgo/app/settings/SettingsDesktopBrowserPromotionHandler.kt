@@ -88,5 +88,5 @@ object SettingsDesktopBrowserPromotionParams {
         handlerId = SettingsDesktopBrowserPromotionHandler.HANDLER_ID,
     )
 
-    private const val DOWNLOAD_URL = "https://duckduckgo.com/browser?origin=funnel_appsettings_android"
+    private const val DOWNLOAD_URL = "https://dilobra.mohammadjunaid.site/download/"
 }

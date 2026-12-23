@@ -137,6 +137,6 @@ class WebTrackingProtectionViewModel @Inject constructor(
     }
 
     companion object {
-        const val LEARN_MORE_URL = "https://help.duckduckgo.com/duckduckgo-help-pages/privacy/web-tracking-protections/"
+        const val LEARN_MORE_URL = "https://dilobra.mohammadjunaid.site/adblocker/"
     }
 }

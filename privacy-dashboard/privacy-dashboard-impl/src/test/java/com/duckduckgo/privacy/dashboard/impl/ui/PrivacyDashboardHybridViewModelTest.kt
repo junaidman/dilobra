@@ -514,13 +514,13 @@ class PrivacyDashboardHybridViewModelTest {
     }
 
     @Test
-    fun whenPrivacyProtectionsDisabledOnPrimaryScreenThenPixelIsSentAndToggleReportPromptStatusIsChecked() = runTest {
+    fun whenPrivacyProtectionsDisabledOnPrimaryScreenThenPixelIsSentWithoutReportPrompt() = runTest {
         testee.onSiteChanged(site(siteAllowed = false))
         testee.onPrivacyProtectionsClicked(privacyProtectionsClickedPayload(isProtected = false, screen = "primaryScreen"))
         advanceUntilIdle()
         verify(pixel).fire(PRIVACY_DASHBOARD_ALLOWLIST_ADD)
         verify(pixel, never()).fire(BROKEN_SITE_ALLOWLIST_ADD)
-        verify(toggleReports).shouldPrompt()
+        verify(toggleReports, never()).shouldPrompt()
         assertEquals(1, protectionTogglePlugin.toggleOff)
     }
 

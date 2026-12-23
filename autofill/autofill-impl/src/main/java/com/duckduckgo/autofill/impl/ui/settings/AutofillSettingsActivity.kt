@@ -274,7 +274,7 @@ class AutofillSettingsActivity : DuckDuckGoActivity() {
 
     companion object {
         private const val LEARN_MORE_LINK =
-            "https://duckduckgo.com/duckduckgo-help-pages/sync-and-backup/password-manager-security/"
+            "https://dilobra.mohammadjunaid.site/help/#passwords"
         private const val IMPORT_FROM_GPM_DIALOG_TAG = "IMPORT_FROM_GPM_DIALOG_TAG"
         private const val TAG_DISABLED = "tag_fragment_disabled"
         private const val TAG_UNSUPPORTED = "tag_fragment_unsupported"

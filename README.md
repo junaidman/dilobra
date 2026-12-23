@@ -1,5 +1,7 @@
 # Dilobra for Android
 
+[Website](https://dilobra.mohammadjunaid.site/) · [Download](https://dilobra.mohammadjunaid.site/download/) · [Help](https://dilobra.mohammadjunaid.site/help/) · [Send feedback](https://dilobra.mohammadjunaid.site/feedback/)
+
 <p align="left">
   <a href="https://github.com/junaidman/dilobra/actions/workflows/build-dilobra-apk.yml"><img src="https://github.com/junaidman/dilobra/actions/workflows/build-dilobra-apk.yml/badge.svg" alt="Build Dilobra APK" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--only-green.svg" alt="License: GPL-3.0-only" /></a>

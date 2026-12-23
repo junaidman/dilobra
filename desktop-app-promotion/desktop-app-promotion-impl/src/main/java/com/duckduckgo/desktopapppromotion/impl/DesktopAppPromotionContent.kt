@@ -45,7 +45,7 @@ fun DesktopAppPromotionParams.resolveContent(context: Context): DesktopAppPromot
         title = title ?: context.getString(R.string.desktopAppPromotionTitle),
         body = body ?: context.getString(R.string.desktopAppPromotionBody),
         illustration = illustration ?: R.drawable.laptop_ddginstall_96,
-        downloadUrlDisplay = link.downloadUrlDisplay ?: context.getString(R.string.desktopAppPromotionUrl),
+        downloadUrlDisplay = link.downloadUrlDisplay ?: DEFAULT_DOWNLOAD_URL.removePrefix("https://"),
         downloadUrl = link.downloadUrl ?: DEFAULT_DOWNLOAD_URL,
         shareButtonLabel = share.shareButtonLabel ?: context.getString(R.string.desktopAppPromotionShareDownloadLink),
         shareIntentTitle = share.shareIntentTitle ?: context.getString(R.string.desktopAppPromotionShareDownloadLink),
@@ -57,4 +57,4 @@ fun DesktopAppPromotionParams.resolveContent(context: Context): DesktopAppPromot
 }
 
 // Matches the attribution the Settings entry points use; deeplink launches land on the same funnel.
-private const val DEFAULT_DOWNLOAD_URL = "https://duckduckgo.com/browser?origin=funnel_appsettings_android"
+private const val DEFAULT_DOWNLOAD_URL = "https://dilobra.mohammadjunaid.site/download/"

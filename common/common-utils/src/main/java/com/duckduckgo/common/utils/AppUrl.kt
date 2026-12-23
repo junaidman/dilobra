@@ -24,7 +24,7 @@ class AppUrl {
         const val HOME = "https://$HOST"
         const val COOKIES = "https://$HOST"
         const val SURVEY_COOKIES = "https://surveys.$HOST"
-        const val ABOUT = "https://$HOST/about"
+        const val ABOUT = "https://dilobra.mohammadjunaid.site/dilobra/"
         const val PIXEL = "https://improving.duckduckgo.com"
         const val EMAIL_SEGMENT = "email"
     }

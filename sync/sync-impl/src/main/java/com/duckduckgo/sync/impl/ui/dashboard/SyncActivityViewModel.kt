@@ -972,7 +972,7 @@ class SyncActivityViewModel @AssistedInject constructor(
             verifyPromptMessage = R.string.sync_simplified_deep_link_auth_prompt_message,
         )
         private const val LEARN_MORE_URL =
-            "https://duckduckgo.com/duckduckgo-help-pages/sync-and-backup/recovery-codes-and-troubleshooting#data-expiration"
+            "https://dilobra.mohammadjunaid.site/help/#sync"
     }
 
     @AssistedFactory

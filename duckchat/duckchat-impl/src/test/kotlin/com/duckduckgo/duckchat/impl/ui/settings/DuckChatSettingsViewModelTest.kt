@@ -413,7 +413,7 @@ class DuckChatSettingsViewModelTest {
                 assertTrue(command is OpenLink)
                 command as OpenLink
                 assertEquals(
-                    "https://duckduckgo.com/duckduckgo-help-pages/aichat/",
+                    "https://dilobra.mohammadjunaid.site/ai/",
                     command.link,
                 )
                 cancelAndIgnoreRemainingEvents()

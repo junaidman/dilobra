@@ -1815,7 +1815,7 @@ class SyncActivityViewModelTest {
         testee.commands().test {
             val command = awaitItem() as LaunchLearnMore
             assertEquals(
-                "https://duckduckgo.com/duckduckgo-help-pages/sync-and-backup/recovery-codes-and-troubleshooting#data-expiration",
+                "https://dilobra.mohammadjunaid.site/help/#sync",
                 command.url,
             )
             cancelAndIgnoreRemainingEvents()

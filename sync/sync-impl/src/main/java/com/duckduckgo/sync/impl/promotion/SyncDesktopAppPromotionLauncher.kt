@@ -83,6 +83,6 @@ class RealSyncDesktopAppPromotionLauncher @Inject constructor(
     }
 
     companion object {
-        private const val DESKTOP_BROWSER_URL = "https://duckduckgo.com/browser?origin=funnel_browser_android_sync"
+        private const val DESKTOP_BROWSER_URL = "https://dilobra.mohammadjunaid.site/download/"
     }
 }

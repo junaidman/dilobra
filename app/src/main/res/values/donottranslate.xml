@@ -150,4 +150,5 @@
     <string name="dilobraMediaStop" translatable="false">Stop</string>
     <string name="dilobraAiPillLabel" translatable="false">Duck.ai</string>
     <string name="dilobraFirePillLabel" translatable="false">Fire tab</string>
+    <string name="dilobraTerms" translatable="false">Terms of use</string>
 </resources>

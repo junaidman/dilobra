@@ -51,7 +51,7 @@ import logcat.logcat
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
-const val SCAM_PROTECTION_LEARN_MORE_URL = "https://duckduckgo.com/duckduckgo-help-pages/threat-protection/scam-blocker"
+const val SCAM_PROTECTION_LEARN_MORE_URL = "https://dilobra.mohammadjunaid.site/help/#threats"
 
 interface MaliciousSiteBlockerWebViewIntegration {
 

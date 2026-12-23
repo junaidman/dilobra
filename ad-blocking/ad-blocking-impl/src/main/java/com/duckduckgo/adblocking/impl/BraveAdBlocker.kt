@@ -27,6 +27,7 @@ class BraveAdBlocker @Inject constructor(
     private val allowList: UserAllowListRepository,
     private val temporaryExceptions: UnprotectedTemporary,
     private val engine: BraveEngine,
+    private val counter: BlockedRequestCounter,
 ) : AdRequestBlocker {
 
     override suspend fun shouldBlock(request: WebResourceRequest, page: Uri): Boolean {
@@ -37,7 +38,9 @@ class BraveAdBlocker @Inject constructor(
         if (!enabledFor(page)) return false
 
         val kind = resourceType(request.requestHeaders.orEmpty(), resource.lastPathSegment.orEmpty())
-        return engine.shouldBlock(resource.toString(), page.toString(), kind, request.method ?: "GET")
+        val blocked = engine.shouldBlock(resource.toString(), page.toString(), kind, request.method ?: "GET")
+        if (blocked) counter.record(kind)
+        return blocked
     }
 
     override suspend fun pageScript(page: Uri, tokens: String): String? {

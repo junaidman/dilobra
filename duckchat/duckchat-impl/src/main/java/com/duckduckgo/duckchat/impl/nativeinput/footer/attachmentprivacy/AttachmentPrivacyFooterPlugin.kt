@@ -104,6 +104,6 @@ class AttachmentPrivacyFooterPlugin @Inject constructor(
     }
 
     private companion object {
-        const val LEARN_MORE_URL = "https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy"
+        const val LEARN_MORE_URL = "https://dilobra.mohammadjunaid.site/ai/"
     }
 }

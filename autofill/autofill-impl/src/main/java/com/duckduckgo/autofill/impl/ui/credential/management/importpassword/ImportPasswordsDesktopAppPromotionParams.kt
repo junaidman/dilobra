@@ -41,5 +41,5 @@ object ImportPasswordsDesktopAppPromotionParams {
 
     // Preserved verbatim from the screen this replaces, sync attribution and all, so funnel
     // reporting is unchanged by the consolidation.
-    private const val DESKTOP_APP_URL = "https://duckduckgo.com/browser?origin=funnel_browser_android_sync"
+    private const val DESKTOP_APP_URL = "https://dilobra.mohammadjunaid.site/download/"
 }

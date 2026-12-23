@@ -60,4 +60,20 @@
         app:primaryText="@string/getDesktopBrowserSettingItemTitle"
         app:secondaryText="@string/getDesktopBrowserSettingItemSubtitleTitle" />
 
+    <com.duckduckgo.common.ui.view.listitem.OneLineListItem
+        android:id="@+id/dilobraTermsSetting"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:primaryText="@string/dilobraTerms"
+        app:trailingIcon="@drawable/ic_open_in_16"
+        app:trailingIconTint="?attr/daxColorSecondaryIcon" />
+
+    <com.duckduckgo.common.ui.view.listitem.OneLineListItem
+        android:id="@+id/dilobraPrivacySetting"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:primaryText="@string/settingsPrivacyPolicyDuckduckgo"
+        app:trailingIcon="@drawable/ic_open_in_16"
+        app:trailingIconTint="?attr/daxColorSecondaryIcon" />
+
 </LinearLayout>

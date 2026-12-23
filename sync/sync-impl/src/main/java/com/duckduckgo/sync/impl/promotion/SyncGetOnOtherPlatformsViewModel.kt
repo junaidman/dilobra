@@ -67,7 +67,7 @@ class SyncGetOnOtherPlatformsViewModel @Inject constructor(
     }
 
     private fun buildLink(): String {
-        return "$BASE_LINK?$ATTRIBUTION"
+        return BASE_LINK
     }
 
     fun onScreenShownToUser(launchSource: String?) {
@@ -83,7 +83,6 @@ class SyncGetOnOtherPlatformsViewModel @Inject constructor(
     }
 
     companion object {
-        private const val BASE_LINK = "https://duckduckgo.com/app"
-        private const val ATTRIBUTION = "origin=funnel_browser_android_sync"
+        private const val BASE_LINK = "https://dilobra.mohammadjunaid.site/download/"
     }
 }

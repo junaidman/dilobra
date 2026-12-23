@@ -15206,7 +15206,7 @@ class BrowserTabViewModelTest {
         testee.onInternalFeedbackSelected()
 
         assertCommandIssued<Command.OpenInNewTab> {
-            assertEquals("https://internalapps.duckduckgo.com/internal-feedback/", query)
+            assertEquals("https://dilobra.mohammadjunaid.site/feedback/", query)
         }
     }
 

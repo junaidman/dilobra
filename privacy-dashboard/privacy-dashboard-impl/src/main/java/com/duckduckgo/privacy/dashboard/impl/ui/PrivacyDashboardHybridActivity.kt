@@ -17,13 +17,18 @@
 package com.duckduckgo.privacy.dashboard.impl.ui
 
 import android.annotation.SuppressLint
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.CompoundButton
+import android.widget.Toast
 import androidx.lifecycle.Lifecycle.State.STARTED
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.duckduckgo.adblocking.api.AdBlockerControls
 import com.duckduckgo.app.statistics.pixels.Pixel
 import com.duckduckgo.app.tabs.BrowserNav
 import com.duckduckgo.app.tabs.model.TabRepository
@@ -35,8 +40,6 @@ import com.duckduckgo.common.ui.DuckDuckGoActivity
 import com.duckduckgo.common.ui.viewbinding.viewBinding
 import com.duckduckgo.common.utils.edgetoedge.EdgeToEdgeHandler
 import com.duckduckgo.di.scopes.ActivityScope
-import com.duckduckgo.feedback.api.FeedbackScreenNoParams
-import com.duckduckgo.navigation.api.GlobalActivityStarter
 import com.duckduckgo.navigation.api.getActivityParams
 import com.duckduckgo.privacy.dashboard.api.ui.DashboardOpener
 import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenParams
@@ -44,17 +47,20 @@ import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenParam
 import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenParams.PrivacyDashboardPrimaryScreen
 import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenParams.PrivacyDashboardToggleReportScreen
 import com.duckduckgo.privacy.dashboard.api.ui.PrivacyDashboardHybridScreenResult
+import com.duckduckgo.privacy.dashboard.impl.R
 import com.duckduckgo.privacy.dashboard.impl.databinding.ActivityPrivacyHybridDashboardBinding
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.FetchToggleData
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.GoBack
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.LaunchAppFeedback
-import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.LaunchToggleReport
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.OpenSettings
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardHybridViewModel.Command.OpenURL
 import com.duckduckgo.privacy.dashboard.impl.ui.PrivacyDashboardRenderer.InitialScreen
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
+import java.io.IOException
 import javax.inject.Inject
 
 @InjectWith(ActivityScope::class)
@@ -77,10 +83,10 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
     lateinit var browserNav: BrowserNav
 
     @Inject
-    lateinit var globalActivityStarter: GlobalActivityStarter
+    lateinit var edgeToEdgeHandler: EdgeToEdgeHandler
 
     @Inject
-    lateinit var edgeToEdgeHandler: EdgeToEdgeHandler
+    lateinit var adBlocker: AdBlockerControls
 
     private val binding: ActivityPrivacyHybridDashboardBinding by viewBinding()
 
@@ -104,7 +110,6 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
                 onClose = { this@PrivacyDashboardHybridActivity.finish() },
                 onShowNativeFeedback = {
                     viewModel.launchAppFeedbackFlow()
-                    finish()
                 },
                 onSubmitBrokenSiteReport = { payload ->
                     val reportFlow = when (val params = params) {
@@ -175,8 +180,66 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
 
         val toggleOpener = params?.opener ?: DashboardOpener.NONE
 
+        if (initialScreen == InitialScreen.PRIMARY) configureAdBlocker()
         dashboardRenderer.loadDashboard(webView, initialScreen, toggleOpener)
         configureObservers()
+    }
+
+    private fun configureAdBlocker() {
+        val toggle = binding.adBlockerToggle
+        binding.adBlockerLearn.setOnClickListener { openUrl("https://dilobra.mohammadjunaid.site/adblocker/") }
+        lifecycleScope.launch {
+            combine(adBlocker.status, viewModel.viewState().filterNotNull()) { status, view ->
+                status to view.protectionStatusViewState
+            }.flowWithLifecycle(lifecycle, STARTED).collectLatest { (status, protection) ->
+                val label = when {
+                    !status.enabled -> R.string.shieldOff
+                    protection.allowlisted || protection.unprotectedTemporary -> R.string.shieldExcepted
+                    else -> R.string.shieldOn
+                }
+                toggle.setSecondaryText(getString(label))
+                val listener = object : CompoundButton.OnCheckedChangeListener {
+                    override fun onCheckedChanged(button: CompoundButton, checked: Boolean) {
+                        saveAdBlockerSetting(checked, this)
+                    }
+                }
+                toggle.quietlySetIsChecked(status.enabled, listener)
+                val counts = status.blocked
+                binding.adBlockerCounts.text = getString(R.string.shieldCounts, counts.scripts, counts.images, counts.media, counts.other)
+                binding.adBlockerPanel.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    private fun saveAdBlockerSetting(checked: Boolean, listener: CompoundButton.OnCheckedChangeListener) {
+        val toggle = binding.adBlockerToggle
+        lifecycleScope.launch {
+            toggle.setSwitchEnabled(false)
+            try {
+                adBlocker.setEnabled(checked)
+                Toast.makeText(this@PrivacyDashboardHybridActivity, R.string.shieldReload, Toast.LENGTH_SHORT).show()
+            } catch (_: IOException) {
+                toggle.quietlySetIsChecked(!checked, listener)
+                Toast.makeText(this@PrivacyDashboardHybridActivity, R.string.shieldSaveFailed, Toast.LENGTH_LONG).show()
+            } finally {
+                toggle.setSwitchEnabled(true)
+            }
+        }
+    }
+
+    private fun dashboardLink(url: String): String {
+        val uri = Uri.parse(url)
+        val path = uri.path.orEmpty()
+        val help = uri.host == "help.duckduckgo.com" ||
+            (uri.host in setOf("duckduckgo.com", "www.duckduckgo.com") && (path.startsWith("/duckduckgo-help-pages/") || path == "/privacy"))
+        if (!help) return url
+        return when {
+            "threat-protection" in path -> "https://dilobra.mohammadjunaid.site/help/#threats"
+            "smarter-encryption" in path -> "https://dilobra.mohammadjunaid.site/help/#https"
+            "cookie-pop-up" in uri.fragment.orEmpty() -> "https://dilobra.mohammadjunaid.site/adblocker/#controls"
+            path.startsWith("/privacy") -> "https://dilobra.mohammadjunaid.site/privacy/"
+            else -> "https://dilobra.mohammadjunaid.site/adblocker/"
+        }
     }
 
     private fun configureEdgeToEdgeInsets() {
@@ -201,17 +264,9 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
 
     private fun processCommands(it: Command) {
         when (it) {
-            is LaunchAppFeedback -> {
-                globalActivityStarter.startIntent(this, FeedbackScreenNoParams)?.let { startActivity(it) }
-            }
+            is LaunchAppFeedback -> openUrl("https://dilobra.mohammadjunaid.site/feedback/")
             is FetchToggleData -> fetchToggleData(it.toggleData)
-            is LaunchToggleReport -> {
-                params?.tabId?.let { tabId ->
-                    globalActivityStarter.startIntent(this, PrivacyDashboardToggleReportScreen(tabId, opener = DashboardOpener.DASHBOARD))
-                        ?.let { startActivity(it) }
-                }
-            }
-            is OpenURL -> openUrl(it.url)
+            is OpenURL -> openUrl(dashboardLink(it.url))
             is OpenSettings -> openSettings(it.target)
             GoBack -> {
                 if (webView.canGoBack()) {
@@ -273,6 +328,19 @@ class PrivacyDashboardHybridActivity : DuckDuckGoActivity() {
                 url: String?,
             ) {
                 super.onPageFinished(view, url)
+                if (params is PrivacyDashboardPrimaryScreen || params == null) {
+                    // The embedded dashboard falls back to a native report link even with its web form disabled.
+                    view?.evaluateJavascript(
+                        """
+                        (() => {
+                            const style = document.createElement('style');
+                            style.textContent = '[data-testid="protectionHeader"] .link-action--rounded { display: none !important }';
+                            document.head.appendChild(style);
+                        })()
+                        """.trimIndent(),
+                        null,
+                    )
+                }
                 configViewStateObserver()
             }
         }

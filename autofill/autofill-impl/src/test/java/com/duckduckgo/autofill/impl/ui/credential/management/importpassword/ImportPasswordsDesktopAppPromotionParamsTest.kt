@@ -43,7 +43,7 @@ class ImportPasswordsDesktopAppPromotionParamsTest {
     fun whenLaunchedThenAttributedUrlIsUnchanged() {
         val params = ImportPasswordsDesktopAppPromotionParams.create(contextMock)
 
-        assertEquals("https://duckduckgo.com/browser?origin=funnel_browser_android_sync", params.link.downloadUrl)
+        assertEquals("https://dilobra.mohammadjunaid.site/download/", params.link.downloadUrl)
     }
 
     @Test

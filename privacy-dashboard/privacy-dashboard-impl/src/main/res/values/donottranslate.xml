@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shieldAdBlocker" translatable="false">Ad blocker</string>
+    <string name="shieldOn" translatable="false">On for all protected sites</string>
+    <string name="shieldExcepted" translatable="false">On, with an exception for this site</string>
+    <string name="shieldOff" translatable="false">Off for all sites</string>
+    <string name="shieldCounts" translatable="false">Blocked since app start across all tabs\n%1$d scripts · %2$d images · %3$d media · %4$d other</string>
+    <string name="shieldLearn" translatable="false">Learn more</string>
+    <string name="shieldReload" translatable="false">Reload the page to apply the change.</string>
+    <string name="shieldSaveFailed" translatable="false">Couldn’t save the ad blocker setting. Try again.</string>
+</resources>
