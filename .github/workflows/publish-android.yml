@@ -1,0 +1,92 @@
+name: Publish verified Dilobra Android 1.1.1
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: 'Successful main-branch Build Dilobra APK run ID'
+        required: true
+        type: string
+concurrency:
+  group: dilobra-release-1-1-1
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'junaidman/dilobra'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Require a trusted release build
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.build_run }}
+        run: |
+          set -euo pipefail
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN")"
+          jq -e '.head_repository.full_name == "junaidman/dilobra" and
+            .path == ".github/workflows/build-dilobra-apk.yml" and
+            .event == "workflow_dispatch" and .head_branch == "main" and
+            .conclusion == "success"' <<<"$run" >/dev/null
+          source_sha="$(jq -r .head_sha <<<"$run")"
+          [[ "$source_sha" == 'aec0498785e30373acfa2db38ab5a561bc67baad' ]]
+          echo "sha=$source_sha" >> "$GITHUB_OUTPUT"
+      - name: Download the production build
+        uses: actions/download-artifact@v4
+        with:
+          name: dilobra-apk-fdroidRelease
+          path: unsigned
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+      - name: Check package and version
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          test -x "$tools/apksigner" || "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"
+          echo "$tools" >> "$GITHUB_PATH"
+          apk="unsigned/dilobra-1.1.1-fdroid-release-unsigned.apk"
+          "$tools/aapt2" dump badging "$apk" > badging.txt
+          grep -Fq "package: name='com.dilobra.app' versionCode='53081000' versionName='1.1.1'" badging.txt
+          if grep -q '^application-debuggable' badging.txt; then exit 1; fi
+          "$tools/zipalign" -c -P 16 4 "$apk"
+      - name: Sign and compare the public certificate
+        env:
+          KS_BASE64: ${{ secrets.DILOBRA_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.DILOBRA_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.DILOBRA_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.DILOBRA_KEY_PASSWORD }}
+          EXPECTED: 17beb300beee2e2eed82f971347eef483517a71acc0c237dd2ab805d5660e8dc
+        run: |
+          set -euo pipefail
+          expected="$(printf %s "$EXPECTED" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          test -n "$KS_BASE64" && test -n "$STORE_PASS" && test -n "$KEY_ALIAS" && test -n "$KEY_PASS" || exit 1
+          umask 077
+          ks="$(mktemp)"
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$KS_BASE64" | base64 -d > "$ks"
+          unset KS_BASE64
+          apk="Dilobra-1.1.1.apk"
+          apksigner sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS \
+            --out "$apk" unsigned/dilobra-1.1.1-fdroid-release-unsigned.apk
+          apksigner verify --verbose --print-certs "$apk" > verification.txt
+          actual="$(awk '/^Signer #1 certificate SHA-256 digest:/{print $NF}' verification.txt)"
+          [[ "$actual" == "$expected" ]] || { echo 'Unexpected signing certificate'; exit 1; }
+          sha256sum "$apk" > "$apk.sha256"
+          printf 'Dilobra 1.1.1 for Android 9 and newer. Back now returns to Home before exit, and History shows website icons. This release uses a new signing certificate. If Android reports a signature conflict, back up your data before uninstalling an earlier build.\n\nPackage `com.dilobra.app`\n\nCertificate SHA-256 `%s`\n\nAPK SHA-256 `%s`\n' "$actual" "$(cut -d' ' -f1 "$apk.sha256")" > notes.md
+      - name: Publish the verified APK and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          set -euo pipefail
+          gh release create 1.1.1 Dilobra-1.1.1.apk Dilobra-1.1.1.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$SOURCE_SHA" --title "Dilobra 1.1.1" --notes-file notes.md --latest
