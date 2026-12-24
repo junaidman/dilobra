@@ -3,6 +3,7 @@
 [Website](https://dilobra.mohammadjunaid.site/) · [Download](https://dilobra.mohammadjunaid.site/download/) · [Help](https://dilobra.mohammadjunaid.site/help/) · [Send feedback](https://dilobra.mohammadjunaid.site/feedback/)
 
 <p align="left">
+  <a href="https://github.com/sponsors/junaidman"><img src="https://img.shields.io/badge/Sponsor-30363D?logo=githubsponsors&amp;logoColor=EA4AAA" alt="Sponsor junaidman on GitHub" /></a>
   <a href="https://github.com/junaidman/dilobra/actions/workflows/build-dilobra-apk.yml"><img src="https://github.com/junaidman/dilobra/actions/workflows/build-dilobra-apk.yml/badge.svg" alt="Build Dilobra APK" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--only-green.svg" alt="License: GPL-3.0-only" /></a>
   <img src="https://img.shields.io/badge/Android-SDK%2036%20%7C%20Min%2028-3DDC84?logo=android&logoColor=white" alt="Android" />
