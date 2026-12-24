@@ -1,6 +1,6 @@
 # Dilobra for Android
 
-[Website](https://dilobra.mohammadjunaid.site/) · [Download](https://dilobra.mohammadjunaid.site/download/) · [Help](https://dilobra.mohammadjunaid.site/help/) · [Send feedback](https://dilobra.mohammadjunaid.site/feedback/)
+**[♡ Sponsor Dilobra](https://github.com/sponsors/junaidman)** · [Website](https://dilobra.mohammadjunaid.site/) · [Download](https://dilobra.mohammadjunaid.site/download/) · [Help](https://dilobra.mohammadjunaid.site/help/) · [Send feedback](https://dilobra.mohammadjunaid.site/feedback/)
 
 <p align="left">
   <a href="https://github.com/sponsors/junaidman"><img src="https://img.shields.io/badge/Sponsor-30363D?logo=githubsponsors&amp;logoColor=EA4AAA" alt="Sponsor junaidman on GitHub" /></a>
