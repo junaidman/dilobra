@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Ask a question about Dilobra
+    url: https://github.com/junaidman/dilobra/discussions/categories/q-a
+    about: Ask about setup, builds or browser behaviour.
+  - name: Share private feedback
+    url: https://dilobra.mohammadjunaid.site/feedback/
+    about: Contact the Dilobra team directly for reports that should stay off the public tracker.

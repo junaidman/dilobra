@@ -1,0 +1,35 @@
+name: Suggest a Dilobra feature
+description: Describe an Android browsing problem and what would make it easier.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. This request is public, so use fictional examples and leave out private browsing data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Give one concrete example of where the current experience gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should Dilobra behave?
+      description: Describe the smallest change that would help. Mention alternatives you have tried.
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How could a reviewer check the change?
+      description: Give a short sequence of actions and the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Privacy and accessibility
+      description: Consider data access, new permissions, TalkBack, larger text and one-handed use.

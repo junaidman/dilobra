@@ -1,47 +1,75 @@
-# Dilobra for Android
-
-**[♡ Sponsor Dilobra](https://github.com/sponsors/junaidman)** · [Website](https://dilobra.mohammadjunaid.site/) · [Download](https://dilobra.mohammadjunaid.site/download/) · [Help](https://dilobra.mohammadjunaid.site/help/) · [Send feedback](https://dilobra.mohammadjunaid.site/feedback/)
-
-<p align="left">
-  <a href="https://github.com/sponsors/junaidman"><img src="https://img.shields.io/badge/Sponsor-30363D?logo=githubsponsors&amp;logoColor=EA4AAA" alt="Sponsor junaidman on GitHub" /></a>
-  <a href="https://github.com/junaidman/dilobra/actions/workflows/build-dilobra-apk.yml"><img src="https://github.com/junaidman/dilobra/actions/workflows/build-dilobra-apk.yml/badge.svg" alt="Build Dilobra APK" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--only-green.svg" alt="License: GPL-3.0-only" /></a>
-  <img src="https://img.shields.io/badge/Android-SDK%2036%20%7C%20Min%2028-3DDC84?logo=android&logoColor=white" alt="Android" />
-  <a href="https://github.com/junaidman/dilobra/releases/tag/5.308.0"><img src="https://img.shields.io/badge/Release-5.308.0-blue.svg" alt="Release 5.308.0" /></a>
-  <a href="ad-blocking/ad-blocking-impl/native/README.md"><img src="https://img.shields.io/badge/Native-Rust%20%2B%20NDK%20r30-orange.svg" alt="Rust + NDK r30" /></a>
-  <a href="FDROID_SUBMISSION.md"><img src="https://img.shields.io/badge/F--Droid-FOSS%20Flavor-1976D2?logo=f-droid&logoColor=white" alt="F-Droid Flavor" /></a>
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" width="430" alt="Dilobra private browser and its armadillo mascot">
 </p>
 
-Dilobra is an independent fork of [DuckDuckGo for Android](https://github.com/duckduckgo/Android). It uses Android WebView and lets you choose Brave Search, Google, Bing or a custom search URL. Brave Search is the default.
+# Dilobra Browser for Android
 
-## Screenshots
+**Block ads and trackers, then fine-tune protection for each site.** Tap the shield to see what Dilobra blocked. If a page needs an exception, turn off ad blocking for that site and keep it on everywhere else.
+
+**[Download the Android APK](https://github.com/junaidman/dilobra/releases/download/1.1.1/Dilobra-1.1.1.apk)** · [Release notes and checksums](https://github.com/junaidman/dilobra/releases/tag/1.1.1) · [Website](https://dilobra.mohammadjunaid.site/) · [Sponsor Dilobra](https://github.com/sponsors/junaidman)
+
+Android 9+ · Version 1.1.1 · 123 MiB · [GPL-3.0-only](LICENSE)
+
+<p>
+  <a href="https://github.com/sponsors/junaidman"><img src="https://img.shields.io/badge/Sponsor-30363D?logo=githubsponsors&amp;logoColor=EA4AAA" alt="Sponsor junaidman on GitHub"></a>
+  <a href="https://github.com/junaidman/dilobra/releases/latest"><img src="https://img.shields.io/github/v/release/junaidman/dilobra?color=08796b" alt="Latest Dilobra release"></a>
+  <a href="https://github.com/junaidman/dilobra/contribute"><img src="https://img.shields.io/github/issues/junaidman/dilobra/good%20first%20issue?label=good%20first%20issues" alt="Find a first issue"></a>
+</p>
+
+Dilobra is a free, open-source fork of [DuckDuckGo for Android](https://github.com/duckduckgo/Android). It combines Android WebView, a Kotlin browser interface and a Rust ad blocker. [See what changed from upstream](MODIFICATIONS.md).
 
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-Dilobra-Private-Browser.png" width="31%" alt="Private Browser" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-Dilobra-Ad-Blocking.png" width="31%" alt="Ad Blocking" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-Dilobra-Video-Streaming.png" width="31%" alt="Video Streaming" />
-</p>
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04-Dilobra-Voice-Search.png" width="31%" alt="Voice Search" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05-Dilobra-App-Protection.png" width="31%" alt="App Protection" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06-Dilobra-Offline-Game.png" width="31%" alt="Dilobra Roll" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-Dilobra-Ad-Blocking.png" width="31%" alt="A sports page with Dilobra ad blocking enabled">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-Dilobra-Video-Streaming.png" width="31%" alt="Video playback on the original website in Dilobra">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05-Dilobra-App-Protection.png" width="31%" alt="App Tracking Protection showing attempts blocked across Android apps">
 </p>
 
-## Browser features
+[All six screenshots](fastlane/metadata/android/en-US/images/phoneScreenshots) · [How filtering works](ad-blocking/readme.md) · [Build from source](#build-from-source) · [First contribution](CONTRIBUTING.md)
 
-- Choose a search provider and set up protection during the five-screen introduction.
-- Block ads and trackers with [Brave’s Rust engine](https://github.com/brave/adblock-rust), bundled EasyList, EasyPrivacy, uBlock Origin, Brave and [HaGeZi Multi LIGHT](https://github.com/hagezi/dns-blocklists) filter lists, cosmetic ad hiding, selected uBlock Origin scriptlets, daily unmetered list updates and a **Super AdBlock Test** link in Ad Blocking settings.
-- Open a private tab on devices that support isolated WebView profiles. Leaving the app in private mode closes the private session.
-- Use the 4×2 home screen widget to revisit recent pages. Adding this widget makes browsing history visible on your launcher.
-- Play Dilobra Roll while offline and retry the page when you reconnect.
-- Continue regular-tab audio in the background with system media controls and a privacy-safe notification (excluded from Fire/private tabs and stopped when the app is cleared).
-- Open **Duck.ai** from Home for online chat. Turn the shortcut off in **Settings → AI Features**. The app no longer downloads a local chat model.
-- Play videos directly on the original website. In addition to the Brave rules, Dilobra hides common YouTube ad cards and display overlays when blocking is enabled for that site. Video ads served inside the stream can still appear.
-- Use Comfortaa for browser text and controls and Playfair Display for large headings. Both fonts are bundled with the app. Web pages keep their own fonts.
+## Try it on your phone
 
-## Source and build
+1. Install the [signed APK](https://github.com/junaidman/dilobra/releases/download/1.1.1/Dilobra-1.1.1.apk). The Android package is `com.dilobra.app`. Version 1.1.1 uses a new signing certificate. If Android reports a signature conflict, back up your data before uninstalling an older build.
+2. Open a page, tap the shield and inspect the blocked requests. Change the ad blocker for that site, reload and compare. Restore the setting after the test.
+3. Try **App Tracking Protection** if you want to block known trackers in other Android apps. It uses the local VPN slot. Review excluded apps before comparing the seven-day totals.
 
-The Android application ID is `com.dilobra.app`. The project uses JDK 21, the Android SDK, Rust (with Android targets `aarch64-linux-android`, `armv7-linux-androideabi`, `x86_64-linux-android`, `i686-linux-android`), and the Gradle wrapper. Install the SDK platform, CMake, and NDK (`30.0.16248370`) specified in [build.gradle](build.gradle) and [the ad-blocking module](ad-blocking/ad-blocking-impl/build.gradle), and set `ANDROID_HOME` to your SDK directory.
+**What changed in 1.1.1?** Back now takes you home before the browser exits, and History shows website icons.
+
+<details>
+<summary>Check the APK before installing</summary>
+
+Download the [SHA-256 file](https://github.com/junaidman/dilobra/releases/download/1.1.1/Dilobra-1.1.1.apk.sha256) alongside the APK. On Linux, run the following command in the download directory and compare its output with the checksum and [release notes](https://github.com/junaidman/dilobra/releases/tag/1.1.1).
+
+```sh
+sha256sum Dilobra-1.1.1.apk
+```
+
+The release notes also list the signing certificate fingerprint separately.
+
+</details>
+
+## What you can control
+
+| Feature | How it works |
+| --- | --- |
+| Ads and trackers | The Rust engine checks page requests on your device. Cosmetic rules hide matching page elements. The network counter and the number of hidden elements can differ. |
+| Video and audio | Watch videos on the original site. Filtering includes YouTube ad cards and overlays. Regular tabs support background audio and system media controls. Fire and private tabs are excluded. |
+| Private tabs | On devices with isolated WebView profiles, leaving the app in private mode ends the private session. |
+| Search and chat | Brave Search is the default. Choose another provider or a custom URL in setup. Duck.ai is an online service. Hide its Home shortcut in **Settings → AI Features**. |
+| Home and offline browsing | The optional 4×2 widget shows recent pages on your launcher. Offline, play Dilobra Roll and retry the page when you reconnect. |
+
+The browser bundles Comfortaa and Playfair Display for its own interface. Websites keep their own fonts.
+
+## Help improve Dilobra
+
+**Have an Android phone?** Try the [offline retry test](https://github.com/junaidman/dilobra/issues/89) or [check history after deletion](https://github.com/junaidman/dilobra/issues/49). Use a test page and share only the steps and result.
+
+**Prefer code or documentation?** Explore [good first issues](https://github.com/junaidman/dilobra/contribute) and the [contributor walkthrough](CONTRIBUTING.md). For a larger idea, [start a discussion](https://github.com/junaidman/dilobra/discussions/categories/ideas).
+
+[Report a bug](https://github.com/junaidman/dilobra/issues/new?template=bug_report.yaml) · [Private feedback](https://dilobra.mohammadjunaid.site/feedback/) · [Help](https://dilobra.mohammadjunaid.site/help/) · [Sponsor the project](https://github.com/sponsors/junaidman)
+
+## Build from source
+
+Install JDK 21, the Android SDK, CMake, the NDK and Rust with the four Android targets. The [setup guide](CONTRIBUTING.md#android-build) lists the versions and commands.
 
 ```sh
 git clone https://github.com/junaidman/dilobra.git
@@ -49,7 +77,7 @@ cd dilobra
 ./gradlew :app:assembleFdroidRelease
 ```
 
-This command selects the F-Droid flavor, disables Google APK dependency blocks, compiles the Rust ad blocker from source, and bundles the Comfortaa and Playfair Display fonts. See [the F-Droid checklist](FDROID_SUBMISSION.md) and [ad blocker guide](ad-blocking/ad-blocking-impl/native/README.md) for full details.
+This builds the F-Droid flavor with the native filter engine compiled from source. For a debug APK, use `./gradlew :app:assemblePlayDebug`. See the [build workflow](.github/workflows/build-dilobra-apk.yml), [native build guide](ad-blocking/ad-blocking-impl/native/README.md) and [F-Droid submission checklist](FDROID_SUBMISSION.md). The signed APK linked above is distributed through GitHub Releases.
 
 ## License and attribution
 
