@@ -73,9 +73,7 @@ class PendingOnboardingStarterTest {
         whenever(appBuildConfig.sdkInt).thenReturn(33)
         whenever(notificationManager.areNotificationsEnabled()).thenReturn(false)
         whenever(defaultBrowserDetector.isDefaultBrowser()).thenReturn(false)
-        runBlocking {
-            whenever(newUserPlanProvider.buildRootPlan(any(), any())).thenReturn(newUserPlan())
-        }
+        whenever(newUserPlanProvider.buildRootPlan(any(), any())).thenReturn(newUserPlan())
         givenStage(AppStage.ESTABLISHED)
         testee = newStarter()
     }

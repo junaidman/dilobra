@@ -49,9 +49,8 @@ class NewUserOnboardingPlanBootstrapper @Inject constructor(
      * Starts the orchestrator-driven onboarding plan and returns the resulting [LinearOnboardingState].
      * The caller is responsible for only invoking this for a new user.
      *
-     * A new-user run already in progress is returned as-is without building a plan: [DilobraSetupPlan.buildRootPlan]
-     * checks reinstall state, and the orchestrator would discard the plan
-     * anyway. This is reachable whenever the launch screen runs again while the process is alive.
+     * The launch screen can run again while the process is alive. Reuse the active plan so the user
+     * stays on the same step and keeps their back history.
      *
      * Another flow's run in progress (such as the device migration plan) throws [IllegalStateException] instead, before
      * any plan is built: the orchestrator cannot start this plan until that run ends, and handing back the other run

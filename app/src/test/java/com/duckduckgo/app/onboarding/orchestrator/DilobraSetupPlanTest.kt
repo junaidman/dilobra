@@ -10,15 +10,36 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
+import org.mockito.kotlin.verifyNoInteractions
 
 class DilobraSetupPlanTest {
+    @Test
+    fun skippingSetupLeavesSearchPreferencesUntouched() = runTest {
+        val chat = mock<DuckChat>()
+        val store = mock<OnboardingStore>()
+        val orchestrator = LinearOnboardingOrchestratorImpl()
+        var skips = 0
+        val plan = DilobraSetupPlan(chat, store).buildRootPlan(
+            onCompleted = { error("Unexpected completion") },
+            onSkipped = { skips++ },
+        )
+
+        orchestrator.startPlan(plan)
+        verifyNoInteractions(chat, store)
+        orchestrator.onEvent(NewUserOnboardingEvent.SkipNewUserOnboardingDevOptionClicked)
+
+        assertTrue(orchestrator.state.value is LinearOnboardingState.Skipped)
+        assertEquals(1, skips)
+        verifyNoInteractions(chat, store)
+    }
+
     @Test
     fun fiveScreensInOrderThenFinishOnceInSearchMode() = runTest {
         val chat = mock<DuckChat>()
         val store = mock<OnboardingStore>()
         val orchestrator = LinearOnboardingOrchestratorImpl()
         var count = 0
-        val plan = DilobraSetupPlan(mock(), chat, store).buildRootPlan({ count++ }, { error("Unexpected skip") })
+        val plan = DilobraSetupPlan(chat, store).buildRootPlan({ count++ }, { error("Unexpected skip") })
         orchestrator.startPlan(plan)
 
         fun current() = (orchestrator.state.value as LinearOnboardingState.InProgress).currentStep

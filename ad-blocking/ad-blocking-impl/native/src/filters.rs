@@ -41,13 +41,20 @@ fn domain_rule(line: &str) -> Option<&str> {
     .then_some(host)
 }
 
-pub fn compile(texts: &[&str], bundled: bool) -> Option<Engine> {
+pub fn compile_bundled(texts: &[&str]) -> Option<Engine> {
+    compile(texts.iter().copied(), true)
+}
+
+pub(crate) fn compile_update(text: &str) -> Option<Engine> {
+    // Split lazily so the manifest bounds the number of lists we process.
+    compile(text.split('\0'), false)
+}
+
+fn compile<'a>(mut texts: impl Iterator<Item = &'a str>, bundled: bool) -> Option<Engine> {
     let specs: Vec<serde_json::Value> = serde_json::from_str(MANIFEST).ok()?;
-    if texts.len() != specs.len() {
-        return None;
-    }
     let mut filters = FilterSet::new(false);
-    for (text, spec) in texts.iter().zip(specs) {
+    for spec in specs {
+        let text = texts.next()?;
         let size = spec["bytes"].as_u64()? as usize;
         if text.len() < size / 2
             || text.len() > size * 3 + 32768
@@ -72,6 +79,9 @@ pub fn compile(texts: &[&str], bundled: bool) -> Option<Engine> {
             }
         });
         filters.add_filter_list(rules, Default::default());
+    }
+    if texts.next().is_some() {
+        return None;
     }
     if !bundled {
         // Only the reviewed, app-bundled rules may invoke JavaScript.

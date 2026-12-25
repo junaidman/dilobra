@@ -18,7 +18,7 @@ fn main() -> io::Result<()> {
         .map(|s| fs::read_to_string(s["file"].as_str().unwrap()))
         .collect::<Result<Vec<_>, _>>()?;
     let lists = texts.iter().map(String::as_str).collect::<Vec<_>>();
-    let data = filters::compile(&lists, true)
+    let data = filters::compile_bundled(&lists)
         .expect("invalid filter source")
         .serialize();
     let rules = filters::scriptlet_rules(&lists);

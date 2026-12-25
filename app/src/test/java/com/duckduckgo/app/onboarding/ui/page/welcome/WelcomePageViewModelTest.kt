@@ -1224,7 +1224,7 @@ class WelcomePageViewModelTest {
                 ),
             ),
         )
-        runBlocking { whenever(mockNewUserPlanProvider.buildRootPlan(any(), any())).thenReturn(plan) }
+        whenever(mockNewUserPlanProvider.buildRootPlan(any(), any())).thenReturn(plan)
     }
 
     private fun givenNewUserPlanStartsInTheBrowser() {
@@ -1239,7 +1239,7 @@ class WelcomePageViewModelTest {
                 ),
             ),
         )
-        runBlocking { whenever(mockNewUserPlanProvider.buildRootPlan(any(), any())).thenReturn(plan) }
+        whenever(mockNewUserPlanProvider.buildRootPlan(any(), any())).thenReturn(plan)
     }
 
     private class FakeDeviceMigration : DeviceMigration {

@@ -79,8 +79,7 @@ fn recompile(bytes: &[u8]) -> Option<Vec<u8>> {
     if bytes.len() > 16 * 1024 * 1024 {
         return None;
     }
-    let inputs: Vec<&str> = std::str::from_utf8(bytes).ok()?.split('\0').collect();
-    let engine = filters::compile(&inputs, false)?;
+    let engine = filters::compile_update(std::str::from_utf8(bytes).ok()?)?;
     if !matches(
         &engine,
         "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
@@ -190,6 +189,27 @@ mod tests {
         assert!(load(b"invalid rules").is_none());
     }
 
+    #[test]
+    fn rejects_incomplete_or_invalid_filter_updates() {
+        assert!(recompile(&[0xff]).is_none());
+        assert!(recompile(b"").is_none());
+        assert!(recompile(&vec![0; 16 * 1024 * 1024 + 1]).is_none());
+        assert!(recompile(include_bytes!("../easylist.txt")).is_none());
+    }
+
+    #[test]
+    fn accepts_a_complete_update_and_rejects_extra_sources() {
+        let sources: Vec<serde_json::Value> = serde_json::from_str(filters::MANIFEST).unwrap();
+        let mut update = sources
+            .iter()
+            .map(|s| std::fs::read_to_string(s["file"].as_str().unwrap()).unwrap())
+            .collect::<Vec<_>>()
+            .join("\0");
+        assert!(recompile(update.as_bytes()).is_some());
+        update.push('\0');
+        assert!(recompile(update.as_bytes()).is_none());
+    }
+
     fn compiled_rules() -> Vec<u8> {
         if let Ok(dir) = std::env::var("DILOBRA_ADBLOCK_ASSETS_OUT") {
             if let Ok(bytes) = std::fs::read(format!("{dir}/dilobra-easylist.dat")) {
@@ -205,7 +225,7 @@ mod tests {
             .map(|s| std::fs::read_to_string(s["file"].as_str().unwrap()).unwrap())
             .collect::<Vec<_>>();
         let lists = texts.iter().map(String::as_str).collect::<Vec<_>>();
-        filters::compile(&lists, true).unwrap().serialize()
+        filters::compile_bundled(&lists).unwrap().serialize()
     }
 
     #[test]

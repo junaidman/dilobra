@@ -34,7 +34,6 @@ import com.duckduckgo.onboarding.api.LinearOnboardingTransition
 import com.duckduckgo.onboarding.impl.LinearOnboardingOrchestratorImpl
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -82,7 +81,7 @@ class NewUserOnboardingPlanBootstrapperTest {
 
     @Before
     fun setup() {
-        runBlocking { whenever(planProvider.buildRootPlan(any(), any())).thenReturn(LinearOnboardingPlan(id = "test_plan", steps = emptyList())) }
+        whenever(planProvider.buildRootPlan(any(), any())).thenReturn(LinearOnboardingPlan(id = "test_plan", steps = emptyList()))
         testee = NewUserOnboardingPlanBootstrapper(
             orchestrator = fakeOrchestrator,
             planProvider = planProvider,

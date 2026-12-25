@@ -1,7 +1,6 @@
 package com.duckduckgo.app.onboarding.orchestrator
 
 import com.duckduckgo.app.onboarding.store.OnboardingStore
-import com.duckduckgo.appbuildconfig.api.AppBuildConfig
 import com.duckduckgo.duckchat.api.DuckChat
 import com.duckduckgo.onboarding.api.LinearOnboardingEvent
 import com.duckduckgo.onboarding.api.LinearOnboardingHost
@@ -34,13 +33,14 @@ enum class DilobraStep(override val id: String) : LinearOnboardingStep {
 }
 
 class DilobraSetupPlan @Inject constructor(
-    private val appBuildConfig: AppBuildConfig,
     private val duckChat: DuckChat,
     private val onboardingStore: OnboardingStore,
 ) {
-    suspend fun buildRootPlan(onCompleted: suspend () -> Unit, onSkipped: suspend () -> Unit): LinearOnboardingPlan {
-        appBuildConfig.isAppReinstall()
-        return LinearOnboardingPlan(
+    fun buildRootPlan(
+        onCompleted: suspend () -> Unit,
+        onSkipped: suspend () -> Unit,
+    ): LinearOnboardingPlan =
+        LinearOnboardingPlan(
             id = NewUserOnboardingPlanProvider.ROOT_PLAN_ID,
             steps = DilobraStep.entries,
             onCompleted = {
@@ -50,5 +50,4 @@ class DilobraSetupPlan @Inject constructor(
             },
             onSkipped = onSkipped,
         )
-    }
 }
