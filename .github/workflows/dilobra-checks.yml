@@ -1,0 +1,79 @@
+name: Dilobra security checks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Compare the reviewed baseline with DuckDuckGo Android
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base=$(cat .github/duckduckgo-android-base)
+          [[ "$base" =~ ^[a-f0-9]{40}$ ]]
+          repo=duckduckgo/Android
+          gh api "repos/$repo/compare/$base...develop?per_page=1" > "$RUNNER_TEMP/upstream.json"
+          count=$(jq -er .ahead_by "$RUNNER_TEMP/upstream.json")
+          jq -e '.status == "identical" or .status == "ahead"' "$RUNNER_TEMP/upstream.json"
+          echo "[$count upstream commits to review](https://github.com/$repo/compare/$base...develop)" >> "$GITHUB_STEP_SUMMARY"
+          if (( count > 0 )); then
+            echo "::warning::$count upstream commits since the recorded baseline. Review before release."
+          fi
+
+  filters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ad-blocking/ad-blocking-impl/native
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check the lockfile against RustSec
+        run: |
+          set -euo pipefail
+          tool=cargo-audit-x86_64-unknown-linux-gnu-v0.23.0
+          curl -fsSL --retry 2 "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/$tool.tgz" -o "$RUNNER_TEMP/audit.tgz"
+          echo "b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59  $RUNNER_TEMP/audit.tgz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/audit.tgz" -C "$RUNNER_TEMP" "$tool/cargo-audit"
+          "$RUNNER_TEMP/$tool/cargo-audit" audit
+      - name: Test the native filter engine
+        run: cargo test --locked --lib -- --test-threads=1
+
+  android:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare Android and Rust
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" "ndk;30.0.16248370"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+      - name: Test ad blocking and setup
+        run: |
+          ./gradlew --no-daemon --max-workers=2 --continue \
+            :ad-blocking-impl:testDebugUnitTest --tests '*BraveAdBlockerTest' \
+            :app:testPlayDebugUnitTest --tests '*DilobraSetupPlanTest' \
+            --tests '*NewUserOnboardingPlanBootstrapperTest' --tests '*PendingOnboardingStarterTest' \
+            --tests '*WelcomePageViewModelTest'
