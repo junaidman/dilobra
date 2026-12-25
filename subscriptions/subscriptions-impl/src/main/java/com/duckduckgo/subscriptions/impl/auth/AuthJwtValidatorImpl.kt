@@ -117,7 +117,10 @@ class AuthJwtValidatorImpl @Inject constructor(
         return try {
             Jwts.parser()
                 .keyLocator { header ->
-                    val keyId = (header as JwsHeader).keyId
+                    if (header !is JwsHeader || header.compressionAlgorithm != null) {
+                        throw UnsupportedJwtException("Expected an uncompressed signed token")
+                    }
+                    val keyId = header.keyId
                     jwks.first { it.id == keyId }.toKey()
                 }
                 .clock { Date.from(now) }

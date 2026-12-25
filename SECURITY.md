@@ -33,7 +33,7 @@ The Android policy tests check the Play and F-Droid trust anchors, the cloud bac
 
 The offline game uses a content security policy that pins the inline scripts and style by hash. After reviewing an intentional change, run `python3 scripts/offline_game_policy.py --write` and inspect the resulting HTML diff. Check that the game loads offline in both normal and private tabs.
 
-Choose **Run workflow** to include the Android unit tests for setup and ad blocking. The scheduled jobs run the source checks, compare upstream and check the native engine against the RustSec advisory database. These checks cover specific controls. They do not verify every Android library, runtime permission or network request.
+Choose **Run workflow** to include the Android unit tests for setup, ad blocking, bookmark import, sync and authentication. The scheduled jobs run the source checks, compare upstream and check the native engine against the RustSec advisory database. These checks cover specific controls. They do not verify every Android library, runtime permission or network request.
 
 ## Before releasing
 

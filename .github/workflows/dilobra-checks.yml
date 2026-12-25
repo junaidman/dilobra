@@ -92,10 +92,12 @@ jobs:
           rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" "ndk;30.0.16248370"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
-      - name: Test ad blocking and setup
+      - name: Test sync, authentication, bookmarks, ad blocking and setup
         run: |
           ./gradlew --no-daemon --max-workers=2 --continue \
+            :sync-impl:testDebugUnitTest --tests '*SyncJweCryptoTdVectorsTest' \
+            :subscriptions-impl:testDebugUnitTest --tests '*AuthJwtValidatorImplTest' \
             :ad-blocking-impl:testDebugUnitTest --tests '*BraveAdBlockerTest' \
-            :app:testPlayDebugUnitTest --tests '*DilobraSetupPlanTest' \
+            :app:testPlayDebugUnitTest --tests '*SavedSitesParserTest' --tests '*DilobraSetupPlanTest' \
             --tests '*NewUserOnboardingPlanBootstrapperTest' --tests '*PendingOnboardingStarterTest' \
             --tests '*WelcomePageViewModelTest'

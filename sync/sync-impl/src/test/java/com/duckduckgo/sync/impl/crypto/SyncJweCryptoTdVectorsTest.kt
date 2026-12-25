@@ -18,9 +18,12 @@ package com.duckduckgo.sync.impl.crypto
 
 import com.duckduckgo.sync.impl.RsaJwk
 import com.squareup.moshi.Moshi
+import io.jsonwebtoken.Jwts
+import io.jsonwebtoken.UnsupportedJwtException
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.util.Base64
 
@@ -44,6 +47,20 @@ class SyncJweCryptoTdVectorsTest {
     private val secretB64Url = "rUzlGqLLlbonAC_zIeh1nrCmuDsDAn6UooUUDz-6x3o"
     private val saltBytes = userId.toByteArray(Charsets.UTF_8)
     private val secretBytes = base64UrlDecode(secretB64Url)
+
+    @Test
+    fun compressedSyncEnvelopesAreRejected() {
+        val key = Jwts.ENC.A256GCM.key().build()
+        val envelope = Jwts.builder()
+            .content("sample".toByteArray(), "application/octet-stream")
+            .compressWith(Jwts.ZIP.DEF)
+            .encryptWith(key, Jwts.ENC.A256GCM)
+            .compact()
+
+        assertThrows(UnsupportedJwtException::class.java) {
+            crypto.jweDecryptSymmetric(envelope, key.encoded)
+        }
+    }
 
     // ----- TD test1: hashed password (HKDF info="Password") --------------------------------------
 

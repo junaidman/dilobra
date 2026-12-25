@@ -18,7 +18,9 @@ package com.duckduckgo.sync.impl.crypto
 
 import com.duckduckgo.di.scopes.AppScope
 import dev.zacsweers.metro.ContributesBinding
+import io.jsonwebtoken.JweHeader
 import io.jsonwebtoken.Jwts
+import io.jsonwebtoken.UnsupportedJwtException
 import logcat.logcat
 import org.json.JSONObject
 import java.math.BigInteger
@@ -143,7 +145,13 @@ class RealSyncJweCrypto @Inject constructor() : SyncJweCrypto {
         val secretKey = SecretKeySpec(symmetricKey, "AES")
 
         return Jwts.parser()
-            .decryptWith(secretKey)
+            .keyLocator { header ->
+                // Sync sends uncompressed envelopes. Reject other formats before releasing the key.
+                if (header !is JweHeader || header.compressionAlgorithm != null) {
+                    throw UnsupportedJwtException("Expected an uncompressed sync envelope")
+                }
+                secretKey
+            }
             .build()
             .parseEncryptedContent(jweCompact)
             .payload
