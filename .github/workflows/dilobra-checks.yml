@@ -2,6 +2,18 @@ name: Dilobra security checks
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dilobra-checks.yml'
+      - '.github/duckduckgo-android-base'
+      - 'ad-blocking/ad-blocking-impl/native/**'
+      - 'ad-blocking/ad-blocking-impl/src/main/assets/dilobra-lists.json'
+      - 'app/src/main/assets/dilobra_roll.html'
+      - 'app/src/main/AndroidManifest.xml'
+      - 'app/src/**/res/xml/backup_rules*.xml'
+      - 'app/src/**/res/xml/network_security_config.xml'
+      - 'scripts/offline_game_policy.py'
+      - 'scripts/test_android_policy.py'
   schedule:
     - cron: '27 6 * * 1'
 
@@ -13,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Compare the reviewed baseline with DuckDuckGo Android
@@ -32,6 +44,16 @@ jobs:
             echo "::warning::$count upstream commits since the recorded baseline. Review before release."
           fi
 
+  android-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test_android_policy.py -v
+      - run: python3 scripts/offline_game_policy.py
+
   filters:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -39,7 +61,7 @@ jobs:
       run:
         working-directory: ad-blocking/ad-blocking-impl/native
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Check the lockfile against RustSec
@@ -58,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5

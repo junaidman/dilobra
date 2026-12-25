@@ -65,7 +65,7 @@ The browser bundles Comfortaa and Playfair Display for its own interface. Websit
 
 **Prefer code or documentation?** Explore [good first issues](https://github.com/junaidman/dilobra/contribute) and the [contributor walkthrough](CONTRIBUTING.md). For a larger idea, [start a discussion](https://github.com/junaidman/dilobra/discussions/categories/ideas).
 
-[Report a bug](https://github.com/junaidman/dilobra/issues/new?template=bug_report.yaml) · [Private feedback](https://dilobra.mohammadjunaid.site/feedback/) · [Help](https://dilobra.mohammadjunaid.site/help/) · [Sponsor the project](https://github.com/sponsors/junaidman)
+[Report a bug](https://github.com/junaidman/dilobra/issues/new?template=bug_report.yaml) · [Private feedback](https://dilobra.mohammadjunaid.site/feedback/) · [Security](SECURITY.md) · [Help](https://dilobra.mohammadjunaid.site/help/) · [Sponsor the project](https://github.com/sponsors/junaidman)
 
 ## Build from source
 
