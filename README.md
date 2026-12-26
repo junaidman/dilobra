@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="icon.png" width="96" height="96" alt="Dilobra app icon">
+</p>
+
+<p align="center">
   <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" width="430" alt="Dilobra private browser and its armadillo mascot">
 </p>
 
