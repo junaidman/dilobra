@@ -272,7 +272,7 @@ class SettingsSharedPreferences @Inject constructor(
 
     override var omnibarType: OmnibarType
         get() = OmnibarType.fromString(
-            preferences.getString(KEY_OMNIBAR_TYPE, OmnibarType.SINGLE_TOP.typeName) ?: OmnibarType.SINGLE_TOP.typeName,
+            preferences.getString(KEY_OMNIBAR_TYPE, OmnibarType.SPLIT.typeName) ?: OmnibarType.SPLIT.typeName,
         )
         set(value) = preferences.edit { putString(KEY_OMNIBAR_TYPE, value.typeName) }
 

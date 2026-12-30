@@ -22,6 +22,7 @@ apply from: "$rootProject.projectDir/gradle/android-library.gradle"
 
 dependencies {
     api project(':navigation-api')
+    api KotlinX.coroutines.core
 }
 
 android {

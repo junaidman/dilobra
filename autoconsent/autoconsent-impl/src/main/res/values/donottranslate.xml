@@ -15,5 +15,5 @@
   -->
 
 <resources>
-    <string name="autoconsentPopupBrand" translatable="false">DuckDuckGo</string>
+    <string name="autoconsentPopupBrand" translatable="false">Dilobra</string>
 </resources>

@@ -23,19 +23,9 @@
     android:background="@drawable/background_cookie_popup_sheet"
     android:theme="@style/ThemeOverlay.DuckDuckGo.Onboarding">
 
-    <ImageView
-        android:id="@+id/cookiePopupOptInIllustration"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/cookiePopupOptInIllustrationHeight"
-        android:importantForAccessibility="no"
-        android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:srcCompat="@drawable/onboarding_background_shoreline" />
-
     <ScrollView
         android:id="@+id/cookiePopupOptInScrollView"
+        android:fillViewport="true"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -44,37 +34,28 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="@dimen/keyline_5">
-
-            <ImageView
-                android:id="@+id/cookiePopupOptInLogo"
-                android:layout_width="@dimen/cookiePopupOptInLogoSize"
-                android:layout_height="@dimen/cookiePopupOptInLogoSize"
-                android:layout_marginTop="@dimen/keyline_7"
-                android:importantForAccessibility="no"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_duckduckgo_color_32" />
+            android:paddingVertical="@dimen/keyline_5">
 
             <com.duckduckgo.common.ui.view.text.DaxTextView
                 android:id="@+id/cookiePopupOptInBrand"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/keyline_3"
                 android:text="@string/autoconsentPopupBrand"
-                android:textAllCaps="true"
+                app:layout_constraintBottom_toTopOf="@id/cookiePopupOptInBubble"
+                app:layout_constraintVertical_chainStyle="packed"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cookiePopupOptInLogo"
+                app:layout_constraintTop_toTopOf="parent"
                 app:typography="onboarding_small_text" />
 
             <com.duckduckgo.common.ui.view.shape.DaxOnboardingBubbleCardView
                 android:id="@+id/cookiePopupOptInBubble"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/keyline_5"
-                android:layout_marginTop="@dimen/keyline_6"
+                android:layout_marginHorizontal="@dimen/keyline_4"
+                android:layout_marginTop="@dimen/keyline_4"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintWidth_max="480dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/cookiePopupOptInBrand"
@@ -84,7 +65,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingHorizontal="@dimen/cookiePopupOptInCardPadding"
-                    android:paddingTop="@dimen/keyline_6"
+                    android:paddingTop="@dimen/keyline_4"
                     android:paddingBottom="@dimen/cookiePopupOptInCardPadding">
 
                     <ImageView
@@ -95,40 +76,39 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:srcCompat="@drawable/cookie_popups_check_96" />
+                        app:srcCompat="@drawable/dilobra_cookies" />
 
                     <com.duckduckgo.common.ui.view.text.DaxTextView
                         android:id="@+id/cookiePopupOptInTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/keyline_3"
                         android:layout_marginTop="@dimen/keyline_4"
                         android:gravity="center_horizontal"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/cookiePopupOptInPictogram"
-                        app:typography="onboarding_title"
+                        app:typography="h2"
                         tools:text="@string/autoconsentPromptTitle" />
 
                     <com.duckduckgo.common.ui.view.text.DaxTextView
                         android:id="@+id/cookiePopupOptInDescription"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/keyline_3"
-                        android:layout_marginTop="@dimen/cookiePopupOptInSectionSpacing"
+                        android:layout_marginTop="@dimen/keyline_3"
                         android:gravity="center_horizontal"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/cookiePopupOptInTitle"
-                        app:typography="onboarding_body"
+                        app:typography="body1"
                         tools:text="@string/autoconsentPromptCpmOnMessage" />
 
-                    <com.duckduckgo.common.ui.view.button.DaxButtonBrand
+                    <com.duckduckgo.common.ui.view.button.DaxButtonPrimary
                         android:id="@+id/cookiePopupOptInAcceptButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/keyline_5"
-                        app:daxButtonBrandTypography="duckSans"
+                        android:layout_marginTop="@dimen/keyline_4"
+                        android:maxLines="3"
+                        app:daxButtonSize="large"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/cookiePopupOptInDescription"
@@ -138,19 +118,19 @@
                         android:id="@+id/cookiePopupOptInDeclineButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:textAppearance="@style/Typography.DuckDuckGo.Rebrand.ButtonDuckSans"
-                        android:theme="@style/ThemeOverlay.Rebrand"
+                        android:layout_marginTop="@dimen/keyline_1"
+                        android:maxLines="3"
+                        app:daxButtonSize="large"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/cookiePopupOptInAcceptButton"
-                        tools:ignore="DeprecatedWidgetInXml,InvalidDaxButtonDuckSans,InvalidDaxButtonProperty"
                         tools:text="@string/autoconsentPromptCpmOnSecondaryButton" />
 
                     <com.duckduckgo.common.ui.view.text.DaxTextView
                         android:id="@+id/cookiePopupOptInFootnote"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/keyline_5"
+                        android:layout_marginTop="@dimen/keyline_4"
                         android:gravity="center_horizontal"
                         android:text="@string/autoconsentPromptFootnote"
                         app:layout_constraintEnd_toEndOf="parent"

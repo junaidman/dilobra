@@ -20,8 +20,10 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.duckduckgo.adblocking.api.AppAdNetworkMatcher
 import com.duckduckgo.mobile.android.vpn.AppTpVpnFeature
 import com.duckduckgo.mobile.android.vpn.VpnFeaturesRegistry
+import com.duckduckgo.mobile.android.vpn.ads.AppAdStore
 import com.duckduckgo.mobile.android.vpn.dao.VpnAppTrackerBlockingDao
 import com.duckduckgo.mobile.android.vpn.processor.requestingapp.AppNameResolver
 import com.duckduckgo.mobile.android.vpn.processor.tcp.tracker.AppTrackerRecorder
@@ -36,6 +38,7 @@ import org.junit.runner.RunWith
 import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.whenever
 
@@ -47,6 +50,9 @@ class AppTrackerDetectorTest {
     private val vpnAppTrackerBlockingDao: VpnAppTrackerBlockingDao = mock()
     private val packageManager: PackageManager = mock()
     private val vpnFeaturesRegistry: VpnFeaturesRegistry = mock()
+
+    private val appAds: AppAdStore = mock()
+    private val matcher: AppAdNetworkMatcher = mock()
 
     private lateinit var appTrackerDetector: AppTrackerDetector
 
@@ -66,6 +72,8 @@ class AppTrackerDetectorTest {
             packageManager,
             vpnFeaturesRegistry,
             InstrumentationRegistry.getInstrumentation().targetContext,
+            appAds,
+            matcher,
         )
     }
 
@@ -345,6 +353,8 @@ class AppTrackerDetectorTest {
             packageManager,
             vpnFeaturesRegistry,
             InstrumentationRegistry.getInstrumentation().targetContext,
+            appAds,
+            matcher,
         )
 
         assertNull(appTrackerDetectorDisabled.evaluate(TEST_APP_TRACKER.hostname, APP_UID))
@@ -360,7 +370,59 @@ class AppTrackerDetectorTest {
         assertNull(appTrackerDetector.evaluate(TEST_APP_TRACKER.hostname, APP_UID))
     }
 
+    @Test
+    fun adNetworkIsBlockedWithoutInsertingTracker() {
+        whenever(appNameResolver.getPackageIdForUid(APP_UID)).thenReturn(APP_PACKAGE_ID)
+        whenever(appTrackerRepository.findTracker(AD_HOST, APP_PACKAGE_ID)).thenReturn(AppTrackerType.NotTracker)
+        whenever(appAds.enabled).thenReturn(true)
+        whenever(appAds.enabledFor(APP_PACKAGE_ID)).thenReturn(true)
+        whenever(matcher.matches(AD_HOST)).thenReturn(true)
+
+        assertEquals(AppTrackerDetector.AppAd, appTrackerDetector.evaluate(AD_HOST, APP_UID))
+        verify(appAds).record(APP_PACKAGE_ID)
+        verifyNoInteractions(appTrackerRecorder)
+    }
+
+    @Test
+    fun appOptOutAllowsAdsButKeepsTrackerProtection() {
+        whenever(appNameResolver.getPackageIdForUid(APP_UID)).thenReturn(APP_PACKAGE_ID)
+        whenever(appTrackerRepository.findTracker(AD_HOST, APP_PACKAGE_ID)).thenReturn(AppTrackerType.NotTracker)
+        whenever(appAds.enabled).thenReturn(true)
+        whenever(appAds.enabledFor(APP_PACKAGE_ID)).thenReturn(false)
+        assertNull(appTrackerDetector.evaluate(AD_HOST, APP_UID))
+        whenever(appTrackerRepository.findTracker(AD_HOST, APP_PACKAGE_ID)).thenReturn(AppTrackerType.ThirdParty(TEST_APP_TRACKER))
+        assertEquals(true, appTrackerDetector.evaluate(AD_HOST, APP_UID) is AppTrackerDetector.AppTracker)
+        verifyNoInteractions(matcher)
+    }
+
+    @Test
+    fun overlappingAdAndTrackerIsCountedOnceAndRespectsDomainExceptions() {
+        whenever(appNameResolver.getPackageIdForUid(APP_UID)).thenReturn(APP_PACKAGE_ID)
+        whenever(appTrackerRepository.findTracker(AD_HOST, APP_PACKAGE_ID)).thenReturn(AppTrackerType.ThirdParty(TEST_APP_TRACKER))
+        whenever(appAds.enabled).thenReturn(true)
+        whenever(appAds.enabledFor(APP_PACKAGE_ID)).thenReturn(true)
+        whenever(matcher.matches(AD_HOST)).thenReturn(true)
+        assertEquals(AppTrackerDetector.AppAd, appTrackerDetector.evaluate(AD_HOST, APP_UID))
+
+        whenever(vpnAppTrackerBlockingDao.getRuleByTrackerDomain(AD_HOST)).thenReturn(
+            AppTrackerExceptionRule(AD_HOST, listOf(APP_PACKAGE_ID)),
+        )
+        assertNull(appTrackerDetector.evaluate(AD_HOST, APP_UID))
+        verify(appAds).record(APP_PACKAGE_ID)
+        verifyNoInteractions(appTrackerRecorder)
+    }
+
+    @Test
+    fun masterSwitchSkipsAdMatching() {
+        whenever(appNameResolver.getPackageIdForUid(APP_UID)).thenReturn(APP_PACKAGE_ID)
+        whenever(appTrackerRepository.findTracker(AD_HOST, APP_PACKAGE_ID)).thenReturn(AppTrackerType.NotTracker)
+        whenever(appAds.enabled).thenReturn(false)
+        assertNull(appTrackerDetector.evaluate(AD_HOST, APP_UID))
+        verifyNoInteractions(matcher)
+    }
+
     companion object {
+        private const val AD_HOST = "ads.unity3d.com"
         private const val APP_UID = 55
         private const val APP_PACKAGE_ID = "com.app.name"
         private val APP_ORIGINATING_APP = AppNameResolver.OriginatingApp(APP_PACKAGE_ID, "testApp")

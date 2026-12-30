@@ -183,6 +183,8 @@ class BraveEngine @Inject constructor(private val context: Context) {
 @Keep
 internal object BraveNative {
     external fun initialize(data: ByteArray): Boolean
+    external fun initializeAppAds(data: ByteArray): Boolean
+    external fun shouldBlockAppDomain(domain: String): Boolean
     external fun shouldBlock(url: String, page: String, type: String, method: String): Boolean
     external fun compileLists(text: ByteArray): ByteArray?
     external fun pageScript(page: String, tokens: String): String?

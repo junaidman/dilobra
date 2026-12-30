@@ -41,12 +41,12 @@
 
             <ImageView
                 android:id="@+id/adBlockingHeaderIcon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="128dp"
+                android:layout_height="128dp"
                 android:layout_gravity="center"
                 android:layout_marginTop="@dimen/keyline_5"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ad_blocking_128" />
+                android:src="@drawable/dilobra_web_ads" />
 
             <com.duckduckgo.common.ui.view.text.DaxTextView
                 android:id="@+id/adBlockingHeaderTitle"
@@ -104,6 +104,28 @@
                 android:layout_height="wrap_content"
                 app:primaryText="@string/dilobra_test_ads"
                 app:secondaryText="@string/dilobra_test_site" />
+
+            <com.duckduckgo.common.ui.view.divider.HorizontalDivider
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="@dimen/keyline_2" />
+
+            <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
+                android:id="@+id/appAdsToggle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:primaryText="@string/dilobra_app_ads_switch"
+                app:showSwitch="true" />
+
+            <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
+                android:id="@+id/appAdsSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:leadingIcon="@drawable/dilobra_app_ads"
+                app:leadingIconSize="large"
+                app:primaryText="@string/dilobra_app_ads_settings"
+                app:secondaryText="@string/dilobra_app_ads_settings_summary"
+                app:trailingIcon="@drawable/ic_chevron_right_24" />
 
             <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
                 android:id="@+id/segmentSkipModeEntry"

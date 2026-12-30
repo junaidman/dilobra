@@ -5,4 +5,10 @@
     <string name="dilobra_block_ads" translatable="false">Block ads on websites</string>
     <string name="dilobra_test_ads" translatable="false">Super AdBlock Test</string>
     <string name="dilobra_test_site" translatable="false">Open superadblocktest.com in a new tab</string>
+    <string name="dilobra_app_ads_switch">Block ads in other apps</string>
+    <string name="dilobra_app_ads_on">Active through the local VPN</string>
+    <string name="dilobra_app_ads_waiting">Turn on App Tracking Protection to start blocking</string>
+    <string name="dilobra_app_ads_off">Off for all apps</string>
+    <string name="dilobra_app_ads_settings">App Ad Blocking</string>
+    <string name="dilobra_app_ads_settings_summary">View blocked requests and choose apps</string>
 </resources>

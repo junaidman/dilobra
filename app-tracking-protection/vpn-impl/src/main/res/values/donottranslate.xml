@@ -41,4 +41,22 @@
     <string name="vpn_NewTabSectionSettingsTitle">App Tracking Protection Status</string>
     <string name="vpnMenuTitle">VPN</string>
 
+    <string name="app_ads_title">App Ad Blocking</string>
+    <string name="app_ads_toggle">Block ads in other apps</string>
+    <string name="app_ads_active">Active through App Tracking Protection</string>
+    <string name="app_ads_disabled">Off. Your app choices are saved.</string>
+    <string name="app_ads_waiting">Waiting for the local VPN</string>
+    <string name="app_ads_setup">Turn on App Tracking Protection</string>
+    <string name="app_ads_detail">Dilobra checks ad network domains on your device. Ads served from the same domain as app content can still appear.</string>
+    <string name="app_ads_summary">Ad requests blocked</string>
+    <string name="app_ads_apps">Your apps</string>
+    <string name="app_ads_excluded">Excluded from the VPN</string>
+    <string name="app_ads_excluded_count">Excluded from the VPN · %1$s</string>
+    <string name="app_ads_loading">Loading apps…</string>
+    <string name="app_ads_empty">No eligible apps found</string>
+    <string name="app_ads_hint">Turning off ad blocking for an app keeps its tracker protection settings.</string>
+    <plurals name="app_ads_count">
+        <item quantity="one">%1$,d request blocked</item>
+        <item quantity="other">%1$,d requests blocked</item>
+    </plurals>
 </resources>

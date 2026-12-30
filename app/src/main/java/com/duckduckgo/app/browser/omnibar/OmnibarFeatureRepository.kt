@@ -49,43 +49,33 @@ open class OmnibarFeatureRepository @Inject constructor(
     private val dispatcherProvider: DispatcherProvider,
     @AppCoroutineScope private val coroutineScope: CoroutineScope,
 ) : OmnibarRepository, MainProcessLifecycleObserver, PrivacyConfigCallbackPlugin {
-    private var isSplitOmnibarFlagEnabled: Boolean = false
     private var isNewCustomTabFlagEnabled: Boolean = false
 
     override val omnibarType: OmnibarType
         get() = settingsDataStore.omnibarType
 
     override val isSplitOmnibarAvailable: Boolean
-        get() = isSplitOmnibarFlagEnabled
+        get() = true
 
     override val isNewCustomTabEnabled: Boolean
         get() = isNewCustomTabFlagEnabled
 
     override fun onStart(owner: LifecycleOwner) {
         coroutineScope.launch(dispatcherProvider.io()) {
-            isSplitOmnibarFlagEnabled = browserFeatures.splitOmnibar().isEnabled()
             isNewCustomTabFlagEnabled = browserFeatures.newCustomTab().isEnabled()
 
-            resetOmnibarTypeIfNecessary()
-        }
-    }
-
-    private fun resetOmnibarTypeIfNecessary() {
-        if (settingsDataStore.omnibarType == OmnibarType.SPLIT && !isSplitOmnibarAvailable) {
-            settingsDataStore.isSplitOmnibarSelected = true
-            settingsDataStore.omnibarType = OmnibarType.SINGLE_TOP
-        } else if (settingsDataStore.isSplitOmnibarSelected && isSplitOmnibarAvailable) {
-            // Restore user's choice if the feature is re-enabled
-            settingsDataStore.omnibarType = OmnibarType.SPLIT
-            settingsDataStore.isSplitOmnibarSelected = false
+            if (settingsDataStore.isSplitOmnibarSelected) {
+                // Recover a Split selection hidden by the old remote feature gate.
+                if (settingsDataStore.omnibarType == OmnibarType.SINGLE_TOP) {
+                    settingsDataStore.omnibarType = OmnibarType.SPLIT
+                }
+                settingsDataStore.isSplitOmnibarSelected = false
+            }
         }
     }
 
     override fun onPrivacyConfigDownloaded() {
         coroutineScope.launch(dispatcherProvider.io()) {
-            if (settingsDataStore.omnibarType != OmnibarType.SPLIT) {
-                isSplitOmnibarFlagEnabled = browserFeatures.splitOmnibar().isEnabled()
-            }
             isNewCustomTabFlagEnabled = browserFeatures.newCustomTab().isEnabled()
         }
     }

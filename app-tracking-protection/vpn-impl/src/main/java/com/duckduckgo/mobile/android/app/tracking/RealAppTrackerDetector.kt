@@ -19,10 +19,12 @@ package com.duckduckgo.mobile.android.app.tracking
 import android.content.Context
 import android.content.pm.PackageManager
 import android.util.LruCache
+import com.duckduckgo.adblocking.api.AppAdNetworkMatcher
 import com.duckduckgo.common.utils.extensions.isDdgApp
 import com.duckduckgo.di.scopes.VpnScope
 import com.duckduckgo.mobile.android.vpn.AppTpVpnFeature
 import com.duckduckgo.mobile.android.vpn.VpnFeaturesRegistry
+import com.duckduckgo.mobile.android.vpn.ads.AppAdStore
 import com.duckduckgo.mobile.android.vpn.apps.isSystemApp
 import com.duckduckgo.mobile.android.vpn.dao.VpnAppTrackerBlockingDao
 import com.duckduckgo.mobile.android.vpn.model.TrackingApp
@@ -46,6 +48,8 @@ class RealAppTrackerDetector constructor(
     private val packageManager: PackageManager,
     private val vpnFeaturesRegistry: VpnFeaturesRegistry,
     private val context: Context,
+    private val appAds: AppAdStore,
+    private val adMatcher: AppAdNetworkMatcher,
 ) : AppTrackerDetector {
 
     private fun isAppTpDisabled(): Boolean {
@@ -55,7 +59,7 @@ class RealAppTrackerDetector constructor(
     // cache packageId -> app name
     private val appNamesCache = LruCache<String, AppNameResolver.OriginatingApp>(100)
 
-    override fun evaluate(domain: String, uid: Int): AppTrackerDetector.AppTracker? {
+    override fun evaluate(domain: String, uid: Int): AppTrackerDetector.BlockedRequest? {
         // Check if AppTP is enabled first
         if (isAppTpDisabled()) {
             logcat { "App tracker detector is DISABLED" }
@@ -70,36 +74,41 @@ class RealAppTrackerDetector constructor(
             return null
         }
 
-        when (val type = appTrackerRepository.findTracker(domain, packageId)) {
-            AppTrackerType.NotTracker -> return null
-            is AppTrackerType.FirstParty -> return null
-            is AppTrackerType.ThirdParty -> {
-                if (isTrackerInExceptionRules(packageId = packageId, hostname = domain)) return null
+        val type = appTrackerRepository.findTracker(domain, packageId)
+        if (type is AppTrackerType.FirstParty) return null
 
-                val trackingApp = appNamesCache[packageId] ?: appNameResolver.getAppNameForPackageId(packageId)
-                appNamesCache.put(packageId, trackingApp)
+        val ad = appAds.enabled && appAds.enabledFor(packageId) && adMatcher.matches(domain)
+        if (!ad && type !is AppTrackerType.ThirdParty) return null
+        if (isTrackerInExceptionRules(packageId, domain)) return null
 
-                // if the app name is unknown, do not block
-                if (trackingApp.isUnknown()) return null
-
-                VpnTracker(
-                    trackerCompanyId = type.tracker.trackerCompanyId,
-                    company = type.tracker.owner.name,
-                    companyDisplayName = type.tracker.owner.displayName,
-                    domain = type.tracker.hostname,
-                    trackingApp = TrackingApp(trackingApp.packageId, trackingApp.appName),
-                ).run {
-                    appTrackerRecorder.insertTracker(this)
-                }
-                return AppTrackerDetector.AppTracker(
-                    domain = type.tracker.hostname,
-                    uid = uid,
-                    trackerCompanyDisplayName = type.tracker.owner.displayName,
-                    trackingAppId = trackingApp.packageId,
-                    trackingAppName = trackingApp.appName,
-                )
-            }
+        val app = appNamesCache[packageId] ?: appNameResolver.getAppNameForPackageId(packageId).also {
+            appNamesCache.put(packageId, it)
         }
+        if (app.isUnknown()) return null
+
+        // Classify a connection once. A tracker still blocks if only the ad switch is off.
+        if (ad) {
+            appAds.record(packageId)
+            return AppTrackerDetector.AppAd
+        }
+        if (type !is AppTrackerType.ThirdParty) return null
+        val tracker = type.tracker
+        appTrackerRecorder.insertTracker(
+            VpnTracker(
+                trackerCompanyId = tracker.trackerCompanyId,
+                company = tracker.owner.name,
+                companyDisplayName = tracker.owner.displayName,
+                domain = tracker.hostname,
+                trackingApp = TrackingApp(app.packageId, app.appName),
+            ),
+        )
+        return AppTrackerDetector.AppTracker(
+            domain = tracker.hostname,
+            uid = uid,
+            trackerCompanyDisplayName = tracker.owner.displayName,
+            trackingAppId = app.packageId,
+            trackingAppName = app.appName,
+        )
     }
 
     private fun isTrackerInExceptionRules(
@@ -140,6 +149,8 @@ object AppTrackerDetectorModule {
         packageManager: PackageManager,
         vpnFeaturesRegistry: VpnFeaturesRegistry,
         context: Context,
+        appAds: AppAdStore,
+        adMatcher: AppAdNetworkMatcher,
     ): AppTrackerDetector {
         return RealAppTrackerDetector(
             appTrackerRepository = appTrackerRepository,
@@ -149,6 +160,8 @@ object AppTrackerDetectorModule {
             packageManager = packageManager,
             vpnFeaturesRegistry = vpnFeaturesRegistry,
             context = context,
+            appAds = appAds,
+            adMatcher = adMatcher,
         )
     }
 }

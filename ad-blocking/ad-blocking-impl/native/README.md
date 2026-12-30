@@ -33,3 +33,11 @@ To update the bundled snapshot, refresh the source files, review their headers a
 ## Verification
 
 Run the module tests from the repository root with `./gradlew :ad-blocking-impl:testDebugUnitTest`. Check the browser's ad blocking switch and site exceptions with a real WebView. An ordinary article and its images should load, a blocked cross-origin fetch should reject, a blocked image should receive HTTP 403, and disabling protection on the page should bypass both network filtering and page cleanup. A different tracker protection may still block a known tracker independently.
+
+## App Ad Blocking
+
+The local App Tracking Protection VPN can also block connections to dedicated advertising hosts. The VPN only supplies a host name and app identity. During the normal native build, the same Brave Rust compiler creates a second bundled snapshot, `dilobra-app-ads.dat`, from unconditional EasyList host rules, whole-host exceptions and the reviewed mobile endpoints in `filters/dilobra-app-ads.txt`. Website updates replace only the browser snapshot. App rules change with the APK. The VPN performs no TLS interception, URL reconstruction from packets, cosmetic filtering or script injection. Ads on shared content domains can still appear.
+
+`AppAdNetworkMatcher` exposes the host check to the VPN. The VPN uses `AppAdBlocking` to share the user preference and running state with Ad Blocking settings. The default is enabled, subject to the user's App Tracking Protection setup and Android VPN permission. The App Ad Blocking page only affects ad filtering. The VPN's app exclusions, first-party classifications, and domain exceptions take precedence. A matching ad is counted once. If ad filtering is disabled, the original tracker detector still applies.
+
+The app and VPN processes share local preferences for the master switch, per-package opt-outs and cumulative blocked request counts. Only the VPN writes counters. Counts represent network attempts, which may include retries. No domain history or request payloads are stored by this feature. The system shows a waiting state whenever the App Tracking Protection VPN is inactive.

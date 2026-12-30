@@ -62,15 +62,15 @@ class OmnibarFeatureRepositoryTest {
     }
 
     @Test
-    fun `given split omnibar enabled when split omnibar is disabled then omnibar type is reset`() = runTest {
+    fun `split remains available even when the remote flag is off`() = runTest {
         fakeSettingsDataStore.omnibarType = OmnibarType.SPLIT
         browserFeatures.splitOmnibar().setRawStoredState(Toggle.State(enable = false))
         createTestee()
 
         testee.onStart(mockLifecycleOwner)
 
-        assertFalse(testee.isSplitOmnibarAvailable)
-        assertEquals(OmnibarType.SINGLE_TOP, fakeSettingsDataStore.omnibarType)
+        assertTrue(testee.isSplitOmnibarAvailable)
+        assertEquals(OmnibarType.SPLIT, fakeSettingsDataStore.omnibarType)
     }
 
     @Test
@@ -97,13 +97,14 @@ class OmnibarFeatureRepositoryTest {
     }
 
     @Test
-    fun `when split omnibar not available then split omnibar enabled is false`() = runTest {
+    fun `saved bottom selection survives config updates`() = runTest {
         browserFeatures.splitOmnibar().setRawStoredState(Toggle.State(enable = false))
-        fakeSettingsDataStore.omnibarType = OmnibarType.SPLIT
+        fakeSettingsDataStore.omnibarType = OmnibarType.SINGLE_BOTTOM
         createTestee()
         testee.onStart(mockLifecycleOwner)
+        testee.onPrivacyConfigDownloaded()
 
-        assertFalse(testee.omnibarType == OmnibarType.SPLIT)
+        assertEquals(OmnibarType.SINGLE_BOTTOM, testee.omnibarType)
     }
 
     @Test

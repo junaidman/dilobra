@@ -37,7 +37,6 @@ import com.duckduckgo.navigation.api.GlobalActivityStarter
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
-import com.duckduckgo.mobile.android.R as CommonR
 
 @InjectWith(ViewScope::class)
 class AdBlockingProtectionsSettingsEntryView @JvmOverloads constructor(
@@ -53,7 +52,7 @@ class AdBlockingProtectionsSettingsEntryView @JvmOverloads constructor(
     lateinit var globalActivityStarter: GlobalActivityStarter
 
     private val listItem = SettingsListItem(context).apply {
-        setLeadingIconResource(CommonR.drawable.ads_blocked_color_24)
+        setLeadingIconResource(R.drawable.dilobra_web_ads)
         setPrimaryText(context.getString(R.string.ad_blocking_settings_title_v2))
         setStatus(true)
     }

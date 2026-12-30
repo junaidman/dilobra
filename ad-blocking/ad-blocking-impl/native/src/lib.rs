@@ -10,7 +10,7 @@ use jni::{
 use std::{
     panic::catch_unwind,
     ptr,
-    sync::{Arc, RwLock},
+    sync::{Arc, OnceLock, RwLock},
 };
 
 static ENGINE: RwLock<Option<Arc<Engine>>> = RwLock::new(None);
@@ -73,6 +73,73 @@ pub extern "system" fn Java_com_duckduckgo_adblocking_impl_BraveNative_shouldBlo
         (url.into(), page.into(), kind.into(), method.into());
     catch_unwind(|| active().is_some_and(|engine| matches(&engine, &url, &page, &kind, &method)))
         .unwrap_or(false) as jboolean
+}
+
+// Browser rule updates must never replace the domain-only VPN rules.
+static APP_ADS: OnceLock<Engine> = OnceLock::new();
+
+#[no_mangle]
+pub extern "system" fn Java_com_duckduckgo_adblocking_impl_BraveNative_initializeAppAds(
+    env: JNIEnv,
+    _: JObject,
+    data: JByteArray,
+) -> jboolean {
+    let Ok(bytes) = env.convert_byte_array(data) else {
+        return 0;
+    };
+    catch_unwind(|| {
+        let mut engine = Engine::default();
+        if engine.deserialize(&bytes).is_err() {
+            return false;
+        }
+        APP_ADS.get_or_init(|| engine);
+        true
+    })
+    .unwrap_or(false) as jboolean
+}
+
+fn blocks_app_domain(engine: &Engine, host: &str) -> bool {
+    let host = host.strip_suffix('.').unwrap_or(host);
+    if host.len() > 253
+        || !host.contains('.')
+        || host.split('.').any(|label| {
+            label.is_empty()
+                || label.len() > 63
+                || label.starts_with('-')
+                || label.ends_with('-')
+                || !label
+                    .bytes()
+                    .all(|c| c.is_ascii_alphanumeric() || c == b'-')
+        })
+        || !host
+            .rsplit('.')
+            .next()
+            .unwrap_or("")
+            .bytes()
+            .any(|c| c.is_ascii_alphabetic())
+    {
+        return false;
+    }
+    let url = format!("https://{}/", host.to_ascii_lowercase());
+    matches(engine, &url, &url, "other", "GET")
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_duckduckgo_adblocking_impl_BraveNative_shouldBlockAppDomain(
+    mut env: JNIEnv,
+    _: JObject,
+    domain: JString,
+) -> jboolean {
+    let Ok(host) = env.get_string(&domain) else {
+        return 0;
+    };
+    let host: String = host.into();
+    catch_unwind(|| {
+        APP_ADS
+            .get()
+            .is_some_and(|engine| blocks_app_domain(engine, &host))
+    })
+    .unwrap_or(false) as jboolean
 }
 
 fn recompile(bytes: &[u8]) -> Option<Vec<u8>> {
@@ -158,6 +225,58 @@ pub extern "system" fn Java_com_duckduckgo_adblocking_impl_BraveNative_pageScrip
 mod tests {
     use super::*;
     use adblock::{lists::ParseOptions, FilterSet};
+
+    #[test]
+    fn app_rules_only_match_whole_domains() {
+        let engine = filters::compile_app_ads(
+            "||ads.example.org^\n@@||ok.ads.example.org^\n||media.example.org/preroll\n||cdn.example.org^$script",
+        );
+        assert!(blocks_app_domain(&engine, "A.AdS.Example.org."));
+        for host in [
+            "ok.ads.example.org",
+            "notads.example.org",
+            "media.example.org",
+            "cdn.example.org",
+            "ads.example.org/abc",
+            "x@ads.example.org",
+            "a..ads.example.org",
+            "127.0.0.1",
+            "::1",
+            "",
+            "ads.example.org:443",
+        ] {
+            assert!(!blocks_app_domain(&engine, host), "{host}");
+        }
+    }
+
+    #[test]
+    fn app_snapshot_separates_ads_from_shared_services() {
+        let rules = filters::compile_app_ads(include_str!("../easylist.txt")).serialize();
+        let mut engine = Engine::default();
+        engine.deserialize(&rules).unwrap();
+        for host in [
+            "googleads.g.doubleclick.net",
+            "pagead2.googlesyndication.com",
+            "ads.unity3d.com",
+            "ms.applovin.com",
+            "ads.inmobi.com",
+            "ads.vungle.com",
+        ] {
+            assert!(blocks_app_domain(&engine, host), "{host}");
+        }
+        for host in [
+            "graph.facebook.com",
+            "google.com",
+            "youtube.com",
+            "google-analytics.com",
+            "api.stripe.com",
+            "fonts.googleapis.com",
+            "github.com",
+            "unity3d.com",
+        ] {
+            assert!(!blocks_app_domain(&engine, host), "{host}");
+        }
+    }
 
     #[test]
     fn checks_real_rules_and_respects_exceptions() {

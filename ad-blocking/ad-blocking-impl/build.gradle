@@ -115,6 +115,7 @@ dependencies {
 
     implementation project(path: ':ad-blocking-api')
     implementation project(path: ':app-build-config-api')
+    implementation project(':app-tracking-api')
     implementation project(path: ':browser-api')
     implementation project(path: ':codegen-annotations')
     implementation project(path: ':common-utils')

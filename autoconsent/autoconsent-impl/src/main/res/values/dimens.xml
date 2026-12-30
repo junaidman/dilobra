@@ -17,11 +17,8 @@
 <resources>
     <bool name="lockedInPortraitMode">true</bool>
 
-    <dimen name="cookiePopupOptInLogoSize">32dp</dimen>
     <dimen name="cookiePopupOptInPictogramSize">96dp</dimen>
-    <dimen name="cookiePopupOptInIllustrationHeight">180dp</dimen>
 
     <!-- No keyline matches these two, hence the local dimens. -->
     <dimen name="cookiePopupOptInCardPadding">20dp</dimen>
-    <dimen name="cookiePopupOptInSectionSpacing">28dp</dimen>
 </resources>
