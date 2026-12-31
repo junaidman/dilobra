@@ -9,7 +9,6 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.duckduckgo.codegen.annotations.ContributeToActivityStarter
@@ -56,7 +55,6 @@ class AppAdBlockingActivity : DuckDuckGoActivity() {
 
         val header = HeaderAppAdBlockingBinding.inflate(layoutInflater, binding.apps, false)
         val rows = AppsAdapter(viewModel::setAppEnabled, ::openVpn)
-        binding.apps.layoutManager = LinearLayoutManager(this)
         binding.apps.itemAnimator = null
         binding.apps.adapter = ConcatAdapter(HeaderAdapter(header), rows)
         header.master.isEnabled = false
