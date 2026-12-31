@@ -76,7 +76,7 @@ internal class PageTranslator(
         val page = current() ?: return
         val url = page.url ?: return
         if (url.toUri().scheme !in listOf("https", "http")) return
-        if (!manual && (!prefs.getBoolean("auto", true) || page.progress < 100 || !visible())) return
+        if (!manual && (!prefs.getBoolean("auto", true) || !visible())) return
         if (visited == url) {
             if (!manual) return
             if (translated) {
@@ -94,22 +94,25 @@ internal class PageTranslator(
         task = scope.launch {
             try {
                 if (!manual) delay(550)
-                if (current() !== page || url != page.url || !visible()) {
+                if (current() !== page || url != page.url || !visible() || (!manual && page.progress < 100)) {
                     visited = null
                     return@launch
                 }
+                val sample = JSONArray(page.evaluate(SAMPLE))
+                if (!manual && sample.optInt(1) < 30) return@launch
+                val raw = sample.optString(0).trim()
+                val preferred = prefs.getString("target", null) ?: Locale.getDefault().toLanguageTag()
+                if (!manual && raw.equals(preferred, ignoreCase = true)) return@launch
                 val packs = withContext(dispatchers.io()) { OfflinePacks(context) }
                 available = packs.languages
                 target = prefs.getString("target", null)?.takeIf { it in available }
                     ?: normalize(Locale.getDefault().toLanguageTag()).ifBlank { "en" }
-                val sample = JSONArray(page.evaluate(SAMPLE))
-                val raw = sample.optString(0).trim()
                 source = normalize(raw)
                 if (raw.isBlank() || raw.equals("und", true)) {
                     val detector = withContext(dispatchers.io()) { packs.script("detect.js") }
                     source = normalize(JSONArray(page.evaluate(detector)).optString(0))
                 }
-                if (!manual && (sample.optInt(1) < 30 || source.isBlank() || source == target)) return@launch
+                if (!manual && (source.isBlank() || source == target)) return@launch
                 if (source.isBlank() || source == target) {
                     banner(R.string.dilobraSameLanguage, R.string.dilobraClose) { hide() }
                     languages(source.isBlank())
@@ -208,7 +211,7 @@ internal class PageTranslator(
         else context.getString(R.string.dilobraFromTo, name(source), name(target))
         ui.command.text = if (size == 0L) context.getString(button) else context.getString(button, (size + 999_999) / 1_000_000)
         ui.command.setOnClickListener { action() }
-        ui.gear.isEnabled = task?.isActive != true || heading != R.string.dilobraDownloading
+        ui.gear.isEnabled = heading != R.string.dilobraDownloading
     }
 
     private fun done() {

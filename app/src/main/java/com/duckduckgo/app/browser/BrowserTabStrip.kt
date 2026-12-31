@@ -2,6 +2,7 @@ package com.duckduckgo.app.browser
 
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.net.toUri
@@ -30,6 +31,13 @@ internal class BrowserTabStrip(
 
     private class Holder(val row: ItemStripTabBinding) : RecyclerView.ViewHolder(row.root) {
         var icon: Job? = null
+    }
+
+    private val gestures = object : RecyclerView.SimpleOnItemTouchListener() {
+        override fun onInterceptTouchEvent(rv: RecyclerView, event: MotionEvent): Boolean {
+            if (event.actionMasked == MotionEvent.ACTION_DOWN) rv.parent?.requestDisallowInterceptTouchEvent(true)
+            return false
+        }
     }
 
     private val adapter = object : RecyclerView.Adapter<Holder>() {
@@ -69,6 +77,7 @@ internal class BrowserTabStrip(
         list.layoutManager = layout
         list.adapter = adapter
         list.itemAnimator = null
+        list.addOnItemTouchListener(gestures)
         list.onFlingListener = object : RecyclerView.OnFlingListener() {
             override fun onFling(velocityX: Int, velocityY: Int): Boolean {
                 if (abs(velocityX) < list.resources.displayMetrics.density * 480) return false
@@ -98,6 +107,7 @@ internal class BrowserTabStrip(
     }
 
     fun release() {
+        list.removeOnItemTouchListener(gestures)
         list.onFlingListener = null
         list.adapter = null
     }
