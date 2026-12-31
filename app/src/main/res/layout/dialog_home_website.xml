@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp">
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/websiteName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textCapWords"
+        android:maxLength="60"
+        android:imeOptions="actionNext"
+        android:hint="@string/homeSiteName" />
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/websiteUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textUri|textNoSuggestions"
+        android:maxLength="4096"
+        android:imeOptions="actionDone"
+        android:hint="@string/homeSiteAddress" />
+</LinearLayout>

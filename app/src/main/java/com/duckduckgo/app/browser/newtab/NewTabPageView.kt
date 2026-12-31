@@ -33,10 +33,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.findViewTreeViewModelStoreOwner
 import androidx.lifecycle.lifecycleScope
-import com.duckduckgo.app.browser.BrowserActivity
 import com.duckduckgo.app.browser.databinding.ViewNewTabBinding
 import com.duckduckgo.app.browser.favicon.FaviconManager
-import com.duckduckgo.browsermode.api.BrowserMode
 import com.duckduckgo.app.browser.newtab.NewTabPageViewModel.Command
 import com.duckduckgo.app.browser.newtab.NewTabPageViewModel.Command.DismissMessage
 import com.duckduckgo.app.browser.newtab.NewTabPageViewModel.Command.LaunchAddWidget
@@ -67,8 +65,6 @@ import com.duckduckgo.common.utils.DispatcherProvider
 import com.duckduckgo.common.utils.plugins.PluginPoint
 import com.duckduckgo.di.android.support.AndroidSupportInjection
 import com.duckduckgo.di.scopes.ViewScope
-import com.duckduckgo.duckchat.api.DuckChatEntryPoint
-import com.duckduckgo.duckchat.impl.DuckChatInternal
 import com.duckduckgo.mobile.android.app.tracking.ui.AppTrackingProtectionScreens.AppTrackerOnboardingActivityWithEmptyParamsParams
 import com.duckduckgo.navigation.api.GlobalActivityStarter
 import com.duckduckgo.navigation.api.GlobalActivityStarter.DeeplinkActivityParams
@@ -97,9 +93,6 @@ class NewTabPageView @JvmOverloads constructor(
 
     @Inject
     lateinit var globalActivityStarter: GlobalActivityStarter
-
-    @Inject
-    lateinit var duckChat: DuckChatInternal
 
     @Inject
     lateinit var browserNav: BrowserNav
@@ -149,7 +142,6 @@ class NewTabPageView @JvmOverloads constructor(
         ViewModelProvider(owner = owner, factory = providerFactory)[NewTabPageViewModel::class.java]
     }
 
-    private val aiVisibilityJob = ConflatedJob()
     private val conflatedStateJob = ConflatedJob()
     private val conflatedCommandJob = ConflatedJob()
     private var nextStepsSectionJob: Job? = null
@@ -175,24 +167,6 @@ class NewTabPageView @JvmOverloads constructor(
             .onEach { processCommands(it) }
             .launchIn(findViewTreeLifecycleOwner()?.lifecycleScope!!)
 
-        aiVisibilityJob += duckChat.observeEnableDuckChatUserSetting()
-            .onEach { binding.dilobraAiPill.isVisible = it }
-            .launchIn(findViewTreeLifecycleOwner()?.lifecycleScope!!)
-
-        binding.dilobraAiPill.setOnClickListener {
-            val activity = context as? BrowserActivity
-            if (activity != null && (activity.currentBrowserMode == BrowserMode.FIRE || !duckChat.isEnabled())) {
-                // Use the current profile, without restoring a regular chat in a Fire tab.
-                activity.launchNewTab(query = "https://duck.ai/chat", browserMode = activity.currentBrowserMode)
-            } else {
-                duckChat.openDuckChat(DuckChatEntryPoint.BROWSING_MENU_NTP)
-            }
-        }
-        binding.dilobraFirePill.setOnClickListener {
-            val activity = context as? BrowserActivity ?: return@setOnClickListener
-            activity.launchNewTab(browserMode = BrowserMode.FIRE, animated = true)
-        }
-
         disableViewStateSaving()
     }
 
@@ -200,7 +174,6 @@ class NewTabPageView @JvmOverloads constructor(
         super.onDetachedFromWindow()
 
         findViewTreeLifecycleOwner()?.lifecycle?.removeObserver(viewModel)
-        aiVisibilityJob.cancel()
         conflatedStateJob.cancel()
         conflatedCommandJob.cancel()
         nextStepsSectionJob?.cancel()
@@ -249,18 +222,14 @@ class NewTabPageView @JvmOverloads constructor(
 
         if (viewState.showFireTabEmptyState) {
             binding.fireTabEmptyState.root.show()
-            binding.dilobraHomePills.gone()
             binding.indonesiaNewTabSectionView.gone()
-            binding.appTrackingProtectionStateView.gone()
             binding.messageCta.gone()
             hideNextStepsSection()
             binding.focusedFavourites.gone()
             return
         }
         binding.fireTabEmptyState.root.gone()
-        binding.dilobraHomePills.show()
         binding.indonesiaNewTabSectionView.show()
-        binding.appTrackingProtectionStateView.show()
 
         if (viewState.showNextSteps) {
             binding.messageCta.gone()

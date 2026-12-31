@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-31. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2024 DuckDuckGo
  *
@@ -41,11 +42,9 @@ import com.duckduckgo.di.scopes.AppScope
 import com.duckduckgo.di.scopes.ViewScope
 import com.duckduckgo.mobile.android.vpn.R
 import com.duckduckgo.mobile.android.vpn.databinding.FragmentDeviceShieldCtaBinding
-import com.duckduckgo.mobile.android.vpn.feature.removal.VpnFeatureRemover
 import com.duckduckgo.mobile.android.vpn.pixels.DeviceShieldPixels
 import com.duckduckgo.mobile.android.vpn.state.VpnStateMonitor.VpnRunningState.ENABLED
 import com.duckduckgo.mobile.android.vpn.state.VpnStateMonitor.VpnStopReason.REVOKED
-import com.duckduckgo.mobile.android.vpn.ui.onboarding.VpnStore
 import com.duckduckgo.mobile.android.vpn.ui.privacyreport.PrivacyReportViewModel
 import com.duckduckgo.mobile.android.vpn.ui.privacyreport.PrivacyReportViewModel.PrivacyReportView.TrackersBlocked
 import com.duckduckgo.mobile.android.vpn.ui.privacyreport.PrivacyReportViewModel.PrivacyReportView.ViewState
@@ -246,24 +245,11 @@ class AppTrackingProtectionStateView @JvmOverloads constructor(
     featureName = "pluginAppTrackingProtectionNewTabPageSectionPlugin",
     parentFeatureName = "pluginPointNewTabPageSectionPlugin",
 )
-class AppTrackingProtectionNewTabPageSectionPlugin @Inject constructor(
-    private val vpnStore: VpnStore,
-    private val vpnFeatureRemover: VpnFeatureRemover,
-    private val setting: NewTabAppTrackingProtectionSectionSetting,
-) : NewTabPageSectionPlugin {
+class AppTrackingProtectionNewTabPageSectionPlugin @Inject constructor() : NewTabPageSectionPlugin {
     override val name = NewTabPageSection.APP_TRACKING_PROTECTION.name
 
     override fun getView(context: Context): View = AppTrackingProtectionStateView(context)
 
-    override suspend fun isUserEnabled(): Boolean {
-        if (vpnFeatureRemover.isFeatureRemoved()) {
-            return false
-        }
-
-        return if (vpnStore.didShowOnboarding()) {
-            setting.self().isEnabled()
-        } else {
-            false
-        }
-    }
+    // Dilobra keeps tracker status in App Tracking Protection, off the home page.
+    override suspend fun isUserEnabled(): Boolean = false
 }

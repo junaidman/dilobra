@@ -8,7 +8,10 @@ The upstream [Apache license](licenses/Apache-2.0.txt) and third-party notices r
 
 - Dilobra uses its own Android application ID, launcher widget, artwork, Home screen and search provider list. It also changes history, private tabs and the custom tab menu.
 - Setup walks through Welcome, search engine, protection, default browser and search. Everyone sees the same steps, so building the plan no longer waits for reinstall detection. Completing setup selects search mode. Skipping leaves the current preference alone.
-- Home opens Duck.ai. The app removes the retired model download and its temporary file at launch. It does not transfer old conversations to Duck.ai.
+- Home supports up to 20 named website shortcuts. Press and hold a shortcut to edit or remove it. Customize Home changes the quick actions, column count, shortcut labels and wallpaper. User-selected wallpaper stays in the app’s private storage.
+- The floating side menu has one Duck.ai action, recent open tabs and a text-only reader for articles. Use Customize menu to drag actions into place, swipe to change visibility or reset the list.
+- App Tracking Protection shows its status in its own settings. The app ad blocking dashboard initializes the list before loading its controls.
+- The app removes the retired model download and its temporary file at launch. It does not transfer old conversations to Duck.ai.
 - Saved player links open on YouTube. Dilobra removed the old player settings, page scripts, overlays and standalone player page.
 
 ## Page loading and media

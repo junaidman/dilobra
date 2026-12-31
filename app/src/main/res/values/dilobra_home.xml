@@ -1,0 +1,31 @@
+<resources>
+    <string name="homeEditLayout" translatable="false">Customize Home</string>
+    <string name="homeActions" translatable="false">Quick actions</string>
+    <string name="homeChooseWallpaper" translatable="false">Choose wallpaper from device</string>
+    <string name="homeClearWallpaper" translatable="false">Restore default wallpaper</string>
+    <string name="homeImageFailure" translatable="false">Couldn’t open that image. Try another photo.</string>
+    <string name="homeColumnSetting" translatable="false">Website columns · %1$d</string>
+    <string name="homeColumnOption" translatable="false">%1$d columns</string>
+    <string name="homeLabelShow" translatable="false">Show website names</string>
+    <string name="homeLabelHide" translatable="false">Hide website names</string>
+    <string name="homeSitesShow" translatable="false">Show website shortcuts</string>
+    <string name="homeSitesHide" translatable="false">Hide website shortcuts</string>
+    <string name="homeSiteAdd" translatable="false">Add website</string>
+    <string name="homeSiteEdit" translatable="false">Edit shortcut</string>
+    <string name="homeSiteName" translatable="false">Name</string>
+    <string name="homeSiteAddress" translatable="false">Website URL</string>
+    <string name="homeSiteAddressError" translatable="false">Enter a valid HTTP or HTTPS website address.</string>
+    <string name="homeSiteNameError" translatable="false">Enter a website name.</string>
+    <string name="homeSiteDuplicate" translatable="false">This address is already on Home.</string>
+    <string name="homeSiteLimit" translatable="false">Home holds 20 websites. Press and hold a shortcut to edit or remove it.</string>
+    <string name="homeSiteSaved" translatable="false">Shortcut saved to Home</string>
+    <string name="homeSiteRemove" translatable="false">Remove</string>
+    <string name="homeSiteSave" translatable="false">Save</string>
+    <string name="homeSiteCount" translatable="false">%1$d of 20 websites</string>
+    <string name="homeRecentEmpty" translatable="false">No other open tabs in this mode.</string>
+    <string name="homeAllTabs" translatable="false">All tabs</string>
+    <string name="readerUnavailable" translatable="false">No article text found on this page.</string>
+    <string name="readerLarger" translatable="false">Larger text</string>
+    <string name="readerSmaller" translatable="false">Smaller text</string>
+    <string name="readerClose" translatable="false">Return to page</string>
+</resources>

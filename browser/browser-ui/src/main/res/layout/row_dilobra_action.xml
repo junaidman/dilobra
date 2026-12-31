@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="12dp"
+    android:minHeight="54dp"
+    android:background="?attr/daxColorSurface">
+    <ImageView
+        android:id="@+id/dragHandle"
+        android:layout_width="40dp"
+        android:layout_height="48dp"
+        android:padding="10dp"
+        android:alpha="0.58"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_menu_hamburger_24" />
+    <com.duckduckgo.common.ui.view.text.DaxTextView
+        android:id="@+id/actionLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="8dp"
+        app:typography="body2" />
+    <com.duckduckgo.common.ui.view.DaxSwitch
+        android:id="@+id/actionSwitch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+</LinearLayout>

@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-31. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2025 DuckDuckGo
  *
@@ -17,9 +18,11 @@
 package com.duckduckgo.browser.ui.browsermenu
 
 import android.app.Application
+import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
+import android.widget.CompoundButton
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -35,20 +38,18 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.mock
-import org.robolectric.annotation.Config
 import com.duckduckgo.mobile.android.R as MobileR
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
-class BrowserMenuBottomSheetTest {
+class BrowserSideMenuTest {
     private val mockFaviconManager: FaviconManager = mock()
-    private lateinit var dialog: BrowserMenuBottomSheet
+    private lateinit var dialog: BrowserSideMenu
 
     @Before
     fun setUp() {
         val appContext = ApplicationProvider.getApplicationContext<Application>()
         appContext.setTheme(MobileR.style.Theme_DuckDuckGo_Light)
-        dialog = BrowserMenuBottomSheet(appContext, mockFaviconManager, {}, {})
+        dialog = BrowserSideMenu(appContext, mockFaviconManager, {}, {})
         dialog.show()
     }
 
@@ -308,7 +309,7 @@ class BrowserMenuBottomSheetTest {
         assertFalse(dialog.backMenuItem.isVisible)
         assertFalse(dialog.forwardMenuItem.isVisible)
         assertTrue(dialog.newTabMenuItem.isVisible)
-        assertFalse(dialog.newDuckChatMenuItem.isVisible)
+        assertTrue(dialog.newDuckChatMenuItem.isVisible)
         assertTrue(dialog.settingsMenuItem.isVisible)
         assertFalse(dialog.refreshMenuItem.isVisible)
         assertFalse(dialog.refreshActionMenuItem.isVisible)
@@ -372,174 +373,74 @@ class BrowserMenuBottomSheetTest {
         dialog.downloadsMenuItem.findViewById(MobileR.id.countBadge)
 
     @Test
-    fun whenDialogShownThenPeekHeightIsEightyPercentOfScreenHeight() {
-        val screenHeight = dialog.context.resources.displayMetrics.heightPixels
-        val expectedHeight = screenHeight * BrowserMenuBottomSheet.PEEK_HEIGHT_PERCENT / 100
-
-        assertEquals(expectedHeight, dialog.computePeekHeight())
+    fun menuFloatsOnTheEndEdge() {
+        assertEquals(Gravity.END or Gravity.CENTER_VERTICAL, dialog.window!!.attributes.gravity)
     }
 
     @Test
-    fun whenRenderBrowserMenuWithDuckAiSectionEnabledThenSectionAndItemsAreVisible() {
-        dialog.placeDuckAiSection(atTop = false)
+    fun aWebPageHasHomeAndReaderActionsButNewTabsDoNot() {
+        dialog.dismiss()
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        dialog = BrowserSideMenu(context, mockFaviconManager, {}, {}, currentUrl = android.net.Uri.parse("https://example.org"))
+        dialog.render(BrowserMenuViewState.Browser())
+        assertTrue(dialog.homeShortcutMenuItem.isVisible)
+        assertTrue(dialog.readerMenuItem.isVisible)
+        dialog.render(BrowserMenuViewState.NewTabPage())
+        assertFalse(dialog.homeShortcutMenuItem.isVisible)
+        assertFalse(dialog.readerMenuItem.isVisible)
+        assertTrue(dialog.recentTabsMenuItem.isVisible)
+    }
 
-        dialog.render(
-            BrowserMenuViewState.Browser(
-                showDuckAiSection = true,
-                showDuckChatVoiceOption = true,
-                showDuckChatHistoryOption = true,
-            ),
+    @Test
+    fun savedOrderHidesDisabledRowsWithoutEnablingUnavailableActions() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val prefs = context.getSharedPreferences("dilobra_sidebar", 0)
+        prefs.edit().putString("rows", "history,tabs,reader").apply()
+        try {
+            dialog.dismiss()
+            dialog = BrowserSideMenu(context, mockFaviconManager, {}, {})
+            dialog.render(BrowserMenuViewState.NewTabPage())
+            val parent = dialog.historyMenuItem.parent as android.view.ViewGroup
+            assertTrue(parent.indexOfChild(dialog.historyMenuItem) < parent.indexOfChild(dialog.recentTabsMenuItem))
+            assertFalse(dialog.bookmarksMenuItem.isVisible)
+            assertFalse(dialog.readerMenuItem.isVisible)
+        } finally {
+            prefs.edit().remove("rows").apply()
+        }
+    }
+
+    @Test
+    fun actionEditorShowsRowsAndSavesOnlyEnabledActionsInTheChosenOrder() {
+        val choices = linkedMapOf("site" to "Site", "tabs" to "Tabs", "ai" to "Duck.ai")
+        var saved: List<String>? = null
+        val editor = ActionEditor(choices, listOf("site", "tabs"), choices.keys.toList())
+            .show(dialog.context, "Actions") { saved = it }
+        val decor = editor.window!!.decorView
+        decor.measure(
+            View.MeasureSpec.makeMeasureSpec(360, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(680, View.MeasureSpec.EXACTLY),
         )
-
-        assertTrue(duckAiSection.isVisible)
-        assertTrue(dialog.duckAiNewChatMenuItem.isVisible)
-        assertTrue(dialog.duckAiNewVoiceChatMenuItem.isVisible)
-        assertTrue(dialog.duckChatHistoryMenuItem.isVisible)
-        assertTrue(dialog.duckChatSettingsMenuItem.isVisible)
+        decor.layout(0, 0, 360, 680)
+        val first = decor.findViewById<CompoundButton>(R.id.actionSwitch)
+        assertTrue(first.height > 0)
+        assertTrue(first.isChecked)
+        first.performClick()
+        editor.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertEquals(listOf("tabs"), saved)
     }
 
     @Test
-    fun whenRenderBrowserMenuWithDuckAiSectionDisabledThenSectionIsHidden() {
-        dialog.placeDuckAiSection(atTop = false)
-
-        dialog.render(BrowserMenuViewState.Browser(showDuckAiSection = false))
-
-        assertFalse(duckAiSection.isVisible)
-        assertFalse(dialog.duckChatSettingsMenuItem.isVisible)
+    fun resetRestoresDefaultsAfterAllActionsWereHidden() {
+        val choices = linkedMapOf("ai" to "Duck.ai", "tabs" to "Tabs", "site" to "Site")
+        var saved: List<String>? = null
+        val editor = ActionEditor(choices, emptyList(), listOf("tabs", "ai"))
+            .show(dialog.context, "Actions") { saved = it }
+        editor.getButton(AlertDialog.BUTTON_NEUTRAL).performClick()
+        editor.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertEquals(listOf("tabs", "ai"), saved)
     }
-
-    @Test
-    fun whenRenderBrowserMenuWithVoiceChatDisabledThenOnlyVoiceChatItemIsHidden() {
-        dialog.placeDuckAiSection(atTop = false)
-
-        dialog.render(
-            BrowserMenuViewState.Browser(
-                showDuckAiSection = true,
-                showDuckChatVoiceOption = false,
-                showDuckChatHistoryOption = true,
-            ),
-        )
-
-        assertTrue(dialog.duckAiNewChatMenuItem.isVisible)
-        assertFalse(dialog.duckAiNewVoiceChatMenuItem.isVisible)
-        assertTrue(dialog.duckChatHistoryMenuItem.isVisible)
-    }
-
-    @Test
-    fun whenRenderBrowserMenuWithChatHistoryUnavailableThenOnlyChatsItemIsHidden() {
-        dialog.placeDuckAiSection(atTop = false)
-
-        dialog.render(
-            BrowserMenuViewState.Browser(
-                showDuckAiSection = true,
-                showDuckChatVoiceOption = true,
-                showDuckChatHistoryOption = false,
-            ),
-        )
-
-        assertTrue(dialog.duckAiNewChatMenuItem.isVisible)
-        assertTrue(dialog.duckAiNewVoiceChatMenuItem.isVisible)
-        assertFalse(dialog.duckChatHistoryMenuItem.isVisible)
-    }
-
-    @Test
-    fun whenRenderNewTabPageMenuWithDuckAiSectionEnabledThenSectionAndItemsAreVisible() {
-        dialog.placeDuckAiSection(atTop = false)
-
-        dialog.render(
-            BrowserMenuViewState.NewTabPage(
-                showDuckAiSection = true,
-                showDuckChatVoiceOption = true,
-                showDuckChatHistoryOption = true,
-            ),
-        )
-
-        assertTrue(duckAiSection.isVisible)
-        assertTrue(dialog.duckAiNewChatMenuItem.isVisible)
-        assertTrue(dialog.duckAiNewVoiceChatMenuItem.isVisible)
-        assertTrue(dialog.duckChatHistoryMenuItem.isVisible)
-    }
-
-    @Test
-    fun whenRenderDuckAiMenuWithDuckAiSectionEnabledThenSectionAndItemsAreVisible() {
-        dialog.placeDuckAiSection(atTop = true)
-
-        dialog.render(
-            BrowserMenuViewState.DuckAi(
-                showDuckAiSection = true,
-                showDuckChatVoiceOption = true,
-                showDuckChatHistoryOption = true,
-                pageContextHeader = PageContextHeaderState.DuckAi(title = null, tabId = "tab1"),
-            ),
-        )
-
-        assertTrue(duckAiSection.isVisible)
-        assertTrue(dialog.duckAiNewChatMenuItem.isVisible)
-        assertTrue(dialog.duckAiNewVoiceChatMenuItem.isVisible)
-        assertTrue(dialog.duckChatHistoryMenuItem.isVisible)
-        assertTrue(dialog.duckChatSettingsMenuItem.isVisible)
-    }
-
-    @Test
-    fun whenRenderDuckAiMenuWithShortcutsDisabledThenOnlyChatSettingsVisibleInSection() {
-        dialog.placeDuckAiSection(atTop = true)
-
-        dialog.render(
-            BrowserMenuViewState.DuckAi(
-                showDuckAiSection = false,
-                showDuckChatVoiceOption = true,
-                showDuckChatHistoryOption = true,
-                pageContextHeader = PageContextHeaderState.DuckAi(title = null, tabId = "tab1"),
-            ),
-        )
-
-        assertTrue(duckAiSection.isVisible)
-        assertFalse(dialog.duckAiNewChatMenuItem.isVisible)
-        assertFalse(dialog.duckAiNewVoiceChatMenuItem.isVisible)
-        assertFalse(dialog.duckChatHistoryMenuItem.isVisible)
-        assertTrue(dialog.duckChatSettingsMenuItem.isVisible)
-    }
-
-    @Test
-    fun whenRenderCustomTabsMenuThenDuckAiSectionIsHiddenEvenIfPlaced() {
-        dialog.placeDuckAiSection(atTop = false)
-
-        dialog.render(BrowserMenuViewState.CustomTabs())
-
-        assertFalse(duckAiSection.isVisible)
-    }
-
-    @Test
-    fun whenPlaceDuckAiSectionAtTopThenInsertedBelowActionRowAndAboveUrlPageActionsDivider() {
-        dialog.placeDuckAiSection(atTop = true)
-
-        val sectionIndex = menuItemsContainer.indexOfChild(menuItemsContainer.findViewById(R.id.duckAiMenuSection))
-        val actionRowIndex = menuItemsContainer.indexOfChild(menuItemsContainer.findViewById(R.id.menuActionItemsContainer))
-        val urlActionsDividerIndex = menuItemsContainer.indexOfChild(menuItemsContainer.findViewById(R.id.urlPageActionsSectionDivider))
-
-        assertTrue(sectionIndex > actionRowIndex)
-        assertTrue(sectionIndex < urlActionsDividerIndex)
-    }
-
-    @Test
-    fun whenPlaceDuckAiSectionBelowLibraryThenInsertedBetweenLibraryAndPrivacyDividers() {
-        dialog.placeDuckAiSection(atTop = false)
-
-        val sectionIndex = menuItemsContainer.indexOfChild(menuItemsContainer.findViewById(R.id.duckAiMenuSection))
-        val libraryDividerIndex = menuItemsContainer.indexOfChild(menuItemsContainer.findViewById(R.id.librarySectionDivider))
-        val privacyDividerIndex = menuItemsContainer.indexOfChild(menuItemsContainer.findViewById(R.id.privacyToolsSectionDivider))
-
-        assertTrue(sectionIndex > libraryDividerIndex)
-        assertTrue(sectionIndex < privacyDividerIndex)
-    }
-
-    // region Helpers
-
-    private val duckAiSection: View
-        get() = dialog.window!!.decorView.findViewById(R.id.duckAiMenuSection)
-
-    private val menuItemsContainer: ViewGroup
-        get() = dialog.window!!.decorView.findViewById(R.id.menuItemsContainer)
 
     private val menuHeader: View
         get() = dialog.window!!.decorView.findViewById(R.id.menuHeader)

@@ -1,3 +1,4 @@
+// Modified for Dilobra on 2026-12-31. See NOTICE for licensing and attribution.
 /*
  * Copyright (c) 2026 DuckDuckGo
  *
@@ -271,7 +272,7 @@ class NativeInputLayoutCoordinator(
         // NTP content that renders above the logo and must clear the widget. Checked by height, not
         // visibility: these containers stay attached and collapse to zero height when empty.
         val nonLogoContentViews = listOfNotNull(
-            rootView.findViewById(R.id.appTrackingProtectionStateView),
+            rootView.findViewById(R.id.homeShortcuts),
             rootView.findViewById(R.id.indonesiaNewTabSectionView),
             rootView.findViewById(R.id.messageCta),
         )

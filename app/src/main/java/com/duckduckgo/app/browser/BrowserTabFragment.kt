@@ -73,6 +73,8 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.annotation.AnyThread
 import androidx.annotation.AttrRes
@@ -160,6 +162,7 @@ import com.duckduckgo.app.browser.history.NavigationHistorySheet.NavigationHisto
 import com.duckduckgo.app.browser.httpauth.WebViewHttpAuthStore
 import com.duckduckgo.app.browser.logindetection.DOMLoginDetector
 import com.duckduckgo.app.browser.menu.BrowserMenuViewStateFactory
+import com.duckduckgo.app.browser.menu.ReadingMode
 import com.duckduckgo.app.browser.menu.BrowserViewMode
 import com.duckduckgo.app.browser.menu.TopInContextSection
 import com.duckduckgo.app.browser.menu.VpnMenuStore
@@ -172,6 +175,8 @@ import com.duckduckgo.app.browser.nativeinput.NativeInputManager
 import com.duckduckgo.app.browser.navigation.bar.BrowserNavigationBarViewIntegration
 import com.duckduckgo.app.browser.navigation.bar.view.BrowserNavigationBarObserver
 import com.duckduckgo.app.browser.navigation.bar.view.BrowserNavigationBarView
+import com.duckduckgo.app.browser.newtab.HomeAction
+import com.duckduckgo.app.browser.newtab.HomePanel
 import com.duckduckgo.app.browser.newtab.TabNextStepsState
 import com.duckduckgo.app.browser.omnibar.Omnibar
 import com.duckduckgo.app.browser.omnibar.Omnibar.FindInPageListener
@@ -300,7 +305,7 @@ import com.duckduckgo.browser.api.webviewcompat.WebViewCompatWrapper
 import com.duckduckgo.browser.api.wideevents.BrowserInteractionsPlugin
 import com.duckduckgo.browser.feature.toggles.AndroidBrowserConfigFeature
 import com.duckduckgo.browser.ui.autocomplete.BrowserAutoCompleteSuggestionsAdapter
-import com.duckduckgo.browser.ui.browsermenu.BrowserMenuBottomSheet
+import com.duckduckgo.browser.ui.browsermenu.BrowserSideMenu
 import com.duckduckgo.browser.ui.browsermenu.VpnMenuState
 import com.duckduckgo.browser.ui.newtab.hatch.NewTabReturnHatchView
 import com.duckduckgo.browsermode.api.BrowserMode
@@ -777,7 +782,13 @@ class BrowserTabFragment :
 
     private val skipHome get() = requireArguments().getBoolean(SKIP_HOME_ARG)
 
-    private var bottomSheetMenu: BrowserMenuBottomSheet? = null
+    private var sideMenu: BrowserSideMenu? = null
+    private var homePanel: HomePanel? = null
+    private var readingDialog: android.app.Dialog? = null
+    private var recentDialog: android.app.Dialog? = null
+    private val pickHomeImage = registerForActivityResult(PickVisualMedia()) { uri ->
+        if (uri != null) homePanel?.importWallpaper(uri)
+    }
     private var pdfDownloadTooltipPopup: PdfDownloadTooltipPopup? = null
     private var privacyProSkippedOnboardingBottomSheet: PrivacyProSkippedOnboardingBottomSheetDialog? = null
 
@@ -1325,6 +1336,25 @@ class BrowserTabFragment :
             }
             .launchIn(viewLifecycleOwner.lifecycleScope)
 
+        if (browserMode == BrowserMode.REGULAR && !tabDisplayedInCustomTabScreen) {
+            homePanel = HomePanel(
+                binding = newBrowserTab.homeShortcuts,
+                scope = viewLifecycleOwner.lifecycleScope,
+                dispatchers = dispatchers,
+                favicons = faviconManager,
+                open = ::submitQuery,
+                invoke = ::onHomeAction,
+                available = { action ->
+                    when (action) {
+                        HomeAction.FIRE -> fireModeAvailability.isAvailable()
+                        HomeAction.AI -> duckChat.isEnabled()
+                        else -> true
+                    }
+                },
+                chooseImage = { pickHomeImage.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) },
+                updateArtwork = ::refreshVisibleHome,
+            )
+        }
         nativeInputManager.init(omnibar, binding.rootView, viewLifecycleOwner)
 
         webViewContainer = binding.webViewContainer
@@ -1840,20 +1870,76 @@ class BrowserTabFragment :
         }
     }
 
-    private fun recreateBrowserMenu() {
-        dismissBrowserMenu()
-        createBrowserMenu()
+    private fun onHomeAction(action: HomeAction) {
+        when (action) {
+            HomeAction.AI -> duckChat.openDuckChat(DuckChatEntryPoint.BROWSING_MENU_NTP)
+            HomeAction.FIRE -> browserActivity?.launchNewTab(browserMode = BrowserMode.FIRE, animated = true)
+            HomeAction.BOOKMARKS -> viewModel.onBookmarksMenuItemClicked()
+            HomeAction.RECENT -> showRecentTabs()
+            HomeAction.HISTORY -> browserActivity?.launchHistory()
+            HomeAction.DOWNLOADS -> browserActivity?.launchDownloads()
+            HomeAction.TAB -> viewModel.onNewTabMenuItemClicked()
+            HomeAction.SETTINGS -> browserActivity?.launchSettings()
+        }
     }
 
-    private fun createBrowserMenu() {
-        createBottomSheetMenu()
+    private fun showRecentTabs() {
+        // Use the active profile's live tab list. Do not persist or combine Fire and regular tab history.
+        val recent = viewModel.tabs.value.orEmpty()
+            .filter { it.tabId != tabId && !it.deletable && !it.url.isNullOrBlank() }
+            .sortedByDescending { it.lastAccessTime }
+            .take(12)
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(com.duckduckgo.browser.ui.R.string.dilobraMenuRecent)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(string.homeAllTabs) { _, _ -> onTabsButtonPressed() }
+        if (recent.isEmpty()) {
+            dialog.setMessage(string.homeRecentEmpty)
+        } else {
+            val labels = recent.map { tab ->
+                val host = tab.url?.toUri()?.host.orEmpty()
+                val title = tab.title?.trim()?.takeIf { it.isNotBlank() } ?: host.ifBlank { tab.url.orEmpty() }
+                if (title == host || host.isBlank()) title else "$host · $title"
+            }
+            dialog.setItems(labels.toTypedArray()) { _, index ->
+                val target = recent[index].tabId
+                if (viewModel.tabs.value.orEmpty().any { it.tabId == target && !it.deletable }) {
+                    browserActivity?.openExistingTab(target)
+                }
+            }
+        }
+        recentDialog = dialog.show()
+    }
+
+    private fun showArticle() {
+        val page = webView ?: return
+        val source = page.url ?: return
+        if (source.toUri().scheme !in listOf("http", "https")) return
+        val resources = requireContext().assets
+        viewLifecycleOwner.lifecycleScope.launch {
+            val script = withContext(dispatchers.io()) {
+                resources.open("dilobra-reader.js").bufferedReader().use { it.readText() }
+            }
+            if (page !== webView || page.url != source || !isResumed || isHidden) return@launch
+            page.evaluateJavascript(script) { result ->
+                if (page !== webView || page.url != source || !isResumed || isHidden) return@evaluateJavascript
+                readingDialog?.dismiss()
+                readingDialog = ReadingMode.show(requireContext(), result)
+                if (readingDialog == null) showToast(string.readerUnavailable)
+            }
+        }
+    }
+
+    private fun recreateBrowserMenu() {
+        dismissBrowserMenu()
+        createSideMenu()
     }
 
     private fun renderBrowserMenu(
         viewState: BrowserViewState,
         omnibarViewMode: Omnibar.ViewMode = omnibar.viewMode,
     ) {
-        val menu = bottomSheetMenu ?: return
+        val menu = sideMenu ?: return
         val currentSite = viewModel.siteLiveData.value
         val omnibarState = viewModel.omnibarViewState.value
         val serpLogoUrl = (omnibarState?.serpLogo as? SerpLogo.EasterEgg)?.logoUrl
@@ -1869,9 +1955,11 @@ class BrowserTabFragment :
             serpLogoUrl = serpLogoUrl,
         )
         logcat { "BrowserMenu: viewMode ${omnibar.viewMode} render browseMenuState $browseMenuState" }
-        menu.render(viewState = browseMenuState)
-        menu.privateTabMenuItem.isVisible = !tabDisplayedInCustomTabScreen &&
-            browserMode == BrowserMode.REGULAR && fireModeAvailability.isAvailable()
+        menu.render(
+            viewState = browseMenuState,
+            showPrivateTab = browserMode == BrowserMode.REGULAR && fireModeAvailability.isAvailable(),
+            regularTab = browserMode == BrowserMode.REGULAR,
+        )
     }
 
     private fun launchBrowserMenu(addExtraDelay: Boolean = false) {
@@ -1879,11 +1967,11 @@ class BrowserTabFragment :
         viewModel.browserViewState.value?.let { viewState ->
             renderBrowserMenu(viewState = viewState, omnibarViewMode = omnibar.viewMode)
         }
-        launchBottomSheetMenu(addExtraDelay)
+        launchSideMenu(addExtraDelay)
     }
 
-    private fun createBottomSheetMenu() {
-        bottomSheetMenu = BrowserMenuBottomSheet(
+    private fun createSideMenu() {
+        sideMenu = BrowserSideMenu(
             context = requireContext(),
             faviconManager = faviconManager,
             onDismissListener = {
@@ -1900,15 +1988,15 @@ class BrowserTabFragment :
 
         when (browserMode) {
             BrowserMode.FIRE -> {
-                bottomSheetMenu?.newTabMenuItem?.label(getString(string.fireTabsNewTabButton))
+                sideMenu?.newTabMenuItem?.label(getString(string.fireTabsNewTabButton))
             }
 
             BrowserMode.REGULAR -> {
-                bottomSheetMenu?.newTabMenuItem?.label(getString(string.newTabMenuItem))
+                sideMenu?.newTabMenuItem?.label(getString(string.newTabMenuItem))
             }
         }
 
-        bottomSheetMenu?.apply {
+        sideMenu?.apply {
             onMenuItemClicked(backMenuItem) {
                 onBackArrowClicked()
             }
@@ -2011,22 +2099,12 @@ class BrowserTabFragment :
                 }
                 viewModel.openNewDuckChat(omnibar.viewMode)
             }
-            onMenuItemClicked(duckAiNewChatMenuItem) {
-                pixel.fire(AppPixelName.SHEET_MENU_AICHAT)
-                viewModel.openNewDuckChat(omnibar.viewMode)
+            onMenuItemClicked(homeShortcutMenuItem) {
+                homePanel?.editShortcut(viewModel.siteLiveData.value?.title.orEmpty(), viewModel.url.orEmpty())
             }
-            onMenuItemClicked(duckAiNewVoiceChatMenuItem) {
-                pixel.fire(DuckChatPixelName.DUCK_CHAT_VOICE_ENTRY_TAPPED_COUNT)
-                pixel.fire(DuckChatPixelName.DUCK_CHAT_VOICE_ENTRY_TAPPED_DAILY, type = Daily())
-                viewModel.openNewVoiceChat(omnibar.viewMode)
-            }
-            onMenuItemClicked(duckChatHistoryMenuItem) {
-                pixel.fire(DuckChatPixelName.DUCK_CHAT_SETTINGS_SIDEBAR_TAPPED)
-                viewModel.openDuckChatHistory(DuckChatHistorySource.BROWSER_MENU)
-            }
-            onMenuItemClicked(duckChatSettingsMenuItem) {
-                viewModel.openDuckChatSettings(omnibar.viewMode)
-            }
+            onMenuItemClicked(readerMenuItem) { showArticle() }
+            onMenuItemClicked(recentTabsMenuItem) { showRecentTabs() }
+            onMenuItemClicked(customizeHomeMenuItem) { homePanel?.customize() }
             onMenuItemClicked(fireMenuItem) {
                 onFireButtonPressed()
             }
@@ -2036,9 +2114,6 @@ class BrowserTabFragment :
                     viewModel.onInternalFeedbackSelected()
                 }
             }
-        }
-        if (!tabDisplayedInCustomTabScreen) {
-            bottomSheetMenu?.placeDuckAiSection(atTop = omnibar.viewMode == DuckAI)
         }
     }
 
@@ -2081,27 +2156,27 @@ class BrowserTabFragment :
         }
     }
 
-    private fun launchBottomSheetMenu(addExtraDelay: Boolean) {
+    private fun launchSideMenu(addExtraDelay: Boolean) {
         val isFocusedNtp = isFocusedNtp()
         val isImeVisible = ViewCompat.getRootWindowInsets(binding.rootView)?.isVisible(WindowInsetsCompat.Type.ime()) == true
         val delay = when {
-            addExtraDelay -> BOTTOM_SHEET_MENU_DELAY
-            isImeVisible -> BOTTOM_SHEET_MENU_IME_DELAY
+            addExtraDelay -> SIDE_MENU_DELAY
+            isImeVisible -> SIDE_MENU_IME_DELAY
             else -> 0L
         }
         if (delay == 0L) {
-            showBottomSheetMenu(isFocusedNtp)
+            showSideMenu(isFocusedNtp)
         } else {
-            // Delay only while IME is closing so the sheet slides up cleanly without layout jump.
+            // Delay only while IME is closing to keep the side panel at its full height.
             binding.rootView.postDelayed(delay) {
-                showBottomSheetMenu(isFocusedNtp)
+                showSideMenu(isFocusedNtp)
             }
         }
     }
 
-    private fun showBottomSheetMenu(isFocusedNtp: Boolean) {
+    private fun showSideMenu(isFocusedNtp: Boolean) {
         if (!isAdded) return
-        val menu = bottomSheetMenu ?: return
+        val menu = sideMenu ?: return
         menu.show()
         if (!menu.isShowing) return
         viewModel.onBrowserMenuLaunched(omnibar.viewMode)
@@ -2241,6 +2316,7 @@ class BrowserTabFragment :
     override fun onResume() {
         super.onResume()
         if (!isHidden) offlineGame?.onResume()
+        if (!isHidden) refreshVisibleHome()
         // Normally done in onStop. This covers the edge case where we come back from the tab switcher before onStop had a chance to run.
         hideNativeInputLeftForTabSwitcher()
         isTabSwitcherOpen = false
@@ -2301,6 +2377,14 @@ class BrowserTabFragment :
     }
 
     override fun onDestroyView() {
+        homePanel?.release()
+        homePanel = null
+        readingDialog?.dismiss()
+        readingDialog = null
+        recentDialog?.dismiss()
+        recentDialog = null
+        sideMenu?.release()
+        sideMenu = null
         hideErrorPage()
         binding.swipeRefreshContainer.removeCanChildScrollUpCallback()
         binding.autoCompleteSuggestionsList.removeOnScrollListener(autoCompleteKeyboardDismissScrollListener)
@@ -2529,9 +2613,17 @@ class BrowserTabFragment :
         else -> CommonR.drawable.onboarding_background_small_dark
     }
 
+    private fun refreshVisibleHome() {
+        if (homePanel != null && newBrowserTab.newTabLayout.isVisible && newBrowserTab.newTabRootLayout.isVisible) {
+            showHomeArtwork()
+        }
+    }
+
     private fun showHomeArtwork() {
-        val image = homeArtworkResource()
+        homePanel?.refresh()
         newBrowserTab.rebrandBrowserBackground.gone()
+        if (homePanel?.showWallpaper(newBrowserTab.browserBackground) == true) return
+        val image = homeArtworkResource()
         newBrowserTab.browserBackground.apply {
             setImageResource(image)
             isVisible = image != 0
@@ -2974,7 +3066,7 @@ class BrowserTabFragment :
     }
 
     fun dismissBrowserMenu() {
-        bottomSheetMenu?.dismiss()
+        sideMenu?.dismiss()
     }
 
     fun getOmnibar(): Omnibar? {
@@ -5609,6 +5701,7 @@ class BrowserTabFragment :
 
     private fun onTabVisible() {
         if (!isAdded) return
+        refreshVisibleHome()
         if (isResumed) offlineGame?.onResume()
         updateNativeInputTabVisibility()
         webViewClient.onTabForegrounded()
@@ -5998,8 +6091,8 @@ class BrowserTabFragment :
         private val TAB_SWITCHER_PREVIEW_SAVE_DELAY = 1.seconds
         const val KEYBOARD_DELAY = 200L
         private const val NAVIGATION_DELAY = 100L
-        private const val BOTTOM_SHEET_MENU_DELAY = 180L
-        private const val BOTTOM_SHEET_MENU_IME_DELAY = 120L
+        private const val SIDE_MENU_DELAY = 180L
+        private const val SIDE_MENU_IME_DELAY = 120L
         private const val CHECK_IF_ABOUT_BLANK_DELAY = 200L
 
         private const val REQUEST_CODE_CHOOSE_FILE = 100

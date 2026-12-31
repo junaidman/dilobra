@@ -92,6 +92,10 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
+                <include
+                    android:id="@+id/homeShortcuts"
+                    layout="@layout/view_home_shortcuts" />
+
                 <FrameLayout
                     android:id="@+id/newTabContainerLayout"
                     android:layout_width="match_parent"

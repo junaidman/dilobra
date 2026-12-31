@@ -1,0 +1,58 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_horizontal"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="8dp"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:id="@+id/quickActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <LinearLayout
+        android:id="@+id/shortcutGrid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="8dp"
+        android:padding="6dp"
+        android:background="@drawable/dilobra_shortcut_panel" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+        <com.duckduckgo.common.ui.view.text.DaxTextView
+            android:id="@+id/addSite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:drawableStart="@drawable/ic_add_24"
+            android:drawableTint="?attr/daxColorPrimaryText"
+            android:drawablePadding="6dp"
+            android:background="@drawable/dilobra_home_pill_bg"
+            android:text="@string/homeSiteAdd"
+            app:typography="body2" />
+        <ImageView
+            android:id="@+id/customizeHome"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:padding="14dp"
+            android:background="@drawable/dilobra_home_pill_bg"
+            android:contentDescription="@string/homeEditLayout"
+            android:src="@drawable/ic_edit_24"
+            app:tint="?attr/daxColorPrimaryText" />
+    </LinearLayout>
+</LinearLayout>

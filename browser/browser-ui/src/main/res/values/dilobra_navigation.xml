@@ -1,0 +1,17 @@
+<resources>
+    <string name="dilobraMenuReader" translatable="false">Reading mode</string>
+    <string name="dilobraMenuRecent" translatable="false">Recent tabs</string>
+    <string name="dilobraMenuAddHome" translatable="false">Add to Home</string>
+    <string name="dilobraMenuPinDevice" translatable="false">Pin to device screen</string>
+    <string name="dilobraMenuEdit" translatable="false">Customize menu</string>
+    <string name="dilobraMenuHome" translatable="false">Customize Home</string>
+    <string name="dilobraActionHint" translatable="false">Drag to reorder. Swipe across a row or tap its switch to show or hide it.</string>
+    <string name="dilobraActionSave" translatable="false">Done</string>
+    <string name="dilobraActionReset" translatable="false">Reset</string>
+    <string name="dilobraMoveUp" translatable="false">Move %1$s up</string>
+    <string name="dilobraMoveDown" translatable="false">Move %1$s down</string>
+    <style name="DilobraSidePanelAnimation">
+        <item name="android:windowEnterAnimation">@anim/dilobra_panel_in</item>
+        <item name="android:windowExitAnimation">@anim/dilobra_panel_out</item>
+    </style>
+</resources>

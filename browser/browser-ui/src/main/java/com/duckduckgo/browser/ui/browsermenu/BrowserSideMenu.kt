@@ -17,12 +17,17 @@
 
 package com.duckduckgo.browser.ui.browsermenu
 
-import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.Window
 import android.widget.LinearLayout
+import androidx.appcompat.app.AppCompatDialog
+import androidx.core.content.edit
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.lifecycle.coroutineScope
@@ -30,72 +35,53 @@ import com.bumptech.glide.Glide
 import com.duckduckgo.app.browser.favicon.FaviconManager
 import com.duckduckgo.app.browser.menu.TopInContextSection
 import com.duckduckgo.browser.ui.R
-import com.duckduckgo.browser.ui.databinding.BottomSheetBrowserMenuBinding
-import com.duckduckgo.browser.ui.databinding.ViewBrowserMenuDuckaiSectionBinding
-import com.duckduckgo.common.ui.applyBottomSystemBarInsetPadding
-import com.duckduckgo.common.ui.setRoundCorners
+import com.duckduckgo.browser.ui.databinding.BrowserSideMenuBinding
 import com.duckduckgo.common.ui.view.MenuActionButtonView
 import com.duckduckgo.common.ui.view.MenuItemView
 import com.duckduckgo.common.ui.view.MenuItemViewSize
 import com.duckduckgo.common.ui.view.StatusIndicatorView
-import com.duckduckgo.common.ui.view.getColorFromAttr
 import com.duckduckgo.common.ui.view.gone
-import com.duckduckgo.common.utils.edgetoedge.EdgeToEdgeHandler
 import com.duckduckgo.mobile.android.R.drawable
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.coroutines.launch
 
-@SuppressLint("NoBottomSheetDialog")
-class BrowserMenuBottomSheet(
+class BrowserSideMenu(
     private val context: Context,
     private val faviconManager: FaviconManager,
     private val onDismissListener: () -> Unit,
     private val onMenuItemClickListener: () -> Unit,
     private val topInContextSections: Collection<TopInContextSection> = emptyList(),
     private val currentUrl: Uri? = null,
-) : BottomSheetDialog(
-    context,
-    com.duckduckgo.mobile.android.R.style.Widget_DuckDuckGo_BottomSheetDialog_EdgeToEdge,
-) {
-    private val binding = BottomSheetBrowserMenuBinding.inflate(LayoutInflater.from(context))
-
-    // Duck.ai menu section, inflated once and inserted at the position decided on open (see placeDuckAiSection).
-    private val duckAiSectionBinding by lazy {
-        ViewBrowserMenuDuckaiSectionBinding.inflate(LayoutInflater.from(context), binding.menuItemsContainer, false)
-    }
-
-    // No-dep helper; instantiated directly (matches non-DI edge-to-edge call sites like AppComponentsActivity).
-    private val edgeToEdgeHandler = EdgeToEdgeHandler()
+) : AppCompatDialog(context) {
+    private val binding = BrowserSideMenuBinding.inflate(LayoutInflater.from(context))
+    private val prefs = context.getSharedPreferences("dilobra_sidebar", Context.MODE_PRIVATE)
+    private val savedOrder = prefs.getString("rows", null)?.split(',')?.filter { it.isNotEmpty() }
 
     init {
+        supportRequestWindowFeature(Window.FEATURE_NO_TITLE)
         setContentView(binding.root)
-        binding.root.applyBottomSystemBarInsetPadding()
-
-        // Set VPN menu item size to medium like other menu items
-        binding.includeVpnMenuItem.vpnMenuItem
-            .findViewById<MenuItemView>(R.id.menuItemView)
-            .setSize(MenuItemViewSize.MEDIUM)
-
-        addTopInContextSections()
-
-        setOnShowListener { dialogInterface ->
-            (dialogInterface as BottomSheetDialog).setRoundCorners()
-            edgeToEdgeHandler.applyNavigationBarScrim(
-                binding.root,
-                context.getColorFromAttr(com.duckduckgo.mobile.android.R.attr.daxColorSurface),
-            )
-
-            behavior.apply {
-                isDraggable = true
-                isHideable = true
-                peekHeight = computePeekHeight()
-                state = BottomSheetBehavior.STATE_COLLAPSED
-            }
+        setCanceledOnTouchOutside(true)
+        window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            setGravity(Gravity.END or Gravity.CENTER_VERTICAL)
+            setDimAmount(0.34f)
+            setWindowAnimations(R.style.DilobraSidePanelAnimation)
         }
+        binding.includeVpnMenuItem.vpnMenuItem.findViewById<MenuItemView>(R.id.menuItemView)
+            .setSize(MenuItemViewSize.MEDIUM)
+        addTopInContextSections()
+        setOnCancelListener { onDismissListener() }
+        onMenuItemClicked(binding.customizeMenuItem) { editMenu() }
+    }
 
-        setOnCancelListener {
-            performDismiss()
+    override fun onStart() {
+        super.onStart()
+        val metrics = context.resources.displayMetrics
+        val config = context.resources.configuration
+        val width = (config.screenWidthDp * metrics.density).toInt().takeIf { it > 0 } ?: metrics.widthPixels
+        val height = (config.screenHeightDp * metrics.density).toInt().takeIf { it > 0 } ?: metrics.heightPixels
+        window?.apply {
+            attributes = attributes.apply { x = (12 * metrics.density).toInt() }
+            setLayout(minOf((360 * metrics.density).toInt(), (width * 0.88f).toInt()), (height * 0.88f).toInt())
         }
     }
 
@@ -114,7 +100,7 @@ class BrowserMenuBottomSheet(
     val newTabMenuItem: MenuActionButtonView
         get() = binding.newTabMenuItem
 
-    val newDuckChatMenuItem: MenuActionButtonView
+    val newDuckChatMenuItem: MenuItemView
         get() = binding.newDuckChatMenuItem
 
     val settingsMenuItem: MenuActionButtonView
@@ -159,17 +145,10 @@ class BrowserMenuBottomSheet(
     val downloadsMenuItem: MenuItemView
         get() = binding.downloadsMenuItem
 
-    val duckAiNewChatMenuItem: MenuItemView
-        get() = duckAiSectionBinding.duckAiNewChatMenuItem
-
-    val duckAiNewVoiceChatMenuItem: MenuItemView
-        get() = duckAiSectionBinding.duckAiNewVoiceChatMenuItem
-
-    val duckChatHistoryMenuItem: MenuItemView
-        get() = duckAiSectionBinding.duckAiChatsMenuItem
-
-    val duckChatSettingsMenuItem: MenuItemView
-        get() = duckAiSectionBinding.duckAiChatSettingsMenuItem
+    val homeShortcutMenuItem get() = binding.homeShortcutMenuItem
+    val readerMenuItem get() = binding.readerMenuItem
+    val recentTabsMenuItem get() = binding.recentTabsMenuItem
+    val customizeHomeMenuItem get() = binding.customizeHomeMenuItem
 
     val sharePageMenuItem: MenuItemView
         get() = binding.sharePageMenuItem
@@ -204,7 +183,7 @@ class BrowserMenuBottomSheet(
     val internalFeedbackMenuItem: MenuItemView
         get() = binding.internalFeedbackMenuItem
 
-    fun render(viewState: BrowserMenuViewState) {
+    fun render(viewState: BrowserMenuViewState, showPrivateTab: Boolean = false, regularTab: Boolean = true) {
         hideAllMenuItems()
         showCommonItems()
         when (viewState) {
@@ -213,17 +192,80 @@ class BrowserMenuBottomSheet(
             is BrowserMenuViewState.CustomTabs -> renderCustomTabsMenu(viewState)
             is BrowserMenuViewState.DuckAi -> renderDuckAiMenu(viewState)
         }
+
+        val custom = viewState is BrowserMenuViewState.CustomTabs
+        val webPage = viewState is BrowserMenuViewState.Browser && !viewState.isSSLError &&
+            (currentUrl?.scheme == "https" || currentUrl?.scheme == "http")
+        privateTabMenuItem.isVisible = !custom && showPrivateTab
+        readerMenuItem.isVisible = webPage && viewState is BrowserMenuViewState.Browser && !viewState.showDownloadPdfMenuItem
+        homeShortcutMenuItem.isVisible = webPage && regularTab
+        recentTabsMenuItem.isVisible = !custom
+        customizeHomeMenuItem.isVisible = !custom && regularTab
+        binding.customizeMenuItem.isVisible = !custom
+        if (!custom && savedOrder != null) {
+            editable.forEach { (key, row) -> if (key !in savedOrder) row.first.gone() }
+            binding.librarySectionDivider.gone()
+            binding.privacyToolsSectionDivider.gone()
+            binding.utilitiesSectionDivider.gone()
+            binding.urlPageActionsSectionDivider.isVisible = true
+        }
     }
 
-    /**
-     * Inserts the Duck.ai section once, at the position decided when the menu is opened: at the top
-     * (above the other sections) when [atTop] is true, otherwise below the library section. Visibility
-     * of the section and its items is still controlled per-render via [renderDuckAiSection].
-     */
-    fun placeDuckAiSection(atTop: Boolean) {
-        if (duckAiSectionBinding.root.parent != null) return
-        val anchor = if (atTop) binding.urlPageActionsSectionDivider else binding.privacyToolsSectionDivider
-        menuItemsContainer.addView(duckAiSectionBinding.root, menuItemsContainer.indexOfChild(anchor))
+    // Stable names are persisted independently of translations and generated resource IDs.
+    private val editable by lazy {
+        linkedMapOf(
+            "default" to (defaultBrowserMenuItem to R.string.browserMenuSetAsDefaultBrowser),
+            "reader" to (readerMenuItem to R.string.dilobraMenuReader),
+            "home" to (homeShortcutMenuItem to R.string.dilobraMenuAddHome),
+            "pdf" to (downloadPdfMenuItem to R.string.browserMenuDownloadPdf),
+            "refresh" to (refreshMenuItem to R.string.browserMenuRefresh),
+            "save" to (addBookmarksMenuItem to R.string.browserMenuAddBookmark),
+            "share" to (sharePageMenuItem to R.string.browserMenuShare),
+            "pin" to (addToHomeMenuItem to R.string.dilobraMenuPinDevice),
+            "find" to (findInPageMenuItem to R.string.browserMenuFindInPage),
+            "desktop" to (changeBrowserModeMenuItem to R.string.browserMenuDesktopSite),
+            "open" to (openInAppMenuItem to R.string.browserMenuOpenAppLink),
+            "tabs" to (recentTabsMenuItem to R.string.dilobraMenuRecent),
+            "ai" to (newDuckChatMenuItem to R.string.browserMenuDuckChat),
+            "private" to (privateTabMenuItem to R.string.dilobraOpenPrivateTab),
+            "bookmarks" to (bookmarksMenuItem to R.string.browserMenuBookmarks),
+            "history" to (historyMenuItem to R.string.browserMenuHistory),
+            "passwords" to (autofillMenuItem to R.string.browserMenuAutofill),
+            "downloads" to (downloadsMenuItem to R.string.browserMenuDownloads),
+            "vpn" to (vpnMenuItem to R.string.browserMenuVPN),
+            "alias" to (createAliasMenuItem to R.string.browserMenuEmailAlias),
+            "fireproof" to (fireproofWebsiteMenuItem to R.string.browserMenuFireproofSite),
+            "fire" to (fireMenuItem to R.string.browserMenuFireTabsData),
+            "protection" to (privacyProtectionMenuItem to R.string.browserMenuDisablePrivacyProtection),
+            "print" to (printPageMenuItem to R.string.browserMenuPrintSite),
+            "appearance" to (customizeHomeMenuItem to R.string.dilobraMenuHome),
+        )
+    }
+
+    init {
+        savedOrder?.distinct()?.mapNotNull { editable[it]?.first }?.let { rows ->
+            rows.forEach(menuItemsContainer::removeView)
+            val first = menuItemsContainer.indexOfChild(binding.topInContextSectionDivider) + 1
+            rows.forEachIndexed { index, row -> menuItemsContainer.addView(row, first + index) }
+        }
+    }
+
+    private var editor: androidx.appcompat.app.AlertDialog? = null
+
+    fun release() {
+        editor?.dismiss()
+        editor = null
+        dismiss()
+    }
+
+    private fun editMenu() {
+        val defaults = editable.keys.toList()
+        editor = ActionEditor(editable.mapValues { context.getString(it.value.second) }, savedOrder ?: defaults, defaults)
+            .show(context, context.getString(R.string.dilobraMenuEdit)) { selected ->
+                prefs.edit {
+                    if (selected == defaults) remove("rows") else putString("rows", selected.joinToString(","))
+                }
+            }
     }
 
     /**
@@ -285,8 +327,8 @@ class BrowserMenuBottomSheet(
         binding.topInContextSection.isVisible = true
         backMenuItem.isEnabled = viewState.canGoBack
         forwardMenuItem.isEnabled = viewState.canGoForward
-        newDuckChatMenuItem.isEnabled = viewState.showDuckChatOption
-        newDuckChatMenuItem.isVisible = viewState.showDuckChatOption
+        newDuckChatMenuItem.isEnabled = viewState.showDuckChatOption || viewState.showDuckAiSection
+        newDuckChatMenuItem.isVisible = newDuckChatMenuItem.isEnabled
         newTabMenuItem.isEnabled = true
         settingsMenuItem.isEnabled = true
 
@@ -314,12 +356,6 @@ class BrowserMenuBottomSheet(
         )
         fireproofWebsiteMenuItem.label(fireproofLabel)
         fireproofWebsiteMenuItem.setIcon(if (viewState.isFireproofWebsite) drawable.ic_fireproof_solid_24 else drawable.ic_fireproof_24)
-        renderDuckAiSection(
-            showShortcuts = viewState.showDuckAiSection,
-            showVoiceChat = viewState.showDuckChatVoiceOption,
-            showChatHistory = viewState.showDuckChatHistoryOption,
-            showChatSettings = viewState.showDuckAiSection,
-        )
 
         createAliasMenuItem.isVisible = viewState.isEmailSignedIn
 
@@ -374,20 +410,14 @@ class BrowserMenuBottomSheet(
         backMenuItem.isEnabled = false
         forwardMenuItem.isEnabled = viewState.canGoForward
         newTabMenuItem.isEnabled = true
-        newDuckChatMenuItem.isEnabled = viewState.showDuckChatOption
-        newDuckChatMenuItem.isVisible = viewState.showDuckChatOption
+        newDuckChatMenuItem.isEnabled = viewState.showDuckChatOption || viewState.showDuckAiSection
+        newDuckChatMenuItem.isVisible = newDuckChatMenuItem.isEnabled
         settingsMenuItem.isEnabled = true
 
         refreshMenuItem.isVisible = false
         autofillMenuItem.isVisible = viewState.showAutofill
         downloadsMenuItem.isVisible = true
         downloadsMenuItem.badgeCount = viewState.newDownloadCount
-        renderDuckAiSection(
-            showShortcuts = viewState.showDuckAiSection,
-            showVoiceChat = viewState.showDuckChatVoiceOption,
-            showChatHistory = viewState.showDuckChatHistoryOption,
-            showChatSettings = viewState.showDuckAiSection,
-        )
         renderVpnMenu(viewState.vpnMenuState)
         createAliasMenuItem.isVisible = viewState.isEmailSignedIn
         fireMenuItem.isVisible = viewState.showFireMenuItem
@@ -457,8 +487,8 @@ class BrowserMenuBottomSheet(
         backMenuItem.isVisible = false
         forwardMenuItem.isVisible = false
         newTabMenuItem.isEnabled = true
-        newDuckChatMenuItem.isEnabled = false
-        newDuckChatMenuItem.isVisible = false
+        newDuckChatMenuItem.isEnabled = true
+        newDuckChatMenuItem.isVisible = true
         settingsMenuItem.isEnabled = true
 
         refreshMenuItem.isVisible = false
@@ -470,12 +500,6 @@ class BrowserMenuBottomSheet(
         downloadsMenuItem.badgeCount = viewState.newDownloadCount
         renderPageContextHeader(viewState.pageContextHeader)
 
-        renderDuckAiSection(
-            showShortcuts = viewState.showDuckAiSection,
-            showVoiceChat = viewState.showDuckChatVoiceOption,
-            showChatHistory = viewState.showDuckChatHistoryOption,
-            showChatSettings = true,
-        )
         renderVpnMenu(viewState.vpnMenuState)
 
         binding.urlPageActionsSectionDivider.isVisible = true
@@ -483,19 +507,6 @@ class BrowserMenuBottomSheet(
         binding.privacyToolsSectionDivider.isVisible = viewState.vpnMenuState != VpnMenuState.Hidden
         binding.utilitiesSectionDivider.isVisible = true
         binding.customTabsMenuDivider.isVisible = false
-    }
-
-    private fun renderDuckAiSection(
-        showShortcuts: Boolean,
-        showVoiceChat: Boolean,
-        showChatHistory: Boolean,
-        showChatSettings: Boolean,
-    ) {
-        duckAiSectionBinding.root.isVisible = showShortcuts || showChatSettings
-        duckAiNewChatMenuItem.isVisible = showShortcuts
-        duckAiNewVoiceChatMenuItem.isVisible = showShortcuts && showVoiceChat
-        duckChatHistoryMenuItem.isVisible = showShortcuts && showChatHistory
-        duckChatSettingsMenuItem.isVisible = showChatSettings
     }
 
     private fun renderInternalFeedbackSection(showInternalFeedback: Boolean) {
@@ -622,16 +633,8 @@ class BrowserMenuBottomSheet(
         menuItemView.setIcon(iconRes)
     }
 
-    internal fun computePeekHeight(): Int {
-        return context.resources.displayMetrics.heightPixels * PEEK_HEIGHT_PERCENT / 100
-    }
-
     private fun performDismiss() {
-        onDismissListener.invoke()
+        onDismissListener()
         dismiss()
-    }
-
-    companion object {
-        internal const val PEEK_HEIGHT_PERCENT = 90
     }
 }

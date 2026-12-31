@@ -20,12 +20,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
+    android:background="@drawable/dilobra_panel_background"
+    android:paddingVertical="12dp"
     android:orientation="vertical">
 
-    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
 
     <include
         android:id="@+id/menuHeader"
@@ -37,11 +36,12 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
         android:overScrollMode="never"
-        android:paddingBottom="@dimen/keyline_4">
+        android:paddingBottom="@dimen/keyline_2">
 
         <LinearLayout
             android:id="@+id/menuItemsContainer"
@@ -86,16 +86,6 @@
                     android:layout_marginEnd="@dimen/keyline_0"
                     app:menuActionLabel="@string/browserMenuNewTab"
                     app:menuActionSrc="@drawable/ic_add_24" />
-
-                <com.duckduckgo.common.ui.view.MenuActionButtonView
-                    android:id="@+id/newDuckChatMenuItem"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/keyline_0"
-                    android:layout_marginEnd="@dimen/keyline_0"
-                    app:menuActionLabel="@string/browserMenuDuckChat"
-                    app:menuActionSrc="@drawable/ic_duck_ai_menu_logo_24" />
 
                 <com.duckduckgo.common.ui.view.MenuActionButtonView
                     android:id="@+id/settingsMenuItem"
@@ -146,6 +136,22 @@
                 layout="@layout/view_menu_item_default_browser_medium" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
+                android:id="@+id/readerMenuItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:iconDrawable="@drawable/ic_view_list_24"
+                app:menuSize="medium"
+                app:primaryText="@string/dilobraMenuReader" />
+
+            <com.duckduckgo.common.ui.view.MenuItemView
+                android:id="@+id/homeShortcutMenuItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:iconDrawable="@drawable/ic_home_24"
+                app:menuSize="medium"
+                app:primaryText="@string/dilobraMenuAddHome" />
+
+            <com.duckduckgo.common.ui.view.MenuItemView
                 android:id="@+id/downloadPdfMenuItem"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -183,7 +189,7 @@
                 android:layout_height="wrap_content"
                 app:iconDrawable="@drawable/ic_add_to_home_24"
                 app:menuSize="medium"
-                app:primaryText="@string/browserMenuAddToHome" />
+                app:primaryText="@string/dilobraMenuPinDevice" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
                 android:id="@+id/findInPageMenuItem"
@@ -227,6 +233,22 @@
                 android:layout_height="wrap_content"
                 app:defaultPadding="true"
                 app:fullWidth="false" />
+
+            <com.duckduckgo.common.ui.view.MenuItemView
+                android:id="@+id/recentTabsMenuItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:iconDrawable="@drawable/ic_tabs_24"
+                app:menuSize="medium"
+                app:primaryText="@string/dilobraMenuRecent" />
+
+            <com.duckduckgo.common.ui.view.MenuItemView
+                android:id="@+id/newDuckChatMenuItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:iconDrawable="@drawable/ic_duck_ai_menu_logo_24"
+                app:menuSize="medium"
+                app:primaryText="@string/browserMenuDuckChat" />
 
             <com.duckduckgo.common.ui.view.MenuItemView
                 android:id="@+id/privateTabMenuItem"
@@ -352,6 +374,14 @@
                 app:menuSize="medium"
                 tools:visibility="visible" />
 
+            <com.duckduckgo.common.ui.view.MenuItemView
+                android:id="@+id/customizeHomeMenuItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:iconDrawable="@drawable/ic_image_24"
+                app:menuSize="medium"
+                app:primaryText="@string/dilobraMenuHome" />
+
             <com.duckduckgo.common.ui.view.divider.HorizontalDivider
                 android:id="@+id/internalFeedbackSectionDivider"
                 android:layout_width="match_parent"
@@ -369,4 +399,16 @@
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
+
+    <com.duckduckgo.common.ui.view.divider.HorizontalDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.duckduckgo.common.ui.view.MenuItemView
+        android:id="@+id/customizeMenuItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:iconDrawable="@drawable/ic_edit_24"
+        app:menuSize="medium"
+        app:primaryText="@string/dilobraMenuEdit" />
 </LinearLayout>
