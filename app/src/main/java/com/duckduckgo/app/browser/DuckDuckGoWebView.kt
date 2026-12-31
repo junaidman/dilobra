@@ -163,6 +163,22 @@ class DuckDuckGoWebView :
         }
     }
 
+    private var deferredVisibility = false
+    internal var backgroundAudio = false
+        set(value) {
+            field = value
+            if (!value && deferredVisibility && !isDestroyed) {
+                deferredVisibility = false
+                super.onWindowVisibilityChanged(windowVisibility)
+            }
+        }
+
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        // WebView can suspend the player independently of the page's visibility listeners.
+        deferredVisibility = backgroundAudio && visibility != android.view.View.VISIBLE
+        if (!deferredVisibility) super.onWindowVisibilityChanged(visibility)
+    }
+
     override fun onPause() {
         if (!isDestroyed) {
             super.onPause()

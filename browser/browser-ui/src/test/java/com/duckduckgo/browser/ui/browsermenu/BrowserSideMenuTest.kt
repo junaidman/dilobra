@@ -22,7 +22,6 @@ import android.view.Gravity
 import android.view.View
 import android.widget.CompoundButton
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -412,10 +411,8 @@ class BrowserSideMenuTest {
     @Test
     fun actionEditorShowsRowsAndSavesOnlyEnabledActionsInTheChosenOrder() {
         val choices = linkedMapOf("site" to "Site", "tabs" to "Tabs", "ai" to "Duck.ai")
-        var saved: List<String>? = null
         val editor = ActionEditor(choices, listOf("site", "tabs"), choices.keys.toList())
-            .show(dialog.context, "Actions") { saved = it }
-        val decor = editor.window!!.decorView
+        val decor = editor.content(dialog.context)
         decor.measure(
             View.MeasureSpec.makeMeasureSpec(360, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(680, View.MeasureSpec.EXACTLY),
@@ -425,21 +422,17 @@ class BrowserSideMenuTest {
         assertTrue(first.height > 0)
         assertTrue(first.isChecked)
         first.performClick()
-        editor.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-        assertEquals(listOf("tabs"), saved)
+        assertEquals(listOf("tabs"), editor.selection())
     }
 
     @Test
     fun resetRestoresDefaultsAfterAllActionsWereHidden() {
         val choices = linkedMapOf("ai" to "Duck.ai", "tabs" to "Tabs", "site" to "Site")
-        var saved: List<String>? = null
         val editor = ActionEditor(choices, emptyList(), listOf("tabs", "ai"))
-            .show(dialog.context, "Actions") { saved = it }
-        editor.getButton(AlertDialog.BUTTON_NEUTRAL).performClick()
-        editor.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        editor.reset(editor.content(dialog.context))
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-        assertEquals(listOf("tabs", "ai"), saved)
+        assertEquals(listOf("tabs", "ai"), editor.selection())
     }
 
     private val menuHeader: View

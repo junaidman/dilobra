@@ -328,15 +328,6 @@ class NgVpnNetworkStackTest {
     }
 
     @Test
-    fun whenAdNetworkMatchesThenBlockOnlyItsDomain() {
-        val host = "ads.unity3d.com"
-        whenever(appTrackerDetector.evaluate(host, 42)).thenReturn(AppTrackerDetector.AppAd)
-        assertTrue(ngVpnNetworkStack.isDomainBlocked(DomainRR(host, 42)))
-        assertFalse(ngVpnNetworkStack.isDomainBlocked(DomainRR(host, 43)))
-        assertFalse(ngVpnNetworkStack.isAddressBlocked(AddressRR("192.0.2.1", 42)))
-    }
-
-    @Test
     fun whenIsAddressBlockedAndDomainIsTrackerThenReturnFalse() { // false because we don't want to block based on IP addresses
         val uid = 1200
         val tracker = AppTrackerDetector.AppTracker(

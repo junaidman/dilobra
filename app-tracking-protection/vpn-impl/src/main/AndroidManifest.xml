@@ -35,11 +35,6 @@
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".ads.AppAdBlockingActivity"
-            android:exported="false"
-            android:label="@string/app_ads_title" />
-
-        <activity
             android:name="com.duckduckgo.mobile.android.vpn.ui.tracker_activity.DeviceShieldTrackerActivity"
             android:exported="false"
             android:label="@string/atp_ActivityTitle"

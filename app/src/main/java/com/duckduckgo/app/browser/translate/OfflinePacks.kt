@@ -28,6 +28,7 @@ internal class OfflinePacks(context: Context) {
     fun prepare(from: String, to: String): Long {
         allowed.clear()
         while (models.length() > 0) models.remove(0)
+        if (from == to) return 0L
         val chain = if (from == "en" || to == "en") listOf(from, to) else listOf(from, "en", to)
         chain.zipWithNext().forEach { (source, target) ->
             val files = JSONObject()

@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.ViewGroup
 import android.widget.LinearLayout
-import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -53,21 +52,6 @@ class ActionEditor(
         order.clear()
         order.addAll((defaults + choices.keys).distinct().filter { it in choices })
         adapter.notifyItemRangeChanged(0, order.size)
-    }
-
-    fun show(context: Context, title: String, save: (List<String>) -> Unit): AlertDialog {
-        val panel = content(context)
-        val dialog = AlertDialog.Builder(context)
-            .setTitle(title)
-            .setView(panel)
-            .setNegativeButton(android.R.string.cancel, null)
-            .setNeutralButton(R.string.dilobraActionReset, null)
-            .setPositiveButton(R.string.dilobraActionSave) { _, _ -> save(selection()) }
-            .show()
-        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-            reset(panel)
-        }
-        return dialog
     }
 
     private class Row(val binding: RowDilobraActionBinding) : RecyclerView.ViewHolder(binding.root)

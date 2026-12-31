@@ -99,6 +99,7 @@ class DataClearing @Inject constructor(
         // Fire delegates to the site-data plugin.
         val clearDataResult = when (browserMode) {
             BrowserMode.REGULAR -> {
+                com.duckduckgo.app.browser.StripHistory.regular.forgetTab(tabId)
                 val visitedSites = tabVisitedSitesRepository.getVisitedSites(tabId)
                 clearDataAction.clearDataForSpecificDomains(visitedSites).also {
                     dataClearingTrigger.clearData(setOf(ClearableData.Tabs.SingleForMode(tabId, BrowserMode.REGULAR)))
@@ -312,6 +313,7 @@ class DataClearing @Inject constructor(
         val shouldClearDuckAiChats = FireClearOption.DUCKAI_CHATS in options &&
             duckAiFeatureState.showClearDuckAIChatHistory.value
 
+        if (shouldClearTabs || shouldClearData) com.duckduckgo.app.browser.StripHistory.regular.clear()
         if (shouldClearTabs) {
             clearDataAction.clearTabsOnly()
 

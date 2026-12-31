@@ -27,7 +27,13 @@ class BrowserTabStripTest {
             prefs.edit().putBoolean("strip", true).apply()
             val selections = mutableListOf<String>()
             val strip = BrowserTabStrip(list, "b", mock(), this) { selections.add(it) }
-            val tabs = listOf(TabEntity("a"), TabEntity("b"), TabEntity("closed", deletable = true), TabEntity("c"))
+            val tabs = listOf(
+                TabEntity("a", "https://first.example/"),
+                TabEntity("b", "https://second.example/"),
+                TabEntity("closed", "https://deleted.example/", deletable = true),
+                TabEntity("home"),
+                TabEntity("c", "https://third.example/"),
+            )
             strip.render(tabs)
             list.measure(View.MeasureSpec.makeMeasureSpec(1440, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(144, View.MeasureSpec.EXACTLY))
             list.layout(0, 0, 1440, 144)
@@ -39,11 +45,42 @@ class BrowserTabStripTest {
             assertTrue(fling.onFling(-5000, 0))
             assertFalse(fling.onFling(30, 0))
             assertEquals(listOf("a", "c", "a"), selections)
+            strip.setChat(true)
+            assertEquals(View.GONE, list.visibility)
+            strip.setChat(false)
+            assertEquals(View.VISIBLE, list.visibility)
+            list.findViewHolderForAdapterPosition(0)!!.itemView.findViewById<View>(R.id.closeSite).performClick()
+            assertEquals(2, list.adapter?.itemCount)
             prefs.edit().putBoolean("strip", false).apply()
             strip.render(tabs)
             assertEquals(View.GONE, list.visibility)
             strip.release()
             prefs.edit().remove("strip").apply()
         }
+    }
+
+    @Test
+    fun historyFollowsUrlsAndDoesNotRecreateEntriesOnMetadataUpdates() {
+        val pages = StripHistory()
+        val a = TabEntity("tab", "https://one.example")
+        val b = a.copy(url = "https://two.example")
+        assertEquals(listOf(a), pages.update(listOf(a)))
+        assertEquals(listOf(a, b), pages.update(listOf(b)))
+        assertEquals(listOf(a, b), pages.update(emptyList()))
+        pages.remove(requireNotNull(a.url))
+        assertEquals(listOf(b), pages.update(listOf(b)))
+        pages.clear()
+        assertTrue(pages.update(listOf(b.copy(title = "Title"))).isEmpty())
+        assertEquals(listOf(a), pages.update(listOf(a)))
+        pages.forgetTab("tab")
+        assertTrue(pages.update(listOf(a)).isEmpty())
+    }
+
+    @Test
+    fun fireStripHasNoPreviousPages() {
+        val pages = StripHistory(keepPrevious = false)
+        val site = TabEntity("fire", "https://private.example")
+        assertEquals(listOf(site), pages.update(listOf(site)))
+        assertTrue(pages.update(emptyList()).isEmpty())
     }
 }

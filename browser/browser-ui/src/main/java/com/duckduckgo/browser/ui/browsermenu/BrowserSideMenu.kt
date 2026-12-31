@@ -27,7 +27,6 @@ import android.view.View
 import android.view.Window
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatDialog
-import androidx.core.content.edit
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.lifecycle.coroutineScope
@@ -70,7 +69,6 @@ class BrowserSideMenu(
             .setSize(MenuItemViewSize.MEDIUM)
         addTopInContextSections()
         setOnCancelListener { onDismissListener() }
-        onMenuItemClicked(binding.customizeMenuItem) { editMenu() }
     }
 
     override fun onStart() {
@@ -149,7 +147,6 @@ class BrowserSideMenu(
     val translateMenuItem get() = binding.translateMenuItem
     val readerMenuItem get() = binding.readerMenuItem
     val recentTabsMenuItem get() = binding.recentTabsMenuItem
-    val customizeHomeMenuItem get() = binding.customizeHomeMenuItem
 
     val sharePageMenuItem: MenuItemView
         get() = binding.sharePageMenuItem
@@ -202,10 +199,8 @@ class BrowserSideMenu(
         translateMenuItem.isVisible = readerMenuItem.isVisible
         homeShortcutMenuItem.isVisible = webPage && regularTab
         recentTabsMenuItem.isVisible = !custom
-        customizeHomeMenuItem.isVisible = !custom && regularTab
-        binding.customizeMenuItem.isVisible = !custom
         if (!custom && savedOrder != null) {
-            editable.forEach { (key, row) -> if (key !in savedOrder) row.first.gone() }
+            editable.forEach { (key, row) -> if (key !in savedOrder) row.gone() }
             binding.librarySectionDivider.gone()
             binding.privacyToolsSectionDivider.gone()
             binding.utilitiesSectionDivider.gone()
@@ -216,58 +211,79 @@ class BrowserSideMenu(
     // Stable names are persisted independently of translations and generated resource IDs.
     private val editable by lazy {
         linkedMapOf(
-            "default" to (defaultBrowserMenuItem to R.string.browserMenuSetAsDefaultBrowser),
-            "reader" to (readerMenuItem to R.string.dilobraMenuReader),
-            "home" to (homeShortcutMenuItem to R.string.dilobraMenuAddHome),
-            "pdf" to (downloadPdfMenuItem to R.string.browserMenuDownloadPdf),
-            "refresh" to (refreshMenuItem to R.string.browserMenuRefresh),
-            "save" to (addBookmarksMenuItem to R.string.browserMenuAddBookmark),
-            "share" to (sharePageMenuItem to R.string.browserMenuShare),
-            "pin" to (addToHomeMenuItem to R.string.dilobraMenuPinDevice),
-            "find" to (findInPageMenuItem to R.string.browserMenuFindInPage),
-            "desktop" to (changeBrowserModeMenuItem to R.string.browserMenuDesktopSite),
-            "open" to (openInAppMenuItem to R.string.browserMenuOpenAppLink),
-            "tabs" to (recentTabsMenuItem to R.string.dilobraMenuRecent),
-            "ai" to (newDuckChatMenuItem to R.string.browserMenuDuckChat),
-            "private" to (privateTabMenuItem to R.string.dilobraOpenPrivateTab),
-            "bookmarks" to (bookmarksMenuItem to R.string.browserMenuBookmarks),
-            "history" to (historyMenuItem to R.string.browserMenuHistory),
-            "passwords" to (autofillMenuItem to R.string.browserMenuAutofill),
-            "downloads" to (downloadsMenuItem to R.string.browserMenuDownloads),
-            "vpn" to (vpnMenuItem to R.string.browserMenuVPN),
-            "alias" to (createAliasMenuItem to R.string.browserMenuEmailAlias),
-            "fireproof" to (fireproofWebsiteMenuItem to R.string.browserMenuFireproofSite),
-            "fire" to (fireMenuItem to R.string.browserMenuFireTabsData),
-            "protection" to (privacyProtectionMenuItem to R.string.browserMenuDisablePrivacyProtection),
-            "print" to (printPageMenuItem to R.string.browserMenuPrintSite),
-            "appearance" to (customizeHomeMenuItem to R.string.dilobraMenuHome),
+            "default" to defaultBrowserMenuItem,
+            "translate" to translateMenuItem,
+            "reader" to readerMenuItem,
+            "home" to homeShortcutMenuItem,
+            "pdf" to downloadPdfMenuItem,
+            "refresh" to refreshMenuItem,
+            "save" to addBookmarksMenuItem,
+            "share" to sharePageMenuItem,
+            "pin" to addToHomeMenuItem,
+            "find" to findInPageMenuItem,
+            "desktop" to changeBrowserModeMenuItem,
+            "open" to openInAppMenuItem,
+            "tabs" to recentTabsMenuItem,
+            "ai" to newDuckChatMenuItem,
+            "private" to privateTabMenuItem,
+            "bookmarks" to bookmarksMenuItem,
+            "history" to historyMenuItem,
+            "passwords" to autofillMenuItem,
+            "downloads" to downloadsMenuItem,
+            "vpn" to vpnMenuItem,
+            "alias" to createAliasMenuItem,
+            "fireproof" to fireproofWebsiteMenuItem,
+            "fire" to fireMenuItem,
+            "protection" to privacyProtectionMenuItem,
+            "print" to printPageMenuItem,
         )
     }
 
     init {
-        savedOrder?.distinct()?.mapNotNull { editable[it]?.first }?.let { rows ->
+        savedOrder?.distinct()?.mapNotNull { editable[it] }?.let { rows ->
             rows.forEach(menuItemsContainer::removeView)
             val first = menuItemsContainer.indexOfChild(binding.topInContextSectionDivider) + 1
             rows.forEachIndexed { index, row -> menuItemsContainer.addView(row, first + index) }
         }
     }
 
-    private var editor: androidx.appcompat.app.AlertDialog? = null
+    fun release() = dismiss()
 
-    fun release() {
-        editor?.dismiss()
-        editor = null
-        dismiss()
-    }
+    companion object {
+        private val labels = linkedMapOf(
+            "default" to R.string.browserMenuSetAsDefaultBrowser,
+            "translate" to R.string.dilobraMenuTranslate,
+            "reader" to R.string.dilobraMenuReader,
+            "home" to R.string.dilobraMenuAddHome,
+            "pdf" to R.string.browserMenuDownloadPdf,
+            "refresh" to R.string.browserMenuRefresh,
+            "save" to R.string.browserMenuAddBookmark,
+            "share" to R.string.browserMenuShare,
+            "pin" to R.string.dilobraMenuPinDevice,
+            "find" to R.string.browserMenuFindInPage,
+            "desktop" to R.string.browserMenuDesktopSite,
+            "open" to R.string.browserMenuOpenAppLink,
+            "tabs" to R.string.dilobraMenuRecent,
+            "ai" to R.string.browserMenuDuckChat,
+            "private" to R.string.dilobraOpenPrivateTab,
+            "bookmarks" to R.string.browserMenuBookmarks,
+            "history" to R.string.browserMenuHistory,
+            "passwords" to R.string.browserMenuAutofill,
+            "downloads" to R.string.browserMenuDownloads,
+            "vpn" to R.string.browserMenuVPN,
+            "alias" to R.string.browserMenuEmailAlias,
+            "fireproof" to R.string.browserMenuFireproofSite,
+            "fire" to R.string.browserMenuFireTabsData,
+            "protection" to R.string.browserMenuDisablePrivacyProtection,
+            "print" to R.string.browserMenuPrintSite,
+        )
 
-    private fun editMenu() {
-        val defaults = editable.keys.toList()
-        editor = ActionEditor(editable.mapValues { context.getString(it.value.second) }, savedOrder ?: defaults, defaults)
-            .show(context, context.getString(R.string.dilobraMenuEdit)) { selected ->
-                prefs.edit {
-                    if (selected == defaults) remove("rows") else putString("rows", selected.joinToString(","))
-                }
-            }
+        fun menuEditor(context: Context): ActionEditor {
+            val defaults = labels.keys.toList()
+            val selected = context.getSharedPreferences("dilobra_sidebar", Context.MODE_PRIVATE)
+                .getString("rows", null)?.split(',')?.filter { it in labels } ?: defaults
+            return ActionEditor(labels.mapValues { context.getString(it.value) }, selected, defaults)
+        }
     }
 
     /**

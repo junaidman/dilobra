@@ -1,8 +1,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="136dp"
+    android:layout_width="112dp"
     android:layout_height="match_parent"
-    android:paddingHorizontal="@dimen/keyline_3"
+    android:layout_marginHorizontal="2dp"
+    android:layout_marginVertical="3dp"
+    android:paddingStart="8dp"
     android:gravity="center_vertical"
     android:background="@drawable/dilobra_strip_tab"
     android:focusable="true"
@@ -10,8 +12,8 @@
 
     <ImageView
         android:id="@+id/tabIcon"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
         android:importantForAccessibility="no" />
 
     <com.duckduckgo.common.ui.view.text.DaxTextView
@@ -19,8 +21,18 @@
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/keyline_2"
+        android:layout_marginStart="@dimen/keyline_1"
         android:maxLines="1"
         android:ellipsize="end"
-        app:typography="body2" />
+        app:typography="caption" />
+
+    <ImageView
+        android:id="@+id/closeSite"
+        android:layout_width="32dp"
+        android:layout_height="match_parent"
+        android:padding="9dp"
+        android:focusable="true"
+        android:background="@drawable/selectable_item_rounded_corner_background"
+        android:src="@drawable/dilobra_media_close_24"
+        app:tint="?attr/daxColorSecondaryIcon" />
 </LinearLayout>

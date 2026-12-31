@@ -189,6 +189,7 @@ class HistoryActivity : DuckDuckGoActivity() {
             .setMessage(R.string.clearHistoryDialogMessage)
             .setPositiveButton(R.string.clearHistoryConfirm) { _, _ ->
                 lifecycleScope.launch(dispatchers.io()) {
+                    com.duckduckgo.app.browser.StripHistory.regular.clear()
                     navigationHistory.clearHistory()
                 }
             }

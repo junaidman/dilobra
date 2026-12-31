@@ -19,12 +19,14 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
         <ImageView
-            android:layout_width="@dimen/keyline_5"
-            android:layout_height="@dimen/keyline_5"
-            android:layout_marginHorizontal="@dimen/keyline_2"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_dilobra_translate"
-            app:tint="?attr/daxColorAccentBlue" />
+            android:id="@+id/closeTranslation"
+            android:layout_width="40dp"
+            android:layout_height="@dimen/keyline_7"
+            android:padding="10dp"
+            android:background="@drawable/selectable_item_rounded_corner_background"
+            android:contentDescription="@string/dilobraClose"
+            android:src="@drawable/dilobra_media_close_24"
+            app:tint="?attr/daxColorSecondaryIcon" />
         <LinearLayout
             android:id="@+id/status"
             android:layout_width="0dp"

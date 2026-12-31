@@ -382,13 +382,6 @@
                 app:menuSize="medium"
                 tools:visibility="visible" />
 
-            <com.duckduckgo.common.ui.view.MenuItemView
-                android:id="@+id/customizeHomeMenuItem"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:iconDrawable="@drawable/ic_image_24"
-                app:menuSize="medium"
-                app:primaryText="@string/dilobraMenuHome" />
 
             <com.duckduckgo.common.ui.view.divider.HorizontalDivider
                 android:id="@+id/internalFeedbackSectionDivider"
@@ -412,11 +405,4 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <com.duckduckgo.common.ui.view.MenuItemView
-        android:id="@+id/customizeMenuItem"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:iconDrawable="@drawable/ic_edit_24"
-        app:menuSize="medium"
-        app:primaryText="@string/dilobraMenuEdit" />
 </LinearLayout>

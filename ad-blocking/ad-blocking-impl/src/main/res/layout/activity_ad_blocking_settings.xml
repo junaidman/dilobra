@@ -102,8 +102,8 @@
                 android:id="@+id/testAdBlocking"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:primaryText="@string/dilobra_test_ads"
-                app:secondaryText="@string/dilobra_test_site" />
+                app:primaryText="@string/dilobra_test_web"
+                app:secondaryText="@string/dilobra_test_address" />
 
             <com.duckduckgo.common.ui.view.divider.HorizontalDivider
                 android:layout_width="match_parent"
@@ -111,21 +111,12 @@
                 android:layout_marginVertical="@dimen/keyline_2" />
 
             <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
-                android:id="@+id/appAdsToggle"
+                android:id="@+id/websiteStats"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:primaryText="@string/dilobra_app_ads_switch"
-                app:showSwitch="true" />
-
-            <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
-                android:id="@+id/appAdsSettings"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:leadingIcon="@drawable/dilobra_app_ads"
-                app:leadingIconSize="large"
-                app:primaryText="@string/dilobra_app_ads_settings"
-                app:secondaryText="@string/dilobra_app_ads_settings_summary"
-                app:trailingIcon="@drawable/ic_chevron_right_24" />
+                app:primaryTextTruncated="false"
+                app:leadingIcon="@drawable/dilobra_web_ads"
+                app:leadingIconSize="large" />
 
             <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
                 android:id="@+id/segmentSkipModeEntry"

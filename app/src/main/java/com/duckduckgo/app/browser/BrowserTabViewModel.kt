@@ -1911,6 +1911,15 @@ class BrowserTabViewModel @Inject constructor(
         }
     }
 
+    suspend fun shortcutIcon(url: String): Bitmap? {
+        if (browserMode != BrowserMode.REGULAR) return null
+        val host = url.toUri().host
+        val owner = tabs.value?.firstOrNull { it.url?.toUri()?.host == host && !it.deletable }?.tabId
+        return faviconManager.loadFromDisk(owner, url) ?: withContext(dispatchers.io()) {
+            history.historyIcon(url)?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }
+        }
+    }
+
     override fun prefetchFavicon(url: String) {
         if (faviconFetchingFixFeature.self().isEnabled()) {
             val domain = url.toUri().baseHost ?: return
@@ -1987,6 +1996,15 @@ class BrowserTabViewModel @Inject constructor(
         } else {
             true
         }
+
+    fun closeStripTab(tab: TabEntity) {
+        if (tabs.value.orEmpty().none { it.tabId == tab.tabId && it.url == tab.url && !it.deletable }) return
+        if (tab.tabId == tabId) {
+            closeCurrentTab()
+        } else {
+            viewModelScope.launch { tabRepository.delete(tab) }
+        }
+    }
 
     override fun closeCurrentTab() {
         if (customTab != null) {

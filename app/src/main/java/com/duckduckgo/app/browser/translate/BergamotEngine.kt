@@ -25,6 +25,7 @@ internal suspend fun WebView.evaluate(script: String): String = suspendCancellab
 internal class BergamotEngine(context: Context, private val packs: OfflinePacks) {
     private val loaded = CompletableDeferred<Unit>()
     private var failed = false
+    @Volatile private var document = ByteArray(0)
     private val engine = WebView(context).apply {
         settings.javaScriptEnabled = true
         settings.allowFileAccess = false
@@ -35,19 +36,23 @@ internal class BergamotEngine(context: Context, private val packs: OfflinePacks)
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
+                if (request.isForMainFrame && request.url.toString() == ORIGIN + "index.html") {
+                    return WebResourceResponse("text/html", "UTF-8", document.inputStream())
+                }
                 val name = request.url.path.orEmpty().removePrefix("/")
                 val stream = if (request.url.toString() == ORIGIN + name) {
                     runCatching { packs.open(name) }.getOrNull()
                 } else null
                 return if (stream != null) {
-                    WebResourceResponse("application/octet-stream", null, stream)
+                    val type = if (name.endsWith(".wasm")) "application/wasm" else "application/octet-stream"
+                    WebResourceResponse(type, null, stream)
                 } else {
                     WebResourceResponse("text/plain", "UTF-8", 403, "Blocked", emptyMap(), null)
                 }
             }
 
             override fun onPageFinished(view: WebView, url: String) {
-                loaded.complete(Unit)
+                if (url == ORIGIN + "index.html") loaded.complete(Unit)
             }
 
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
@@ -62,8 +67,10 @@ internal class BergamotEngine(context: Context, private val packs: OfflinePacks)
         val html = """<!doctype html><meta http-equiv="Content-Security-Policy"
             content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'self'">
             <script>$program</script>"""
-        engine.loadDataWithBaseURL(ORIGIN, html, "text/html", "UTF-8", null)
+        document = html.toByteArray(Charsets.UTF_8)
+        engine.loadUrl(ORIGIN + "index.html")
         withTimeout(15_000) { loaded.await() }
+        check(engine.evaluate("typeof initialize === 'function'") == "true")
         check(run("initialize(${packs.models})") == "true")
     }
 
@@ -75,7 +82,7 @@ internal class BergamotEngine(context: Context, private val packs: OfflinePacks)
 
     private suspend fun run(command: String): String = withTimeout(90_000) {
         check(!failed)
-        engine.evaluate("$command;void 0")
+        check(engine.evaluate("$command;true") == "true")
         var result: String
         do {
             delay(70)
@@ -89,6 +96,6 @@ internal class BergamotEngine(context: Context, private val packs: OfflinePacks)
     fun close() = engine.destroy()
 
     private companion object {
-        const val ORIGIN = "https://bergamot.invalid/"
+        const val ORIGIN = "https://appassets.androidplatform.net/"
     }
 }

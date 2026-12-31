@@ -156,7 +156,7 @@
     <string name="homeWebsites">Websites</string>
     <string name="homeColumns">Columns</string>
     <string name="dilobraTabStrip">Tab strip</string>
-    <string name="dilobraTabStripInfo">Show open tabs above the bottom bar. Tap or swipe to switch.</string>
+    <string name="dilobraTabStripInfo">Keep visited pages above the toolbar until you close them or clear history.</string>
     <string name="dilobraAutoTranslate">Translate pages automatically</string>
     <string name="dilobraAutoTranslateInfo">Use offline language packs. Ask before downloading a new pack.</string>
     <string name="dilobraChooseLanguage">Translation languages</string>
@@ -177,4 +177,17 @@
     <string name="dilobraNoText">No text to translate</string>
     <string name="dilobraTranslatedPart">Part of page translated</string>
     <string name="dilobraPageLanguage">Original language</string>
+    <string name="appearanceCustomize">Customize</string>
+    <string name="appearanceNavigation">Customize navigation</string>
+    <string name="appearanceMenu">Customize menu</string>
+    <string name="navigationToolbar">Bottom toolbar</string>
+    <string name="closeStripSite" instruction="Name of the website to close">Close %1$s</string>
+    <string name="homeWallpapers">Wallpapers</string>
+    <string-array name="wallpaperNames">
+        <item>Pine mist</item>
+        <item>Moonrise</item>
+        <item>Silk</item>
+        <item>High tide</item>
+        <item>Dunes</item>
+    </string-array>
 </resources>

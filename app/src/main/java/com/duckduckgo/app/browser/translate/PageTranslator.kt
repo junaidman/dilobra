@@ -47,7 +47,10 @@ internal class PageTranslator(
         ui.gear.setOnClickListener {
             if (ui.options.isVisible) ui.options.isVisible = false else languages(source.isBlank())
         }
-        ui.status.setOnClickListener { hide() }
+        ui.status.setOnClickListener { languages(source.isBlank()) }
+        ui.closeTranslation.setOnClickListener {
+            if (translated) hide() else undo()
+        }
     }
 
     fun reset() {
@@ -55,6 +58,7 @@ internal class PageTranslator(
         timeout?.cancel()
         visited = null
         source = ""
+        target = ""
         session = null
         translated = false
         partial = false
@@ -68,7 +72,11 @@ internal class PageTranslator(
 
     fun back(): Boolean {
         if (!ui.root.isVisible) return false
-        if (ui.options.isVisible) ui.options.isVisible = false else hide()
+        when {
+            ui.options.isVisible -> ui.options.isVisible = false
+            translated -> hide()
+            else -> undo()
+        }
         return true
     }
 
@@ -83,34 +91,39 @@ internal class PageTranslator(
                 done()
                 return
             }
-            if (task?.isActive == true) {
+            if (task?.isActive == true && session != null) {
                 ui.root.isVisible = true
                 return
             }
+            task?.cancel()
         } else {
             reset()
         }
         visited = url
         task = scope.launch {
             try {
-                if (!manual) delay(550)
-                if (current() !== page || url != page.url || !visible() || (!manual && page.progress < 100)) {
+                if (!manual) delay(450)
+                var sample = JSONArray(page.evaluate(SAMPLE))
+                for (attempt in 1..6) {
+                    if (manual || (page.progress >= 100 && sample.optInt(1) >= 30)) break
+                    delay(500)
+                    if (current() !== page || url != page.url) return@launch
+                    sample = JSONArray(page.evaluate(SAMPLE))
+                }
+                if (current() !== page || url != page.url || (!manual && (!visible() || sample.optInt(1) < 30))) {
                     visited = null
                     return@launch
                 }
-                val sample = JSONArray(page.evaluate(SAMPLE))
-                if (!manual && sample.optInt(1) < 30) return@launch
                 val raw = sample.optString(0).trim()
-                val preferred = prefs.getString("target", null) ?: Locale.getDefault().toLanguageTag()
-                if (!manual && raw.equals(preferred, ignoreCase = true)) return@launch
                 val packs = withContext(dispatchers.io()) { OfflinePacks(context) }
                 available = packs.languages
                 target = prefs.getString("target", null)?.takeIf { it in available }
                     ?: normalize(Locale.getDefault().toLanguageTag()).ifBlank { "en" }
                 source = normalize(raw)
-                if (raw.isBlank() || raw.equals("und", true)) {
+                if (source.isBlank() || source == target) {
                     val detector = withContext(dispatchers.io()) { packs.script("detect.js") }
-                    source = normalize(JSONArray(page.evaluate(detector)).optString(0))
+                    val detected = normalize(JSONArray(page.evaluate(detector)).optString(0))
+                    if (detected.isNotEmpty()) source = detected
                 }
                 if (!manual && (source.isBlank() || source == target)) return@launch
                 if (source.isBlank() || source == target) {
@@ -165,7 +178,7 @@ internal class PageTranslator(
             textSize = 14f
         })
         val order = listOf("en", "hi", "ur", "zh-Hans") + available.sortedBy { name(it) }
-        order.distinct().filter { it in available && (original || it != source) }.forEach { tag ->
+        order.distinct().filter { it in available }.forEach { tag ->
             val display = name(tag)
             val native = name(tag, Locale.forLanguageTag(tag))
             choices.addView(DaxTextView(context).apply {
@@ -182,10 +195,9 @@ internal class PageTranslator(
                     undo()
                     if (original) {
                         source = tag
-                        if (source == target) {
-                            languages(false)
-                            return@setOnClickListener
-                        }
+                        banner(R.string.dilobraSameLanguage, R.string.dilobraClose) { hide() }
+                        languages(false)
+                        return@setOnClickListener
                     } else {
                         target = tag
                         prefs.edit().putString("target", tag).apply()
@@ -212,6 +224,7 @@ internal class PageTranslator(
         ui.command.text = if (size == 0L) context.getString(button) else context.getString(button, (size + 999_999) / 1_000_000)
         ui.command.setOnClickListener { action() }
         ui.gear.isEnabled = heading != R.string.dilobraDownloading
+        ui.status.isEnabled = ui.gear.isEnabled
     }
 
     private fun done() {
@@ -238,6 +251,10 @@ internal class PageTranslator(
         if (page.url != url) return
         val from = source
         val to = target
+        if (from == to) {
+            banner(R.string.dilobraSameLanguage, R.string.dilobraClose) { hide() }
+            return
+        }
         task = scope.launch {
             var downloading = false
             var engine: BergamotEngine? = null
@@ -278,6 +295,7 @@ internal class PageTranslator(
                     check(page === current() && page.url == url)
                     cursor += lines.length()
                     check(page.evaluate("window['$key'].apply($output)").toInt() == cursor)
+                    ui.languages.text = context.getString(R.string.dilobraFromTo, name(from), name(to)) + " · " + (100 * cursor / count) + "%"
                 }
                 translated = true
                 done()

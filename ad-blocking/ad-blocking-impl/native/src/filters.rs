@@ -141,20 +141,3 @@ mod tests {
         }
     }
 }
-
-/// The VPN sees a host, not a page, resource type, URL path or request headers.
-/// Only unconditional, whole-host ad rules and their exceptions are safe here.
-pub fn compile_app_ads(easylist: &str) -> Engine {
-    let mut rules = String::new();
-    for text in [easylist, include_str!("../filters/dilobra-app-ads.txt")] {
-        active_lines(text, |line| {
-            if domain_rule(line.strip_prefix("@@").unwrap_or(line)).is_some() {
-                rules.push_str(line);
-                rules.push('\n');
-            }
-        });
-    }
-    let mut filters = FilterSet::new(false);
-    filters.add_filter_list(rules, Default::default());
-    Engine::new_with_filter_set(filters)
-}

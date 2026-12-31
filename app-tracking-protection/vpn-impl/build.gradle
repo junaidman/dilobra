@@ -38,7 +38,6 @@ android {
 }
 
 dependencies {
-    implementation project(':ad-blocking-api')
     implementation project(':anrs-api')
     implementation project(':app-build-config-api')
     implementation project(':app-tracking-api')

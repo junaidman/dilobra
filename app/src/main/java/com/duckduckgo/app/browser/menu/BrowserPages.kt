@@ -18,7 +18,7 @@ import com.duckduckgo.common.ui.view.text.DaxTextView
 import com.duckduckgo.mobile.android.R as CommonR
 
 /** Keeps the article and form drafts in the current tab, outside intents and saved state. */
-internal class BrowserPages(private val host: ViewGroup) {
+internal class BrowserPages(private val host: ViewGroup, private val onOpen: (Boolean) -> Unit = {}) {
     private val context = host.context
     private val stack = mutableListOf<View>()
     private val accessibility = mutableMapOf<View, Int>()
@@ -45,6 +45,7 @@ internal class BrowserPages(private val host: ViewGroup) {
     }
 
     fun show(title: Int, content: View, vararg actions: View, scroll: Boolean = true) {
+        if (!open) onOpen(true)
         if (!open) host.children.forEach {
             accessibility[it] = it.importantForAccessibility
             it.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
@@ -86,7 +87,14 @@ internal class BrowserPages(private val host: ViewGroup) {
                 val status = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
                 val offset = IntArray(2)
                 host.getLocationInWindow(offset)
-                view.updatePadding(top = (status - offset[1]).coerceAtLeast(0))
+                val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
+                val bottom = host.rootView.height - offset[1] - host.height
+                view.updatePadding(
+                    left = bars.left,
+                    top = (status - offset[1]).coerceAtLeast(0),
+                    right = bars.right,
+                    bottom = (bars.bottom - bottom).coerceIn(0, bars.bottom),
+                )
                 insets
             }
         }
@@ -104,6 +112,7 @@ internal class BrowserPages(private val host: ViewGroup) {
         if (!open) {
             accessibility.forEach { (view, state) -> view.importantForAccessibility = state }
             accessibility.clear()
+            onOpen(false)
         }
         return true
     }

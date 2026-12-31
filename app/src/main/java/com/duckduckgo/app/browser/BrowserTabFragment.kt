@@ -73,8 +73,6 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.annotation.AnyThread
 import androidx.annotation.AttrRes
@@ -597,6 +595,12 @@ class BrowserTabFragment :
     lateinit var faviconManager: FaviconManager
 
     @Inject
+    lateinit var shortcutIcons: com.duckduckgo.app.browser.favicon.FaviconDownloader
+
+    @Inject
+    lateinit var faviconFetching: com.duckduckgo.sync.api.favicons.FaviconsFetchingStore
+
+    @Inject
     lateinit var topInContextSections: PluginPoint<TopInContextSection>
 
     @Inject
@@ -789,9 +793,6 @@ class BrowserTabFragment :
     private var pages: BrowserPages? = null
     private var translator: PageTranslator? = null
     private var strip: BrowserTabStrip? = null
-    private val pickHomeImage = registerForActivityResult(PickVisualMedia()) { uri ->
-        if (uri != null) homePanel?.importWallpaper(uri)
-    }
     private var pdfDownloadTooltipPopup: PdfDownloadTooltipPopup? = null
     private var privacyProSkippedOnboardingBottomSheet: PrivacyProSkippedOnboardingBottomSheetDialog? = null
 
@@ -1327,7 +1328,9 @@ class BrowserTabFragment :
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
-        pages = BrowserPages(binding.rootView)
+        pages = BrowserPages(binding.rootView) { open ->
+            binding.navigationBar.alpha = if (open) 0f else 1f
+        }
         val omnibarType = settingsDataStore.omnibarType
         omnibar = Omnibar(
             omnibarType = omnibarType,
@@ -1336,6 +1339,7 @@ class BrowserTabFragment :
         omnibar.viewModeFlow
             .onEach {
                 viewModel.onBrowserMenuViewModeChanged(if (tabDisplayedInCustomTabScreen) BrowserViewMode.CustomTab else it.toBrowserViewMode())
+                strip?.setChat(it == ViewMode.DuckAI)
                 reportTranslationTabState(isTabVisible())
             }
             .launchIn(viewLifecycleOwner.lifecycleScope)
@@ -1346,7 +1350,9 @@ class BrowserTabFragment :
                 binding = newBrowserTab.homeShortcuts,
                 scope = viewLifecycleOwner.lifecycleScope,
                 dispatchers = dispatchers,
-                favicons = faviconManager,
+                shortcutIcon = viewModel::shortcutIcon,
+                downloader = shortcutIcons,
+                fetching = faviconFetching,
                 open = ::submitQuery,
                 invoke = ::onHomeAction,
                 available = { action ->
@@ -1356,8 +1362,6 @@ class BrowserTabFragment :
                         else -> true
                     }
                 },
-                chooseImage = { pickHomeImage.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) },
-                updateArtwork = ::refreshVisibleHome,
             )
         }
         nativeInputManager.init(omnibar, binding.rootView, viewLifecycleOwner)
@@ -1375,11 +1379,21 @@ class BrowserTabFragment :
         if (!tabDisplayedInCustomTabScreen) {
             strip = BrowserTabStrip(
                 binding.navigationBar.findViewById(R.id.tabStrip), tabId, faviconManager, viewLifecycleOwner.lifecycleScope,
+                row = binding.navigationBar.findViewById(R.id.stripRow),
+                history = if (browserMode == BrowserMode.REGULAR) StripHistory.regular else StripHistory(keepPrevious = false),
+                isChat = { duckChat.isDuckChatUrl(it.toUri()) },
+                close = viewModel::closeStripTab,
+                revisit = ::submitQuery,
             ) { target ->
                 if (viewModel.tabs.value.orEmpty().any { it.tabId == target && !it.deletable }) {
                     browserActivity?.openExistingTab(target)
                 }
             }
+            binding.navigationBar.findViewById<View>(R.id.stripAdd).setOnClickListener {
+                hideKeyboard()
+                browserActivity?.launchNewTab(animated = true)
+            }
+            strip?.setChat(omnibar.viewMode == ViewMode.DuckAI)
             viewModel.tabs.observe(viewLifecycleOwner) { strip?.render(it.orEmpty()) }
         }
         configureOmnibar()
@@ -2096,7 +2110,6 @@ class BrowserTabFragment :
             onMenuItemClicked(translateMenuItem) { translator?.checkPage(manual = true) }
             onMenuItemClicked(readerMenuItem) { showArticle() }
             onMenuItemClicked(recentTabsMenuItem) { onTabsButtonPressed() }
-            onMenuItemClicked(customizeHomeMenuItem) { homePanel?.customize() }
             onMenuItemClicked(fireMenuItem) {
                 onFireButtonPressed()
             }
@@ -4508,7 +4521,7 @@ class BrowserTabFragment :
 
                 override fun onHomeButtonPressed() {
                     hideKeyboard()
-                    if (omnibar.viewMode is ViewMode.DuckAI) {
+                    if (omnibar.viewMode is ViewMode.DuckAI || omnibar.viewMode is ViewMode.Browser) {
                         browserActivity?.openSearchNewTabPage()
                     } else {
                         viewModel.onHomeButtonPressed()

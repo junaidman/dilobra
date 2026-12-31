@@ -17,6 +17,15 @@
 package com.duckduckgo.app.appearance
 
 import android.animation.ValueAnimator
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
+import com.duckduckgo.app.browser.menu.BrowserPages
+import com.duckduckgo.app.browser.newtab.HomeEditor
+import com.duckduckgo.browser.ui.browsermenu.ActionEditor
+import com.duckduckgo.browser.ui.browsermenu.BrowserSideMenu
+import com.duckduckgo.common.utils.DispatcherProvider
+import com.duckduckgo.browser.ui.R as MenuR
 import android.os.Bundle
 import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
@@ -64,6 +73,26 @@ import com.duckduckgo.mobile.android.R as CommonR
 class AppearanceActivity : DuckDuckGoActivity() {
     @Inject
     lateinit var edgeToEdgeHandler: EdgeToEdgeHandler
+
+    @Inject
+    lateinit var dispatchers: DispatcherProvider
+
+    private val back: OnBackPressedCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            pages.back()
+        }
+    }
+    private val pages: BrowserPages by lazy {
+        BrowserPages(findViewById<ViewGroup>(android.R.id.content)) { back.isEnabled = it }
+    }
+    private val picker = registerForActivityResult(PickVisualMedia()) { uri ->
+        if (uri != null) home.importWallpaper(uri)
+    }
+    private val home: HomeEditor by lazy {
+        HomeEditor(this, pages, lifecycleScope, dispatchers, {
+            picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))
+        }, {})
+    }
 
     private val viewModel: AppearanceViewModel by bindViewModel()
     private val binding: ActivityAppearanceBinding by viewBinding()
@@ -122,6 +151,7 @@ class AppearanceActivity : DuckDuckGoActivity() {
 
         configureEdgeToEdgeInsets()
 
+        onBackPressedDispatcher.addCallback(this, back)
         configureUiEventHandlers()
         observeViewModel()
         scrollToHighlightedItem()
@@ -134,6 +164,8 @@ class AppearanceActivity : DuckDuckGoActivity() {
     }
 
     private fun configureUiEventHandlers() {
+        binding.editHome.setClickListener { home.customize() }
+        binding.editNavigation.setClickListener { navigation() }
         binding.selectedThemeSetting.setClickListener { viewModel.userRequestedToChangeTheme() }
         binding.changeAppIconSetting.setOnClickListener { viewModel.userRequestedToChangeIcon() }
         val prefs = getSharedPreferences("dilobra_browser", MODE_PRIVATE)
@@ -143,6 +175,38 @@ class AppearanceActivity : DuckDuckGoActivity() {
         binding.translateSetting.quietlySetIsChecked(prefs.getBoolean("auto", true)) { _, checked ->
             prefs.edit().putBoolean("auto", checked).apply()
         }
+    }
+
+    private fun navigation() {
+        val prefs = getSharedPreferences("dilobra_sidebar", MODE_PRIVATE)
+        fun edit(title: Int, key: String, editor: ActionEditor) {
+            val panel = editor.content(this)
+            pages.show(
+                title, panel,
+                pages.action(getString(MenuR.string.dilobraActionReset)) { editor.reset(panel) },
+                pages.action(getString(MenuR.string.dilobraActionSave)) {
+                    prefs.edit().putString(key, editor.selection().joinToString(",")).apply()
+                    pages.back()
+                },
+                scroll = false,
+            )
+        }
+        val content = pages.column()
+        content.addView(pages.action(getString(R.string.navigationToolbar)) {
+            val labels = linkedMapOf(
+                "add" to getString(MenuR.string.browserMenuNewTab) + " / " + getString(MenuR.string.browserMenuAutofill),
+                "bookmarks" to getString(MenuR.string.browserMenuBookmarks),
+                "fire" to getString(MenuR.string.browserMenuFireTabsData),
+                "tabs" to getString(MenuR.string.dilobraMenuRecent),
+            )
+            val defaults = labels.keys.toList()
+            val selected = prefs.getString("toolbar", null)?.split(',')?.filter { it in labels } ?: defaults
+            edit(R.string.navigationToolbar, "toolbar", ActionEditor(labels, selected, defaults))
+        })
+        content.addView(pages.action(getString(R.string.appearanceMenu)) {
+            edit(R.string.appearanceMenu, "rows", BrowserSideMenu.menuEditor(this))
+        })
+        pages.show(R.string.appearanceNavigation, content)
     }
 
     private fun observeViewModel() {

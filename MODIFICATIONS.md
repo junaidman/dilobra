@@ -4,6 +4,14 @@ On 22 December 2026, junaidman prepared a snapshot of [DuckDuckGo for Android](h
 
 The upstream [Apache license](licenses/Apache-2.0.txt) and third-party notices remain in the distribution. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details. The repository includes source copies of privacy-grade and bloom_cpp.
 
+## 1.3.0 · 31 December 2026
+
+- Added a compact URL strip with close and new tab actions. Home preserves the current website.
+- Moved Home, menu and toolbar customization to Appearance and bundled five original wallpapers.
+- Removed the app ad filter and added website blocking counts and the Turtlecute test link.
+- Updated offline translation, including same-language selection and a close control.
+- Updated background playback for regular YouTube and YouTube Music pages.
+
 ## 1.2.0 · 31 December 2026
 
 - Home editing, website shortcuts and reading mode use full-screen pages. The compact menu opens the most recently visited tabs first.

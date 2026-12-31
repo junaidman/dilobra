@@ -133,6 +133,32 @@ class MediaPlaybackBridge @Inject constructor(
         }
     } catch (_) {}
 
+    // Keep an audible YouTube player from treating Home, screen lock or a tab switch as a pause request.
+    const youtube = location.protocol === 'https:' &&
+        ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com'].includes(location.hostname);
+    if (youtube) {
+        const proto = Document.prototype;
+        const playing = () => activeMedia && !activeMedia.paused && !activeMedia.ended &&
+            !activeMedia.muted && activeMedia.volume > 0;
+        for (const [property, visible] of [['hidden', false], ['visibilityState', 'visible'],
+                ['webkitHidden', false], ['webkitVisibilityState', 'visible']]) {
+            const descriptor = Object.getOwnPropertyDescriptor(proto, property);
+            if (!descriptor || !descriptor.get) continue;
+            try {
+                Object.defineProperty(document, property, {
+                    configurable: true,
+                    get() { return playing() ? visible : descriptor.get.call(document); }
+                });
+            } catch (_) {}
+        }
+        const onVisibility = e => {
+            if (playing()) e.stopImmediatePropagation();
+        };
+        for (const name of ['visibilitychange', 'webkitvisibilitychange']) {
+            window.addEventListener(name, onVisibility, true);
+        }
+    }
+
     function findActiveMedia() {
         if (activeMedia && !activeMedia.paused && !activeMedia.ended) return activeMedia;
         for (const el of knownMedia) {
@@ -179,9 +205,10 @@ class MediaPlaybackBridge @Inject constructor(
         } else if (e.type === 'pause') {
             if (!anyPlaying()) send('paused', true);
         } else if (e.type === 'ended' || e.type === 'emptied') {
-            if (target === activeMedia && !anyPlaying()) {
+            knownMedia.delete(target);
+            if (target === activeMedia) {
                 activeMedia = null;
-                send('ended', true);
+                if (!findActiveMedia()) send('ended', true);
             }
         } else if (e.type === 'loadedmetadata' && target === activeMedia && !target.paused) {
             send('playing', false);

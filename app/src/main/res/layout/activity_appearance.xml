@@ -94,6 +94,27 @@
                 android:layout_height="wrap_content"
                 android:paddingBottom="0dp" />
 
+            <com.duckduckgo.common.ui.view.listitem.SectionHeaderListItem
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:primaryText="@string/appearanceCustomize" />
+
+            <com.duckduckgo.common.ui.view.listitem.OneLineListItem
+                android:id="@+id/editHome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:leadingIcon="@drawable/ic_home_24"
+                app:trailingIcon="@drawable/ic_chevron_right_24"
+                app:primaryText="@string/homeEditLayout" />
+
+            <com.duckduckgo.common.ui.view.listitem.OneLineListItem
+                android:id="@+id/editNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:leadingIcon="@drawable/ic_menu_hamburger_24"
+                app:trailingIcon="@drawable/ic_chevron_right_24"
+                app:primaryText="@string/appearanceNavigation" />
+
             <com.duckduckgo.common.ui.view.listitem.TwoLineListItem
                 android:id="@+id/tabStripSetting"
                 android:layout_width="match_parent"

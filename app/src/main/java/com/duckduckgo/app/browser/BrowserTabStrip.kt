@@ -23,11 +23,29 @@ internal class BrowserTabStrip(
     private val current: String,
     private val favicons: FaviconManager,
     private val scope: CoroutineScope,
+    private val row: View = list,
+    private val history: StripHistory = StripHistory(),
+    private val isChat: (String) -> Boolean = { false },
+    private val close: (TabEntity) -> Unit = {},
+    private val revisit: (String) -> Unit = {},
     private val select: (String) -> Unit,
 ) {
     private val prefs = list.context.getSharedPreferences("dilobra_browser", Context.MODE_PRIVATE)
     private val layout = LinearLayoutManager(list.context, RecyclerView.HORIZONTAL, false)
     private var items = emptyList<TabEntity>()
+    private var live = emptyList<TabEntity>()
+    private var selected: String? = null
+    private var inChat = false
+
+    fun setChat(visible: Boolean) {
+        inChat = visible
+        row.isVisible = !visible && items.isNotEmpty()
+    }
+
+    private fun open(item: TabEntity) {
+        val tab = live.firstOrNull { it.url == item.url }
+        if (tab == null) revisit(requireNotNull(item.url)) else if (tab.tabId != current) select(tab.tabId)
+    }
 
     private class Holder(val row: ItemStripTabBinding) : RecyclerView.ViewHolder(row.root) {
         var icon: Job? = null
@@ -59,7 +77,7 @@ internal class BrowserTabStrip(
                 list.context.getString(com.duckduckgo.browser.ui.R.string.browserMenuNewTab)
             }
             with(holder.row) {
-                root.isSelected = tab.tabId == current
+                root.isSelected = address == selected
                 root.contentDescription = title
                 tabName.text = title
                 tabIcon.setImageResource(if (address.isBlank()) CommonR.drawable.ic_home_24 else CommonR.drawable.ic_globe_24)
@@ -68,7 +86,13 @@ internal class BrowserTabStrip(
                         favicons.loadToViewFromLocalWithRetry(tab.tabId, address, tabIcon, title)
                     }
                 }
-                root.setOnClickListener { if (!it.isSelected) select(tab.tabId) }
+                root.setOnClickListener { if (!it.isSelected) open(tab) }
+                closeSite.contentDescription = list.context.getString(R.string.closeStripSite, title)
+                closeSite.setOnClickListener {
+                    history.remove(address)
+                    live.firstOrNull { it.url == address }?.let(close)
+                    render(live)
+                }
             }
         }
     }
@@ -81,26 +105,34 @@ internal class BrowserTabStrip(
         list.onFlingListener = object : RecyclerView.OnFlingListener() {
             override fun onFling(velocityX: Int, velocityY: Int): Boolean {
                 if (abs(velocityX) < list.resources.displayMetrics.density * 480) return false
-                val index = items.indexOfFirst { it.tabId == current }
+                val index = items.indexOfFirst { it.url == selected }
                 if (index < 0) return false
                 val forward = (velocityX > 0) != (list.layoutDirection == View.LAYOUT_DIRECTION_RTL)
                 val next = items.getOrNull(index + if (forward) 1 else -1) ?: return false
-                select(next.tabId)
+                open(next)
                 return true
             }
         }
     }
 
     fun render(tabs: List<TabEntity>) {
-        val visible = if (prefs.getBoolean("strip", true)) tabs.filterNot { it.deletable } else emptyList()
-        list.isVisible = visible.isNotEmpty()
-        if (items == visible) return
+        live = tabs.filter { tab ->
+            val address = tab.url.orEmpty()
+            !tab.deletable && address.length <= 8192 && address.toUri().let {
+                it.scheme in listOf("https", "http") && !it.host.isNullOrBlank() && it.userInfo == null
+            } && !isChat(address)
+        }
+        val visible = if (prefs.getBoolean("strip", true)) history.update(live) else emptyList()
+        row.isVisible = !inChat && visible.isNotEmpty()
+        val active = live.firstOrNull { it.tabId == current }?.url
+        if (items == visible && selected == active) return
+        selected = active
         items = visible
         adapter.notifyDataSetChanged()
-        val position = items.indexOfFirst { it.tabId == current }
+        val position = items.indexOfFirst { it.url == selected }
         if (position >= 0) list.post {
             if (list.adapter === adapter) {
-                val tabWidth = (136 * list.resources.displayMetrics.density).toInt()
+                val tabWidth = (116 * list.resources.displayMetrics.density).toInt()
                 layout.scrollToPositionWithOffset(position, ((list.width - tabWidth) / 2).coerceAtLeast(0))
             }
         }
@@ -110,5 +142,46 @@ internal class BrowserTabStrip(
         list.removeOnItemTouchListener(gestures)
         list.onFlingListener = null
         list.adapter = null
+    }
+}
+
+
+// Keep only a URL and title for previous pages. Live pages use the owning tab, including its scroll and media state.
+internal class StripHistory(private val keepPrevious: Boolean = true) {
+    private val pages = linkedMapOf<String, TabEntity>()
+    private val active = mutableMapOf<String, Int>()
+
+    @Synchronized
+    fun update(tabs: List<TabEntity>): List<TabEntity> {
+        if (!keepPrevious) return tabs.distinctBy { it.url }
+        active.keys.retainAll(tabs.mapTo(mutableSetOf()) { it.tabId })
+        for (tab in tabs) {
+            val url = tab.url ?: continue
+            val previous = active.put(tab.tabId, url.hashCode())
+            // A title, preview or timestamp update must not restore a dismissed or cleared entry.
+            if (previous != url.hashCode() || url in pages) {
+                pages[url] = TabEntity(tab.tabId, url, tab.title?.take(180))
+            }
+        }
+        return pages.values.toList()
+    }
+
+    @Synchronized
+    fun remove(url: String) {
+        pages.remove(url)
+    }
+
+    @Synchronized
+    fun forgetTab(id: String) {
+        pages.entries.removeAll { it.value.tabId == id }
+    }
+
+    @Synchronized
+    fun clear() {
+        pages.clear()
+    }
+
+    companion object {
+        val regular = StripHistory()
     }
 }

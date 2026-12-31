@@ -20,6 +20,9 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.Space
+import android.content.SharedPreferences
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout.AttachedBehavior
 import androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
@@ -104,6 +107,46 @@ class BrowserNavigationBarView @JvmOverloads constructor(
         PulseAnimation(lifecycleOwner)
     }
 
+    private val preferences = context.getSharedPreferences("dilobra_sidebar", Context.MODE_PRIVATE)
+    private val onPreference = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == "toolbar" && isAttachedToWindow) renderView(viewModel.viewState.value)
+    }
+
+    private val buttons by lazy {
+        linkedMapOf(
+            "add" to (binding.newTabButton.parent as View),
+            "bookmarks" to binding.bookmarksButton,
+            "fire" to binding.fireButton,
+            "tabs" to binding.tabsButton,
+        )
+    }
+    private var layoutOrder: List<String>? = null
+
+    private fun arrangeToolbar(state: ViewState) {
+        val order = preferences.getString("toolbar", null)?.split(',')?.filter { it in buttons }?.distinct() ?: buttons.keys.toList()
+        val visible = order.filter {
+            when (it) {
+                "add" -> state.newTabButtonVisible || state.autofillButtonVisible
+                "bookmarks" -> state.bookmarksButtonVisible
+                "fire" -> state.fireButtonVisible
+                "tabs" -> state.tabsButtonVisible
+                else -> false
+            }
+        }
+        buttons.forEach { (key, button) -> button.isVisible = key in visible }
+        if (layoutOrder == visible) return
+        layoutOrder = visible
+        binding.barView.apply {
+            removeAllViews()
+            for (key in visible) {
+                addView(buttons.getValue(key))
+                addView(Space(context), LinearLayout.LayoutParams(0, 1, 1f))
+            }
+            gravity = android.view.Gravity.END or android.view.Gravity.CENTER_VERTICAL
+            addView(binding.menuButton)
+        }
+    }
+
     val popupMenuAnchor: View = binding.menuButton
 
     var browserNavigationBarObserver: BrowserNavigationBarObserver? = null
@@ -145,6 +188,7 @@ class BrowserNavigationBarView @JvmOverloads constructor(
         AndroidSupportInjection.inject(this)
         super.onAttachedToWindow()
 
+        preferences.registerOnSharedPreferenceChangeListener(onPreference)
         val viewTreeLifecycleOwner = findViewTreeLifecycleOwner()!!
         viewTreeLifecycleOwner.lifecycle.addObserver(viewModel)
         val coroutineScope = viewTreeLifecycleOwner.lifecycleScope
@@ -187,6 +231,7 @@ class BrowserNavigationBarView @JvmOverloads constructor(
     }
 
     override fun onDetachedFromWindow() {
+        preferences.unregisterOnSharedPreferenceChangeListener(onPreference)
         super.onDetachedFromWindow()
         findViewTreeLifecycleOwner()?.lifecycle?.removeObserver(viewModel)
         conflatedCommandsJob.cancel()
@@ -210,6 +255,7 @@ class BrowserNavigationBarView @JvmOverloads constructor(
         binding.browserMenuImageView.showBrowserMenuIcon(viewState.showBrowserMenuHighlight)
         binding.shadowView.isVisible = viewState.showShadow
 
+        arrangeToolbar(viewState)
         renderFireButtonPulseAnimation(enabled = viewState.fireButtonHighlighted)
         applyEnabledState(viewState.enabledState)
     }

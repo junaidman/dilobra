@@ -36,7 +36,5 @@ fn main() -> io::Result<()> {
         lists.len(),
         data.len()
     );
-    let app_ads = filters::compile_app_ads(&fs::read_to_string("easylist.txt")?);
-    fs::write(assets_out.join("dilobra-app-ads.dat"), app_ads.serialize())?;
     fs::write(assets_out.join("dilobra-easylist.dat"), data)
 }

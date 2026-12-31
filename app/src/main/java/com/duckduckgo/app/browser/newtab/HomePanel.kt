@@ -3,7 +3,6 @@ package com.duckduckgo.app.browser.newtab
 import android.content.Context
 import android.graphics.ImageDecoder
 import android.net.Uri
-import android.text.TextUtils
 import android.util.AtomicFile
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -23,10 +22,13 @@ import com.duckduckgo.app.browser.R
 import com.duckduckgo.app.browser.databinding.DialogHomeWebsiteBinding
 import com.duckduckgo.app.browser.databinding.ItemHomeWebsiteBinding
 import com.duckduckgo.app.browser.databinding.ViewHomeShortcutsBinding
-import com.duckduckgo.app.browser.favicon.FaviconManager
+import com.duckduckgo.app.browser.favicon.FaviconDownloader
+import com.duckduckgo.sync.api.favicons.FaviconsFetchingStore
+import com.duckduckgo.common.utils.faviconLocation
+import com.duckduckgo.common.utils.touchFaviconLocation
+import androidx.core.net.toUri
 import com.duckduckgo.browser.ui.browsermenu.ActionEditor
 import com.duckduckgo.common.ui.view.getColorFromAttr
-import com.duckduckgo.common.ui.view.text.DaxTextView
 import com.duckduckgo.common.utils.DispatcherProvider
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -53,13 +55,13 @@ internal class HomePanel(
     private val pages: BrowserPages,
     private val binding: ViewHomeShortcutsBinding,
     private val scope: CoroutineScope,
-    private val dispatchers: DispatcherProvider,
-    private val favicons: FaviconManager,
+    dispatchers: DispatcherProvider,
+    private val shortcutIcon: suspend (String) -> android.graphics.Bitmap?,
+    private val downloader: FaviconDownloader,
+    private val fetching: FaviconsFetchingStore,
     private val open: (String) -> Unit,
     private val invoke: (HomeAction) -> Unit,
     private val available: (HomeAction) -> Boolean,
-    private val chooseImage: () -> Unit,
-    private val updateArtwork: () -> Unit,
 ) {
     private val context = binding.root.context
     private val inflater = LayoutInflater.from(context)
@@ -71,7 +73,7 @@ internal class HomePanel(
     private var loaded: Map<String, *>? = null
     private var lastActions = emptyList<String>()
     private val columns get() = prefs.getInt("columns", 4).coerceIn(3, 5)
-    private val showNames get() = prefs.getBoolean("names", true)
+    private val showNames get() = prefs.getBoolean("names", false)
     private val showSites get() = prefs.getBoolean(HomeShortcuts.SHOW_SITES, true)
 
     private fun selected() = prefs.getString("actions", null)?.split(',')?.filter { it.isNotBlank() } ?: defaults
@@ -87,26 +89,22 @@ internal class HomePanel(
         loaded = values
         binding.root.isVisible = true
         binding.quickActions.removeAllViews()
-        enabled.chunked(2).forEach { pair ->
+        enabled.chunked(columns).forEach { group ->
             val row = row(binding.quickActions)
-            pair.forEach { action ->
-                row.addView(DaxTextView(context).apply {
-                    setText(action.label)
-                    textSize = 14f
-                    gravity = Gravity.CENTER
-                    maxLines = 2
-                    ellipsize = TextUtils.TruncateAt.END
-                    minimumHeight = dp(48)
-                    setPadding(dp(12), dp(8), dp(12), dp(8))
+            group.forEach { action ->
+                val tile = ItemHomeWebsiteBinding.inflate(inflater, row, true)
+                tile.websiteName.isVisible = false
+                tile.root.contentDescription = context.getString(action.label)
+                tile.root.tooltipText = tile.root.contentDescription
+                tile.favicon.apply {
+                    setImageResource(action.icon)
+                    if (action != HomeAction.AI) setColorFilter(context.getColorFromAttr(CommonR.attr.daxColorPrimaryIcon))
+                    setPadding(dp(10), dp(10), dp(10), dp(10))
                     setBackgroundResource(R.drawable.dilobra_home_pill_bg)
-                    val icon = context.getDrawable(action.icon)?.mutate()
-                    if (action != HomeAction.AI) icon?.setTint(context.getColorFromAttr(CommonR.attr.daxColorPrimaryText))
-                    icon?.setBounds(0, 0, dp(21), dp(21))
-                    setCompoundDrawablesRelative(icon, null, null, null)
-                    compoundDrawablePadding = dp(6)
-                    setOnClickListener { invoke(action) }
-                }, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(4), dp(4), dp(4), dp(4)) })
+                }
+                tile.root.setOnClickListener { invoke(action) }
             }
+            repeat(columns - group.size) { row.addView(Space(context), LinearLayout.LayoutParams(0, 1, 1f)) }
         }
         val sites = shortcuts.sites()
         binding.shortcutGrid.removeAllViews()
@@ -145,10 +143,84 @@ internal class HomePanel(
         }
         icons = scope.launch {
             images.forEach { (site, image) ->
-                launch { favicons.loadToViewMaybeFromRemoteWithPlaceholder(site.url, image, site.name) }
+                launch {
+                    val icon = shortcutIcon(site.url) ?: if (fetching.isFaviconsFetchingEnabled) {
+                        val origin = site.url.toUri().buildUpon().scheme("https").path("").clearQuery().fragment(null).build()
+                        origin.touchFaviconLocation()?.let { downloader.getFaviconFromUrl(it) }
+                            ?: origin.faviconLocation()?.let { downloader.getFaviconFromUrl(it) }
+                    } else null
+                    if (icon != null) image.setImageBitmap(icon)
+                }
             }
         }
     }
+
+    private fun row(parent: LinearLayout) = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        parent.addView(this, LinearLayout.LayoutParams(-1, -2))
+    }
+
+    private val editor = HomeEditor(context, pages, scope, dispatchers, {}, ::refresh)
+
+    fun editShortcut(name: String = "", url: String = "") = editor.editShortcut(name, url)
+
+    fun showWallpaper(target: ImageView): Boolean {
+        val preset = prefs.getInt("preset", -1)
+        HomeEditor.wallpapers.getOrNull(preset)?.let {
+            target.isVisible = true
+            Glide.with(target).load(it).centerCrop().into(target)
+            return true
+        }
+        val version = prefs.getLong("wallpaper", 0)
+        if (version == 0L) {
+            Glide.with(target).clear(target)
+            return false
+        }
+        target.isVisible = true
+        Glide.with(target).load(wallpaper)
+            .signature(ObjectKey(version))
+            .diskCacheStrategy(DiskCacheStrategy.NONE)
+            .centerCrop()
+            .into(target)
+        return true
+    }
+
+    fun release() {
+        icons?.cancel()
+    }
+}
+
+internal class HomeEditor(
+    private val context: Context,
+    private val pages: BrowserPages,
+    private val scope: CoroutineScope,
+    private val dispatchers: DispatcherProvider,
+    private val chooseImage: () -> Unit,
+    private val refresh: () -> Unit,
+) {
+    companion object {
+        val wallpapers = listOf(
+            R.drawable.dilobra_wall_mist,
+            R.drawable.dilobra_wall_moon,
+            R.drawable.dilobra_wall_silk,
+            R.drawable.dilobra_wall_tide,
+            R.drawable.dilobra_wall_dunes,
+        )
+    }
+
+    private val inflater = LayoutInflater.from(context)
+    private val prefs = context.getSharedPreferences("dilobra_home", Context.MODE_PRIVATE)
+    private val shortcuts = HomeShortcuts(prefs)
+    private val wallpaper = File(context.noBackupFilesDir, "home-wallpaper.jpg")
+    private val defaults = listOf(HomeAction.AI.name, HomeAction.FIRE.name)
+    private val columns get() = prefs.getInt("columns", 4).coerceIn(3, 5)
+    private val showNames get() = prefs.getBoolean("names", false)
+    private val showSites get() = prefs.getBoolean(HomeShortcuts.SHOW_SITES, true)
+
+    private fun selected() = prefs.getString("actions", null)?.split(',')?.filter { it.isNotBlank() } ?: defaults
+
+    private fun dp(value: Int) = (value * context.resources.displayMetrics.density).toInt()
 
     private fun row(parent: LinearLayout) = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -190,11 +262,14 @@ internal class HomePanel(
         fun redraw() {
             body.removeAllViews()
             section(R.string.homeAppearance)
-            option(label(R.string.homeChooseWallpaper), clicked = chooseImage)
-            if (prefs.contains("wallpaper")) {
+            option(label(R.string.homeWallpapers)) { wallpapersPage() }
+            if (prefs.contains("wallpaper") || prefs.contains("preset")) {
                 option(label(R.string.homeClearWallpaper)) {
-                    prefs.edit { remove("wallpaper") }
-                    updateArtwork()
+                    prefs.edit {
+                        remove("wallpaper")
+                        remove("preset")
+                    }
+                    refresh()
                     scope.launch(dispatchers.io()) { AtomicFile(wallpaper).delete() }
                     redraw()
                 }
@@ -256,7 +331,6 @@ internal class HomePanel(
         val old = sites.firstOrNull { it.url == original }
         if (old == null && sites.size >= HomeShortcuts.LIMIT) {
             Toast.makeText(context, R.string.homeSiteLimit, Toast.LENGTH_LONG).show()
-            customize()
             return
         }
         val form = DialogHomeWebsiteBinding.inflate(inflater)
@@ -290,19 +364,50 @@ internal class HomePanel(
         pages.show(if (old == null) R.string.homeSiteAdd else R.string.homeSiteEdit, form.root, save)
     }
 
-    fun showWallpaper(target: ImageView): Boolean {
-        val version = prefs.getLong("wallpaper", 0)
-        if (version == 0L) {
-            Glide.with(target).clear(target)
-            return false
+    private fun wallpapersPage() {
+        val body = pages.column()
+        val names = context.resources.getStringArray(R.array.wallpaperNames)
+        val active = prefs.getInt("preset", -1)
+        body.addView(pages.action(context.getString(R.string.homeChooseWallpaper)) {
+            pages.back()
+            chooseImage()
+        })
+        wallpapers.indices.chunked(2).forEach { pair ->
+            val line = row(body)
+            pair.forEach { index ->
+                val tile = LinearLayout(context).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(dp(6), dp(6), dp(6), dp(6))
+                    isSelected = active == index
+                    setBackgroundResource(R.drawable.dilobra_strip_tab)
+                    contentDescription = names[index]
+                    isFocusable = true
+                    setOnClickListener {
+                        prefs.edit { putInt("preset", index) }
+                        refresh()
+                        pages.back()
+                        refreshSettings?.invoke()
+                    }
+                }
+                val cover = ImageView(context).apply {
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        cornerRadius = dp(12).toFloat()
+                        setColor(context.getColorFromAttr(CommonR.attr.daxColorSurface))
+                    }
+                    clipToOutline = true
+                    scaleType = ImageView.ScaleType.CENTER_CROP
+                }
+                Glide.with(cover).load(wallpapers[index]).centerCrop().into(cover)
+                tile.addView(cover, -1, dp(200))
+                tile.addView(pages.text(names[index], 14, active == index).apply {
+                    gravity = Gravity.CENTER
+                    minimumHeight = dp(36)
+                }, -1, -2)
+                line.addView(tile, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(4), dp(4), dp(4), dp(4)) })
+            }
+            if (pair.size == 1) line.addView(Space(context), LinearLayout.LayoutParams(0, 1, 1f))
         }
-        target.isVisible = true
-        Glide.with(target).load(wallpaper)
-            .signature(ObjectKey(version))
-            .diskCacheStrategy(DiskCacheStrategy.NONE)
-            .centerCrop()
-            .into(target)
-        return true
+        pages.show(R.string.homeWallpapers, body)
     }
 
     fun importWallpaper(uri: Uri) {
@@ -334,8 +439,11 @@ internal class HomePanel(
                         bitmap.recycle()
                     }
                 }
-                prefs.edit { putLong("wallpaper", System.currentTimeMillis()) }
-                updateArtwork()
+                prefs.edit {
+                    remove("preset")
+                    putLong("wallpaper", System.currentTimeMillis())
+                }
+                refresh()
                 refreshSettings?.invoke()
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -345,7 +453,4 @@ internal class HomePanel(
         }
     }
 
-    fun release() {
-        icons?.cancel()
-    }
 }

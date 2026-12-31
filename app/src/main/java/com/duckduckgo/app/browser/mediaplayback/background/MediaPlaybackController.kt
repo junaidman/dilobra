@@ -15,6 +15,7 @@ import android.os.SystemClock
 import android.webkit.WebView
 import androidx.core.content.ContextCompat
 import androidx.webkit.JavaScriptReplyProxy
+import com.duckduckgo.app.browser.DuckDuckGoWebView
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.di.scopes.AppScope
 import dev.zacsweers.metro.SingleIn
@@ -134,6 +135,8 @@ class MediaPlaybackController @Inject constructor(
                 sendCommandToProxy(activeReplyProxy, MediaPlaybackCommand.PAUSE)
             }
 
+            if (activeWebViewRef?.get() !== webView) releaseVisibility()
+            (webView as? DuckDuckGoWebView)?.backgroundAudio = info.isPlaying && info.origin in YOUTUBE_ORIGINS
             lastUpdateMs = now
             activeTabId = info.tabId
             activeWebViewRef = WeakReference(webView)
@@ -200,7 +203,12 @@ class MediaPlaybackController @Inject constructor(
         }
     }
 
+    private fun releaseVisibility() {
+        (activeWebViewRef?.get() as? DuckDuckGoWebView)?.backgroundAudio = false
+    }
+
     private fun clearActiveSession(sendStopToPage: Boolean) {
+        releaseVisibility()
         val proxy = activeReplyProxy
         if (sendStopToPage) {
             sendCommandToProxy(proxy, MediaPlaybackCommand.STOP)
@@ -311,6 +319,10 @@ class MediaPlaybackController @Inject constructor(
     }
 
     companion object {
+        private val YOUTUBE_ORIGINS = setOf(
+            "https://youtube.com", "https://www.youtube.com", "https://m.youtube.com", "https://music.youtube.com",
+        )
+
         @Volatile
         internal var activeController: MediaPlaybackController? = null
             private set

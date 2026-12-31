@@ -38,7 +38,7 @@ import com.duckduckgo.common.ui.view.dialog.RadioListAlertDialogBuilder
 import com.duckduckgo.common.ui.viewbinding.viewBinding
 import com.duckduckgo.common.utils.edgetoedge.EdgeToEdgeHandler
 import com.duckduckgo.di.scopes.ActivityScope
-import com.duckduckgo.mobile.android.app.tracking.AppAdBlocking
+import com.duckduckgo.adblocking.impl.BlockedRequestCounter
 import com.duckduckgo.navigation.api.GlobalActivityStarter
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -63,7 +63,7 @@ class AdBlockingSettingsActivity : DuckDuckGoActivity() {
     lateinit var edgeToEdgeHandler: EdgeToEdgeHandler
 
     @Inject
-    lateinit var appAds: AppAdBlocking
+    lateinit var requests: BlockedRequestCounter
 
     private val blockAdsToggleListener = CompoundButton.OnCheckedChangeListener { _, isChecked ->
         viewModel.onBlockAdsToggled(isChecked)
@@ -100,27 +100,15 @@ class AdBlockingSettingsActivity : DuckDuckGoActivity() {
                 },
             ),
         )
-        binding.appAdsToggle.isEnabled = false
-        binding.appAdsToggle.setClickListener { globalActivityStarter.start(this, AppAdBlocking.Settings) }
-        binding.appAdsSettings.setClickListener { globalActivityStarter.start(this, AppAdBlocking.Settings) }
-        appAds.status.flowWithLifecycle(lifecycle, Lifecycle.State.STARTED).onEach { status ->
-            binding.appAdsToggle.isEnabled = true
-            binding.appAdsToggle.quietlySetIsChecked(status.enabled) { _, checked ->
-                appAds.setEnabled(checked)
-                if (checked && !status.vpnRunning) globalActivityStarter.start(this, AppAdBlocking.Settings)
-            }
-            binding.appAdsToggle.setSecondaryText(
-                getString(
-                    when {
-                        !status.enabled -> R.string.dilobra_app_ads_off
-                        status.vpnRunning -> R.string.dilobra_app_ads_on
-                        else -> R.string.dilobra_app_ads_waiting
-                    },
-                ),
+        requests.totals.flowWithLifecycle(lifecycle, Lifecycle.State.STARTED).onEach { counts ->
+            val total = counts.scripts + counts.images + counts.media + counts.other
+            binding.websiteStats.setPrimaryText(getString(R.string.dilobra_web_total, total))
+            binding.websiteStats.setSecondaryText(
+                getString(R.string.dilobra_web_types, counts.scripts, counts.images, counts.media, counts.other),
             )
         }.launchIn(lifecycleScope)
         binding.testAdBlocking.setClickListener {
-            startActivity(browserNav.openInNewTab(this, "https://superadblocktest.com/"))
+            startActivity(browserNav.openInNewTab(this, "https://adblock.turtlecute.org/"))
         }
         binding.segmentSkipModeEntry.setClickListener { viewModel.onSegmentSkipModeClicked() }
 
