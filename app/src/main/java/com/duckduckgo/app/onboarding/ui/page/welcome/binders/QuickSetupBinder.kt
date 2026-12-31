@@ -61,7 +61,7 @@ class QuickSetupBinder(
         addWidgetItem.setOnCheckedChangeListener { checked ->
             scope.execute(ContentInteraction.QuickSetupAddWidget(checked))
         }
-        addressBarPositionItem.setOnClickListener { scope.execute(ContentInteraction.QuickSetupEditAddressBarPosition) }
+        addressBarPositionItem.isVisible = false
         addressBarSearchOptionsItem.setOnClickListener { scope.execute(ContentInteraction.QuickSetupEditSearchOptions) }
 
         scope.coroutineScope.launch {
@@ -73,7 +73,7 @@ class QuickSetupBinder(
         ContentHandle(
             title = quickSetupTitle,
             fadeTargets = listOf(quickSetupOptionsContainer),
-            result = { NewUserOnboardingEvent.QuickSetupConfirmed(state.value.addressBarPosition, state.value.withAi) },
+            result = { NewUserOnboardingEvent.QuickSetupConfirmed(OmnibarType.SPLIT, state.value.withAi) },
             unbind = {
                 setDefaultBrowserItem.setOnCheckedChangeListener {}
                 addWidgetItem.setOnCheckedChangeListener {}

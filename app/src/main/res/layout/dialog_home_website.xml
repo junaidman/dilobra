@@ -8,14 +8,17 @@
         android:id="@+id/websiteName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:inputType="textCapWords"
         android:maxLength="60"
         android:imeOptions="actionNext"
         android:hint="@string/homeSiteName" />
     <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/websiteUrl"
+        android:layout_marginTop="12dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:inputType="textUri|textNoSuggestions"
         android:maxLength="4096"
         android:imeOptions="actionDone"

@@ -151,4 +151,30 @@
     <string name="dilobraAiPillLabel" translatable="false">Duck.ai</string>
     <string name="dilobraFirePillLabel" translatable="false">Fire tab</string>
     <string name="dilobraTerms" translatable="false">Terms of use</string>
+    <string name="dilobraPageBack">Back</string>
+    <string name="homeAppearance">Layout and wallpaper</string>
+    <string name="homeWebsites">Websites</string>
+    <string name="homeColumns">Columns</string>
+    <string name="dilobraTabStrip">Tab strip</string>
+    <string name="dilobraTabStripInfo">Show open tabs above the bottom bar. Tap or swipe to switch.</string>
+    <string name="dilobraAutoTranslate">Translate pages automatically</string>
+    <string name="dilobraAutoTranslateInfo">Use offline language packs. Ask before downloading a new pack.</string>
+    <string name="dilobraChooseLanguage">Translation languages</string>
+    <string name="dilobraTranslated">Page translated</string>
+    <string name="dilobraTranslating">Translating on device…</string>
+    <string name="dilobraDownloadPack">Download offline pack?</string>
+    <string name="dilobraDownloadSize">Download %1$d MB</string>
+    <string name="dilobraDownloading">Downloading pack…</string>
+    <string name="dilobraUndo">Undo</string>
+    <string name="dilobraClose">Close</string>
+    <string name="dilobraRetryTranslation">Try again</string>
+    <string name="dilobraTranslationError">Translation unavailable</string>
+    <string name="dilobraPackError">Couldn’t download pack</string>
+    <string name="dilobraSameLanguage">Choose a language</string>
+    <string name="dilobraChangeSource">Change original language</string>
+    <string name="dilobraTranslateTo">Translate to</string>
+    <string name="dilobraFromTo">%1$s to %2$s</string>
+    <string name="dilobraNoText">No text to translate</string>
+    <string name="dilobraTranslatedPart">Part of page translated</string>
+    <string name="dilobraPageLanguage">Original language</string>
 </resources>

@@ -271,10 +271,8 @@ class SettingsSharedPreferences @Inject constructor(
         set(enabled) = preferences.edit { putBoolean(SHOW_AUTOMATIC_FIREPROOF_DIALOG, enabled) }
 
     override var omnibarType: OmnibarType
-        get() = OmnibarType.fromString(
-            preferences.getString(KEY_OMNIBAR_TYPE, OmnibarType.SPLIT.typeName) ?: OmnibarType.SPLIT.typeName,
-        )
-        set(value) = preferences.edit { putString(KEY_OMNIBAR_TYPE, value.typeName) }
+        get() = OmnibarType.SPLIT
+        set(_) = preferences.edit { putString(KEY_OMNIBAR_TYPE, OmnibarType.SPLIT.typeName) }
 
     override var isSplitOmnibarSelected: Boolean
         get() = preferences.getBoolean(KEY_SPLIT_OMNIBAR, false)

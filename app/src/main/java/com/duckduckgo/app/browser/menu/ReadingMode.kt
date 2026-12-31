@@ -1,13 +1,8 @@
 package com.duckduckgo.app.browser.menu
 
-import android.app.Dialog
 import android.content.Context
 import android.graphics.Typeface
-import android.view.Gravity
-import android.view.ViewGroup
 import android.widget.LinearLayout
-import android.widget.ScrollView
-import androidx.appcompat.app.AlertDialog
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.common.ui.view.text.DaxTextView
 import org.json.JSONException
@@ -15,15 +10,15 @@ import org.json.JSONObject
 import com.duckduckgo.browser.ui.R as MenuR
 
 internal object ReadingMode {
-    fun show(context: Context, result: String?): Dialog? {
-        if (result.isNullOrBlank() || result.length > 1_200_000) return null
+    fun show(context: Context, pages: BrowserPages, result: String?): Boolean {
+        if (result.isNullOrBlank() || result.length > 1_200_000) return false
         val article = try {
             JSONObject(result)
         } catch (_: JSONException) {
-            return null
+            return false
         }
         val title = (article.opt("title") as? String)?.take(350).orEmpty()
-        val body = (article.opt("body") as? String)?.take(190_000)?.takeIf { it.isNotBlank() } ?: return null
+        val body = (article.opt("body") as? String)?.take(190_000)?.takeIf { it.isNotBlank() } ?: return false
         val padding = (22 * context.resources.displayMetrics.density).toInt()
         val articleText = DaxTextView(context).apply {
             setTextIsSelectable(true)
@@ -43,33 +38,18 @@ internal object ReadingMode {
             })
             addView(articleText, LinearLayout.LayoutParams(-1, -2))
         }
-        val scroll = ScrollView(context).apply {
-            isFillViewport = true
-            addView(column, ViewGroup.LayoutParams(-1, -2))
-        }
-        val dialog = AlertDialog.Builder(context)
-            .setTitle(MenuR.string.dilobraMenuReader)
-            .setView(scroll)
-            .setPositiveButton(R.string.readerClose, null)
-            .setNeutralButton("A−", null)
-            .setNegativeButton("A+", null)
-            .show()
-        dialog.window?.apply {
-            setGravity(Gravity.CENTER)
-            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        }
-        var size = 19
-        fun zoom(button: Int, change: Int, description: Int) {
-            dialog.getButton(button).apply {
-                contentDescription = context.getString(description)
-                setOnClickListener {
-                    size = (size + change).coerceIn(15, 33)
-                    articleText.textSize = size.toFloat()
-                }
-            }
-        }
-        zoom(AlertDialog.BUTTON_NEUTRAL, -2, R.string.readerSmaller)
-        zoom(AlertDialog.BUTTON_NEGATIVE, 2, R.string.readerLarger)
-        return dialog
+        val prefs = context.getSharedPreferences("dilobra_home", Context.MODE_PRIVATE)
+        var size = prefs.getInt("reader_size", 19).coerceIn(15, 33)
+        articleText.textSize = size.toFloat()
+        fun zoom(label: String, change: Int, description: Int) = pages.action(label) {
+            size = (size + change).coerceIn(15, 33)
+            prefs.edit().putInt("reader_size", size).apply()
+            articleText.textSize = size.toFloat()
+        }.apply { contentDescription = context.getString(description) }
+        pages.show(
+            MenuR.string.dilobraMenuReader, column,
+            zoom("A−", -2, R.string.readerSmaller), zoom("A+", 2, R.string.readerLarger),
+        )
+        return true
     }
 }

@@ -163,6 +163,8 @@ import com.duckduckgo.app.browser.httpauth.WebViewHttpAuthStore
 import com.duckduckgo.app.browser.logindetection.DOMLoginDetector
 import com.duckduckgo.app.browser.menu.BrowserMenuViewStateFactory
 import com.duckduckgo.app.browser.menu.ReadingMode
+import com.duckduckgo.app.browser.menu.BrowserPages
+import com.duckduckgo.app.browser.translate.PageTranslator
 import com.duckduckgo.app.browser.menu.BrowserViewMode
 import com.duckduckgo.app.browser.menu.TopInContextSection
 import com.duckduckgo.app.browser.menu.VpnMenuStore
@@ -784,8 +786,9 @@ class BrowserTabFragment :
 
     private var sideMenu: BrowserSideMenu? = null
     private var homePanel: HomePanel? = null
-    private var readingDialog: android.app.Dialog? = null
-    private var recentDialog: android.app.Dialog? = null
+    private var pages: BrowserPages? = null
+    private var translator: PageTranslator? = null
+    private var strip: BrowserTabStrip? = null
     private val pickHomeImage = registerForActivityResult(PickVisualMedia()) { uri ->
         if (uri != null) homePanel?.importWallpaper(uri)
     }
@@ -1324,6 +1327,7 @@ class BrowserTabFragment :
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
+        pages = BrowserPages(binding.rootView)
         val omnibarType = settingsDataStore.omnibarType
         omnibar = Omnibar(
             omnibarType = omnibarType,
@@ -1338,6 +1342,7 @@ class BrowserTabFragment :
 
         if (browserMode == BrowserMode.REGULAR && !tabDisplayedInCustomTabScreen) {
             homePanel = HomePanel(
+                pages = requireNotNull(pages),
                 binding = newBrowserTab.homeShortcuts,
                 scope = viewLifecycleOwner.lifecycleScope,
                 dispatchers = dispatchers,
@@ -1367,6 +1372,16 @@ class BrowserTabFragment :
         configureNewTab()
 
         configureNavigationBar()
+        if (!tabDisplayedInCustomTabScreen) {
+            strip = BrowserTabStrip(
+                binding.navigationBar.findViewById(R.id.tabStrip), tabId, faviconManager, viewLifecycleOwner.lifecycleScope,
+            ) { target ->
+                if (viewModel.tabs.value.orEmpty().any { it.tabId == target && !it.deletable }) {
+                    browserActivity?.openExistingTab(target)
+                }
+            }
+            viewModel.tabs.observe(viewLifecycleOwner) { strip?.render(it.orEmpty()) }
+        }
         configureOmnibar()
         configureTranslationBanner()
         configureBrowserTabKeyboardListener()
@@ -1424,7 +1439,11 @@ class BrowserTabFragment :
     private fun configureTranslationBanner() {
         val container = if (omnibar.omnibarType == OmnibarType.SINGLE_BOTTOM) binding.translationBannerBottom else binding.translationBannerTop
         container.removeAllViews()
-        container.addView(pageTranslation.getBannerView(requireContext()))
+        if (!tabDisplayedInCustomTabScreen) {
+            translator = PageTranslator(
+                container, viewLifecycleOwner.lifecycleScope, dispatchers, { webView },
+            ) { isResumed && !isHidden && binding.browserLayout.isVisible && omnibar.viewMode is ViewMode.Browser }
+        }
 
         val updateVisibility = {
             container.isVisible = !omnibar.omnibarTextInput.isFocused && !nativeInputManager.isNativeInputShown()
@@ -1806,6 +1825,7 @@ class BrowserTabFragment :
     }
 
     private fun onPageStarted() {
+        translator?.reset()
         uiLockChanged(false)
         lifecycleScope.launch {
             webViewCompatTestHelper.onPageStarted(webView)
@@ -1875,40 +1895,12 @@ class BrowserTabFragment :
             HomeAction.AI -> duckChat.openDuckChat(DuckChatEntryPoint.BROWSING_MENU_NTP)
             HomeAction.FIRE -> browserActivity?.launchNewTab(browserMode = BrowserMode.FIRE, animated = true)
             HomeAction.BOOKMARKS -> viewModel.onBookmarksMenuItemClicked()
-            HomeAction.RECENT -> showRecentTabs()
+            HomeAction.RECENT -> onTabsButtonPressed()
             HomeAction.HISTORY -> browserActivity?.launchHistory()
             HomeAction.DOWNLOADS -> browserActivity?.launchDownloads()
             HomeAction.TAB -> viewModel.onNewTabMenuItemClicked()
             HomeAction.SETTINGS -> browserActivity?.launchSettings()
         }
-    }
-
-    private fun showRecentTabs() {
-        // Use the active profile's live tab list. Do not persist or combine Fire and regular tab history.
-        val recent = viewModel.tabs.value.orEmpty()
-            .filter { it.tabId != tabId && !it.deletable && !it.url.isNullOrBlank() }
-            .sortedByDescending { it.lastAccessTime }
-            .take(12)
-        val dialog = androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle(com.duckduckgo.browser.ui.R.string.dilobraMenuRecent)
-            .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(string.homeAllTabs) { _, _ -> onTabsButtonPressed() }
-        if (recent.isEmpty()) {
-            dialog.setMessage(string.homeRecentEmpty)
-        } else {
-            val labels = recent.map { tab ->
-                val host = tab.url?.toUri()?.host.orEmpty()
-                val title = tab.title?.trim()?.takeIf { it.isNotBlank() } ?: host.ifBlank { tab.url.orEmpty() }
-                if (title == host || host.isBlank()) title else "$host · $title"
-            }
-            dialog.setItems(labels.toTypedArray()) { _, index ->
-                val target = recent[index].tabId
-                if (viewModel.tabs.value.orEmpty().any { it.tabId == target && !it.deletable }) {
-                    browserActivity?.openExistingTab(target)
-                }
-            }
-        }
-        recentDialog = dialog.show()
     }
 
     private fun showArticle() {
@@ -1923,9 +1915,8 @@ class BrowserTabFragment :
             if (page !== webView || page.url != source || !isResumed || isHidden) return@launch
             page.evaluateJavascript(script) { result ->
                 if (page !== webView || page.url != source || !isResumed || isHidden) return@evaluateJavascript
-                readingDialog?.dismiss()
-                readingDialog = ReadingMode.show(requireContext(), result)
-                if (readingDialog == null) showToast(string.readerUnavailable)
+                val screen = pages ?: return@evaluateJavascript
+                if (!ReadingMode.show(requireContext(), screen, result)) showToast(string.readerUnavailable)
             }
         }
     }
@@ -2102,8 +2093,9 @@ class BrowserTabFragment :
             onMenuItemClicked(homeShortcutMenuItem) {
                 homePanel?.editShortcut(viewModel.siteLiveData.value?.title.orEmpty(), viewModel.url.orEmpty())
             }
+            onMenuItemClicked(translateMenuItem) { translator?.checkPage(manual = true) }
             onMenuItemClicked(readerMenuItem) { showArticle() }
-            onMenuItemClicked(recentTabsMenuItem) { showRecentTabs() }
+            onMenuItemClicked(recentTabsMenuItem) { onTabsButtonPressed() }
             onMenuItemClicked(customizeHomeMenuItem) { homePanel?.customize() }
             onMenuItemClicked(fireMenuItem) {
                 onFireButtonPressed()
@@ -2315,6 +2307,8 @@ class BrowserTabFragment :
 
     override fun onResume() {
         super.onResume()
+        strip?.render(viewModel.tabs.value.orEmpty())
+        translator?.checkPage()
         if (!isHidden) offlineGame?.onResume()
         if (!isHidden) refreshVisibleHome()
         // Normally done in onStop. This covers the edge case where we come back from the tab switcher before onStop had a chance to run.
@@ -2379,10 +2373,12 @@ class BrowserTabFragment :
     override fun onDestroyView() {
         homePanel?.release()
         homePanel = null
-        readingDialog?.dismiss()
-        readingDialog = null
-        recentDialog?.dismiss()
-        recentDialog = null
+        translator?.reset()
+        translator = null
+        strip?.release()
+        strip = null
+        pages?.close()
+        pages = null
         sideMenu?.release()
         sideMenu = null
         hideErrorPage()
@@ -5702,6 +5698,8 @@ class BrowserTabFragment :
     private fun onTabVisible() {
         if (!isAdded) return
         refreshVisibleHome()
+        strip?.render(viewModel.tabs.value.orEmpty())
+        translator?.checkPage()
         if (isResumed) offlineGame?.onResume()
         updateNativeInputTabVisibility()
         webViewClient.onTabForegrounded()
@@ -5742,6 +5740,7 @@ class BrowserTabFragment :
     }
 
     fun onBackPressed(isCustomTab: Boolean = false): Boolean {
+        if (pages?.back() == true || translator?.back() == true) return true
         if (!isAdded) return false
         if (!isCustomTab && viewModel.isOmnibarLockedForOnboarding()) {
             viewModel.onHomeButtonPressed()
@@ -6617,6 +6616,7 @@ class BrowserTabFragment :
                         viewModel.resetBrowserError()
                     }
                     webView?.setBottomMatchingBehaviourEnabled(true)
+                    translator?.checkPage()
                 }
                 omnibar.renderLoadingViewState(viewState)
 

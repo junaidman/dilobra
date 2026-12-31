@@ -1,4 +1,5 @@
 <resources>
+    <string name="dilobraMenuTranslate" translatable="false">Translate</string>
     <string name="dilobraMenuReader" translatable="false">Reading mode</string>
     <string name="dilobraMenuRecent" translatable="false">Recent tabs</string>
     <string name="dilobraMenuAddHome" translatable="false">Add to Home</string>

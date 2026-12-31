@@ -890,11 +890,8 @@ class TabSwitcherActivity :
     }
 
     private fun scrollToActiveTab(items: List<TabSwitcherItem>): Boolean {
-        val index = items.indexOfFirst {
-            (it is NormalTab && it.isActive) || (it is DuckAiTab && it.isActive)
-        }
-        if (index == -1) return false
-        scrollToPosition(index)
+        if (items.isEmpty()) return false
+        scrollPositionToTop(0)
         return true
     }
 

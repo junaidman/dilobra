@@ -12,7 +12,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Space
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import com.duckduckgo.app.browser.menu.BrowserPages
+import com.duckduckgo.browser.ui.databinding.RowDilobraActionBinding
 import androidx.core.content.edit
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
@@ -49,6 +50,7 @@ internal enum class HomeAction(val label: Int, val icon: Int) {
 }
 
 internal class HomePanel(
+    private val pages: BrowserPages,
     private val binding: ViewHomeShortcutsBinding,
     private val scope: CoroutineScope,
     private val dispatchers: DispatcherProvider,
@@ -66,7 +68,6 @@ internal class HomePanel(
     private val wallpaper = File(context.noBackupFilesDir, "home-wallpaper.jpg")
     private val defaults = listOf(HomeAction.AI.name, HomeAction.FIRE.name)
     private var icons: Job? = null
-    private var dialog: AlertDialog? = null
     private var loaded: Map<String, *>? = null
     private var lastActions = emptyList<String>()
     private val columns get() = prefs.getInt("columns", 4).coerceIn(3, 5)
@@ -85,7 +86,6 @@ internal class HomePanel(
         lastActions = enabled.map { it.name }
         loaded = values
         binding.root.isVisible = true
-        binding.customizeHome.setOnClickListener { customize() }
         binding.quickActions.removeAllViews()
         enabled.chunked(2).forEach { pair ->
             val row = row(binding.quickActions)
@@ -109,20 +109,28 @@ internal class HomePanel(
             }
         }
         val sites = shortcuts.sites()
-        binding.addSite.setText(if (sites.size == HomeShortcuts.LIMIT) R.string.homeSiteEdit else R.string.homeSiteAdd)
-        binding.addSite.setOnClickListener {
-            if (sites.size == HomeShortcuts.LIMIT) manageSites(sites) else editShortcut()
-        }
         binding.shortcutGrid.removeAllViews()
-        binding.shortcutGrid.isVisible = showSites && sites.isNotEmpty()
+        binding.shortcutGrid.isVisible = showSites
         icons?.cancel()
         if (!binding.shortcutGrid.isVisible) return
         val images = mutableListOf<Pair<HomeSite, ImageView>>()
         val count = columns
-        sites.chunked(count).forEach { group ->
+        val cells = sites.toMutableList<HomeSite?>()
+        if (cells.size < HomeShortcuts.LIMIT) cells.add(null)
+        cells.chunked(count).forEach { group ->
             val row = row(binding.shortcutGrid)
             group.forEach { site ->
                 val tile = ItemHomeWebsiteBinding.inflate(inflater, row, true)
+                if (site == null) {
+                    tile.websiteName.isVisible = false
+                    tile.root.contentDescription = context.getString(R.string.homeSiteAdd)
+                    tile.favicon.setImageResource(CommonR.drawable.ic_add_24)
+                    tile.favicon.setPadding(dp(9), dp(9), dp(9), dp(9))
+                    tile.favicon.setColorFilter(context.getColorFromAttr(CommonR.attr.daxColorPrimaryText))
+                    tile.favicon.setBackgroundResource(R.drawable.dilobra_home_pill_bg)
+                    tile.root.setOnClickListener { editShortcut() }
+                    return@forEach
+                }
                 tile.websiteName.text = site.name
                 tile.websiteName.isVisible = showNames
                 tile.root.contentDescription = site.name
@@ -148,54 +156,98 @@ internal class HomePanel(
         parent.addView(this, LinearLayout.LayoutParams(-1, -2))
     }
 
+    private var refreshSettings: (() -> Unit)? = null
+
     fun customize() {
-        val sites = shortcuts.sites()
-        val options = buildList<Pair<String, () -> Unit>> {
-            add(context.getString(R.string.homeActions) to {
-                val labels = HomeAction.entries.associate { it.name to context.getString(it.label) }
-                dialog = ActionEditor(labels, selected(), defaults).show(context, context.getString(R.string.homeActions)) { items ->
-                    prefs.edit { putString("actions", items.joinToString(",")) }
-                    refresh()
-                }
+        val body = pages.column()
+        val label = { id: Int -> context.getString(id) }
+        fun section(id: Int) {
+            body.addView(pages.text(label(id), 14, true).apply { setPadding(dp(8), dp(18), dp(8), dp(6)) })
+        }
+        fun option(title: String, switch: Boolean? = null, clicked: () -> Unit) {
+            if (switch != null) {
+                val option = RowDilobraActionBinding.inflate(inflater, body, true)
+                option.dragHandle.isVisible = false
+                option.actionLabel.text = title
+                option.actionLabel.textSize = 16f
+                option.actionSwitch.contentDescription = title
+                option.actionSwitch.isChecked = switch
+                option.actionSwitch.setOnCheckedChangeListener { _, _ -> clicked() }
+                option.root.setOnClickListener { option.actionSwitch.toggle() }
+                return
+            }
+            val line = row(body)
+            line.minimumHeight = dp(54)
+            line.setPadding(dp(8), 0, dp(8), 0)
+            line.setBackgroundResource(CommonR.drawable.selectable_item_rounded_corner_background)
+            line.addView(pages.text(title), LinearLayout.LayoutParams(0, -2, 1f))
+            line.addView(ImageView(context).apply {
+                setImageResource(CommonR.drawable.ic_arrow_right_24)
+                setColorFilter(context.getColorFromAttr(CommonR.attr.daxColorSecondaryIcon))
             })
-            add(context.getString(R.string.homeChooseWallpaper) to chooseImage)
+            line.setOnClickListener { clicked() }
+        }
+        fun redraw() {
+            body.removeAllViews()
+            section(R.string.homeAppearance)
+            option(label(R.string.homeChooseWallpaper), clicked = chooseImage)
             if (prefs.contains("wallpaper")) {
-                add(context.getString(R.string.homeClearWallpaper) to {
+                option(label(R.string.homeClearWallpaper)) {
                     prefs.edit { remove("wallpaper") }
                     updateArtwork()
                     scope.launch(dispatchers.io()) { AtomicFile(wallpaper).delete() }
-                })
+                    redraw()
+                }
             }
-            if (sites.isNotEmpty()) add(context.getString(R.string.homeSiteEdit) to { manageSites(sites) })
-            add(context.getString(R.string.homeColumnSetting, columns) to { chooseColumns() })
-            add(context.getString(if (showNames) R.string.homeLabelHide else R.string.homeLabelShow) to {
-                prefs.edit { putBoolean("names", !showNames) }
-                refresh()
-            })
-            add(context.getString(if (showSites) R.string.homeSitesHide else R.string.homeSitesShow) to {
+            option(label(R.string.homeActions)) {
+                val labels = HomeAction.entries.associate { it.name to label(it.label) }
+                val editor = ActionEditor(labels, selected(), defaults)
+                val panel = editor.content(context)
+                pages.show(
+                    R.string.homeActions, panel,
+                    pages.action(label(MenuR.string.dilobraActionReset)) { editor.reset(panel) },
+                    pages.action(label(MenuR.string.dilobraActionSave)) {
+                        prefs.edit { putString("actions", editor.selection().joinToString(",")) }
+                        refresh()
+                        pages.back()
+                    },
+                    scroll = false,
+                )
+            }
+            section(R.string.homeWebsites)
+            option(label(R.string.homeSitesShow), showSites) {
                 prefs.edit { putBoolean(HomeShortcuts.SHOW_SITES, !showSites) }
                 refresh()
-            })
+                redraw()
+            }
+            if (showSites) {
+                option(label(R.string.homeLabelShow), showNames) {
+                    prefs.edit { putBoolean("names", !showNames) }
+                    refresh()
+                }
+                val layout = row(body)
+                layout.addView(pages.text(label(R.string.homeColumns)).apply {
+                    setPadding(dp(8), 0, 0, 0)
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+                for (count in 3..5) {
+                    layout.addView(pages.action(count.toString()) {
+                        prefs.edit { putInt("columns", count) }
+                        refresh()
+                        redraw()
+                    }.apply {
+                        isSelected = count == columns
+                        contentDescription = context.getString(R.string.homeColumnOption, count)
+                        if (isSelected) setBackgroundResource(R.drawable.dilobra_home_pill_bg)
+                    }, dp(48), dp(48))
+                }
+            }
+            val sites = shortcuts.sites()
+            if (sites.size < HomeShortcuts.LIMIT) option(label(R.string.homeSiteAdd)) { editShortcut() }
+            sites.forEach { site -> option(site.name) { editShortcut(site.name, site.url) } }
         }
-        dialog = AlertDialog.Builder(context).setTitle(R.string.homeEditLayout)
-            .setItems(options.map { it.first }.toTypedArray()) { _, index -> options[index].second() }
-            .setNegativeButton(android.R.string.cancel, null).show()
-    }
-
-    private fun manageSites(sites: List<HomeSite>) {
-        dialog = AlertDialog.Builder(context)
-            .setTitle(context.getString(R.string.homeSiteCount, sites.size))
-            .setItems(sites.map { it.name }.toTypedArray()) { _, index -> editShortcut(sites[index].name, sites[index].url) }
-            .setNegativeButton(android.R.string.cancel, null).show()
-    }
-
-    private fun chooseColumns() {
-        dialog = AlertDialog.Builder(context)
-            .setSingleChoiceItems((3..5).map { context.getString(R.string.homeColumnOption, it) }.toTypedArray(), columns - 3) { d, i ->
-                prefs.edit { putInt("columns", i + 3) }
-                refresh()
-                d.dismiss()
-            }.show()
+        refreshSettings = { if (body.isAttachedToWindow) redraw() }
+        redraw()
+        pages.show(R.string.homeEditLayout, body)
     }
 
     fun editShortcut(name: String = "", url: String = "") {
@@ -204,40 +256,38 @@ internal class HomePanel(
         val old = sites.firstOrNull { it.url == original }
         if (old == null && sites.size >= HomeShortcuts.LIMIT) {
             Toast.makeText(context, R.string.homeSiteLimit, Toast.LENGTH_LONG).show()
-            manageSites(sites)
+            customize()
             return
         }
         val form = DialogHomeWebsiteBinding.inflate(inflater)
         val suggestedName = name.ifBlank { original?.let { Uri.parse(it).host }.orEmpty() }
         form.websiteName.setText(old?.name ?: suggestedName.take(60))
         form.websiteUrl.setText(old?.url ?: url)
-        val editor = AlertDialog.Builder(context)
-            .setTitle(if (old == null) R.string.homeSiteAdd else R.string.homeSiteEdit)
-            .setView(form.root)
-            .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.homeSiteSave, null)
-        if (old != null) {
-            editor.setNeutralButton(R.string.homeSiteRemove) { _, _ ->
-                shortcuts.remove(old)
-                refresh()
-            }
+        fun finish() {
+            pages.back()
+            refresh()
+            refreshSettings?.invoke()
         }
-        val shown = editor.show()
-        dialog = shown
-        shown.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+        if (old != null) {
+            form.root.addView(pages.action(context.getString(R.string.homeSiteRemove)) {
+                shortcuts.remove(old)
+                finish()
+            }.apply { setTextColor(context.getColorFromAttr(CommonR.attr.daxColorDestructive)) })
+        }
+        val save = pages.action(context.getString(R.string.homeSiteSave)) {
             val result = shortcuts.save(form.websiteName.text.toString(), form.websiteUrl.text.toString(), old?.url)
             when (result) {
                 HomeShortcuts.Result.INVALID_NAME -> form.websiteName.error = context.getString(R.string.homeSiteNameError)
                 HomeShortcuts.Result.INVALID_ADDRESS -> form.websiteUrl.error = context.getString(R.string.homeSiteAddressError)
                 HomeShortcuts.Result.DUPLICATE -> form.websiteUrl.error = context.getString(R.string.homeSiteDuplicate)
                 HomeShortcuts.Result.LIMIT -> form.websiteUrl.error = context.getString(R.string.homeSiteLimit)
-                HomeShortcuts.Result.SAVED -> {
-                    shown.dismiss()
-                    refresh()
-                    Toast.makeText(context, R.string.homeSiteSaved, Toast.LENGTH_SHORT).show()
-                }
+                HomeShortcuts.Result.SAVED -> finish()
             }
         }
+        form.websiteUrl.setOnEditorActionListener { _, action, _ ->
+            action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE && save.performClick()
+        }
+        pages.show(if (old == null) R.string.homeSiteAdd else R.string.homeSiteEdit, form.root, save)
     }
 
     fun showWallpaper(target: ImageView): Boolean {
@@ -286,6 +336,7 @@ internal class HomePanel(
                 }
                 prefs.edit { putLong("wallpaper", System.currentTimeMillis()) }
                 updateArtwork()
+                refreshSettings?.invoke()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -296,6 +347,5 @@ internal class HomePanel(
 
     fun release() {
         icons?.cancel()
-        dialog?.dismiss()
     }
 }

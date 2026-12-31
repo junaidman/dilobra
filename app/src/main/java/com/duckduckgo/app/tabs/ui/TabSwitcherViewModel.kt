@@ -207,7 +207,10 @@ class TabSwitcherViewModel @Inject constructor(
             currentMode,
             repo.tabSwitcherData.map { it.layoutType }.distinctUntilChanged(),
         ) { tabEntities, activeTab, mode, isAnimationTileDismissed, browserMode, layoutType ->
-            getTabItems(tabEntities, activeTab, isAnimationTileDismissed, mode, browserMode, layoutType)
+            val recent = tabEntities.sortedWith(
+                compareBy<TabEntity> { it.url.isNullOrBlank() }.thenByDescending { it.lastAccessTime },
+            )
+            getTabItems(recent, activeTab, isAnimationTileDismissed, mode, browserMode, layoutType)
         }
             .map<List<TabSwitcherItem>, TabItems> { TabItems.Loaded(it) }
             .onStart { emit(TabItems.NotInitialized) }

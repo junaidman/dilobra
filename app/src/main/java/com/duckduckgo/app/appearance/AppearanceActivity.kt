@@ -36,7 +36,6 @@ import com.duckduckgo.app.appearance.AppearanceViewModel.Command.LaunchThemeSett
 import com.duckduckgo.app.appearance.AppearanceViewModel.Command.UpdateTheme
 import com.duckduckgo.app.browser.R
 import com.duckduckgo.app.browser.databinding.ActivityAppearanceBinding
-import com.duckduckgo.app.browser.omnibar.OmnibarType
 import com.duckduckgo.app.fire.FireActivity
 import com.duckduckgo.codegen.annotations.ContributeToActivityStarter
 import com.duckduckgo.codegen.annotations.InjectWith
@@ -46,12 +45,9 @@ import com.duckduckgo.common.ui.DuckDuckGoTheme.DARK
 import com.duckduckgo.common.ui.DuckDuckGoTheme.LIGHT
 import com.duckduckgo.common.ui.DuckDuckGoTheme.SYSTEM_DEFAULT
 import com.duckduckgo.common.ui.sendThemeChangedBroadcast
-import com.duckduckgo.common.ui.store.AppTheme
 import com.duckduckgo.common.ui.view.dialog.RadioListAlertDialogBuilder
 import com.duckduckgo.common.ui.view.dialog.TextAlertDialogBuilder
 import com.duckduckgo.common.ui.view.getColorFromAttr
-import com.duckduckgo.common.ui.view.gone
-import com.duckduckgo.common.ui.view.show
 import com.duckduckgo.common.ui.viewbinding.viewBinding
 import com.duckduckgo.common.utils.edgetoedge.EdgeToEdgeHandler
 import com.duckduckgo.di.scopes.ActivityScope
@@ -66,9 +62,6 @@ import com.duckduckgo.mobile.android.R as CommonR
 @ContributeToActivityStarter(Default::class, screenName = "appearance")
 @ContributeToActivityStarter(HighlightedItem::class, screenName = "appearance")
 class AppearanceActivity : DuckDuckGoActivity() {
-    @Inject
-    lateinit var appTheme: AppTheme
-
     @Inject
     lateinit var edgeToEdgeHandler: EdgeToEdgeHandler
 
@@ -140,43 +133,16 @@ class AppearanceActivity : DuckDuckGoActivity() {
         edgeToEdgeHandler.applyNavigationBarInsets(binding.scrollView, drawBehindGestureNav = true)
     }
 
-    private fun configureOmnibarSettings(viewState: AppearanceViewModel.ViewState) {
-        if (viewState.shouldShowSplitOmnibarSettings) {
-            configureOmnibarTypeToggle(
-                top = InputScreenToggleButton.Top(
-                    isActive = viewState.omnibarType == OmnibarType.SINGLE_TOP,
-                    isLightMode = appTheme.isLightModeEnabled(),
-                ),
-                bottom = InputScreenToggleButton.Bottom(
-                    isActive = viewState.omnibarType == OmnibarType.SINGLE_BOTTOM,
-                    isLightMode = appTheme.isLightModeEnabled(),
-                ),
-                split = InputScreenToggleButton.Split(
-                    isActive = viewState.omnibarType == OmnibarType.SPLIT,
-                    isLightMode = appTheme.isLightModeEnabled(),
-                ),
-            )
-
-            binding.omnibarTypeSettingsTitle.show()
-            binding.omnibarTypeToggleContainer.show()
-            binding.showFullUrlSettingDivider.show()
-            binding.addressBarPositionSetting.gone()
-        } else {
-            updateSelectedOmnibarPosition(viewState.omnibarType)
-            binding.omnibarTypeSettingsTitle.gone()
-            binding.omnibarTypeToggleContainer.gone()
-            binding.showFullUrlSettingDivider.gone()
-            binding.addressBarPositionSetting.show()
-        }
-    }
-
     private fun configureUiEventHandlers() {
         binding.selectedThemeSetting.setClickListener { viewModel.userRequestedToChangeTheme() }
         binding.changeAppIconSetting.setOnClickListener { viewModel.userRequestedToChangeIcon() }
-        binding.addressBarPositionSetting.setOnClickListener { viewModel.userRequestedToChangeAddressBarPosition() }
-        binding.topOmnibarContainer.setOnClickListener { viewModel.onOmnibarTypeSelected(OmnibarType.SINGLE_TOP) }
-        binding.bottomOmnibarContainer.setOnClickListener { viewModel.onOmnibarTypeSelected(OmnibarType.SINGLE_BOTTOM) }
-        binding.splitOmnibarContainer.setOnClickListener { viewModel.onOmnibarTypeSelected(OmnibarType.SPLIT) }
+        val prefs = getSharedPreferences("dilobra_browser", MODE_PRIVATE)
+        binding.tabStripSetting.quietlySetIsChecked(prefs.getBoolean("strip", true)) { _, checked ->
+            prefs.edit().putBoolean("strip", checked).apply()
+        }
+        binding.translateSetting.quietlySetIsChecked(prefs.getBoolean("auto", true)) { _, checked ->
+            prefs.edit().putBoolean("auto", checked).apply()
+        }
     }
 
     private fun observeViewModel() {
@@ -201,7 +167,6 @@ class AppearanceActivity : DuckDuckGoActivity() {
                         viewState.isAddressBarTrackersAnimationEnabled,
                         showTrackersCountInAddressBar,
                     )
-                    configureOmnibarSettings(it)
                 }
             }.launchIn(lifecycleScope)
 
@@ -224,23 +189,12 @@ class AppearanceActivity : DuckDuckGoActivity() {
         binding.selectedThemeSetting.setSecondaryText(subtitle)
     }
 
-    private fun updateSelectedOmnibarPosition(omnibarType: OmnibarType) {
-        val subtitle =
-            getString(
-                when (omnibarType) {
-                    OmnibarType.SPLIT, OmnibarType.SINGLE_TOP -> R.string.settingsAddressBarPositionTop
-                    OmnibarType.SINGLE_BOTTOM -> R.string.settingsAddressBarPositionBottom
-                },
-            )
-        binding.addressBarPositionSetting.setSecondaryText(subtitle)
-    }
-
     private fun processCommand(it: Command) {
         when (it) {
             is LaunchAppIcon -> launchAppIconChange()
             is UpdateTheme -> sendThemeChangedBroadcast()
             is LaunchThemeSettings -> launchThemeSelector(it.theme)
-            is LaunchOmnibarTypeSettings -> launchOmnibarPositionSelector(it.omnibarType)
+            is LaunchOmnibarTypeSettings -> scrollToAddressBarOption()
         }
     }
 
@@ -289,32 +243,10 @@ class AppearanceActivity : DuckDuckGoActivity() {
             ).show()
     }
 
-    private fun launchOmnibarPositionSelector(type: OmnibarType) {
-        RadioListAlertDialogBuilder(this)
-            .setTitle(R.string.settingsAddressBarPositionTitle)
-            .setOptions(
-                listOf(
-                    R.string.settingsAddressBarPositionTop,
-                    R.string.settingsAddressBarPositionBottom,
-                ),
-                OmnibarType.entries.indexOf(type) + 1,
-            ).setPositiveButton(com.duckduckgo.mobile.android.R.string.dialogSave)
-            .setNegativeButton(R.string.cancel)
-            .setCancelable(true)
-            .addEventListener(
-                object : RadioListAlertDialogBuilder.EventListener() {
-                    override fun onPositiveButtonClicked(selectedItem: Int) {
-                        val newType = OmnibarType.entries[selectedItem - 1]
-                        viewModel.onOmnibarTypeSelected(newType)
-                    }
-                },
-            ).show()
-    }
-
     private fun scrollToHighlightedItem() {
         intent.getActivityParams(HighlightedItem::class.java)?.let { params ->
             if (params.highlightedItem == ADDRESS_BAR) {
-                binding.addressBarPositionSetting.post {
+                binding.tabStripSetting.post {
                     scrollToAddressBarOption()
                     highlightAddressBarOption()
                 }
@@ -323,7 +255,7 @@ class AppearanceActivity : DuckDuckGoActivity() {
     }
 
     private fun scrollToAddressBarOption() {
-        val scrollTo = binding.addressBarPositionSetting.top
+        val scrollTo = binding.tabStripSetting.top
         binding.scrollView.smoothScrollTo(0, scrollTo)
     }
 
@@ -336,77 +268,9 @@ class AppearanceActivity : DuckDuckGoActivity() {
         val colorAnimator = ValueAnimator.ofArgb(transparentColor, highlightColor, transparentColor, highlightColor, transparentColor, highlightColor)
         colorAnimator.duration = totalAnimationDuration
         colorAnimator.addUpdateListener { animator ->
-            binding.addressBarPositionSetting.setBackgroundColor(animator.animatedValue as Int)
+            binding.tabStripSetting.setBackgroundColor(animator.animatedValue as Int)
         }
         colorAnimator.start()
-    }
-
-    private fun configureOmnibarTypeToggle(
-        top: InputScreenToggleButton,
-        bottom: InputScreenToggleButton,
-        split: InputScreenToggleButton,
-    ) = with(binding) {
-        val context = this@AppearanceActivity
-        topOmnibarToggleImage.setImageDrawable(ContextCompat.getDrawable(context, top.imageRes))
-        topOmnibarToggleCheck.setImageDrawable(ContextCompat.getDrawable(context, top.checkRes))
-
-        bottomOmnibarToggleImage.setImageDrawable(ContextCompat.getDrawable(context, bottom.imageRes))
-        bottomOmnibarToggleCheck.setImageDrawable(ContextCompat.getDrawable(context, bottom.checkRes))
-
-        splitOmnibarToggleImage.setImageDrawable(ContextCompat.getDrawable(context, split.imageRes))
-        splitOmnibarToggleCheck.setImageDrawable(ContextCompat.getDrawable(context, split.checkRes))
-    }
-
-    private sealed class InputScreenToggleButton(
-        isActive: Boolean,
-    ) {
-        abstract val imageRes: Int
-
-        val checkRes: Int =
-            if (isActive) {
-                CommonR.drawable.ic_check_accent_24
-            } else {
-                CommonR.drawable.ic_shape_circle_disabled_24
-            }
-
-        class Top(
-            isActive: Boolean,
-            isLightMode: Boolean,
-        ) : InputScreenToggleButton(isActive) {
-            override val imageRes: Int =
-                when {
-                    isActive && isLightMode -> R.drawable.mobile_toolbar_top_selected_light
-                    isActive && !isLightMode -> R.drawable.mobile_toolbar_top_selected_dark
-                    !isActive && isLightMode -> R.drawable.mobile_toolbar_top_unselected_light
-                    else -> R.drawable.mobile_toolbar_top_unselected_dark
-                }
-        }
-
-        class Bottom(
-            isActive: Boolean,
-            isLightMode: Boolean,
-        ) : InputScreenToggleButton(isActive) {
-            override val imageRes: Int =
-                when {
-                    isActive && isLightMode -> R.drawable.mobile_toolbar_bottom_selected_light
-                    isActive && !isLightMode -> R.drawable.mobile_toolbar_bottom_selected_dark
-                    !isActive && isLightMode -> R.drawable.mobile_toolbar_bottom_unselected_light
-                    else -> R.drawable.mobile_toolbar_bottom_unselected_dark
-                }
-        }
-
-        class Split(
-            isActive: Boolean,
-            isLightMode: Boolean,
-        ) : InputScreenToggleButton(isActive) {
-            override val imageRes: Int =
-                when {
-                    isActive && isLightMode -> R.drawable.mobile_toolbar_split_selected_light
-                    isActive && !isLightMode -> R.drawable.mobile_toolbar_split_selected_dark
-                    !isActive && isLightMode -> R.drawable.mobile_toolbar_split_unselected_light
-                    else -> R.drawable.mobile_toolbar_split_unselected_dark
-                }
-        }
     }
 
     companion object {

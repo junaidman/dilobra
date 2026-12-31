@@ -224,7 +224,6 @@ class NewUserOnboardingPlanProvider @Inject constructor(
                 add(comparisonChartStep(NewUserOnboardingActivityDialog.ComparisonChart))
                 add(defaultBrowserPromptStep())
                 addAll(widgetSteps(ctx))
-                add(addressBarPositionStep())
             },
         )
     }
@@ -578,7 +577,6 @@ class NewUserOnboardingPlanProvider @Inject constructor(
                 addAll(widgetSteps(ctx))
                 addAll(passwordImportSteps(ctx, showPasswordImport))
                 add(inputScreenStep(ctx))
-                add(addressBarPositionStep())
                 add(
                     inputScreenPreviewStep(
                         ctx = ctx,
@@ -606,7 +604,6 @@ class NewUserOnboardingPlanProvider @Inject constructor(
                 add(togglePositionStep(togglePositionChoice))
                 addAll(widgetSteps(ctx, withDuckAi = true))
                 addAll(passwordImportSteps(ctx, showPasswordImport))
-                add(addressBarPositionStep())
                 add(inputScreenPreviewStep(ctx = ctx, isSearchDefault = false))
             },
         )
@@ -637,7 +634,6 @@ class NewUserOnboardingPlanProvider @Inject constructor(
                 addAll(widgetSteps(ctx))
                 addAll(passwordImportSteps(ctx, showPasswordImport))
                 add(duckAiStateStep(ctx, duckAiStateChoice))
-                add(addressBarPositionStep())
                 add(inputScreenPreviewStep(ctx = ctx, isSearchDefault = true))
             },
         )
@@ -666,7 +662,6 @@ class NewUserOnboardingPlanProvider @Inject constructor(
                 addAll(widgetSteps(ctx))
                 addAll(passwordImportSteps(ctx, showPasswordImport))
                 add(inputScreenStep(ctx))
-                add(addressBarPositionStep())
                 add(
                     inputScreenPreviewStep(
                         ctx = ctx,

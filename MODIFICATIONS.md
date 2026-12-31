@@ -4,6 +4,13 @@ On 22 December 2026, junaidman prepared a snapshot of [DuckDuckGo for Android](h
 
 The upstream [Apache license](licenses/Apache-2.0.txt) and third-party notices remain in the distribution. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details. The repository includes source copies of privacy-grade and bloom_cpp.
 
+## 1.2.0 · 31 December 2026
+
+- Home editing, website shortcuts and reading mode use full-screen pages. The compact menu opens the most recently visited tabs first.
+- Split navigation includes an optional horizontal tab strip. Appearance settings control the tab strip and automatic translation.
+- Translation uses a local Bergamot worker and verified offline language packs. See [the design and build notes](DILOBRA_BROWSER.md).
+- Main builds produce a signed Play release. The build verifies the package, alignment, certificate and model assets before uploading the artifact.
+
 ## Setup and browsing
 
 - Dilobra uses its own Android application ID, launcher widget, artwork, Home screen and search provider list. It also changes history, private tabs and the custom tab menu.

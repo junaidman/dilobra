@@ -16,7 +16,6 @@
 
 package com.duckduckgo.pagetranslation.impl
 
-import android.os.Build
 import com.duckduckgo.di.scopes.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import javax.inject.Inject
@@ -29,5 +28,6 @@ interface PageTranslationDeviceSupport {
 @ContributesBinding(AppScope::class)
 class RealPageTranslationDeviceSupport @Inject constructor() : PageTranslationDeviceSupport {
     // translate-kit only ships 64-bit native libraries
-    override fun isSupported(): Boolean = Build.SUPPORTED_64_BIT_ABIS.isNotEmpty()
+    // Dilobra uses its local Bergamot worker. Keep TranslateKit and its model scheduler dormant.
+    override fun isSupported(): Boolean = false
 }

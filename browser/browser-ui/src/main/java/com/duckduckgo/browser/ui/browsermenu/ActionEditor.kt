@@ -25,7 +25,7 @@ class ActionEditor(
     private val enabled = selected.toMutableSet()
     private val order = (selected + choices.keys).distinct().filter { it in choices }.toMutableList()
 
-    fun show(context: Context, title: String, save: (List<String>) -> Unit): AlertDialog {
+    fun content(context: Context): LinearLayout {
         val list = RecyclerView(context)
         list.layoutManager = LinearLayoutManager(context)
         val adapter = Rows()
@@ -41,19 +41,31 @@ class ActionEditor(
             })
             addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
         }
+        return panel
+    }
+
+    fun selection() = order.filter { it in enabled }
+
+    fun reset(panel: LinearLayout) {
+        val adapter = (panel.getChildAt(1) as RecyclerView).adapter ?: return
+        enabled.clear()
+        enabled.addAll(defaults)
+        order.clear()
+        order.addAll((defaults + choices.keys).distinct().filter { it in choices })
+        adapter.notifyItemRangeChanged(0, order.size)
+    }
+
+    fun show(context: Context, title: String, save: (List<String>) -> Unit): AlertDialog {
+        val panel = content(context)
         val dialog = AlertDialog.Builder(context)
             .setTitle(title)
             .setView(panel)
             .setNegativeButton(android.R.string.cancel, null)
             .setNeutralButton(R.string.dilobraActionReset, null)
-            .setPositiveButton(R.string.dilobraActionSave) { _, _ -> save(order.filter { it in enabled }) }
+            .setPositiveButton(R.string.dilobraActionSave) { _, _ -> save(selection()) }
             .show()
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-            enabled.clear()
-            enabled.addAll(defaults)
-            order.clear()
-            order.addAll((defaults + choices.keys).distinct().filter { it in choices })
-            adapter.notifyItemRangeChanged(0, order.size)
+            reset(panel)
         }
         return dialog
     }

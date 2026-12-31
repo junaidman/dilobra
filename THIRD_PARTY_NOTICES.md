@@ -219,3 +219,19 @@ The browser bundles unmodified static files in Regular, Medium and Bold for both
 
 - [Comfortaa](android-design-system/fonts/src/main/assets/licenses/comfortaa-OFL.txt)
 - [Playfair Display](android-design-system/fonts/src/main/assets/licenses/playfair_display-OFL.txt)
+
+### Offline translation
+
+Bergamot Translator 0.4.9 from https://github.com/browsermt/bergamot-translator
+is distributed under the Mozilla Public License 2.0. The packaged worker loads
+its WebAssembly and glue from local buffers. Its modified source and the license
+are included in app/src/main/assets/bergamot. The original package is at
+https://www.npmjs.com/package/@browsermt/bergamot-translator/v/0.4.9.
+
+The Japanese to English model and optional additional packs come from Mozilla
+Firefox Translations (MPL-2.0). See https://github.com/mozilla/translations.
+Exact attachment paths under https://firefox-settings-attachments.cdn.mozilla.net/
+and hashes are in packs.json.
+
+The language detector includes franc 6.2.0, iso-639-3, trigram-utils, n-gram and
+collapse-white-space. Their MIT notices are in bergamot/detection-licenses.txt.

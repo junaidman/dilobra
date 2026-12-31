@@ -42,6 +42,7 @@ android {
                     }
                 }
                 assets {
+                    srcDirs += files("$projectDir/build/generated/dilobra/assets")
                     srcDirs += files("$projectDir/../node_modules/@duckduckgo/privacy-dashboard/build/app".toString())
                 }
             }

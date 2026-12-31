@@ -81,7 +81,7 @@ class BrowserSideMenu(
         val height = (config.screenHeightDp * metrics.density).toInt().takeIf { it > 0 } ?: metrics.heightPixels
         window?.apply {
             attributes = attributes.apply { x = (12 * metrics.density).toInt() }
-            setLayout(minOf((360 * metrics.density).toInt(), (width * 0.88f).toInt()), (height * 0.88f).toInt())
+            setLayout(minOf((300 * metrics.density).toInt(), (width * 0.76f).toInt()), (height * 0.88f).toInt())
         }
     }
 
@@ -146,6 +146,7 @@ class BrowserSideMenu(
         get() = binding.downloadsMenuItem
 
     val homeShortcutMenuItem get() = binding.homeShortcutMenuItem
+    val translateMenuItem get() = binding.translateMenuItem
     val readerMenuItem get() = binding.readerMenuItem
     val recentTabsMenuItem get() = binding.recentTabsMenuItem
     val customizeHomeMenuItem get() = binding.customizeHomeMenuItem
@@ -198,6 +199,7 @@ class BrowserSideMenu(
             (currentUrl?.scheme == "https" || currentUrl?.scheme == "http")
         privateTabMenuItem.isVisible = !custom && showPrivateTab
         readerMenuItem.isVisible = webPage && viewState is BrowserMenuViewState.Browser && !viewState.showDownloadPdfMenuItem
+        translateMenuItem.isVisible = readerMenuItem.isVisible
         homeShortcutMenuItem.isVisible = webPage && regularTab
         recentTabsMenuItem.isVisible = !custom
         customizeHomeMenuItem.isVisible = !custom && regularTab
